@@ -38,9 +38,22 @@ Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/valida
 
 ## Commands
 
-Node is managed by mise and may not be on PATH; prefix with `mise exec --`.
+Node 24 is managed by mise and may not be on PATH; prefix with `mise exec --`.
+pnpm comes from Corepack (`corepack enable pnpm`), pinned in `packageManager`.
 
-(Filled in when tooling lands.)
+- `pnpm install` (CI: `--frozen-lockfile`)
+- `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`
+- `pnpm dev`: site dev server. Static output lands in `apps/site/out/`.
+- Update determinism snapshots only for intended numerical changes:
+  `pnpm --filter @physicslab/physics-engine exec vitest run -u`
+
+TypeScript is pinned to 6.0 because typescript-eslint does not support 7 yet.
+Set `NEXT_TELEMETRY_DISABLED=1`.
+
+## Layout
+
+- `packages/physics-engine/src`: `types`, `solvers`, `simulate`, `models/`; tests in `../test`.
+- `apps/site/src`: `app/`, `components/`, `lib/` (i18n catalog in `lib/i18n/en.ts`).
 
 ## Working rules
 
