@@ -1,15 +1,16 @@
 # Progress
 
-## Phase 0: Spike (current)
+## Phase 0: Spike (complete, see [PHASE_0_SUMMARY.md](PHASE_0_SUMMARY.md))
 
 - [x] Project memory: PLAN.md, CLAUDE.md, PROGRESS.md, ADR-001..003, licenses
-- [ ] Tooling: pnpm workspaces, strict TS, ESLint with engine boundary
-- [ ] Engine types and solvers
-- [ ] Projectile model, landing event, `simulate()`
-- [ ] Plan §10 projectile tests
-- [ ] Static Next.js page with canvas trajectory and readout
-- [ ] CI workflow
-- [ ] PHASE_0_SUMMARY.md
+- [x] Tooling: pnpm workspaces, strict TS, ESLint with engine boundary
+- [x] Engine types and solvers
+- [x] Projectile model, landing event, `simulate()`
+- [x] Plan §10 projectile tests
+- [x] Static Next.js page with canvas trajectory and readout
+- [x] CI workflow (passes locally)
+- [x] PHASE_0_SUMMARY.md
+- [ ] CI verified on GitHub (needs a remote)
 
 ## Phase 1: Projectile lab
 

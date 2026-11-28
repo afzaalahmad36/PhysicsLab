@@ -7,6 +7,9 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
+Current state: Phase 0 complete ([summary](docs/PHASE_0_SUMMARY.md)). Do not start Phase 1
+without the owner's go-ahead.
+
 ## Locked decisions (do not re-ask)
 
 - Next.js App Router with `output: 'export'`. No Astro (ADR-001 overrides PLAN.md).
