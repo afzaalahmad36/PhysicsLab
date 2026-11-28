@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`determinism (analytical) > matches the recorded fingerprint 1`] = `"362 samples, e1bbe544"`;
+
+exports[`determinism (euler) > matches the recorded fingerprint 1`] = `"363 samples, 734d303f"`;
+
+exports[`determinism (rk4) > matches the recorded fingerprint 1`] = `"362 samples, d70db21d"`;
+
+exports[`determinism (semiImplicitEuler) > matches the recorded fingerprint 1`] = `"361 samples, 291bfef3"`;
