@@ -107,9 +107,15 @@ export function simulate<P, S extends StateShape<S>>(
     }
 
     if (first) {
-      const eventState = first.tau === 0 ? state : advance(state, time, first.tau);
+      const located = first.tau === 0 ? state : advance(state, time, first.tau);
+      const eventState = first.event.snap?.(located) ?? located;
       const eventTime = time + first.tau;
-      if (eventTime > time) record(eventTime, eventState);
+      // An event at (or within rounding of) the last sample replaces it.
+      if (eventTime <= time) {
+        times.pop();
+        for (const column of columns.values()) column.pop();
+      }
+      record(eventTime, eventState);
       events.push({ type: first.event.type, t: eventTime, state: { ...eventState } });
     } else {
       record(nextTime, next);

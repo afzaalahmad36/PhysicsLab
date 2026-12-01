@@ -13,7 +13,8 @@ describe.each(SOLVERS)("landing event (%s)", (solver) => {
     const yM = channel(trace, "yM");
     const { timeS } = landing(trace);
     expect(last(trace.t)).toBe(timeS);
-    expect(Math.abs(last(yM))).toBeLessThan(1e-9);
+    expect(last(yM)).toBe(0);
+    expect(trace.events[0]?.state.yM).toBe(0);
     expect(yM.slice(0, -1).every((y) => y >= 0)).toBe(true);
     expect(trace.t.every((t, i) => i === 0 || t > (trace.t[i - 1] ?? Infinity))).toBe(true);
     for (const values of Object.values(trace.channels)) {
@@ -43,6 +44,42 @@ describe.each(SOLVERS)("landing event (%s)", (solver) => {
     expect(trace.events).toEqual([]);
     expect(last(trace.t)).toBe(1);
   });
+});
+
+describe("snapping the landing sample", () => {
+  const unsnapped = {
+    ...projectileModel,
+    events: (projectileModel.events ?? []).map(({ type, value, direction }) => ({
+      type,
+      value,
+      direction,
+    })),
+  };
+  const cases: Partial<ProjectileParams>[] = [
+    {},
+    { angleRad: 30 * DEG, heightM: 10 },
+    { angleRad: 0 },
+    { angleRad: 90 * DEG },
+  ];
+
+  it.each(SOLVERS.flatMap((solver) => cases.map((params) => ({ solver, params }))))(
+    "changes only y at the last sample: $solver $params",
+    ({ solver, params }) => {
+      const full = { ...DEFAULT_PARAMS, ...params };
+      const opts = { solver, dt: 0.01, tMax: 60 };
+      const snapped = simulate(projectileModel, full, opts);
+      const raw = simulate(unsnapped, full, opts);
+
+      // Flight time and range are untouched.
+      expect(landing(snapped)).toEqual(landing(raw));
+      expect(snapped.t).toEqual(raw.t);
+      for (const name of ["xM", "vxMps", "vyMps"]) {
+        expect(channel(snapped, name)).toEqual(channel(raw, name));
+      }
+      expect(channel(snapped, "yM").slice(0, -1)).toEqual(channel(raw, "yM").slice(0, -1));
+      expect(Math.abs(last(channel(raw, "yM")))).toBeLessThan(1e-9);
+    },
+  );
 });
 
 describe("projectile parameter validation", () => {

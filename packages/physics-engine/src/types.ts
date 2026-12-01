@@ -16,6 +16,11 @@ export interface EventFn<S> {
   value(state: S): number;
   /** "falling": positive to negative. "rising": negative to positive. */
   direction: "falling" | "rising";
+  /**
+   * Cleans rounding residue from the located state, e.g. sets the crossing variable to exactly
+   * zero. Must not change anything else.
+   */
+  snap?(state: S): S;
 }
 
 export interface Trace {

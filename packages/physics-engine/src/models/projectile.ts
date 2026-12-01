@@ -50,7 +50,14 @@ export const projectileModel: Model<ProjectileParams, ProjectileState> = {
       vyMps: start.vyMps - p.gravityMps2 * t,
     };
   },
-  events: [{ type: "landed", value: (s) => s.yM, direction: "falling" }],
+  events: [
+    {
+      type: "landed",
+      value: (s) => s.yM,
+      direction: "falling",
+      snap: (s) => ({ ...s, yM: 0 }),
+    },
+  ],
 };
 
 /** T = (u sin θ + √(u² sin² θ + 2gh)) / g  (PLAN §6.5) */
