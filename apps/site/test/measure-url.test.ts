@@ -44,6 +44,14 @@ describe("Measure mode URL", () => {
     },
   );
 
+  it("takes the preset of the task for a flag that is not given", () => {
+    expect(parseMeasureUrl("?task=speed")).toMatchObject({ noise: true, mysteryG: true });
+    expect(parseMeasureUrl("?task=speed&mystery=0&noise=0")).toMatchObject({
+      noise: false,
+      mysteryG: false,
+    });
+  });
+
   it("falls back for an unknown task or flag", () => {
     expect(parseMeasureUrl("?task=pendulum&noise=yes&mystery=true")).toMatchObject({
       task: "g",
