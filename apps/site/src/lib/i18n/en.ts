@@ -10,6 +10,7 @@ export const en = {
   "mode.legend": "Mode",
   "mode.guided": "Guided",
   "mode.free": "Free",
+  "mode.measure": "Measure",
   "section.scene": "Scene",
   "section.controls": "Controls",
   "section.graphs": "Graphs",
