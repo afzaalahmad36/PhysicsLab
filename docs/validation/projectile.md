@@ -113,3 +113,10 @@ then set to exactly 0, removing rounding residue; nothing else changes.
 | Event detection (§6.3) | `test/events.test.ts` |
 
 All paths are under `packages/physics-engine/`.
+
+## Mass
+
+The only force in this model is the weight, mg. By Newton's second law the acceleration is
+mg / m = g, which does not contain the mass, so mass is not a parameter. This is why the
+"heavier ball" prediction prompt is answered from the assumptions and not computed. With air
+resistance, which this model does not have, size, shape and density would matter.
