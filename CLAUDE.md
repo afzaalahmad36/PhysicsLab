@@ -8,7 +8,7 @@ Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGR
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
 Current state: Phase 3A done ([summary](docs/PHASE_3A_SUMMARY.md)). Phase 3B (ADR-008): Stage 0
-and Stage A done; Stage B needs the owner's go-ahead. 2A content is not yet reviewed.
+to Stage B done; Stage C needs the owner's go-ahead. 2A content is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
@@ -76,6 +76,8 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep the
   folder flat (a test reads every entry as a file).
 - Pendulum g: fit T² against L. At 60° the slope rises and g comes out about 13% low.
+- Pendulum `measure/` and `prediction/` are lazy chunks (import them only with `import()`). A bare
+  URL starts a question; use `?mode=guided` in browser tests unless that is wanted.
 
 ## Layout
 

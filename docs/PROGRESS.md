@@ -61,9 +61,10 @@
 
 - [x] Stage 0: ADR-008, spin note, tables not rebuilt during playback
 - [x] Stage A: generic measurement code, pendulum adapter, statistics tests
-- [ ] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
+- [x] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
 - [ ] Stage C: theory page
 - [ ] Stage D: browser tests, budgets, PHASE_3B_SUMMARY.md
+- [x] Stage 0 and A verified on GitHub CI (Linux, commit 4437da5)
 - [ ] Exit: invariant and model-contrast tests pass
 
 ## Phase 4: Platform hardening
