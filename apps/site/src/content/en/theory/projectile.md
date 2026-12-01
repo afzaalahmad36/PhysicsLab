@@ -194,8 +194,11 @@ Here {{root}} m/s is the value of the square root. It is also the downward speed
 **Range**
 
 $$
-R = {{vx}} \times {{flightTime}} = {{range}}\ \mathrm{m}
+R = u_x T = {{range}}\ \mathrm{m}
 $$
+
+If you multiply the rounded values of $u_x$ and $T$, you get a slightly different answer. Keep
+extra digits until the last step.
 
 **Landing.** The ball hits the ground at {{impactSpeed}} m/s, at {{impactAngle}}° below the
 horizontal.
