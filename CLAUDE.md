@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2A, Stages A and B done (ADR-005). Phase 1 is done except real-phone testing.
-Stages: A theory page, B prediction, C challenges. Stop and report after each.
+Current state: Phase 2A built ([summary](docs/PHASE_2A_SUMMARY.md)); content not yet reviewed.
+Do not start 2B without the owner's go-ahead. Phase 1 is done except real-phone testing.
 
 ## Locked decisions (do not re-ask)
 
@@ -73,6 +73,8 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   state, panel. While a prediction is pending nothing may reveal the result, including DOM
   attributes and the canvas scale (`e2e/prediction.spec.ts` guards this). Memory only.
 - A bare lab URL starts a question; in browser tests use `?mode=guided` unless that is wanted.
+- `experiments/projectile/challenges/`: data, engine-based checkers and panel in a lazy chunk.
+  Import it only with `import()` (types are fine); it must stay out of a normal visit.
 - `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
   `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check

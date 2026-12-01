@@ -30,7 +30,8 @@
 - [ ] Theory page reviewed by the author, then by an independent physics teacher
 - [ ] Syllabus codes and references verified (placeholders today)
 - [x] Stage B: prediction flow, four prompts, checker, tests
-- [ ] Stage C: challenges, Playwright specs, PHASE_2A_SUMMARY.md
+- [x] Stage C: three challenges (lazy), Playwright specs, PHASE_2A_SUMMARY.md
+- [ ] Prompts, explanations and challenges reviewed by a physics teacher
 
 2B:
 
