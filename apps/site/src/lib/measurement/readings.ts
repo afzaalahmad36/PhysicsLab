@@ -1,4 +1,5 @@
-// What is hidden, how one trial is measured, and the table of trials. Pure functions.
+// The projectile tasks: what is hidden and how one trial is measured. Pure functions. The table of
+// trials and the drawing of hidden values are shared (session.ts).
 import { projectileFlightTimeS, projectileRangeM } from "@physicslab/physics-engine";
 import {
   DEFAULT_G_MPS2,
@@ -6,12 +7,21 @@ import {
   INSTRUMENTS,
   MYSTERY_G,
   MYSTERY_SPEED,
-  roundTo,
   stopwatchReading,
   tapeReading,
   type Instruments,
 } from "./instruments";
 import { mixSeed, mulberry32 } from "./prng";
+import {
+  addReading,
+  drawFrom,
+  emptySession,
+  parseOnScale,
+  type Numbered,
+  type Session as SharedSession,
+} from "./session";
+
+export { deleteTrial } from "./session";
 
 export const TASKS = ["g", "speed"] as const;
 /** "g": find gravity (task A). "speed": find the launch speed (task B). */
@@ -37,27 +47,18 @@ export interface MeasureSetup {
 // Separate streams, so that for example mystery g does not depend on the readings.
 const STREAM = { g: 1, speed: 2, stopwatch: 3 };
 
-function drawn(seed: number, stream: number, range: { min: number; max: number; step: number }) {
-  const count = Math.round((range.max - range.min) / range.step) + 1;
-  const index = Math.floor(mulberry32(mixSeed(seed, stream))() * count);
-  return roundTo(range.min + index * range.step, range.step);
-}
-
 /** The values the student is trying to find. Never shown before "Reveal". */
 export function hiddenTruth(setup: MeasureSetup) {
   return {
-    gravityMps2: setup.mysteryG ? drawn(setup.seed, STREAM.g, MYSTERY_G) : DEFAULT_G_MPS2,
+    gravityMps2: setup.mysteryG ? drawFrom(setup.seed, STREAM.g, MYSTERY_G) : DEFAULT_G_MPS2,
     // Fixed for the reading set, and the same for both tasks.
-    speedMps: drawn(setup.seed, STREAM.speed, MYSTERY_SPEED),
+    speedMps: drawFrom(setup.seed, STREAM.speed, MYSTERY_SPEED),
   };
 }
 
 /** A usable height, rounded to the tape's resolution, or undefined. */
 export function parseHeight(input: string | number): number | undefined {
-  const value = typeof input === "string" && input.trim() === "" ? Number.NaN : Number(input);
-  if (!Number.isFinite(value)) return undefined;
-  const rounded = roundTo(value, HEIGHT_LIMITS.resolution);
-  return rounded >= HEIGHT_LIMITS.min && rounded <= HEIGHT_LIMITS.max ? rounded : undefined;
+  return parseOnScale(input, HEIGHT_LIMITS);
 }
 
 /** True flight time and range of a horizontal launch from `heightM`. */
@@ -90,32 +91,12 @@ export function takeReading(
   };
 }
 
-export interface Trial extends Reading {
-  number: number;
-}
-
-export interface Session {
-  trials: Trial[];
-  /** Readings taken at each height so far, including deleted ones. */
-  attempts: Record<string, number>;
-  nextNumber: number;
-}
-
-export const EMPTY_SESSION: Session = { trials: [], attempts: {}, nextNumber: 1 };
+export type Trial = Numbered<Reading>;
+export type Session = SharedSession<Reading>;
+export const EMPTY_SESSION: Session = emptySession();
 
 export function addTrial(session: Session, setup: MeasureSetup, heightM: number): Session {
-  const attempt = session.attempts[String(heightM)] ?? 0;
-  const trial = { number: session.nextNumber, ...takeReading(setup, heightM, attempt) };
-  return {
-    trials: [...session.trials, trial],
-    attempts: { ...session.attempts, [String(heightM)]: attempt + 1 },
-    nextNumber: session.nextNumber + 1,
-  };
-}
-
-/** Deleting does not allow a re-roll: the next reading at that height is still a new one. */
-export function deleteTrial(session: Session, number: number): Session {
-  return { ...session, trials: session.trials.filter((trial) => trial.number !== number) };
+  return addReading(session, String(heightM), (attempt) => takeReading(setup, heightM, attempt));
 }
 
 // "Clear all" is EMPTY_SESSION, which restarts the sequence of readings.
