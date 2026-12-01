@@ -65,8 +65,8 @@ JavaScript downloaded by a modern browser: **about 135 KB gzip** (budget for a l
 
 ## Known issues and limits
 
-- **CI has never run on GitHub** (no remote). The determinism snapshots were recorded on Windows;
-  confirm they match on the Linux runner.
+- CI passed on GitHub's Linux runner (commit 76b675c), so the determinism snapshots recorded on
+  Windows also match on Linux.
 - Not tested on a real phone, a narrow screen, or any browser other than Chrome.
 - The page has no tests of its own; it was checked once by hand. Playwright is planned.
 - Event detection only sees a sign change between samples. A crossing that goes and returns
@@ -80,7 +80,6 @@ JavaScript downloaded by a modern browser: **about 135 KB gzip** (budget for a l
 
 Owner actions:
 
-- Create a GitHub repository and push, to verify CI.
 - Get a low-end Android phone for testing (Phase 1 exit criterion).
 - Talk to 3 teachers and start looking for a physics reviewer (PLAN §13, §16).
 - Show the spike to 3–5 students (PLAN §16). The page has no angle control yet, so this works

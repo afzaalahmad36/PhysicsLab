@@ -8,9 +8,9 @@
 - [x] Projectile model, landing event, `simulate()`
 - [x] Plan §10 projectile tests
 - [x] Static Next.js page with canvas trajectory and readout
-- [x] CI workflow (passes locally)
+- [x] CI workflow
 - [x] PHASE_0_SUMMARY.md
-- [ ] CI verified on GitHub (needs a remote)
+- [x] CI verified on GitHub (Linux, commit 76b675c)
 
 ## Phase 1: Projectile lab
 
