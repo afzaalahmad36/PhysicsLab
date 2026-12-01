@@ -14,9 +14,22 @@ interface Props {
   reducedMotion: boolean;
   /** A prediction is pending: nothing can run, and the duration stays hidden. */
   locked: boolean;
+  /** Not launched yet: Play launches, and there is no flight to scrub. */
+  aiming?: boolean;
+  /** With reduced motion there is no Play, so a challenge needs its own launch button. */
+  onLaunchStill?: (() => void) | undefined;
 }
 
-export function PlaybackBar({ playback, durationS, onPlay, reducedMotion, locked }: Props) {
+export function PlaybackBar({
+  playback,
+  durationS,
+  onPlay,
+  reducedMotion,
+  locked,
+  aiming = false,
+  onLaunchStill,
+}: Props) {
+  const noFlight = locked || aiming;
   const time = formatNumber(playback.timeS, 2);
   return (
     <div className={styles.playback}>
@@ -30,7 +43,12 @@ export function PlaybackBar({ playback, durationS, onPlay, reducedMotion, locked
             {t(playback.playing ? "playback.pause" : "playback.play")}
           </button>
         )}
-        <button type="button" disabled={locked} onClick={playback.reset}>
+        {reducedMotion && onLaunchStill && (
+          <button type="button" onClick={onLaunchStill}>
+            {t("playback.launch")}
+          </button>
+        )}
+        <button type="button" disabled={noFlight} onClick={playback.reset}>
           {t("playback.reset")}
         </button>
         {!reducedMotion && (
@@ -56,11 +74,11 @@ export function PlaybackBar({ playback, durationS, onPlay, reducedMotion, locked
           data-testid="timeline"
           dir="ltr"
           min={0}
-          disabled={locked}
-          max={locked ? 1 : durationS}
+          disabled={noFlight}
+          max={noFlight ? 1 : durationS}
           step="any"
-          value={locked ? 0 : playback.timeS}
-          aria-valuetext={locked ? undefined : t("unit.seconds", { value: time })}
+          value={noFlight ? 0 : playback.timeS}
+          aria-valuetext={noFlight ? undefined : t("unit.seconds", { value: time })}
           onChange={(event) => playback.seek(Number(event.target.value))}
         />
       </label>

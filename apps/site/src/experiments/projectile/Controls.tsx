@@ -9,15 +9,17 @@ import styles from "./lab.module.css";
 interface Props {
   name: ParamName;
   value: number;
+  /** Narrower limits than the lab's, e.g. for a challenge. */
+  range?: { min: number; max: number } | undefined;
   /** Receives raw input; the caller clamps it. */
   onChange(name: ParamName, input: string): void;
 }
 
-export function ParamControl({ name, value, onChange }: Props) {
+export function ParamControl({ name, value, range, onChange }: Props) {
   const id = useId();
   // What is being typed. Committed on Enter or when leaving the field, so typing is not clamped.
   const [draft, setDraft] = useState<string | null>(null);
-  const { min, max } = PARAM_SPECS[name];
+  const { min, max } = range ?? PARAM_SPECS[name];
 
   const commit = () => {
     // An emptied or unreadable field keeps the current value.

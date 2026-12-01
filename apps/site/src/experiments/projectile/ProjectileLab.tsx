@@ -9,10 +9,11 @@ import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
 import { Tabs } from "../../lib/Tabs";
 import { useMediaQuery } from "../../lib/useMediaQuery";
+import { useChallenges, type ChallengeState } from "./challenges/useChallenges";
 import { ParamControl } from "./Controls";
 import { DataTable } from "./DataTable";
 import { MODES, PARAM_NAMES, parseParams, type Mode, type ParamName } from "./definition";
-import { EMPTY_HISTORY, ghostParams, markShown } from "./ghost";
+import { EMPTY_HISTORY, ghostParams, markShown, sameParams } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
 import styles from "./lab.module.css";
@@ -60,6 +61,7 @@ export function ProjectileLab() {
   const [tab, setTab] = useState<TabId>("controls");
   // Memory only (no storage): a reload forgets predictions.
   const [prediction, setPrediction] = useState<Prediction | null>(null);
+  const { challenge, setChallenge, module } = useChallenges();
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
 
@@ -70,7 +72,15 @@ export function ProjectileLab() {
     const bare = new URLSearchParams(window.location.search).size === 0;
     setState({ ...parsed, params: bare ? promptAt(0).setup : parsed.params, edited: false });
     if (bare) setPrediction(startPrediction(0, parsed.params));
-  }, []);
+    if (parsed.challenge) {
+      setChallenge({
+        id: parsed.challenge,
+        launched: null,
+        watched: null,
+        returnTo: DEFAULT_STATE.params,
+      });
+    }
+  }, [setChallenge]);
 
   useEffect(() => {
     if (!state?.edited) return;
@@ -87,12 +97,40 @@ export function ProjectileLab() {
   const { seek } = playback;
   const loaded = state !== null;
 
+  const openChallenge = challenge?.id ? module?.findChallenge(challenge.id) : undefined;
+  /** A challenge is open and the setup on screen has not been launched. */
+  const aiming =
+    !!challenge?.id && !(challenge.launched && sameParams(challenge.launched, params));
+
+  // A linked challenge can only be applied once its code has arrived.
+  const challengeId = challenge?.id;
+  useEffect(() => {
+    if (!module || !challengeId || !loaded) return;
+    const found = module.findChallenge(challengeId);
+    if (!found) {
+      // An unknown id in a link: carry on without a challenge.
+      setChallenge(null);
+      setState((s) => s && { ...s, challenge: undefined });
+      return;
+    }
+    const query = new URLSearchParams(window.location.search);
+    const given = PARAM_NAMES.some((name) => query.has(name));
+    setState((s) => {
+      if (!s) return s;
+      const next = module.constrain(found, given ? s.params : found.start);
+      return sameParams(next, s.params) ? s : { ...s, params: next };
+    });
+    // Runs when the challenge or its code changes, not on every parameter change.
+  }, [module, challengeId, loaded, setChallenge]);
+
   const prompt = prediction ? promptAt(prediction.index) : null;
   /** Everything that would reveal the answer is hidden while this is true. */
   const locked = prediction?.phase === "predict";
 
   // A question draws its own comparison runs; otherwise the last watched setup is the ghost.
   const ghost = prompt ? null : ghostParams(history, params);
+  /** No results, graphs or flight: a question is unanswered or a challenge not yet launched. */
+  const hidden = locked || aiming;
   const ghosts = useMemo(
     () => (prompt ? prompt.compare : ghost ? [ghost] : []).map(runProjectile),
     [prompt, ghost],
@@ -104,21 +142,29 @@ export function ProjectileLab() {
     if (finished) setPrediction((current) => current && observed(current));
   }, [finished, prediction?.phase]);
 
+  // The same for a challenge launch. A flight of zero length is over as soon as it starts.
+  const landed = finished || run.durationS === 0;
+  useEffect(() => {
+    if (aiming || !landed) return;
+    setChallenge((c) => (c?.launched && c.watched !== c.launched ? { ...c, watched: c.launched } : c));
+  }, [aiming, landed, setChallenge]);
+
   // Reduced motion: show the finished trajectory straight away instead of animating.
   useEffect(() => {
-    if (!reducedMotion || !loaded || locked) return;
+    if (!reducedMotion || !loaded || locked || challenge) return;
     seek(run.durationS);
     const timer = window.setTimeout(
       () => setHistory((previous) => markShown(previous, params)),
       SEEN_AFTER_MS,
     );
     return () => window.clearTimeout(timer);
-  }, [reducedMotion, loaded, locked, run, params, seek]);
+  }, [reducedMotion, loaded, locked, challenge, run, params, seek]);
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
   const setParam = (name: ParamName, input: string) => {
-    const next = parseParams({ ...state.params, [name]: input });
+    const parsed = parseParams({ ...state.params, [name]: input });
+    const next = openChallenge && module ? module.constrain(openChallenge, parsed) : parsed;
     if (next[name] === state.params[name]) return;
     playback.reset();
     // Changing the setup ends an answered question.
@@ -137,8 +183,31 @@ export function ProjectileLab() {
   // Questions set up the lab without writing the URL, so a shared link survives a reload.
   const ask = (index: number, returnTo = state.params) => {
     playback.reset();
+    setChallenge(null);
     setPrediction(startPrediction(index, returnTo));
-    setState({ ...state, params: promptAt(index).setup });
+    setState({ ...state, params: promptAt(index).setup, challenge: undefined });
+  };
+
+  // The list (id null) or one challenge. Opening one writes the URL, so it can be shared.
+  const showChallenges = (id: string | null, setup?: State["params"]) => {
+    playback.reset();
+    setPrediction(null);
+    const returnTo =
+      challenge?.returnTo ?? (prediction ? prediction.returnTo : state.params);
+    const next: ChallengeState = { id, launched: null, watched: null, returnTo };
+    setChallenge(next);
+    setState({
+      ...state,
+      params: setup ?? returnTo,
+      challenge: id ?? undefined,
+      edited: true,
+    });
+  };
+
+  const closeChallenges = (returnTo: State["params"]) => {
+    playback.reset();
+    setChallenge(null);
+    setState({ ...state, params: returnTo, challenge: undefined, edited: true });
   };
 
   const closeQuestion = (returnTo: State["params"]) => {
@@ -147,9 +216,19 @@ export function ProjectileLab() {
     setState({ ...state, params: returnTo });
   };
 
-  const play = () => {
+  const launch = () => {
     setHistory((previous) => markShown(previous, params));
+    if (challenge) setChallenge({ ...challenge, launched: params });
+  };
+
+  const play = () => {
+    launch();
     playback.play();
+  };
+
+  const launchStill = () => {
+    launch();
+    seek(run.durationS);
   };
 
   const { results } = run;
@@ -181,9 +260,31 @@ export function ProjectileLab() {
     </fieldset>
   );
 
-  const questionCard =
-    state.mode === "guided" &&
-    (prediction ? (
+  const challengeCard =
+    challenge &&
+    (module ? (
+      <module.ChallengePanel
+        challenge={openChallenge}
+        watched={
+          !aiming && challenge.watched && sameParams(challenge.watched, params)
+            ? challenge.watched
+            : null
+        }
+        onOpen={(item) => showChallenges(item.id, item.start)}
+        onList={() => showChallenges(null)}
+        onClose={() => closeChallenges(challenge.returnTo)}
+      />
+    ) : (
+      <p>{t("lab.loading")}</p>
+    ));
+
+  const questionCard = challengeCard || (
+    <>
+      <button type="button" onClick={() => showChallenges(null)}>
+        {t("lab.challenges")}
+      </button>
+      {state.mode === "guided" &&
+        (prediction ? (
       <PredictionPanel
         key={prediction.index}
         prediction={prediction}
@@ -195,15 +296,27 @@ export function ProjectileLab() {
       <button type="button" onClick={() => ask(0)}>
         {predictionT("prediction.start")}
       </button>
-    ));
+        ))}
+    </>
+  );
 
   // No controls while a question is unanswered (they could show its answer); fixed while watching.
   const controls = locked ? null : (
     <fieldset className={styles.plain} disabled={prediction?.phase === "observe"}>
-      {CONTROLS[state.mode].map((name) => (
-        <ParamControl key={name} name={name} value={state.params[name]} onChange={setParam} />
+      {/* A challenge shows exactly the parameters it lets the student change. */}
+      {(openChallenge
+        ? PARAM_NAMES.filter((name) => openChallenge.ranges[name])
+        : CONTROLS[state.mode]
+      ).map((name) => (
+        <ParamControl
+          key={name}
+          name={name}
+          value={state.params[name]}
+          range={openChallenge?.ranges[name]}
+          onChange={setParam}
+        />
       ))}
-      {state.mode === "guided" && (
+      {state.mode === "guided" && !openChallenge && (
         <p data-testid="fixed-values">
           {t("lab.fixedValues", {
             gravityMps2: state.params.gravityMps2,
@@ -225,15 +338,21 @@ export function ProjectileLab() {
     </fieldset>
   );
 
-  const lockedNote = <p data-testid="locked">{predictionT("prediction.locked")}</p>;
+  const lockedNote = (
+    <p data-testid="locked">
+      {locked ? predictionT("prediction.locked") : t("lab.aiming")}
+    </p>
+  );
 
   const scene = (
     <>
       <Scene
         run={run}
         ghosts={locked || (!prompt && !compare) ? [] : ghosts}
-        timeS={playback.timeS}
+        timeS={aiming ? 0 : playback.timeS}
         locked={locked}
+        aim={openChallenge?.view}
+        aiming={aiming}
       />
       <PlaybackBar
         playback={playback}
@@ -241,11 +360,13 @@ export function ProjectileLab() {
         onPlay={play}
         reducedMotion={reducedMotion}
         locked={locked}
+        aiming={aiming}
+        onLaunchStill={openChallenge ? launchStill : undefined}
       />
     </>
   );
 
-  const position = locked ? null : (
+  const position = hidden ? null : (
     <p data-testid="state">
       {t("playback.state", {
         timeS: formatNumber(playback.timeS, 2),
@@ -255,13 +376,13 @@ export function ProjectileLab() {
     </p>
   );
 
-  const resultsText = locked ? null : (
+  const resultsText = hidden ? null : (
     <p className={styles.results} data-testid="results">
       {summary}
     </p>
   );
 
-  const graphPanels = locked ? (
+  const graphPanels = hidden ? (
     lockedNote
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
@@ -274,7 +395,7 @@ export function ProjectileLab() {
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-      <Announcer message={locked ? "" : summary} />
+      <Announcer message={hidden ? "" : summary} />
 
       {tabbed ? (
         <>
@@ -303,8 +424,8 @@ export function ProjectileLab() {
               </div>
             )}
             {tab === "graph" && graphPanels}
-            {tab === "data" && locked && lockedNote}
-            {tab === "data" && !locked && (
+            {tab === "data" && hidden && lockedNote}
+            {tab === "data" && !hidden && (
               <>
                 {position}
                 {GRAPHS[state.mode].map((id) => (

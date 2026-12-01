@@ -208,7 +208,8 @@
 
   /* Keep focused controls from being scrolled underneath the sticky scene. */
   .tabbedControls :is(input, button),
-  .graphs button {
+  .graphs button,
+  .result {
     scroll-margin-block-start: 22rem;
   }
 }
@@ -266,4 +267,11 @@
 
 .verdict {
   font-weight: 700;
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
 }

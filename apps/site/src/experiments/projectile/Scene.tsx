@@ -25,6 +25,7 @@ const COLORS = {
   ghost: "#6b7280",
   ball: "#1b1f27",
   vector: "#a34700",
+  target: "#3f8f4f",
 };
 
 interface Props {
@@ -34,9 +35,19 @@ interface Props {
   timeS: number;
   /** A prediction is pending: show the ground and ball only, with no scale or path. */
   locked: boolean;
+  /** A challenge: the area always shown, and its target. */
+  aim?: {
+    xMaxM: number;
+    yMaxM: number;
+    targetXM?: number;
+    targetYM?: number;
+    toleranceM?: number;
+  } | undefined;
+  /** The path has not been launched yet: show the launch, not the flight. */
+  aiming?: boolean;
 }
 
-export function Scene({ run, ghosts, timeS, locked }: Props) {
+export function Scene({ run, ghosts, timeS, locked, aim, aiming = false }: Props) {
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const height = Math.round(
@@ -44,12 +55,13 @@ export function Scene({ run, ghosts, timeS, locked }: Props) {
   );
 
   // A locked scene uses a fixed extent, so that its scale says nothing about the result.
-  const shown = [run, ...ghosts];
+  // While aiming, the coming flight must not change the scale.
+  const shown = aiming ? ghosts : [run, ...ghosts];
   const layout = sceneLayout(
     width,
     height,
-    locked ? 10 : Math.max(...shown.map((r) => r.results.rangeM)),
-    locked ? 5 : Math.max(...shown.map((r) => r.results.maxHeightM)),
+    locked ? 10 : Math.max(aim?.xMaxM ?? 0, ...shown.map((r) => r.results.rangeM)),
+    locked ? 5 : Math.max(aim?.yMaxM ?? 0, ...shown.map((r) => r.results.maxHeightM)),
   );
   const { toX, toY } = layout;
 
@@ -115,6 +127,18 @@ export function Scene({ run, ghosts, timeS, locked }: Props) {
       if (tick > 0) context.fillText(String(tick), toX(0) - 6, toY(tick));
     }
 
+    // The target of a challenge, with its tolerance.
+    if (aim?.toleranceM !== undefined) {
+      context.fillStyle = COLORS.target;
+      const band = Math.max(2 * aim.toleranceM * layout.pxPerM, 4);
+      if (aim.targetXM !== undefined) {
+        context.fillRect(toX(aim.targetXM) - band / 2, toY(0) - 14, band, 14);
+      }
+      if (aim.targetYM !== undefined) {
+        context.fillRect(toX(0), toY(aim.targetYM) - band / 2, right - toX(0), band);
+      }
+    }
+
     // Ground, and the launch platform when above it.
     context.strokeStyle = COLORS.ground;
     context.lineWidth = 3;
@@ -140,7 +164,7 @@ export function Scene({ run, ghosts, timeS, locked }: Props) {
     context.setLineDash([]);
     context.strokeStyle = COLORS.path;
     context.lineWidth = 2.5;
-    path(run, timeS);
+    if (!aiming) path(run, timeS);
 
     context.fillStyle = COLORS.ball;
     context.beginPath();
@@ -162,7 +186,9 @@ export function Scene({ run, ghosts, timeS, locked }: Props) {
         aria-label={
           locked
             ? predictionT("prediction.sceneLabel")
-            : t("scene.label", {
+            : aiming
+              ? t("scene.aiming")
+              : t("scene.label", {
                 rangeM: formatNumber(run.results.rangeM, 1),
                 flightTimeS: formatNumber(run.results.flightTimeS, 1),
               })
