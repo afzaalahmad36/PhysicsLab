@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2A built ([summary](docs/PHASE_2A_SUMMARY.md)); content not yet reviewed.
-Do not start 2B without the owner's go-ahead. Phase 1 is done except real-phone testing.
+Current state: Phase 2B in progress, Stage A done (ADR-006). 2A content is not yet reviewed.
+Stages: A logic, B Measure UI, C tasks and browser tests. Stop and report after each.
 
 ## Locked decisions (do not re-ask)
 
@@ -75,6 +75,11 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - A bare lab URL starts a question; in browser tests use `?mode=guided` unless that is wanted.
 - `experiments/projectile/challenges/`: data, engine-based checkers and panel in a lazy chunk.
   Import it only with `import()` (types are fine); it must stay out of a normal visit.
+- `lib/measurement/`: seeded PRNG, instruments, trials, stats, fit, CSV. All randomness lives here,
+  never in the engine; never `Math.random`. Formulas: `docs/validation/measurement.md`.
+  Task B fits t against R (not R against t): the noise must be on the y axis.
+- Measure mode budget (ADR-006): lazy chunk under 25 KB, outside the normal-visit total.
+- `test/theory-latex.test.ts` snapshots the theory formulas: proofread, then update with `-u`.
 - `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
   `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check

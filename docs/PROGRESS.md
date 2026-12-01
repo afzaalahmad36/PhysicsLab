@@ -33,9 +33,13 @@
 - [x] Stage C: three challenges (lazy), Playwright specs, PHASE_2A_SUMMARY.md
 - [ ] Prompts, explanations and challenges reviewed by a physics teacher
 
-2B:
+2B (ADR-006):
 
-- [ ] Measurement mode and CSV
+- [x] Stage 0: LaTeX snapshot, ADR-006
+- [x] Stage A: PRNG, instruments, stats, fit, CSV, validation note, tests (no UI)
+- [ ] Stage B: Measure mode UI, table, fit graph, hidden-truth lock, reveal, CSV download
+- [ ] Stage C: task presets, browser tests, PHASE_2B_SUMMARY.md
+- [ ] Measurement formulas reviewed by a physics teacher
 
 - [ ] Exit: 5 students complete a task without help, teacher reviews content
 
