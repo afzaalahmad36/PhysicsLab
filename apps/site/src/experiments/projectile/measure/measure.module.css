@@ -1,0 +1,102 @@
+/* Logical properties only. Loaded with the Measure chunk. */
+.measure button,
+.measure input[type="number"],
+.measure input[type="range"] {
+  min-block-size: 44px;
+  font: inherit;
+}
+
+.measure button {
+  min-inline-size: 44px;
+  padding-inline: 0.75rem;
+}
+
+.measure h2 {
+  font-size: 1.1rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.columns > section {
+  min-inline-size: 0;
+}
+
+@media (min-width: 52rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.height {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.height input[type="number"] {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+.height input[type="range"],
+.height p,
+.height button {
+  grid-column: 1 / -1;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+}
+
+.check input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+.scroll {
+  max-block-size: 22rem;
+  overflow: auto;
+}
+
+.scroll table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll th,
+.scroll td {
+  padding-block: 0.25rem;
+  padding-inline: 0.4rem;
+  border-block-end: 1px solid #d8dee8;
+  text-align: end;
+}
+
+.result {
+  font-weight: 700;
+}
+
+.chart {
+  inline-size: 100%;
+  min-block-size: 240px;
+}

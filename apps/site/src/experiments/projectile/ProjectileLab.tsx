@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
@@ -30,6 +30,9 @@ import { runProjectile } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
 
+// Measure mode is its own chunk, downloaded only when the student enters it (ADR-006).
+const MeasureView = lazy(() => import("./measure/MeasureView"));
+
 /** Wait before writing the URL: browsers throttle rapid history.replaceState calls. */
 const URL_WRITE_DELAY_MS = 250;
 /** With reduced motion, a setup counts as seen once it has stayed on screen this long. */
@@ -42,10 +45,12 @@ type TabId = (typeof TAB_IDS)[number];
 const CONTROLS: Record<Mode, readonly ParamName[]> = {
   guided: ["speedMps", "angleDeg"],
   free: PARAM_NAMES,
+  measure: [],
 };
 const GRAPHS: Record<Mode, readonly GraphId[]> = {
   guided: ["yt"],
   free: ["yx", "xt", "yt", "vt"],
+  measure: [],
 };
 
 type State = ParsedUrl & {
@@ -72,7 +77,7 @@ export function ProjectileLab() {
     const bare = new URLSearchParams(window.location.search).size === 0;
     setState({ ...parsed, params: bare ? promptAt(0).setup : parsed.params, edited: false });
     if (bare) setPrediction(startPrediction(0, parsed.params));
-    if (parsed.challenge) {
+    if (parsed.challenge && parsed.mode !== "measure") {
       setChallenge({
         id: parsed.challenge,
         launched: null,
@@ -83,7 +88,8 @@ export function ProjectileLab() {
   }, [setChallenge]);
 
   useEffect(() => {
-    if (!state?.edited) return;
+    // Measure mode writes its own URL, which must not carry the lab's values.
+    if (!state?.edited || state.mode === "measure") return;
     const timer = window.setTimeout(() => {
       window.history.replaceState(null, "", serializeUrlState(state));
     }, URL_WRITE_DELAY_MS);
@@ -177,7 +183,19 @@ export function ProjectileLab() {
     const restored = prediction?.phase === "predict" ? prediction.returnTo : state.params;
     if (restored !== state.params) playback.reset();
     setPrediction(null);
-    setState({ ...state, mode, params: restored, versionMismatch: false, edited: true });
+    const measuring = mode === "measure";
+    if (measuring) {
+      playback.reset();
+      setChallenge(null);
+    }
+    setState({
+      ...state,
+      mode,
+      params: restored,
+      challenge: measuring ? undefined : state.challenge,
+      versionMismatch: false,
+      edited: true,
+    });
   };
 
   // Questions set up the lab without writing the URL, so a shared link survives a reload.
@@ -391,6 +409,19 @@ export function ProjectileLab() {
       ))}
     </section>
   );
+
+  // Nothing of the lab below is rendered while measuring, so no true value can show through.
+  if (state.mode === "measure") {
+    return (
+      <div className={styles.lab}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.lab}>
