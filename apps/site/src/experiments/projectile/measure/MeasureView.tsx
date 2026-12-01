@@ -3,6 +3,7 @@
 // Measure mode. It renders none of the lab's results, graphs, timeline or ghost, so the true values
 // cannot leak from them. Loaded on demand (ADR-006).
 import { useEffect, useId, useState } from "react";
+import { downloadCsv } from "../../../lib/download";
 import { measureT } from "../../../lib/i18n/measure";
 import { toCsv } from "../../../lib/measurement/csv";
 import { HEIGHT_LIMITS, INSTRUMENTS } from "../../../lib/measurement/instruments";
@@ -17,21 +18,12 @@ import {
 import { serializeMeasureUrl } from "../../../lib/measurement/url";
 import { Tabs } from "../../../lib/Tabs";
 import { FitPanel } from "./FitPanel";
-import styles from "./measure.module.css";
+import styles from "../../../lib/lab/measure.module.css";
 import { freshState, initialState, newSeed, remember } from "./memory";
 import { TrialTable } from "./TrialTable";
 
 const TAB_IDS = ["instrument", "data", "graph"] as const;
 type TabId = (typeof TAB_IDS)[number];
-
-function download(name: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
-}
 
 export default function MeasureView({ tabbed }: { tabbed: boolean }) {
   // Only ever rendered in the browser, so the URL can be read straight away.
@@ -168,7 +160,7 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
       onDelete={(number) => setState({ ...state, session: deleteTrial(session, number) })}
       onClear={() => setState(freshState(setup))}
       onDownload={() =>
-        download(`physicslab-measurements-${setup.seed}.csv`, toCsv(setup, session.trials))
+        downloadCsv(`physicslab-measurements-${setup.seed}.csv`, toCsv(setup, session.trials))
       }
     />
   );

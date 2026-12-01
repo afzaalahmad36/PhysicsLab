@@ -7,7 +7,7 @@ import { fitLine, gravityFromFit, speedFromFit } from "../../../lib/measurement/
 import { pointsFor, withUncertainty } from "../../../lib/measurement/points";
 import { hiddenTruth, trueFlight } from "../../../lib/measurement/readings";
 import { MeasureChart } from "./MeasureChart";
-import styles from "./measure.module.css";
+import styles from "../../../lib/lab/measure.module.css";
 import type { MeasureState } from "./memory";
 
 interface Props {

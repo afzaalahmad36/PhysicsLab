@@ -3,7 +3,7 @@
 import { measureT } from "../../../lib/i18n/measure";
 import type { Trial } from "../../../lib/measurement/readings";
 import { summarise } from "../../../lib/measurement/stats";
-import styles from "./measure.module.css";
+import styles from "../../../lib/lab/measure.module.css";
 
 interface Props {
   trials: readonly Trial[];

@@ -17,3 +17,9 @@
   background: #a34700;
   pointer-events: none;
 }
+
+/* A scatter plot keeps its height while uPlot loads. */
+.scatter {
+  inline-size: 100%;
+  min-block-size: 240px;
+}

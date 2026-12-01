@@ -104,8 +104,3 @@
 .result {
   font-weight: 700;
 }
-
-.chart {
-  inline-size: 100%;
-  min-block-size: 240px;
-}

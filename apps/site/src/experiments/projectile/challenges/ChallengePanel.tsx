@@ -5,7 +5,7 @@ import { t } from "../../../lib/i18n";
 import { challengeT } from "../../../lib/i18n/challenges";
 import { PARAM_NAMES, type Params } from "../definition";
 import styles from "../../../lib/lab/lab.module.css";
-import card from "../prediction/card.module.css";
+import card from "../../../lib/lab/card.module.css";
 import { CHALLENGES, type Challenge } from "./definitions";
 
 interface Props {

@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { formatNumber } from "../../../lib/format";
 import { predictionT } from "../../../lib/i18n/prediction";
 import styles from "../../../lib/lab/lab.module.css";
-import card from "./card.module.css";
+import card from "../../../lib/lab/card.module.css";
 import { isAnswer, isCorrect } from "./check";
 import type { Prompt } from "./prompts";
 import { promptAt, type Prediction } from "./state";
