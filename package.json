@@ -13,7 +13,8 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . --max-warnings 0",
     "test": "pnpm -r --if-present test",
-    "build": "pnpm -r --if-present build"
+    "build": "pnpm -r --if-present build",
+    "test:e2e": "pnpm --filter @physicslab/site test:e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
