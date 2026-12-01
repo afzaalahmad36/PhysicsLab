@@ -100,3 +100,70 @@ pulls the slope towards zero; in simulation a true 10 m/s came out as 9.0 to 9.5
 noise in t has the same size at every height, so the equal-error assumption holds.
 
 Rounding to 0.01 s and 0.01 m is far smaller than σ and is ignored in the uncertainties.
+
+## Pendulum: find g
+
+Not yet reviewed. Periods are derived in [pendulum.md](pendulum.md). Undamped, released from rest.
+
+### Instruments
+
+- **Stopwatch, N oscillations** (default N = 10): total = N T + e, with e ~ N(0, σ²), σ = 0.2 s,
+  rounded to 0.01 s. T is the exact period at the release angle θ₀ (the arithmetic-geometric mean
+  formula). The reaction error is applied **once** to the total, not once per period.
+- **Ruler:** length rounded to 1 mm, no noise. The student chooses a length on this scale, so the
+  reading is the true length.
+- **Amplitude:** set by the student, 5° to 60° in whole degrees (default 5°).
+- **Mystery g:** from the seed, 8.00 to 12.00 m/s² in steps of 0.01, on by default. It uses its own
+  random stream, so a seed does not give the same g as in the projectile lab.
+- Each reading is seeded from (seed, length, amplitude, N, attempt), so a repeat at another
+  amplitude has its own timing errors.
+
+The period shown is T = total / N, so the timing error in T is σ / N.
+
+### The fit and what it assumes
+
+The student uses the small-angle formula T = 2π √(L/g). Squared:
+
+T² = (4π²/g) L
+
+Plot T² against L. The slope is m = 4π²/g, so **g = 4π²/m** and **Δg = g · Δm / m**.
+
+Hand example: m = 4.0264, Δm = 0.0403 gives g = 9.8049, Δg = 0.0981.
+
+### Systematic error from the amplitude
+
+The true period is T = T₀ · R, where T₀ = 2π √(L/g) and R = 1 / AGM(1, cos(θ₀/2)) ≥ 1. So the
+readings really follow T² = (4π² R²/g) L. The slope is **larger** by R², and the g worked out from
+it is **lower** by the same factor:
+
+g_fit = g / R²
+
+R is the same for every length, so the points still lie on a straight line and the fit looks good.
+
+| θ₀ | R | slope against small angle | g_fit / g − 1 |
+|---|---|---|---|
+| 5° | 1.000476 | +0.095% | −0.095% |
+| 60° | 1.073182 | +15.17% | −13.17% |
+
+At 60° the stated uncertainty (about 1%) is far smaller than this error: **the error bar is
+precise but the model is wrong**.
+
+### What the noise does
+
+With total_read = N T + e, E[(total_read / N)²] = T² + σ²/N². So every T² is too large on average
+by σ²/N² = 0.0004 s² (N = 10), which appears as the intercept, and the slope is unbiased.
+
+Var((total_read/N)²) = 4 T² σ²/N² + 2 σ⁴/N⁴ grows with T², so with length. As in the projectile
+task this breaks the equal-error assumption, and the tests measure the effect on coverage.
+
+Two kinds of coverage are measured:
+
+1. the noise-free slope 4π²R²/g lies within one standard error of m (are the statistics honest?);
+2. the true g lies within Δg of g_fit (is the answer right?).
+
+### Rounding and the choice of lengths
+
+Rounding the total to 0.01 s moves it by up to 0.005 s, which is a fraction 0.005 / total. With
+lengths spread from 0.1 m to 3 m these errors average out. With lengths that are short or close
+together the slope rests on small differences, and rounding alone can change g by about 1%. The
+task text asks for spread lengths.
