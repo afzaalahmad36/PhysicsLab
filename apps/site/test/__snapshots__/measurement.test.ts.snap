@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CSV > matches a fixed seed's readings exactly 1`] = `
+"# PhysicsLab measurement data
+# task: find the launch speed
+# seed: 99
+# stopwatch noise: on (sigma 0.2 s, resolution 0.01 s)
+# tape resolution: 0.01 m
+# mystery g: on
+trial,launch height h (m),time t (s),time squared t^2 (s^2),range R (m)
+1,10.00,1.46,2.1316,19.37
+2,20.00,1.82,3.3124,27.40
+3,30.00,2.35,5.5225,33.56
+"
+`;
+
+exports[`random numbers > are reproducible from the seed, and differ between seeds 1`] = `
+[
+  0.6011037519201636,
+  0.44829055899754167,
+  0.8524657934904099,
+  0.6697340414393693,
+  0.17481389874592423,
+]
+`;
+
+exports[`readings and trials > are deterministic for a seed 1`] = `
+[
+  {
+    "heightM": 5,
+    "number": 1,
+    "rangeM": 10.1,
+    "timeS": 0.93,
+  },
+  {
+    "heightM": 10,
+    "number": 2,
+    "rangeM": 14.28,
+    "timeS": 1.56,
+  },
+  {
+    "heightM": 20,
+    "number": 3,
+    "rangeM": 20.19,
+    "timeS": 2.05,
+  },
+  {
+    "heightM": 40,
+    "number": 4,
+    "rangeM": 28.56,
+    "timeS": 2.91,
+  },
+]
+`;
