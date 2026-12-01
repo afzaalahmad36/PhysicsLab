@@ -8,7 +8,7 @@ Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGR
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
 Current state: Phase 2B done ([summary](docs/PHASE_2B_SUMMARY.md)). Phase 3A (ADR-007): Stage 0
-and Stage A (pendulum engine) done; Stage B needs the owner's go-ahead. 2A is not yet reviewed.
+to Stage B (pendulum lab) done; Stage C needs the owner's go-ahead. 2A is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
@@ -62,6 +62,15 @@ pnpm comes from Corepack (`corepack enable pnpm`), pinned in `packageManager`.
 
 TypeScript is pinned to 6.0 because typescript-eslint does not support 7 yet.
 Set `NEXT_TELEMETRY_DISABLED=1`.
+
+## Pendulum
+
+- `experiments/pendulum/`: definition, URL state, run, scene, graphs, UI. Strings:
+  `lib/i18n/pendulum.ts`. Shared lab parts: `lib/lab/`; strings both labs use: `lib/i18n/common.ts`
+  (import `createT` from `./create`, so one lab never downloads the other's text).
+- Step used = max(chosen, run length / 20,000). Advanced must show a raised step.
+- Damping, solver and step apply only in Advanced. `?debug=1` shows compute time.
+- Budgets (ADR-007): pendulum as for the lab; projectile normal visit at most 187.1 KB.
 
 ## Layout
 

@@ -159,7 +159,8 @@ describe("event counts over ten periods", () => {
       expect(trace.events).toHaveLength(30);
       expect(trace.events.every((e, i) => i === 0 || e.t > (trace.events[i - 1]?.t ?? 0))).toBe(true);
       // The release is not a turning point: the first is half a period later. Event times are good
-      // to one step: semi-implicit Euler shifts them all by half a step, which the period cancels.
+      // to one step: semi-implicit Euler's zero crossings are half a step early (see the validation
+      // note), which the period cancels.
       const turn = trace.events.find((e) => e.type === "turningPoint")?.t ?? Number.NaN;
       expect(Math.abs(turn - period / 2)).toBeLessThan(1e-3);
       expect(Math.abs((crossingTimes(trace)[0] as number) - 0.75 * period)).toBeLessThan(1e-3);

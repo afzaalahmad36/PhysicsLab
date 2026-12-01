@@ -50,7 +50,7 @@
 
 - [x] Stage 0: ADR-007, projectile budget cap
 - [x] Stage A: non-terminal events, pendulum model, exact period, tests
-- [ ] Stage B: shared code moved, pendulum lab, home page link
+- [x] Stage B: shared code moved, pendulum lab, home page link
 - [ ] Stage C: browser tests, budgets, PHASE_3A_SUMMARY.md
 
 3B: measurement, prediction, theory

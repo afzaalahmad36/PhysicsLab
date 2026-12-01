@@ -123,6 +123,37 @@ far shorter.
 - **RK4** is fourth order. At dt = 1 ms and a period of about 2 s its error is close to rounding
   error, so its order is measured with larger steps.
 
+### Semi-implicit zero crossings are half a step early
+
+The solver updates ω first: ω₍ₙ₊₁₎ = ωₙ + h a(θₙ), then θ₍ₙ₊₁₎ = θₙ + h ω₍ₙ₊₁₎, where
+a = −(g/L) sin θ. Eliminating ω gives
+
+θ₍ₙ₊₁₎ − 2θₙ + θ₍ₙ₋₁₎ = h² a(θₙ)
+
+which is the Störmer–Verlet rule for the angles. Verlet's velocity at sample n is the central
+difference (θ₍ₙ₊₁₎ − θ₍ₙ₋₁₎) / 2h = ωₙ + (h/2) a(θₙ). So the angles are those of a second-order
+solution whose velocity at t = 0 is not 0 but (h/2) a(θ₀). Such a swing is, to first order, one
+released from rest at t = −h/2. Therefore:
+
+- **θ is ahead by half a step**, and the upward zero crossings come h/2 early.
+- ωₙ equals that swing's velocity minus (h/2) a, which is the true velocity at tₙ, so **turning
+  points are on time**.
+- Every zero crossing moves by the same amount, so the **period**, a difference of two of them, is
+  not affected at first order.
+
+Measured at θ₀ = 5° and 60°: crossings 0.50 steps early, turning points within 0.002 steps, at
+h = 1 ms.
+
+### Why RK4's order is quoted over one period
+
+RK4 does not keep energy exactly: it loses a little, steadily. The amplitude, and with it the
+period, drifts, and the effect on a period averaged over many swings grows with the length of the
+run. It is a higher-order term than the fourth-order phase error, but at the coarse steps needed to
+see anything above rounding it is not negligible. Over **one** period the error ratios are 15.4 and
+15.7 (steps of 20, 10, 5 ms), close to 16. Over **ten** they are 7.5 and 12.7 at 40, 20, 10 ms,
+approaching 16 only as the step shrinks. The explanation by energy loss is likely but not
+separately proven here.
+
 ### Measured
 
 Relative to the exact period at 60°, L = 1 m. The tests allow a margin over these.
@@ -142,9 +173,6 @@ Relative to the exact period at 60°, L = 1 m. The tests allow a margin over the
 | Same at 1°, with c = 0, 0.2, 1 | 5.7e-4, 1.2e-4, 2.7e-5 | 1e-3, 2e-4, 5e-5 |
 
 The gap at 1° falls a hundredfold at 0.1°, so it is the sin θ ≈ θ error, not the formula.
-
-RK4's period order is measured over one period. Averaged over ten, the ratios at these coarse steps
-are 7.5 and 12.7, probably because RK4's slow loss of energy (a higher-order term) mixes in.
 
 ## References (verify before publication)
 
