@@ -7,8 +7,9 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2B in progress, Stages A and B done (ADR-006). 2A content is not yet reviewed.
-Stages: A logic, B Measure UI, C tasks and browser tests. Stop and report after each.
+Current state: Phase 2B built ([summary](docs/PHASE_2B_SUMMARY.md)). Do not start Phase 3 without
+the owner's go-ahead. 2A content is not yet reviewed.
+No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
 
@@ -77,7 +78,8 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   Import it only with `import()` (types are fine); it must stay out of a normal visit.
 - `lib/measurement/`: seeded PRNG, instruments, trials, stats, fit, CSV. All randomness lives here,
   never in the engine; never `Math.random`. Formulas: `docs/validation/measurement.md`.
-  Task B fits t against R (not R against t): the noise must be on the y axis.
+  Task B fits t against R (not R against t): the noise must be on the y axis. The launch speed is
+  hidden in both tasks, or a tape reading would give the true time.
 - Measure mode budget (ADR-006): lazy chunk under 25 KB, outside the normal-visit total.
 - `experiments/projectile/measure/`: the Measure view, a lazy chunk. It renders none of the lab's
   results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
