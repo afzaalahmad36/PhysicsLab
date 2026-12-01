@@ -35,8 +35,11 @@ test.beforeEach(({}, testInfo) => {
 
 test("lab: JavaScript of a normal visit", async ({ page }) => {
   const files = record(page);
-  // A normal visit: the default Guided URL, with the graph chunk loaded.
-  await openLab(page);
+  // A normal visit: the bare Guided URL, with the graph chunk loaded. The graph is locked until
+  // the first prediction is committed.
+  await openLab(page, "");
+  await page.locator('input[value="x4"]').check();
+  await page.getByRole("button", { name: "Lock in my answer" }).click();
   await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   await page.waitForLoadState("networkidle");
 

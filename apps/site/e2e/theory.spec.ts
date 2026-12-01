@@ -55,7 +55,7 @@ test("renders the maths without errors, and only with fonts that are shipped", a
 
 test("links to the lab and back", async ({ page }) => {
   await page.getByRole("link", { name: "Try it in the projectile lab" }).first().click();
-  await expect(page.getByTestId("results")).toBeVisible();
+  await expect(page.getByTestId("prediction")).toBeVisible();
   await page.getByRole("link", { name: "Read the theory" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("the theory");
 });

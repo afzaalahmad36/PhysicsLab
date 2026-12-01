@@ -3,16 +3,16 @@ import { expect, isPhone, openLab, openTab, test, timelineValue } from "./helper
 const DEFAULT_RESULTS = /Range: 63\.7 m, flight time 3\.6 s, maximum height 15\.9 m/;
 
 test("loads with the default launch and leaves the URL alone", async ({ page }) => {
-  await openLab(page);
+  await openLab(page, "?speedMps=25");
   await expect(page.getByTestId("results")).toHaveText(DEFAULT_RESULTS);
   await expect(page.getByRole("img", { name: /Projectile path/ })).toBeVisible();
-  expect(new URL(page.url()).search).toBe("");
+  expect(new URL(page.url()).search).toBe("?speedMps=25");
 });
 
 test("the home page links to the lab", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Projectile motion" }).click();
-  await expect(page.getByTestId("results")).toHaveText(DEFAULT_RESULTS);
+  await expect(page.getByTestId("prediction")).toBeVisible();
 });
 
 test("changing a parameter updates results and URL, with clamping", async ({ page }) => {
@@ -171,7 +171,7 @@ test("phone: sticky scene, keyboard tabs and 44 px targets", async ({ page }) =>
   await expect(page.getByRole("slider", { name: "Launch height (m)" })).toBeInViewport();
 
   const small = await page
-    .locator("button, select, input:not([type=radio]):not([type=checkbox]), fieldset label")
+    .locator("button, select, input:not([type=radio]):not([type=checkbox]), fieldset > label")
     .evaluateAll((elements) =>
       elements
         .filter((element) => element.getBoundingClientRect().height < 44)

@@ -18,9 +18,10 @@ export const test = base.extend<{ pageErrors: string[] }>({
 
 export { expect };
 
-export async function openLab(page: Page, query = ""): Promise<void> {
+/** A URL with parameters, so no prediction question starts. Pass "" for a bare visit. */
+export async function openLab(page: Page, query = "?mode=guided"): Promise<void> {
   await page.goto(`/lab/projectile/${query}`);
-  await expect(page.getByTestId("results")).toBeVisible();
+  await expect(page.getByTestId("timeline")).toBeVisible();
 }
 
 /** On a phone the panels are behind tabs; on a wide screen everything is already shown. */
