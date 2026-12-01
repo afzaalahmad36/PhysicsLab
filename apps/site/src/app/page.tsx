@@ -1,4 +1,5 @@
 import { t } from "../lib/i18n";
+import { pendulumT } from "../lib/i18n/pendulum";
 
 export default function Page() {
   return (
@@ -8,6 +9,9 @@ export default function Page() {
         {/* A plain link, not next/link: no prefetching on slow connections, and the static export's
             prefetch files are misnamed when built on Windows. */}
         <a href="/lab/projectile/">{t("projectile.title")}</a>
+      </p>
+      <p>
+        <a href="/lab/pendulum/">{pendulumT("pendulum.title")}</a>
       </p>
       <p>
         <a href="/theory/projectile/">{t("nav.theory")}</a>

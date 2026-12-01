@@ -1,0 +1,38 @@
+// Results as text, with units.
+import { formatNumber } from "../../lib/format";
+import { pendulumT as t } from "../../lib/i18n/pendulum";
+import type { PendulumRun } from "./run";
+
+export function periodText(run: PendulumRun): string {
+  const ratio = run.exactPeriodS / run.smallPeriodS;
+  const text = t("results.periods", {
+    exact: formatNumber(run.exactPeriodS, 3),
+    small: formatNumber(run.smallPeriodS, 3),
+    percent: formatNumber((ratio - 1) * 100, 2),
+    ratio: formatNumber(ratio, 4),
+  });
+  return run.settings.dampingPerS > 0 ? `${t("results.undamped")} ${text}` : text;
+}
+
+/** A fraction as a percentage with three figures, so that large and tiny drifts both read well. */
+const percent = (size: number): string =>
+  size < 1e-6 ? t("results.tiny") : `${Number((size * 100).toPrecision(3))}%`;
+
+export function formatChange(change: number): string {
+  const sign = Math.abs(change) < 1e-6 ? "" : change > 0 ? "+" : "−";
+  return `${sign}${percent(Math.abs(change))}`;
+}
+
+export function energyText(run: PendulumRun): string | null {
+  const { energyChange, settings } = run;
+  if (!energyChange) return null;
+  const text = t("results.energy", {
+    solver: t(`solver.${settings.solver}`),
+    end: formatChange(energyChange.end),
+    largest: percent(energyChange.largest),
+  });
+  return settings.dampingPerS > 0 ? `${text} ${t("results.energyDamped")}` : text;
+}
+
+/** The step in milliseconds, to four figures. */
+export const formatStepMs = (stepS: number): string => String(Number((stepS * 1000).toPrecision(4)));

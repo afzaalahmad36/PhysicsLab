@@ -15,6 +15,7 @@ interface Props {
   xMax: number;
   /** The number of series must not change while mounted. */
   series: (ChartSeries & { label: string })[];
+  minYTop?: number | undefined;
   cursorX: number;
   onPickX(x: number): void;
   /** Shown in place of the chart; only rendered when asked for. */

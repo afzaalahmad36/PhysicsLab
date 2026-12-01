@@ -24,13 +24,15 @@ interface Props {
   /** The number of series must not change while mounted. */
   series: ChartSeries[];
   cursorX: number;
+  /** The y axis reaches at least this far up. */
+  minYTop?: number | undefined;
   /** Called with the x value under the pointer when pressed or dragged. */
   onPickX(x: number): void;
 }
 
-function yRange(series: ChartSeries[]): [number, number] {
+function yRange(series: ChartSeries[], minTop: number): [number, number] {
   let min = 0;
-  let max = 1;
+  let max = minTop;
   for (const { values } of series) {
     for (const value of values) {
       min = Math.min(min, value);
@@ -83,7 +85,7 @@ export function UPlotChart(props: Props) {
           cursor: { show: false },
           scales: {
             x: { time: false, range: () => [0, latest.current.xMax || 1] },
-            y: { range: () => yRange(latest.current.series) },
+            y: { range: () => yRange(latest.current.series, latest.current.minYTop ?? 1) },
           },
           series: [
             {},
