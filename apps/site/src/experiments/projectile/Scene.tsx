@@ -8,10 +8,10 @@ import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
 import { useElementWidth } from "../../lib/useElementWidth";
 import { MAX_ARROW_PX, SCENE_PADDING, sceneLayout, ticks } from "./geometry";
+import { prepareCanvas } from "../../lib/lab/canvas";
 import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
-const MAX_PIXEL_RATIO = 2;
 const MIN_HEIGHT_PX = 220;
 const MAX_HEIGHT_PX = 420;
 const HEIGHT_PER_WIDTH = 0.6;
@@ -72,20 +72,8 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false }: Props
   const speed = Math.hypot(vx, vy);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context || width === 0) return;
-
-    const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-    // Setting the size clears the canvas, so only do it when the size changes.
-    const pixelWidth = Math.round(width * ratio);
-    const pixelHeight = Math.round(height * ratio);
-    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-      canvas.width = pixelWidth;
-      canvas.height = pixelHeight;
-    }
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.clearRect(0, 0, width, height);
+    const context = prepareCanvas(canvasRef.current, width, height);
+    if (!context) return;
 
     const line = (x1: number, y1: number, x2: number, y2: number) => {
       context.beginPath();

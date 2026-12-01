@@ -16,7 +16,9 @@ import { MODES, PARAM_NAMES, parseParams, type Mode, type ParamName } from "./de
 import { EMPTY_HISTORY, ghostParams, markShown, sameParams } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
+import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
 import styles from "../../lib/lab/lab.module.css";
+import { ModePicker } from "../../lib/lab/ModePicker";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
 import { PredictionPanel } from "./prediction/PredictionPanel";
 import {
@@ -33,12 +35,8 @@ import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from 
 // Measure mode is its own chunk, downloaded only when the student enters it (ADR-006).
 const MeasureView = lazy(() => import("./measure/MeasureView"));
 
-/** Wait before writing the URL: browsers throttle rapid history.replaceState calls. */
-const URL_WRITE_DELAY_MS = 250;
 /** With reduced motion, a setup counts as seen once it has stayed on screen this long. */
 const SEEN_AFTER_MS = 1000;
-/** Portrait phones get tabs under a sticky scene (PLAN §9.3). Mirrors lib/lab/lab.module.css. */
-const TABBED_QUERY = "(orientation: portrait) and (max-width: 51.99rem)";
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
@@ -87,14 +85,8 @@ export function ProjectileLab() {
     }
   }, [setChallenge]);
 
-  useEffect(() => {
-    // Measure mode writes its own URL, which must not carry the lab's values.
-    if (!state?.edited || state.mode === "measure") return;
-    const timer = window.setTimeout(() => {
-      window.history.replaceState(null, "", serializeUrlState(state));
-    }, URL_WRITE_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [state]);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
   const params = (state ?? DEFAULT_STATE).params;
   const run = useMemo(() => runProjectile(params), [params]);
@@ -261,21 +253,12 @@ export function ProjectileLab() {
   });
 
   const modePicker = (
-    <fieldset className={styles.modes}>
-      <legend>{t("mode.legend")}</legend>
-      {MODES.map((mode) => (
-        <label key={mode}>
-          <input
-            type="radio"
-            name="mode"
-            value={mode}
-            checked={state.mode === mode}
-            onChange={() => setMode(mode)}
-          />
-          {t(`mode.${mode}`)}
-        </label>
-      ))}
-    </fieldset>
+    <ModePicker
+      modes={MODES}
+      selected={state.mode}
+      label={(mode) => t(`mode.${mode}`)}
+      onSelect={setMode}
+    />
   );
 
   const challengeCard =
