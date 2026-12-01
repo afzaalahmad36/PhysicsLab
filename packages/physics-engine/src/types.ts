@@ -10,12 +10,18 @@ export interface SimEvent {
   state: Readonly<Record<string, number>>;
 }
 
-/** A named zero-crossing. The run ends at the first one that fires. */
+/** A named zero-crossing. */
 export interface EventFn<S> {
   type: string;
   value(state: S): number;
   /** "falling": positive to negative. "rising": negative to positive. */
   direction: "falling" | "rising";
+  /**
+   * Default true: the run ends at the first terminal event. A non-terminal event is only recorded
+   * in `Trace.events`: it adds no sample and does not change the time grid or the states. It fires
+   * only when the previous sample is strictly on the starting side.
+   */
+  terminal?: boolean;
   /**
    * Cleans rounding residue from the located state, e.g. sets the crossing variable to exactly
    * zero. Must not change anything else.

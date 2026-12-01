@@ -28,6 +28,9 @@ function hasCrossed<S>(event: EventFn<S>, before: S, after: S): boolean {
   const sign = event.direction === "falling" ? 1 : -1;
   const g0 = sign * event.value(before);
   const g1 = sign * event.value(after);
+  // A run goes on past a non-terminal event, so starting on zero must not fire it: that would
+  // count the release from rest, and count a sample exactly on zero twice.
+  if (event.terminal === false) return g0 > 0 && g1 <= 0;
   // Includes starting on zero without moving back to the positive side: explicit Euler holds
   // y = 0 for a whole step after a horizontal launch from the ground.
   return g0 >= 0 && g1 <= 0;
@@ -58,8 +61,8 @@ function locate<S>(
 }
 
 /**
- * Computes a whole run up front (ADR-003). The trace ends exactly at the first event, or at
- * `tMax` if no event fires.
+ * Computes a whole run up front (ADR-003). The trace ends exactly at the first terminal event, or
+ * at `tMax` if none fires. Non-terminal events are listed in `events`, in time order.
  */
 export function simulate<P, S extends StateShape<S>>(
   model: Model<P, S>,
@@ -93,31 +96,38 @@ export function simulate<P, S extends StateShape<S>>(
   record(time, state);
   const events: SimEvent[] = [];
 
-  for (let i = 1; i <= steps && events.length === 0; i++) {
+  let ended = false;
+  for (let i = 1; i <= steps && !ended; i++) {
     // Multiply rather than accumulate, so rounding errors in time do not build up.
     const nextTime = i === steps ? tMax : i * dt;
     const h = nextTime - time;
     const next = advance(state, time, h);
 
-    let first: { event: EventFn<S>; tau: number } | undefined;
+    const fired: { event: EventFn<S>; tau: number }[] = [];
     for (const event of model.events ?? []) {
       if (!hasCrossed(event, state, next)) continue;
-      const tau = locate(event, advance, state, time, h);
-      if (!first || tau < first.tau) first = { event, tau };
+      fired.push({ event, tau: locate(event, advance, state, time, h) });
     }
+    // Stable, so events at the same time keep the model's order.
+    fired.sort((a, b) => a.tau - b.tau);
 
-    if (first) {
-      const located = first.tau === 0 ? state : advance(state, time, first.tau);
-      const eventState = first.event.snap?.(located) ?? located;
-      const eventTime = time + first.tau;
+    for (const { event, tau } of fired) {
+      const located = tau === 0 ? state : advance(state, time, tau);
+      const eventState = event.snap?.(located) ?? located;
+      const eventTime = time + tau;
+      events.push({ type: event.type, t: eventTime, state: { ...eventState } });
+      if (event.terminal === false) continue;
       // An event at (or within rounding of) the last sample replaces it.
       if (eventTime <= time) {
         times.pop();
         for (const column of columns.values()) column.pop();
       }
       record(eventTime, eventState);
-      events.push({ type: first.event.type, t: eventTime, state: { ...eventState } });
-    } else {
+      ended = true;
+      break;
+    }
+
+    if (!ended) {
       record(nextTime, next);
       state = next;
       time = nextTime;
