@@ -50,7 +50,7 @@ Under `apps/site/` unless noted.
 
 All pass on this machine, including a fresh clone. The browser suite also passed three times in a
 row. axe reports no violations on every Measure panel, empty, full, fitted and revealed, for both
-tasks. **The Stage C commits have not yet run in GitHub CI.**
+tasks. GitHub CI passed on commit 2d27251.
 
 ## Measured coverage
 

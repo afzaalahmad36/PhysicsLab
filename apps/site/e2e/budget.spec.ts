@@ -6,6 +6,8 @@ import { expect, openLab, openTab, test } from "./helpers";
 const LAB_NORMAL_HARD = 200_000;
 const LAB_NORMAL_SOFT = 190_000;
 const LAB_ALL_CHUNKS = 230_000;
+/** ADR-007: 186.1 KB after Phase 2B, plus at most 1 KB from sharing code with the pendulum. */
+const LAB_NORMAL_CAP = 187_100;
 const THEORY_JS = 150_000;
 const THEORY_HTML_SOFT = 100_000;
 /** Text that only the lazy challenges chunk contains. */
@@ -59,6 +61,7 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   // A measurement that missed the files would pass any budget.
   expect(size).toBeGreaterThan(100_000);
   expect(size).toBeLessThan(LAB_NORMAL_HARD);
+  expect(size).toBeLessThanOrEqual(LAB_NORMAL_CAP);
 });
 
 test("lab: JavaScript of every chunk", async ({ page }) => {

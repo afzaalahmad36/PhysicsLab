@@ -39,14 +39,23 @@
 - [x] Stage A: PRNG, instruments, stats, fit, CSV, validation note, tests (no UI)
 - [x] Stage B: Measure mode UI, table, fit graph, hidden-truth lock, reveal, CSV download
 - [x] Stage C: tasks A and B, browser tests, PHASE_2B_SUMMARY.md
-- [ ] Stage C verified on GitHub CI
+- [x] Stage C verified on GitHub CI (Linux, commit 2d27251)
 - [ ] Measurement formulas reviewed by a physics teacher
 
 - [ ] Exit: 5 students complete a task without help, teacher reviews content
 
-## Phase 3: Pendulum
+## Phase 3: Pendulum (ADR-007)
 
-- [ ] Pendulum lab, exact vs small-angle, solver comparison, T² vs L activity
+3A, engine and lab:
+
+- [x] Stage 0: ADR-007, projectile budget cap
+- [ ] Stage A: non-terminal events, pendulum model, exact period, tests
+- [ ] Stage B: shared code moved, pendulum lab, home page link
+- [ ] Stage C: browser tests, budgets, PHASE_3A_SUMMARY.md
+
+3B: measurement, prediction, theory
+
+- [ ] T² vs L activity, prediction prompts, theory page
 - [ ] Exit: invariant and model-contrast tests pass
 
 ## Phase 4: Platform hardening
