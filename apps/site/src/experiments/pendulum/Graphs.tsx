@@ -1,6 +1,7 @@
 "use client";
 
 // The angle graph, the energy graph (Advanced) and the tables behind them.
+import { memo } from "react";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { DataTable } from "../../lib/lab/DataTable";
@@ -9,7 +10,8 @@ import type { PendulumRun } from "./run";
 import { SERIES, seriesLabels } from "./series";
 import { angleRows, energyRows } from "./tables";
 
-export function AngleTable({ run }: { run: PendulumRun }) {
+// Memoised: a table depends only on the run, so playback does not rebuild it.
+export const AngleTable = memo(function AngleTable({ run }: { run: PendulumRun }) {
   return (
     <DataTable
       label={t("graph.theta")}
@@ -21,9 +23,9 @@ export function AngleTable({ run }: { run: PendulumRun }) {
       ])}
     />
   );
-}
+});
 
-export function EnergyTable({ run }: { run: PendulumRun }) {
+export const EnergyTable = memo(function EnergyTable({ run }: { run: PendulumRun }) {
   return (
     <DataTable
       label={t("graph.energy")}
@@ -34,7 +36,7 @@ export function EnergyTable({ run }: { run: PendulumRun }) {
       ])}
     />
   );
-}
+});
 
 interface Props {
   run: PendulumRun;

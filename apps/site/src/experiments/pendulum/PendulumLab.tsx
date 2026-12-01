@@ -24,7 +24,7 @@ import {
   type Solver,
 } from "./definition";
 import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
-import { energyText, formatStepMs, periodText } from "./results";
+import { energyText, formatStepMs, periodText, spinText } from "./results";
 import { effectiveSettings, runPendulum } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
@@ -82,6 +82,7 @@ export function PendulumLab() {
   const now = (values: Float64Array) => formatNumber(sampleAt(run.t, values, playback.timeS), 1);
   const periods = periodText(run);
   const drift = mode === "advanced" ? energyText(run) : null;
+  const spin = spinText(run);
 
   const modePicker = (
     <ModePicker
@@ -171,6 +172,7 @@ export function PendulumLab() {
         {periods}
       </p>
       {drift && <p data-testid="energy-drift">{drift}</p>}
+      {spin && <p data-testid="spin">{spin}</p>}
       {debug && (
         <p data-testid="debug">
           {t("debug.timing", {

@@ -33,6 +33,8 @@ export const pendulum = {
     "Energy with {solver}: {end} at the end of the run, largest change {largest}, compared with the start.",
   "results.energyDamped": "Damping removes energy, so a fall is expected.",
   "results.tiny": "less than 0.0001%",
+  "results.spun":
+    "The bob went over the top: the numerical error added enough energy to make it spin.",
   "graph.theta": "Angle against time",
   "graph.energy": "Energy against time",
   "graph.axis.theta": "θ (degrees)",

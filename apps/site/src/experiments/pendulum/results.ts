@@ -34,5 +34,12 @@ export function energyText(run: PendulumRun): string | null {
   return settings.dampingPerS > 0 ? `${text} ${t("results.energyDamped")}` : text;
 }
 
+/**
+ * Released from rest below 90° the bob cannot reach the top, so passing it means the solver added
+ * energy.
+ */
+export const spinText = (run: PendulumRun): string | null =>
+  run.maxAbsDeg > 180 ? t("results.spun") : null;
+
 /** The step in milliseconds, to four figures. */
 export const formatStepMs = (stepS: number): string => String(Number((stepS * 1000).toPrecision(4)));
