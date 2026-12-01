@@ -1,20 +1,55 @@
-// ADR-004: a lab page downloads under 200 KB of gzipped JavaScript, lazy chunks included.
+// JavaScript and HTML budgets (ADR-005). Sizes are gzip level 9; 1 KB = 1000 bytes.
+import type { Page, Response } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import { expect, openLab, openTab, test } from "./helpers";
 
-const LAB_BUDGET_BYTES = 200_000;
-/** Above this, lazy-load the table view and ghost trace before touching the budget. */
-const WARNING_BYTES = 190_000;
+const LAB_NORMAL_HARD = 200_000;
+const LAB_NORMAL_SOFT = 190_000;
+const LAB_ALL_CHUNKS = 230_000;
+const THEORY_JS = 150_000;
+const THEORY_HTML_SOFT = 100_000;
 
-test("lab page JavaScript is within budget", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "the same files are served to every viewport");
-  const downloads: Promise<number>[] = [];
+const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
+const gzipped = (body: Buffer) => gzipSync(body, { level: 9 }).length;
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+const path = (response: Response) => new URL(response.url()).pathname;
+
+/** Records every response from now on; call the result to wait for the bodies. */
+function record(page: Page) {
+  const pending: Promise<{ path: string; body: Buffer }>[] = [];
   page.on("response", (response) => {
-    if (new URL(response.url()).pathname.endsWith(".js")) {
-      downloads.push(response.body().then((body) => gzipSync(body, { level: 9 }).length));
-    }
+    pending.push(response.body().then((body) => ({ path: path(response), body })));
   });
+  return () => Promise.all(pending);
+}
 
+const scripts = (files: { path: string; body: Buffer }[]) =>
+  files.filter((file) => file.path.endsWith(".js"));
+const total = (files: { body: Buffer }[]) => sum(files.map((file) => gzipped(file.body)));
+
+// Playwright requires the first argument to be a destructuring pattern.
+// eslint-disable-next-line no-empty-pattern
+test.beforeEach(({}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "the same files are served to every viewport");
+});
+
+test("lab: JavaScript of a normal visit", async ({ page }) => {
+  const files = record(page);
+  // A normal visit: the default Guided URL, with the graph chunk loaded.
+  await openLab(page);
+  await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+  await page.waitForLoadState("networkidle");
+
+  const size = total(scripts(await files()));
+  console.log(`Lab, normal visit: ${kb(size)} of ${kb(LAB_NORMAL_HARD)} (soft 190 KB)`);
+  if (size > LAB_NORMAL_SOFT) console.warn("Over the soft limit: lazy-load before adding more.");
+  // A measurement that missed the files would pass any budget.
+  expect(size).toBeGreaterThan(100_000);
+  expect(size).toBeLessThan(LAB_NORMAL_HARD);
+});
+
+test("lab: JavaScript of every chunk", async ({ page }) => {
+  const files = record(page);
   // Use everything that could pull in another chunk.
   await openLab(page, "?mode=free");
   await openTab(page, "Graph");
@@ -23,10 +58,42 @@ test("lab page JavaScript is within budget", async ({ page }, testInfo) => {
   await page.getByRole("button", { name: "Play" }).click();
   await page.waitForLoadState("networkidle");
 
-  const total = (await Promise.all(downloads)).reduce((sum, size) => sum + size, 0);
-  console.log(`Lab page JavaScript: ${(total / 1000).toFixed(1)} KB gzip (budget 200 KB)`);
-  if (total > WARNING_BYTES) console.warn("Over 190 KB: see ADR-004 before adding more.");
-  // A measurement that missed the files would pass any budget.
-  expect(total).toBeGreaterThan(100_000);
-  expect(total).toBeLessThan(LAB_BUDGET_BYTES);
+  const size = total(scripts(await files()));
+  console.log(`Lab, all chunks: ${kb(size)} of ${kb(LAB_ALL_CHUNKS)}`);
+  expect(size).toBeGreaterThan(100_000);
+  expect(size).toBeLessThan(LAB_ALL_CHUNKS);
+});
+
+test("theory page: JavaScript, HTML, CSS and fonts", async ({ page }) => {
+  const files = record(page);
+  await page.goto("/theory/projectile/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForLoadState("networkidle");
+  const all = await files();
+
+  const js = scripts(all);
+  const html = total(all.filter((file) => file.path === "/theory/projectile/"));
+  const css = all.filter((file) => file.path.endsWith(".css"));
+  const katexCss = css.filter((file) => file.path.startsWith("/katex/"));
+  const fonts = all.filter((file) => /\.(woff2?|ttf)$/.test(file.path));
+
+  console.log(`Theory, JavaScript: ${kb(total(js))} of ${kb(THEORY_JS)}`);
+  console.log(`Theory, HTML: ${kb(html)} (soft 100 KB)`);
+  console.log(`Theory, CSS: ${kb(total(css))}, of which KaTeX ${kb(total(katexCss))}`);
+  // woff2 is already compressed, so fonts are reported as they are.
+  console.log(
+    `Theory, fonts: ${fonts.length} files, ${kb(sum(fonts.map((f) => f.body.length)))} (` +
+      fonts.map((f) => `${f.path.split("/").pop()} ${kb(f.body.length)}`).join(", ") +
+      ")",
+  );
+  if (html > THEORY_HTML_SOFT) console.warn("Theory HTML is over its soft target.");
+
+  expect(total(js)).toBeGreaterThan(100_000);
+  expect(total(js)).toBeLessThan(THEORY_JS);
+  expect(html).toBeGreaterThan(0);
+  // Maths is rendered at build time: no KaTeX JavaScript, and woff2 only.
+  expect(js.filter((file) => file.body.includes("KaTeX")).map((file) => file.path)).toEqual([]);
+  expect(katexCss).toHaveLength(1);
+  expect(fonts.length).toBeGreaterThan(0);
+  expect(fonts.every((file) => file.path.endsWith(".woff2"))).toBe(true);
 });

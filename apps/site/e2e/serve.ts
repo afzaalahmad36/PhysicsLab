@@ -12,6 +12,7 @@ const types: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8",
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
 };
 
 createServer((request, response) => {
