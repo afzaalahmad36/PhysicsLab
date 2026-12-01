@@ -53,13 +53,17 @@
 - [x] Stage B: shared code moved, pendulum lab, home page link
 - [x] Stage C: browser tests, budgets, [PHASE_3A_SUMMARY.md](PHASE_3A_SUMMARY.md)
 - [x] Stages 0 to B verified on GitHub CI (Linux, commit 8c802b4)
-- [ ] Stage C verified on GitHub CI
+- [x] Stage C verified on GitHub CI (Linux, commit 5c05460)
 - [ ] Compute time measured on a real phone
 - [ ] Pendulum formulas and texts reviewed by a physics teacher
 
-3B: measurement, prediction, theory
+3B (ADR-008): measurement, prediction, theory
 
-- [ ] T² vs L activity, prediction prompts, theory page
+- [ ] Stage 0: ADR-008, spin note, tables not rebuilt during playback
+- [ ] Stage A: generic measurement code, pendulum adapter, statistics tests
+- [ ] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
+- [ ] Stage C: theory page
+- [ ] Stage D: browser tests, budgets, PHASE_3B_SUMMARY.md
 - [ ] Exit: invariant and model-contrast tests pass
 
 ## Phase 4: Platform hardening

@@ -6,8 +6,6 @@ import { expect, openLab, openTab, test } from "./helpers";
 const LAB_NORMAL_HARD = 200_000;
 const LAB_NORMAL_SOFT = 190_000;
 const LAB_ALL_CHUNKS = 230_000;
-/** ADR-007: 186.1 KB after Phase 2B, plus at most 1 KB from sharing code with the pendulum. */
-const LAB_NORMAL_CAP = 187_100;
 const THEORY_JS = 150_000;
 const THEORY_HTML_SOFT = 100_000;
 /** Text that only the lazy challenges chunk contains. */
@@ -61,11 +59,11 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   expect(js.filter((file) => file.body.includes(MEASURE_MARKER))).toEqual([]);
   const size = total(js);
   console.log(`Lab, normal visit: ${kb(size)} of ${kb(LAB_NORMAL_HARD)} (soft 190 KB)`);
-  if (size > LAB_NORMAL_SOFT) console.warn("Over the soft limit: lazy-load before adding more.");
   // A measurement that missed the files would pass any budget.
   expect(size).toBeGreaterThan(100_000);
   expect(size).toBeLessThan(LAB_NORMAL_HARD);
-  expect(size).toBeLessThanOrEqual(LAB_NORMAL_CAP);
+  // ADR-008: above the soft limit fails, so that it is reported and not passed over.
+  expect(size).toBeLessThan(LAB_NORMAL_SOFT);
 });
 
 test("lab: JavaScript of every chunk", async ({ page }) => {

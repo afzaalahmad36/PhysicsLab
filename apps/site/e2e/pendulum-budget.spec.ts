@@ -1,4 +1,4 @@
-// Pendulum JavaScript budgets (ADR-007). Sizes are gzip level 9; 1 KB = 1000 bytes.
+// Pendulum JavaScript budgets (ADR-008). Sizes are gzip level 9; 1 KB = 1000 bytes.
 import type { Page } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import { expect, openLab, openTab, test } from "./helpers";
@@ -41,10 +41,11 @@ test("pendulum: JavaScript of a normal visit, and of every chunk", async ({ page
   const normal = await scripts();
   const size = total(normal);
   console.log(`Pendulum, normal visit: ${kb(size)} of ${kb(NORMAL_HARD)} (soft 190 KB)`);
-  if (size > NORMAL_SOFT) console.warn("Over the soft limit: lazy-load before adding more.");
   // A measurement that missed the files would pass any budget.
   expect(size).toBeGreaterThan(100_000);
   expect(size).toBeLessThan(NORMAL_HARD);
+  // ADR-008: above the soft limit fails, so that it is reported and not passed over.
+  expect(size).toBeLessThan(NORMAL_SOFT);
   expect(normal.some((body) => body.includes(PENDULUM_MARKER))).toBe(true);
   expect(normal.filter((body) => body.includes(PROJECTILE_MARKER))).toEqual([]);
 
