@@ -78,6 +78,8 @@ export function UPlotChart(props: Props) {
           // No snapping to whole pixels, which makes smooth curves look stepped.
           pxAlign: 0,
           legend: { show: false },
+          // Scales are only ready when uPlot draws, which is after construction returns.
+          hooks: { draw: [placeCursor] },
           cursor: { show: false },
           scales: {
             x: { time: false, range: () => [0, latest.current.xMax || 1] },
@@ -120,12 +122,10 @@ export function UPlotChart(props: Props) {
       });
 
       plotRef.current = { plot, marker };
-      placeCursor();
 
       observer = new ResizeObserver(() => {
         if (host.clientWidth > 0 && host.clientWidth !== plot.width) {
           plot.setSize({ width: host.clientWidth, height: HEIGHT_PX });
-          placeCursor();
         }
       });
       observer.observe(host);
@@ -142,7 +142,6 @@ export function UPlotChart(props: Props) {
 
   useEffect(() => {
     plotRef.current?.plot.setData(data());
-    placeCursor();
   }, [props.x, props.xMax]);
 
   useEffect(placeCursor, [props.cursorX]);

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { t } from "../lib/i18n";
 
 export default function Page() {
@@ -6,7 +5,9 @@ export default function Page() {
     <main>
       <h1>{t("app.title")}</h1>
       <p>
-        <Link href="/lab/projectile">{t("projectile.title")}</Link>
+        {/* A plain link, not next/link: no prefetching on slow connections, and the static export's
+            prefetch files are misnamed when built on Windows. */}
+        <a href="/lab/projectile/">{t("projectile.title")}</a>
       </p>
     </main>
   );
