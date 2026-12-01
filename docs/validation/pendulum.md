@@ -123,7 +123,28 @@ far shorter.
 - **RK4** is fourth order. At dt = 1 ms and a period of about 2 s its error is close to rounding
   error, so its order is measured with larger steps.
 
-Measured values are in the Phase 3A summary and in the tests.
+### Measured
+
+Relative to the exact period at 60°, L = 1 m. The tests allow a margin over these.
+
+| Check | Measured | Test limit |
+|---|---|---|
+| RK4 period error, dt = 1 ms | 5.3e-13 | 5e-12 |
+| Period error ratio on halving dt, explicit Euler | 2.03, 2.02 | 2 ± 0.1 |
+| Same, semi-implicit Euler | 3.99, 3.99 | 4 ± 0.1 |
+| Same, RK4 (steps of 20, 10, 5 ms) | 15.41, 15.70 | 16 ± 1 |
+| Angle error ratio, both Euler methods | 2.00 to 2.03 | 2 ± 0.1 |
+| Energy over 100 periods, explicit Euler | only rises, +264% | only rises, over +200% |
+| Same, semi-implicit Euler, largest change | 1.47e-3 | 2e-3 |
+| Same, RK4, largest change | 2.2e-12 | 1e-11 |
+| Damped RK4, largest rise between samples (c = 0.1, 1) | none, 1.6e-16 | 1e-14 |
+| Small angle vs RK4 at 5°, 5 periods, share of θ₀ | 1.42% | 2% |
+| Same at 1°, with c = 0, 0.2, 1 | 5.7e-4, 1.2e-4, 2.7e-5 | 1e-3, 2e-4, 5e-5 |
+
+The gap at 1° falls a hundredfold at 0.1°, so it is the sin θ ≈ θ error, not the formula.
+
+RK4's period order is measured over one period. Averaged over ten, the ratios at these coarse steps
+are 7.5 and 12.7, probably because RK4's slow loss of energy (a higher-order term) mixes in.
 
 ## References (verify before publication)
 

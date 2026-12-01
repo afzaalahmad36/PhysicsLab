@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2B built ([summary](docs/PHASE_2B_SUMMARY.md)). Do not start Phase 3 without
-the owner's go-ahead. 2A content is not yet reviewed.
+Current state: Phase 2B done ([summary](docs/PHASE_2B_SUMMARY.md)). Phase 3A (ADR-007): Stage 0
+and Stage A (pendulum engine) done; Stage B needs the owner's go-ahead. 2A is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
@@ -32,6 +32,8 @@ No content or formulas have been reviewed by a physics teacher.
 - The engine is pure TypeScript: no DOM, React or rendering imports (ESLint enforced).
 - The engine is deterministic: same inputs give identical output. No clocks, no randomness.
 - Simulation state is authoritative; renderers only read it.
+- Events end a run unless `terminal: false`. Those add no samples, keeping the time step uniform,
+  and do not fire when a run starts on zero.
 - SI units and radians internally; degrees only in the UI.
 - All experiment state must be serialisable to a URL (from Phase 1).
 - Extract a new package only when a second consumer exists.
