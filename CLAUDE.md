@@ -7,7 +7,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2A, Stage A done (ADR-005). Phase 1 is done except real-phone testing.
+Current state: Phase 2A, Stages A and B done (ADR-005). Phase 1 is done except real-phone testing.
 Stages: A theory page, B prediction, C challenges. Stop and report after each.
 
 ## Locked decisions (do not re-ask)
@@ -69,6 +69,10 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   `content/syllabus.ts` (tag vocabulary; placeholders, never invent codes),
   `lib/i18n/` (`en.ts` is bundled into the lab; page-only strings get their own catalog).
   Tests in `apps/site/test`; browser tests in `apps/site/e2e`.
+- `experiments/projectile/prediction/`: prompts (data, answers computed from the engine), checker,
+  state, panel. While a prediction is pending nothing may reveal the result, including DOM
+  attributes and the canvas scale (`e2e/prediction.spec.ts` guards this). Memory only.
+- A bare lab URL starts a question; in browser tests use `?mode=guided` unless that is wanted.
 - `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
   `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check

@@ -29,7 +29,7 @@
 - [x] Stage A: theory page with build-time KaTeX, content tests, theory budget
 - [ ] Theory page reviewed by the author, then by an independent physics teacher
 - [ ] Syllabus codes and references verified (placeholders today)
-- [ ] Stage B: prediction flow
+- [x] Stage B: prediction flow, four prompts, checker, tests
 - [ ] Stage C: challenges, Playwright specs, PHASE_2A_SUMMARY.md
 
 2B:
