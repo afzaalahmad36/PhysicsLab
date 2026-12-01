@@ -53,6 +53,15 @@
   grid-column: 1 / -1;
 }
 
+.tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  border: 1px solid #aab2c0;
+  border-radius: 6px;
+}
+
 .check {
   display: flex;
   align-items: center;

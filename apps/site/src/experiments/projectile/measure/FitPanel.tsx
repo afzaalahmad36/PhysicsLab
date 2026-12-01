@@ -115,7 +115,7 @@ export function FitPanel({ state, onFit, onReveal }: Props) {
         ))}
 
       {truth ? (
-        <section data-testid="truth" aria-label={measureT("reveal.title")}>
+        <div data-testid="truth">
           <h2>{measureT("reveal.title")}</h2>
           <p>
             {task === "g"
@@ -145,7 +145,7 @@ export function FitPanel({ state, onFit, onReveal }: Props) {
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
       ) : (
         <>
           <button type="button" disabled={!hasFitted} onClick={onReveal}>

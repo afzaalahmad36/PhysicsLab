@@ -17,6 +17,15 @@ export const TASKS = ["g", "speed"] as const;
 /** "g": find gravity (task A). "speed": find the launch speed (task B). */
 export type Task = (typeof TASKS)[number];
 
+/**
+ * Settings a task starts with. Task B turns mystery g on: with a known g, one tape reading would
+ * give the speed by calculation, without any timing.
+ */
+export const TASK_PRESETS: Record<Task, { noise: boolean; mysteryG: boolean }> = {
+  g: { noise: true, mysteryG: false },
+  speed: { noise: true, mysteryG: true },
+};
+
 export interface MeasureSetup {
   /** Unsigned 32-bit integer. */
   seed: number;

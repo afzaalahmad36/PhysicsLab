@@ -5,11 +5,13 @@
 import { useEffect, useId, useState } from "react";
 import { measureT } from "../../../lib/i18n/measure";
 import { toCsv } from "../../../lib/measurement/csv";
-import { HEIGHT_LIMITS } from "../../../lib/measurement/instruments";
+import { HEIGHT_LIMITS, INSTRUMENTS } from "../../../lib/measurement/instruments";
 import {
   addTrial,
   deleteTrial,
   parseHeight,
+  TASK_PRESETS,
+  TASKS,
   type MeasureSetup,
 } from "../../../lib/measurement/readings";
 import { serializeMeasureUrl } from "../../../lib/measurement/url";
@@ -54,8 +56,24 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
   };
   const last = session.trials.at(-1);
 
+  const { sigmaS } = INSTRUMENTS.stopwatch;
   const instrument = (
     <>
+      <fieldset className={styles.tasks}>
+        <legend>{measureT("task.legend")}</legend>
+        {TASKS.map((task) => (
+          <label key={task} className={styles.check}>
+            <input
+              type="radio"
+              name={`${id}-task`}
+              value={task}
+              checked={setup.task === task}
+              onChange={() => restart({ task, ...TASK_PRESETS[task] })}
+            />
+            {measureT(`task.${task}`)}
+          </label>
+        ))}
+      </fieldset>
       <h2>{measureT("instrument.title")}</h2>
       <p>{measureT(`instrument.${setup.task}`)}</p>
       <form
@@ -105,6 +123,19 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
         )}
       </p>
       <p>{measureT("instrument.hidden")}</p>
+
+      <h2>{measureT("task.stepsTitle")}</h2>
+      <ol>
+        <li>{measureT("task.repeat", { twoSigma: 2 * sigmaS })}</li>
+        <li>{measureT("task.spread", HEIGHT_LIMITS)}</li>
+        <li>{measureT(`task.fit.${setup.task}`)}</li>
+        <li>{measureT("task.compare")}</li>
+      </ol>
+      <h2>{measureT("why.title")}</h2>
+      <p>
+        {measureT("why.shown", { sigma: sigmaS, tape: INSTRUMENTS.tape.resolutionM })}
+      </p>
+      <p>{measureT(`why.hidden.${setup.task}`)}</p>
 
       <h2>{measureT("settings.title")}</h2>
       <label className={styles.check}>

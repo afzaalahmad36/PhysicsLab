@@ -13,6 +13,24 @@ const catalog = {
   "instrument.g": "A ball is launched horizontally from the height you choose. Time its fall.",
   "instrument.speed":
     "A ball is launched horizontally at an unknown speed. Time its flight and measure how far it lands.",
+
+  "task.legend": "Task",
+  "task.g": "Find g",
+  "task.speed": "Find the launch speed",
+  "task.stepsTitle": "What to do",
+  "task.repeat":
+    "Choose a height and take at least 3 readings there. One reading is a poor guide: about 1 time in 20 it is wrong by more than {twoSigma} s.",
+  "task.spread": "Do the same at 5 or more heights, spread widely between {min} and {max} m.",
+  "task.fit.g": "Press \"Fit a line\". The slope of t² against h is 2 / g.",
+  "task.fit.speed": "Press \"Fit a line\". The slope of t against R is 1 / u.",
+  "task.compare": "Reveal the true value. Is it within your uncertainty?",
+  "why.title": "Which values are shown and why",
+  "why.shown":
+    "Shown: the height, which you choose; your stopwatch time, which has a random error of about {sigma} s when timing error is on; and the range from the tape, to the nearest {tape} m.",
+  "why.hidden.g":
+    "Hidden: g, which you are finding; the true time of each fall, which would give g at once; and the launch speed, because with it the range would give the true time.",
+  "why.hidden.speed":
+    "Hidden: the launch speed, which you are finding; the true time of each flight; and g when mystery gravity is on, because with a known g one tape reading would give the speed without any timing.",
   "instrument.height": "Launch height h (m)",
   "instrument.slider": "Launch height slider",
   "instrument.limits": "Choose a height from {min} to {max} m.",
