@@ -1,4 +1,11 @@
 export {
+  pendulumExactPeriodS,
+  pendulumModel,
+  pendulumSmallAnglePeriodS,
+  type PendulumParams,
+  type PendulumState,
+} from "./models/pendulum";
+export {
   projectileBestAngleRad,
   projectileFlightTimeS,
   projectileImpactAngleRad,
