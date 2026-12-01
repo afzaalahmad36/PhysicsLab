@@ -8,7 +8,7 @@ import { measureT } from "../../../lib/i18n/pendulum-measure";
 import styles from "../../../lib/lab/measure.module.css";
 import { withUncertainty } from "../../../lib/measurement/format";
 import { hiddenTruth } from "../../../lib/measurement/pendulum-readings";
-import { amplitudeEffect, compareWithTruth, fitSet } from "./analysis";
+import { amplitudeEffect, compareWithTruth, fitSet, percentText } from "./analysis";
 import type { MeasureState } from "./memory";
 
 interface Props {
@@ -23,8 +23,6 @@ const STYLE = {
   current: { pointColor: "#0b57a4", lineColor: "#0b57a4", dash: [] as number[], filled: true },
   previous: { pointColor: "#a34700", lineColor: "#a34700", dash: [8, 5], filled: false },
 };
-
-const oneDecimal = (fraction: number) => Math.abs(100 * fraction).toFixed(1);
 
 export function FitPanel({ state, onFit, onRepeat, onReveal }: Props) {
   const { setup, session, previous, fitShown, hasFitted, revealed } = state;
@@ -119,7 +117,7 @@ export function FitPanel({ state, onFit, onRepeat, onReveal }: Props) {
                   amplitude: amplitudeDeg,
                   value: g.value,
                   uncertainty: g.uncertainty,
-                  percent: oneDecimal(comparison.difference),
+                  percent: percentText(comparison.difference),
                   side: measureT(comparison.difference > 0 ? "reveal.above" : "reveal.below"),
                 })}
               </p>
@@ -132,8 +130,8 @@ export function FitPanel({ state, onFit, onRepeat, onReveal }: Props) {
         <p>
           {measureT("reveal.why", {
             amplitude: largest,
-            longer: oneDecimal(effect.longer),
-            low: oneDecimal(effect.gLow),
+            longer: percentText(effect.longer),
+            low: percentText(effect.gLow),
           })}
         </p>
       </div>

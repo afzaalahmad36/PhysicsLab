@@ -20,6 +20,12 @@ export function amplitudeEffect(amplitudeDeg: number) {
   return { longer: ratio - 1, gLow: 1 - 1 / ratio ** 2 };
 }
 
+/** A fraction as a percentage: one decimal, or two below 1% so that a small effect is not "0.0". */
+export const percentText = (fraction: number): string => {
+  const percent = Math.abs(100 * fraction);
+  return percent.toFixed(percent < 1 ? 2 : 1);
+};
+
 export function compareWithTruth(estimate: Estimate, trueG: number, amplitudeDeg: number) {
   const difference = estimate.value / trueG - 1;
   const outside = Math.abs(estimate.value - trueG) > estimate.uncertainty;
