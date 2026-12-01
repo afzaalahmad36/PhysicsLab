@@ -26,7 +26,9 @@
 2A (ADR-005):
 
 - [x] Stage 0: ADR-005
-- [ ] Stage A: theory page with build-time KaTeX, content tests, theory budget
+- [x] Stage A: theory page with build-time KaTeX, content tests, theory budget
+- [ ] Theory page reviewed by the author, then by an independent physics teacher
+- [ ] Syllabus codes and references verified (placeholders today)
 - [ ] Stage B: prediction flow
 - [ ] Stage C: challenges, Playwright specs, PHASE_2A_SUMMARY.md
 

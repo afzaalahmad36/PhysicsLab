@@ -7,7 +7,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2A in progress (ADR-005). Phase 1 is done except real-phone testing.
+Current state: Phase 2A, Stage A done (ADR-005). Phase 1 is done except real-phone testing.
 Stages: A theory page, B prediction, C challenges. Stop and report after each.
 
 ## Locked decisions (do not re-ask)
@@ -65,7 +65,14 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - `packages/physics-engine/src`: `types`, `solvers`, `simulate`, `models/`; tests in `../test`.
 - `apps/site/src`: `app/` (routes), `experiments/projectile/` (definition, URL state, run, UI),
   `lib/playback/` (clock, sampling, hook), `lib/charts/` (uPlot wrapper, loaded on demand),
-  `lib/i18n/en.ts` (catalog). Tests in `apps/site/test`; browser tests in `apps/site/e2e`.
+  `lib/content/` (Markdown and KaTeX at build time), `content/<locale>/` (theory text),
+  `content/syllabus.ts` (tag vocabulary; placeholders, never invent codes),
+  `lib/i18n/` (`en.ts` is bundled into the lab; page-only strings get their own catalog).
+  Tests in `apps/site/test`; browser tests in `apps/site/e2e`.
+- `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
+  `build` and `dev`.
+- Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check
+  in `test/theory.test.ts`. Worked-example numbers are `{{placeholders}}` filled from the engine.
 
 ## Working rules
 
