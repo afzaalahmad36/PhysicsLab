@@ -12,19 +12,25 @@ interface Props {
   onPlay(): void;
   /** With reduced motion there is no animation, so no play or speed controls. */
   reducedMotion: boolean;
+  /** A prediction is pending: nothing can run, and the duration stays hidden. */
+  locked: boolean;
 }
 
-export function PlaybackBar({ playback, durationS, onPlay, reducedMotion }: Props) {
+export function PlaybackBar({ playback, durationS, onPlay, reducedMotion, locked }: Props) {
   const time = formatNumber(playback.timeS, 2);
   return (
     <div className={styles.playback}>
       <div className={styles.row}>
         {!reducedMotion && (
-          <button type="button" onClick={playback.playing ? playback.pause : onPlay}>
+          <button
+            type="button"
+            disabled={locked}
+            onClick={playback.playing ? playback.pause : onPlay}
+          >
             {t(playback.playing ? "playback.pause" : "playback.play")}
           </button>
         )}
-        <button type="button" onClick={playback.reset}>
+        <button type="button" disabled={locked} onClick={playback.reset}>
           {t("playback.reset")}
         </button>
         {!reducedMotion && (
@@ -50,10 +56,11 @@ export function PlaybackBar({ playback, durationS, onPlay, reducedMotion }: Prop
           data-testid="timeline"
           dir="ltr"
           min={0}
-          max={durationS}
+          disabled={locked}
+          max={locked ? 1 : durationS}
           step="any"
-          value={playback.timeS}
-          aria-valuetext={t("unit.seconds", { value: time })}
+          value={locked ? 0 : playback.timeS}
+          aria-valuetext={locked ? undefined : t("unit.seconds", { value: time })}
           onChange={(event) => playback.seek(Number(event.target.value))}
         />
       </label>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
+import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
 import { Tabs } from "../../lib/Tabs";
@@ -16,6 +17,14 @@ import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
 import styles from "./lab.module.css";
 import { PlaybackBar } from "./PlaybackBar";
+import { PredictionPanel } from "./prediction/PredictionPanel";
+import {
+  commit,
+  observed,
+  promptAt,
+  startPrediction,
+  type Prediction,
+} from "./prediction/state";
 import { runProjectile } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
@@ -49,12 +58,18 @@ export function ProjectileLab() {
   const [history, setHistory] = useState(EMPTY_HISTORY);
   const [compare, setCompare] = useState(true);
   const [tab, setTab] = useState<TabId>("controls");
+  // Memory only (no storage): a reload forgets predictions.
+  const [prediction, setPrediction] = useState<Prediction | null>(null);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
 
   useEffect(() => {
     // The static page cannot know the query string, so state is set once after mounting.
-    setState({ ...parseUrlState(window.location.search), edited: false });
+    const parsed = parseUrlState(window.location.search);
+    // A question starts by itself only on a bare URL, so it never replaces a shared setup.
+    const bare = new URLSearchParams(window.location.search).size === 0;
+    setState({ ...parsed, params: bare ? promptAt(0).setup : parsed.params, edited: false });
+    if (bare) setPrediction(startPrediction(0, parsed.params));
   }, []);
 
   useEffect(() => {
@@ -72,19 +87,33 @@ export function ProjectileLab() {
   const { seek } = playback;
   const loaded = state !== null;
 
-  const ghost = ghostParams(history, params);
-  const ghostRun = useMemo(() => (ghost ? runProjectile(ghost) : null), [ghost]);
+  const prompt = prediction ? promptAt(prediction.index) : null;
+  /** Everything that would reveal the answer is hidden while this is true. */
+  const locked = prediction?.phase === "predict";
+
+  // A question draws its own comparison runs; otherwise the last watched setup is the ghost.
+  const ghost = prompt ? null : ghostParams(history, params);
+  const ghosts = useMemo(
+    () => (prompt ? prompt.compare : ghost ? [ghost] : []).map(runProjectile),
+    [prompt, ghost],
+  );
+
+  // The committed flight has been watched to its end.
+  const finished = run.durationS > 0 && playback.timeS >= run.durationS;
+  useEffect(() => {
+    if (finished) setPrediction((current) => current && observed(current));
+  }, [finished, prediction?.phase]);
 
   // Reduced motion: show the finished trajectory straight away instead of animating.
   useEffect(() => {
-    if (!reducedMotion || !loaded) return;
+    if (!reducedMotion || !loaded || locked) return;
     seek(run.durationS);
     const timer = window.setTimeout(
       () => setHistory((previous) => markShown(previous, params)),
       SEEN_AFTER_MS,
     );
     return () => window.clearTimeout(timer);
-  }, [reducedMotion, loaded, run, params, seek]);
+  }, [reducedMotion, loaded, locked, run, params, seek]);
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
@@ -92,11 +121,31 @@ export function ProjectileLab() {
     const next = parseParams({ ...state.params, [name]: input });
     if (next[name] === state.params[name]) return;
     playback.reset();
+    // Changing the setup ends an answered question.
+    setPrediction(null);
     setState({ ...state, params: next, versionMismatch: false, edited: true });
   };
 
-  const setMode = (mode: Mode) =>
-    setState({ ...state, mode, versionMismatch: false, edited: true });
+  const setMode = (mode: Mode) => {
+    // Free mode has no questions. An unanswered one also hands back the earlier setup.
+    const restored = prediction?.phase === "predict" ? prediction.returnTo : state.params;
+    if (restored !== state.params) playback.reset();
+    setPrediction(null);
+    setState({ ...state, mode, params: restored, versionMismatch: false, edited: true });
+  };
+
+  // Questions set up the lab without writing the URL, so a shared link survives a reload.
+  const ask = (index: number, returnTo = state.params) => {
+    playback.reset();
+    setPrediction(startPrediction(index, returnTo));
+    setState({ ...state, params: promptAt(index).setup });
+  };
+
+  const closeQuestion = (returnTo: State["params"]) => {
+    playback.reset();
+    setPrediction(null);
+    setState({ ...state, params: returnTo });
+  };
 
   const play = () => {
     setHistory((previous) => markShown(previous, params));
@@ -132,8 +181,25 @@ export function ProjectileLab() {
     </fieldset>
   );
 
-  const controls = (
-    <>
+  const questionCard =
+    state.mode === "guided" &&
+    (prediction ? (
+      <PredictionPanel
+        key={prediction.index}
+        prediction={prediction}
+        onCommit={(answer) => setPrediction(commit(prediction, answer))}
+        onNext={() => ask(prediction.index + 1, prediction.returnTo)}
+        onClose={() => closeQuestion(prediction.returnTo)}
+      />
+    ) : (
+      <button type="button" onClick={() => ask(0)}>
+        {predictionT("prediction.start")}
+      </button>
+    ));
+
+  // No controls while a question is unanswered (they could show its answer); fixed while watching.
+  const controls = locked ? null : (
+    <fieldset className={styles.plain} disabled={prediction?.phase === "observe"}>
       {CONTROLS[state.mode].map((name) => (
         <ParamControl key={name} name={name} value={state.params[name]} onChange={setParam} />
       ))}
@@ -145,30 +211,41 @@ export function ProjectileLab() {
           })}
         </p>
       )}
-      <label className={styles.check}>
-        <input
-          type="checkbox"
-          checked={compare}
-          onChange={(event) => setCompare(event.target.checked)}
-        />
-        {t("lab.compare")}
-      </label>
-    </>
+      {/* A question draws its own comparison runs. */}
+      {!prompt && (
+        <label className={styles.check}>
+          <input
+            type="checkbox"
+            checked={compare}
+            onChange={(event) => setCompare(event.target.checked)}
+          />
+          {t("lab.compare")}
+        </label>
+      )}
+    </fieldset>
   );
+
+  const lockedNote = <p data-testid="locked">{predictionT("prediction.locked")}</p>;
 
   const scene = (
     <>
-      <Scene run={run} ghost={compare ? ghostRun : null} timeS={playback.timeS} />
+      <Scene
+        run={run}
+        ghosts={locked || (!prompt && !compare) ? [] : ghosts}
+        timeS={playback.timeS}
+        locked={locked}
+      />
       <PlaybackBar
         playback={playback}
         durationS={run.durationS}
         onPlay={play}
         reducedMotion={reducedMotion}
+        locked={locked}
       />
     </>
   );
 
-  const position = (
+  const position = locked ? null : (
     <p data-testid="state">
       {t("playback.state", {
         timeS: formatNumber(playback.timeS, 2),
@@ -178,13 +255,15 @@ export function ProjectileLab() {
     </p>
   );
 
-  const resultsText = (
+  const resultsText = locked ? null : (
     <p className={styles.results} data-testid="results">
       {summary}
     </p>
   );
 
-  const graphPanels = (
+  const graphPanels = locked ? (
+    lockedNote
+  ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
       {GRAPHS[state.mode].map((id) => (
         <GraphPanel key={id} graph={graphs[id]} run={run} timeS={playback.timeS} onSeek={seek} />
@@ -195,13 +274,21 @@ export function ProjectileLab() {
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-      <Announcer message={summary} />
+      <Announcer message={locked ? "" : summary} />
 
       {tabbed ? (
         <>
-          <section className={styles.sticky} aria-label={t("section.scene")}>
+          {/* An unanswered question comes first, and the empty scene does not stick: otherwise it
+              would push the answers off a small screen. Keys keep the typed answer on reorder. */}
+          {locked && <Fragment key="ask">{questionCard}</Fragment>}
+          <section
+            key="scene"
+            className={locked ? undefined : styles.sticky}
+            aria-label={t("section.scene")}
+          >
             {scene}
           </section>
+          {!locked && <Fragment key="ask">{questionCard}</Fragment>}
           {resultsText}
           <Tabs<TabId>
             label={t("tabs.label")}
@@ -216,7 +303,8 @@ export function ProjectileLab() {
               </div>
             )}
             {tab === "graph" && graphPanels}
-            {tab === "data" && (
+            {tab === "data" && locked && lockedNote}
+            {tab === "data" && !locked && (
               <>
                 {position}
                 {GRAPHS[state.mode].map((id) => (
@@ -238,7 +326,10 @@ export function ProjectileLab() {
               {position}
               {resultsText}
             </section>
-            <section aria-label={t("section.controls")}>{controls}</section>
+            <section aria-label={t("section.controls")}>
+              {questionCard}
+              {controls}
+            </section>
           </div>
           {graphPanels}
         </>

@@ -4,6 +4,7 @@
 import { useEffect, useRef } from "react";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
+import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
 import { useElementWidth } from "../../lib/useElementWidth";
 import { MAX_ARROW_PX, SCENE_PADDING, sceneLayout, ticks } from "./geometry";
@@ -28,22 +29,27 @@ const COLORS = {
 
 interface Props {
   run: ProjectileRun;
-  ghost: ProjectileRun | null;
+  /** Earlier or comparison runs, drawn dashed. */
+  ghosts: ProjectileRun[];
   timeS: number;
+  /** A prediction is pending: show the ground and ball only, with no scale or path. */
+  locked: boolean;
 }
 
-export function Scene({ run, ghost, timeS }: Props) {
+export function Scene({ run, ghosts, timeS, locked }: Props) {
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const height = Math.round(
     Math.min(MAX_HEIGHT_PX, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
   );
 
+  // A locked scene uses a fixed extent, so that its scale says nothing about the result.
+  const shown = [run, ...ghosts];
   const layout = sceneLayout(
     width,
     height,
-    Math.max(run.results.rangeM, ghost?.results.rangeM ?? 0),
-    Math.max(run.results.maxHeightM, ghost?.results.maxHeightM ?? 0),
+    locked ? 10 : Math.max(...shown.map((r) => r.results.rangeM)),
+    locked ? 5 : Math.max(...shown.map((r) => r.results.maxHeightM)),
   );
   const { toX, toY } = layout;
 
@@ -75,6 +81,17 @@ export function Scene({ run, ghost, timeS }: Props) {
       context.lineTo(x2, y2);
       context.stroke();
     };
+
+    if (locked) {
+      context.strokeStyle = COLORS.ground;
+      context.lineWidth = 3;
+      line(0, toY(0), width, toY(0));
+      context.fillStyle = COLORS.ball;
+      context.beginPath();
+      context.arc(toX(0), toY(0), BALL_RADIUS_PX, 0, 2 * Math.PI);
+      context.fill();
+      return;
+    }
 
     // Grid and axis labels.
     context.font = "12px system-ui, sans-serif";
@@ -117,12 +134,10 @@ export function Scene({ run, ghost, timeS }: Props) {
       context.stroke();
     };
     context.lineWidth = 2;
-    if (ghost) {
-      context.strokeStyle = COLORS.ghost;
-      context.setLineDash([6, 5]);
-      path(ghost, ghost.durationS);
-      context.setLineDash([]);
-    }
+    context.strokeStyle = COLORS.ghost;
+    context.setLineDash([6, 5]);
+    for (const ghost of ghosts) path(ghost, ghost.durationS);
+    context.setLineDash([]);
     context.strokeStyle = COLORS.path;
     context.lineWidth = 2.5;
     path(run, timeS);
@@ -144,13 +159,17 @@ export function Scene({ run, ghost, timeS }: Props) {
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label={t("scene.label", {
-          rangeM: formatNumber(run.results.rangeM, 1),
-          flightTimeS: formatNumber(run.results.flightTimeS, 1),
-        })}
+        aria-label={
+          locked
+            ? predictionT("prediction.sceneLabel")
+            : t("scene.label", {
+                rangeM: formatNumber(run.results.rangeM, 1),
+                flightTimeS: formatNumber(run.results.flightTimeS, 1),
+              })
+        }
         style={{ inlineSize: width, blockSize: height }}
       />
-      {width > 0 && (
+      {width > 0 && !locked && (
         <svg width={width} height={height} aria-hidden="true">
           <defs>
             <marker
