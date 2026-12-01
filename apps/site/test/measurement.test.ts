@@ -92,7 +92,16 @@ describe("instruments", () => {
 
 describe("hidden truth", () => {
   it("is 9.81 m/s² unless mystery g is on", () => {
-    expect(hiddenTruth(setup)).toEqual({ gravityMps2: 9.81, speedMps: 10 });
+    expect(hiddenTruth(setup).gravityMps2).toBe(9.81);
+  });
+
+  it("has a hidden launch speed in both tasks, so a range cannot be turned into a time", () => {
+    const speeds = Array.from({ length: 200 }, (_, seed) => {
+      const g = hiddenTruth({ ...setup, seed });
+      expect(hiddenTruth({ ...setup, seed, task: "speed" }).speedMps).toBe(g.speedMps);
+      return g.speedMps;
+    });
+    expect(new Set(speeds).size).toBeGreaterThan(80);
   });
 
   it("draws mystery g and mystery speed from the seed, within their ranges", () => {
@@ -121,7 +130,7 @@ describe("hidden truth", () => {
   it("gives the flight of a horizontal launch", () => {
     const { timeS, rangeM } = trueFlight(setup, 20);
     expect(timeS).toBeCloseTo(Math.sqrt(40 / 9.81), 12);
-    expect(rangeM).toBeCloseTo(10 * timeS, 12);
+    expect(rangeM).toBeCloseTo(hiddenTruth(setup).speedMps * timeS, 12);
   });
 
   it.each([
@@ -177,7 +186,12 @@ describe("readings and trials", () => {
 
   it("without noise gives the exact values rounded to the resolution", () => {
     const quiet = { ...setup, noise: false };
-    expect(takeReading(quiet, 20, 0)).toEqual({ heightM: 20, timeS: 2.02, rangeM: 20.19 });
+    const { rangeM } = trueFlight(quiet, 20);
+    expect(takeReading(quiet, 20, 0)).toEqual({
+      heightM: 20,
+      timeS: 2.02,
+      rangeM: Number(rangeM.toFixed(2)),
+    });
     expect(takeReading(quiet, 20, 7)).toEqual(takeReading(quiet, 20, 0));
   });
 });

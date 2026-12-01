@@ -14,9 +14,11 @@ export const INSTRUMENTS: Instruments = {
 /** Heights a student can measure from, metres. */
 export const HEIGHT_LIMITS = { min: 5, max: 100, resolution: 0.01 };
 export const DEFAULT_G_MPS2 = 9.81;
-/** Launch speed of "find g"; the flight time does not depend on it. */
-export const FIND_G_SPEED_MPS = 10;
 export const MYSTERY_G = { min: 8, max: 12, step: 0.01 };
+/**
+ * The launch speed is hidden in both tasks. If it were known, a tape reading would give the true
+ * flight time (t = R / u) without any timing.
+ */
 export const MYSTERY_SPEED = { min: 5, max: 20, step: 0.1 };
 
 /** Rounds to an instrument's resolution. A resolution of 0 means no rounding. */

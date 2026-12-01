@@ -29,25 +29,25 @@ exports[`readings and trials > are deterministic for a seed 1`] = `
   {
     "heightM": 5,
     "number": 1,
-    "rangeM": 10.1,
+    "rangeM": 6.26,
     "timeS": 0.93,
   },
   {
     "heightM": 10,
     "number": 2,
-    "rangeM": 14.28,
+    "rangeM": 8.85,
     "timeS": 1.56,
   },
   {
     "heightM": 20,
     "number": 3,
-    "rangeM": 20.19,
+    "rangeM": 12.52,
     "timeS": 2.05,
   },
   {
     "heightM": 40,
     "number": 4,
-    "rangeM": 28.56,
+    "rangeM": 17.71,
     "timeS": 2.91,
   },
 ]

@@ -2,7 +2,6 @@
 import { projectileFlightTimeS, projectileRangeM } from "@physicslab/physics-engine";
 import {
   DEFAULT_G_MPS2,
-  FIND_G_SPEED_MPS,
   HEIGHT_LIMITS,
   INSTRUMENTS,
   MYSTERY_G,
@@ -39,8 +38,8 @@ function drawn(seed: number, stream: number, range: { min: number; max: number; 
 export function hiddenTruth(setup: MeasureSetup) {
   return {
     gravityMps2: setup.mysteryG ? drawn(setup.seed, STREAM.g, MYSTERY_G) : DEFAULT_G_MPS2,
-    speedMps:
-      setup.task === "speed" ? drawn(setup.seed, STREAM.speed, MYSTERY_SPEED) : FIND_G_SPEED_MPS,
+    // Fixed for the reading set, and the same for both tasks.
+    speedMps: drawn(setup.seed, STREAM.speed, MYSTERY_SPEED),
   };
 }
 

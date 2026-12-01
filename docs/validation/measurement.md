@@ -11,7 +11,9 @@ and all randomness is added outside it.
   Defaults σ = 0.2 s, resolution 0.01 s. With noise off, e = 0.
 - **Tape:** range rounded to 0.01 m, no noise.
 - **Mystery g:** drawn from the seed, uniform on 8.00 to 12.00 m/s² in steps of 0.01.
-- **Mystery speed (task B):** drawn from the seed, 5.0 to 20.0 m/s in steps of 0.1.
+- **Launch speed:** drawn from the seed, 5.0 to 20.0 m/s in steps of 0.1, fixed for a reading set
+  and hidden in **both** tasks. The tape has no noise, so a known speed would give the true flight
+  time as t = R / u and make timing pointless.
 - Heights are limited to 5 to 100 m. At 5 m and g = 12 m/s² the flight lasts 0.91 s, 4.6σ, so a
   negative reading is practically impossible (about 2 in a million). Readings are not clamped,
   because clamping would bias them.
@@ -60,7 +62,8 @@ standard error of m = √0.08 = 0.282843, of c = √0.88 = 0.938083, R² = 0.6.
 
 ## Task A: find g
 
-Horizontal launch from height h. From the vertical motion, h = g t² / 2, so
+Horizontal launch from height h at a fixed speed (the flight time does not depend on it). From the
+vertical motion, h = g t² / 2, so
 
 t² = (2/g) h
 
@@ -86,7 +89,8 @@ when Δm/m is small.
 
 ## Task B: find the launch speed
 
-Horizontal launch: R = u t, so t = R / u. The fit is **t against R**, with slope m = 1/u:
+Horizontal launch: R = u t, so t = R / u. When g is known, u could also be calculated from one
+tape reading, as R / √(2h/g), without timing. That is why the task B preset turns mystery g on. The fit is **t against R**, with slope m = 1/u:
 
 **u = 1/m**, **Δu = u · Δm / m**
 
