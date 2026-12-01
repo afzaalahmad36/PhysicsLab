@@ -63,8 +63,9 @@
 - [x] Stage A: generic measurement code, pendulum adapter, statistics tests
 - [x] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
 - [x] Stage C: theory page
-- [ ] Stage D: browser tests, budgets, PHASE_3B_SUMMARY.md
-- [x] Stages 0 to B verified on GitHub CI (Linux, commit 68aa3ce)
+- [x] Stage D: browser tests, budgets, [PHASE_3B_SUMMARY.md](PHASE_3B_SUMMARY.md)
+- [x] Stages 0 to C verified on GitHub CI (Linux, commit a3e3a38)
+- [ ] Stage D verified on GitHub CI
 - [ ] Pendulum theory page, questions and measurement task reviewed by a physics teacher
 - [ ] Exit: invariant and model-contrast tests pass
 
