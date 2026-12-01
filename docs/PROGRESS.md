@@ -62,9 +62,10 @@
 - [x] Stage 0: ADR-008, spin note, tables not rebuilt during playback
 - [x] Stage A: generic measurement code, pendulum adapter, statistics tests
 - [x] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
-- [ ] Stage C: theory page
+- [x] Stage C: theory page
 - [ ] Stage D: browser tests, budgets, PHASE_3B_SUMMARY.md
-- [x] Stage 0 and A verified on GitHub CI (Linux, commit 4437da5)
+- [x] Stages 0 to B verified on GitHub CI (Linux, commit 68aa3ce)
+- [ ] Pendulum theory page, questions and measurement task reviewed by a physics teacher
 - [ ] Exit: invariant and model-contrast tests pass
 
 ## Phase 4: Platform hardening

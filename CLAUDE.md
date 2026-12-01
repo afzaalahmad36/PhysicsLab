@@ -8,7 +8,7 @@ Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGR
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
 Current state: Phase 3A done ([summary](docs/PHASE_3A_SUMMARY.md)). Phase 3B (ADR-008): Stage 0
-to Stage B done; Stage C needs the owner's go-ahead. 2A content is not yet reviewed.
+to Stage C done; Stage D needs the owner's go-ahead. 2A content is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
@@ -103,11 +103,11 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
   Its session lives in memory only. Elements showing tape readings carry
   `data-reading="range"`.
-- `test/theory-latex.test.ts` snapshots the theory formulas: proofread, then update with `-u`.
+- `test/*theory-latex.test.ts` snapshot the theory formulas: proofread, then update with `-u`.
 - `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
   `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check
-  in `test/theory.test.ts`. Worked-example numbers are `{{placeholders}}` filled from the engine.
+  in `test/*theory.test.ts`. Computed numbers are `{{placeholders}}` (letters only) from the engine.
 
 ## Working rules
 
