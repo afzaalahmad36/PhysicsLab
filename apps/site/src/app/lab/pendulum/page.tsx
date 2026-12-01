@@ -8,6 +8,9 @@ export default function Page() {
   return (
     <main>
       <h1>{t("pendulum.title")}</h1>
+      <p>
+        <a href="/theory/pendulum/">{t("nav.theory")}</a>
+      </p>
       <PendulumLab />
     </main>
   );

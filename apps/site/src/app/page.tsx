@@ -1,5 +1,6 @@
 import { t } from "../lib/i18n";
 import { pendulumT } from "../lib/i18n/pendulum";
+import { theoryT } from "../lib/i18n/theory";
 
 export default function Page() {
   return (
@@ -15,6 +16,9 @@ export default function Page() {
       </p>
       <p>
         <a href="/theory/projectile/">{t("nav.theory")}</a>
+      </p>
+      <p>
+        <a href="/theory/pendulum/">{theoryT("theory.pendulumLink")}</a>
       </p>
     </main>
   );

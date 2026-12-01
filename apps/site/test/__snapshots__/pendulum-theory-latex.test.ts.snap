@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pendulum theory page LaTeX > is unchanged since it was last proofread 1`] = `
+{
+  "damped": "\\ddot\\theta = -\\frac{g}{L}\\sin\\theta - c\\dot\\theta",
+  "damped-frequency": "\\omega_d = \\sqrt{\\frac{g}{L} - \\frac{c^2}{4}}",
+  "damped-shape": "f(t) = \\cos\\omega_d t + \\frac{c}{2\\omega_d}\\sin\\omega_d t",
+  "damped-solution": "\\theta(t) = \\theta_0 e^{-ct/2} f(t)",
+  "equation": "\\ddot\\theta = -\\frac{g}{L}\\sin\\theta",
+  "exact-period": "T = \\frac{2T_0}{\\pi}K(k) \\qquad k = \\sin\\frac{\\theta_0}{2}",
+  "g-found": "g_{\\mathrm{found}} = g\\,\\frac{T_0^2}{T^2}",
+  "linear": "\\ddot\\theta = -\\frac{g}{L}\\theta",
+  "newton": "mL\\ddot\\theta = -mg\\sin\\theta",
+  "restoring-force": "F = -mg\\sin\\theta",
+  "series": "\\frac{T}{T_0} = 1 + \\frac{\\theta_0^2}{16} + \\frac{11\\theta_0^4}{3072} + \\cdots",
+  "small-period": "T_0 = 2\\pi\\sqrt{\\frac{L}{g}}",
+  "solution": "\\theta(t) = \\theta_0\\cos(\\sqrt{g/L}\\,t)",
+}
+`;

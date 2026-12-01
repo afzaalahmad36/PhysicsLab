@@ -12,4 +12,12 @@ export const theoryT = createT({
   "theory.references": "References",
   "theory.license": "Text on this page: CC BY 4.0.",
   "theory.toLab": "Try it in the projectile lab",
+  "theory.toPendulumLab": "Try it in the pendulum lab",
+  "theory.table.caption": "The small-angle approximation at different amplitudes",
+  "theory.table.degrees": "Amplitude",
+  "theory.table.radians": "θ (radians)",
+  "theory.table.sine": "sin θ",
+  "theory.table.force": "Force overstated by",
+  "theory.table.period": "Period longer by",
+  "theory.pendulumLink": "Pendulum theory",
 });
