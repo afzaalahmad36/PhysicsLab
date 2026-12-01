@@ -36,11 +36,12 @@ describe("scene layout", () => {
     expect(layout.toX(x)).toBeLessThanOrEqual(width - SCENE_PADDING.end + 1e-9);
     expect(layout.toY(y)).toBeGreaterThanOrEqual(SCENE_PADDING.top - 1e-9);
     expect(layout.toX(1) - layout.toX(0)).toBeCloseTo(layout.toY(0) - layout.toY(1), 9);
-    expect(ticks(layout.xMaxM, layout.stepM).length).toBeLessThan(12);
+    expect(ticks(layout.xMaxM, layout.xStepM).length).toBeLessThan(12);
+    expect(ticks(layout.yMaxM, layout.yStepM).length).toBeGreaterThan(2);
   });
 
   it("stays finite before the width is known", () => {
-    expect(Number.isFinite(sceneLayout(0, 220, 10, 10).stepM)).toBe(true);
+    expect(Number.isFinite(sceneLayout(0, 220, 10, 10).xStepM)).toBe(true);
   });
 });
 

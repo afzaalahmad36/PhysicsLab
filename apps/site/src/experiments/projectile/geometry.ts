@@ -5,7 +5,8 @@ export const MAX_ARROW_PX = 48;
 export const SCENE_PADDING = { start: 44, end: MAX_ARROW_PX + 4, top: 24, bottom: MAX_ARROW_PX + 4 };
 /** Smallest extent shown, so a flight of zero length still has axes. */
 const MIN_EXTENT_M = 1;
-const TICK_SPACING_PX = 60;
+const X_TICK_SPACING_PX = 60;
+const Y_TICK_SPACING_PX = 36;
 
 /** The largest of 1, 2 or 5 times a power of ten that gives steps of at least `minStep`. */
 export function niceStep(minStep: number): number {
@@ -33,7 +34,8 @@ export function sceneLayout(widthPx: number, heightPx: number, xExtentM: number,
     pxPerM,
     xMaxM,
     yMaxM,
-    stepM: niceStep(TICK_SPACING_PX / pxPerM),
+    xStepM: niceStep(X_TICK_SPACING_PX / pxPerM),
+    yStepM: niceStep(Y_TICK_SPACING_PX / pxPerM),
     toX: (xM: number) => SCENE_PADDING.start + xM * pxPerM,
     toY: (yM: number) => heightPx - SCENE_PADDING.bottom - yM * pxPerM,
   };

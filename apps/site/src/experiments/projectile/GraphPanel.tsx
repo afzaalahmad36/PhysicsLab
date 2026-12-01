@@ -3,9 +3,9 @@
 // One graph with its legend and "view as table" toggle.
 import { useState } from "react";
 import { UPlotChart } from "../../lib/charts/UPlotChart";
-import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
-import { tableFor, type Graph } from "./graphs";
+import { DataTable } from "./DataTable";
+import type { Graph } from "./graphs";
 import styles from "./lab.module.css";
 import type { ProjectileRun } from "./run";
 
@@ -19,7 +19,6 @@ interface Props {
 export function GraphPanel({ graph, run, timeS, onSeek }: Props) {
   const [asTable, setAsTable] = useState(false);
   const title = t(graph.titleKey);
-  const table = asTable ? tableFor(graph, run) : null;
 
   return (
     <figure className={styles.graph} data-graph={graph.id}>
@@ -35,30 +34,8 @@ export function GraphPanel({ graph, run, timeS, onSeek }: Props) {
         </button>
       </figcaption>
 
-      {table ? (
-        // Focusable so that keyboard users can scroll it.
-        <div className={styles.tableScroll} role="region" aria-label={title} tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
-                {table.headerKeys.map((key) => (
-                  <th key={key} scope="col">
-                    {t(key)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row, i) => (
-                <tr key={i}>
-                  {row.map((value, column) => (
-                    <td key={column}>{formatNumber(value, 2)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {asTable ? (
+        <DataTable graph={graph} run={run} />
       ) : (
         <>
           <UPlotChart

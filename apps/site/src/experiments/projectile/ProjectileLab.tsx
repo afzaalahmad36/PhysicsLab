@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
-import { useReducedMotion } from "../../lib/useReducedMotion";
+import { Tabs } from "../../lib/Tabs";
+import { useMediaQuery } from "../../lib/useMediaQuery";
 import { ParamControl } from "./Controls";
+import { DataTable } from "./DataTable";
 import { MODES, PARAM_NAMES, parseParams, type Mode, type ParamName } from "./definition";
 import { EMPTY_HISTORY, ghostParams, markShown } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
@@ -21,7 +24,11 @@ import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from 
 const URL_WRITE_DELAY_MS = 250;
 /** With reduced motion, a setup counts as seen once it has stayed on screen this long. */
 const SEEN_AFTER_MS = 1000;
+/** Portrait phones get tabs under a sticky scene (PLAN §9.3). Mirrors lab.module.css. */
+const TABBED_QUERY = "(orientation: portrait) and (max-width: 51.99rem)";
 
+const TAB_IDS = ["controls", "graph", "data"] as const;
+type TabId = (typeof TAB_IDS)[number];
 const CONTROLS: Record<Mode, readonly ParamName[]> = {
   guided: ["speedMps", "angleDeg"],
   free: PARAM_NAMES,
@@ -41,7 +48,9 @@ export function ProjectileLab() {
   const [state, setState] = useState<State | null>(null);
   const [history, setHistory] = useState(EMPTY_HISTORY);
   const [compare, setCompare] = useState(true);
-  const reducedMotion = useReducedMotion();
+  const [tab, setTab] = useState<TabId>("controls");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const tabbed = useMediaQuery(TABBED_QUERY);
 
   useEffect(() => {
     // The static page cannot know the query string, so state is set once after mounting.
@@ -97,88 +106,143 @@ export function ProjectileLab() {
   const { results } = run;
   const now = (values: Float64Array) =>
     formatNumber(sampleAt(run.t, values, playback.timeS), 2);
+  const summary = t("results.summary", {
+    rangeM: formatNumber(results.rangeM, 1),
+    flightTimeS: formatNumber(results.flightTimeS, 1),
+    maxHeightM: formatNumber(results.maxHeightM, 1),
+    impactSpeedMps: formatNumber(results.impactSpeedMps, 1),
+    impactAngleDeg: formatNumber(results.impactAngleDeg, 1),
+  });
+
+  const modePicker = (
+    <fieldset className={styles.modes}>
+      <legend>{t("mode.legend")}</legend>
+      {MODES.map((mode) => (
+        <label key={mode}>
+          <input
+            type="radio"
+            name="mode"
+            value={mode}
+            checked={state.mode === mode}
+            onChange={() => setMode(mode)}
+          />
+          {t(`mode.${mode}`)}
+        </label>
+      ))}
+    </fieldset>
+  );
+
+  const controls = (
+    <>
+      {CONTROLS[state.mode].map((name) => (
+        <ParamControl key={name} name={name} value={state.params[name]} onChange={setParam} />
+      ))}
+      {state.mode === "guided" && (
+        <p data-testid="fixed-values">
+          {t("lab.fixedValues", {
+            gravityMps2: state.params.gravityMps2,
+            heightM: state.params.heightM,
+          })}
+        </p>
+      )}
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          checked={compare}
+          onChange={(event) => setCompare(event.target.checked)}
+        />
+        {t("lab.compare")}
+      </label>
+    </>
+  );
+
+  const scene = (
+    <>
+      <Scene run={run} ghost={compare ? ghostRun : null} timeS={playback.timeS} />
+      <PlaybackBar
+        playback={playback}
+        durationS={run.durationS}
+        onPlay={play}
+        reducedMotion={reducedMotion}
+      />
+    </>
+  );
+
+  const position = (
+    <p data-testid="state">
+      {t("playback.state", {
+        timeS: formatNumber(playback.timeS, 2),
+        xM: now(run.xM),
+        yM: now(run.yM),
+      })}
+    </p>
+  );
+
+  const resultsText = (
+    <p className={styles.results} data-testid="results">
+      {summary}
+    </p>
+  );
+
+  const graphPanels = (
+    <section className={styles.graphs} aria-label={t("section.graphs")}>
+      {GRAPHS[state.mode].map((id) => (
+        <GraphPanel key={id} graph={graphs[id]} run={run} timeS={playback.timeS} onSeek={seek} />
+      ))}
+    </section>
+  );
 
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+      <Announcer message={summary} />
 
-      <fieldset className={styles.modes}>
-        <legend>{t("mode.legend")}</legend>
-        {MODES.map((mode) => (
-          <label key={mode}>
-            <input
-              type="radio"
-              name="mode"
-              value={mode}
-              checked={state.mode === mode}
-              onChange={() => setMode(mode)}
-            />
-            {t(`mode.${mode}`)}
-          </label>
-        ))}
-      </fieldset>
-
-      <div className={styles.columns}>
-        <section className={styles.sceneColumn} aria-label={t("section.scene")}>
-          <Scene run={run} ghost={compare ? ghostRun : null} timeS={playback.timeS} />
-          <PlaybackBar
-            playback={playback}
-            durationS={run.durationS}
-            onPlay={play}
-            reducedMotion={reducedMotion}
-          />
-          <p data-testid="state">
-            {t("playback.state", {
-              timeS: formatNumber(playback.timeS, 2),
-              xM: now(run.xM),
-              yM: now(run.yM),
-            })}
-          </p>
-          <p className={styles.results} data-testid="results">
-            {t("results.summary", {
-              rangeM: formatNumber(results.rangeM, 1),
-              flightTimeS: formatNumber(results.flightTimeS, 1),
-              maxHeightM: formatNumber(results.maxHeightM, 1),
-              impactSpeedMps: formatNumber(results.impactSpeedMps, 1),
-              impactAngleDeg: formatNumber(results.impactAngleDeg, 1),
-            })}
-          </p>
-        </section>
-
-        <section aria-label={t("section.controls")}>
-          {CONTROLS[state.mode].map((name) => (
-            <ParamControl key={name} name={name} value={state.params[name]} onChange={setParam} />
-          ))}
-          {state.mode === "guided" && (
-            <p data-testid="fixed-values">
-              {t("lab.fixedValues", {
-                gravityMps2: state.params.gravityMps2,
-                heightM: state.params.heightM,
-              })}
-            </p>
-          )}
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={compare}
-              onChange={(event) => setCompare(event.target.checked)}
-            />
-            {t("lab.compare")}
-          </label>
-        </section>
-      </div>
-
-      <section className={styles.graphs} aria-label={t("section.graphs")}>
-        {GRAPHS[state.mode].map((id) => (
-          <GraphPanel
-            key={id}
-            graph={graphs[id]}
-            run={run}
-            timeS={playback.timeS}
-            onSeek={seek}
-          />
-        ))}
-      </section>
+      {tabbed ? (
+        <>
+          <section className={styles.sticky} aria-label={t("section.scene")}>
+            {scene}
+          </section>
+          {resultsText}
+          <Tabs<TabId>
+            label={t("tabs.label")}
+            tabs={TAB_IDS.map((id) => ({ id, title: t(`tabs.${id}`) }))}
+            selected={tab}
+            onSelect={setTab}
+          >
+            {tab === "controls" && (
+              <div className={styles.tabbedControls}>
+                {modePicker}
+                {controls}
+              </div>
+            )}
+            {tab === "graph" && graphPanels}
+            {tab === "data" && (
+              <>
+                {position}
+                {GRAPHS[state.mode].map((id) => (
+                  <section key={id}>
+                    <h2 className={styles.dataTitle}>{t(graphs[id].titleKey)}</h2>
+                    <DataTable graph={graphs[id]} run={run} />
+                  </section>
+                ))}
+              </>
+            )}
+          </Tabs>
+        </>
+      ) : (
+        <>
+          {modePicker}
+          <div className={styles.columns}>
+            <section className={styles.sceneColumn} aria-label={t("section.scene")}>
+              {scene}
+              {position}
+              {resultsText}
+            </section>
+            <section aria-label={t("section.controls")}>{controls}</section>
+          </div>
+          {graphPanels}
+        </>
+      )}
     </div>
   );
 }

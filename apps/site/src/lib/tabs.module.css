@@ -1,0 +1,24 @@
+.list {
+  display: flex;
+  border-block-end: 1px solid #aab2c0;
+}
+
+.tab {
+  flex: 1;
+  min-block-size: 44px;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background: none;
+  font: inherit;
+  color: #1b1f27;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-block-end-color: #0b57a4;
+  font-weight: 700;
+}
+
+.panel {
+  padding-block-start: 1rem;
+}

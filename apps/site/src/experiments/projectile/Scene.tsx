@@ -84,7 +84,7 @@ export function Scene({ run, ghost, timeS }: Props) {
     const right = width - SCENE_PADDING.end;
     context.textAlign = "center";
     context.textBaseline = "top";
-    for (const tick of ticks(layout.xMaxM, layout.stepM)) {
+    for (const tick of ticks(layout.xMaxM, layout.xStepM)) {
       line(toX(tick), SCENE_PADDING.top, toX(tick), toY(0));
       // Leave the last label out if it would be cut off.
       if (toX(tick) < right - 10) {
@@ -93,7 +93,7 @@ export function Scene({ run, ghost, timeS }: Props) {
     }
     context.textAlign = "end";
     context.textBaseline = "middle";
-    for (const tick of ticks(layout.yMaxM, layout.stepM)) {
+    for (const tick of ticks(layout.yMaxM, layout.yStepM)) {
       line(toX(0), toY(tick), right, toY(tick));
       if (tick > 0) context.fillText(String(tick), toX(0) - 6, toY(tick));
     }
