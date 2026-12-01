@@ -10,6 +10,15 @@ export const PARAM_SPECS = {
 } as const;
 
 export type ParamName = keyof typeof PARAM_SPECS;
+
+/** Step of each slider. Typed values and links are not limited to these. */
+export const SLIDER_STEPS: Record<ParamName, number> = {
+  speedMps: 0.5,
+  angleDeg: 1,
+  gravityMps2: 0.01,
+  heightM: 0.5,
+};
+
 export const PARAM_NAMES = Object.keys(PARAM_SPECS) as ParamName[];
 
 const DECIMAL = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;

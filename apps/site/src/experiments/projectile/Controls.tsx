@@ -3,15 +3,8 @@
 // Each parameter is a slider paired with a numeric input and one visible label with its unit.
 import { useId, useState } from "react";
 import { t } from "../../lib/i18n";
-import { PARAM_SPECS, type ParamName } from "./definition";
+import { PARAM_SPECS, SLIDER_STEPS, type ParamName } from "./definition";
 import styles from "./lab.module.css";
-
-const STEPS: Record<ParamName, number> = {
-  speedMps: 0.5,
-  angleDeg: 1,
-  gravityMps2: 0.01,
-  heightM: 0.5,
-};
 
 interface Props {
   name: ParamName;
@@ -58,7 +51,7 @@ export function ParamControl({ name, value, onChange }: Props) {
         data-param={name}
         min={min}
         max={max}
-        step={STEPS[name]}
+        step={SLIDER_STEPS[name]}
         value={value}
         onChange={(event) => {
           setDraft(null);
