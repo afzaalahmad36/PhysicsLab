@@ -7,18 +7,21 @@
   "scripts": {
     "dev": "next dev",
     "typecheck": "next typegen && tsc",
-    "build": "next build"
+    "build": "next build",
+    "test": "vitest run"
   },
   "dependencies": {
     "@physicslab/physics-engine": "workspace:*",
     "next": "^16.4.6",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }
