@@ -25,7 +25,11 @@ const path = (response: Response) => new URL(response.url()).pathname;
 function record(page: Page) {
   const pending: Promise<{ path: string; body: Buffer }>[] = [];
   page.on("response", (response) => {
-    pending.push(response.body().then((body) => ({ path: path(response), body })));
+    const body = response.body().then((body) => ({ path: path(response), body }));
+    // A response that arrives after the totals (the icon can) is never awaited, and must not fail
+    // the test when it ends. An awaited body still rejects through `pending`.
+    body.catch(() => {});
+    pending.push(body);
   });
   return () => Promise.all(pending);
 }
