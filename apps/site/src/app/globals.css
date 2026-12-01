@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1b1f27;
+  background: #fff;
+}
+
+main {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-block: 0.5rem 2rem;
+}
+
+:focus-visible {
+  outline: 3px solid #0b57a4;
+  outline-offset: 2px;
+}

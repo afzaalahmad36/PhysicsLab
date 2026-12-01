@@ -1,0 +1,19 @@
+.host {
+  inline-size: 100%;
+  min-block-size: 220px;
+}
+
+.over {
+  /* Horizontal drags move the time cursor; vertical drags still scroll the page. */
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.marker {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  background: #a34700;
+  pointer-events: none;
+}

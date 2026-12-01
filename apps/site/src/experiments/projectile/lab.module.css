@@ -1,0 +1,168 @@
+/* Logical properties only, so the layout mirrors correctly in right-to-left languages. */
+.lab button,
+.lab select,
+.lab input[type="number"],
+.lab input[type="range"] {
+  min-block-size: 44px;
+  font: inherit;
+}
+
+.lab button,
+.lab select {
+  min-inline-size: 44px;
+  padding-inline: 1rem;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-end: 1rem;
+  border: 1px solid #aab2c0;
+  border-radius: 6px;
+}
+
+.modes label,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+}
+
+.modes input,
+.check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.sceneColumn {
+  min-inline-size: 0;
+}
+
+.scene {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+}
+
+.scene canvas {
+  display: block;
+}
+
+.scene svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline {
+  display: block;
+  margin-block-start: 0.5rem;
+}
+
+.timeline input {
+  display: block;
+  inline-size: 100%;
+}
+
+.results {
+  font-weight: 600;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.param input[type="number"] {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.param input[type="range"] {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+.graphs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.graph {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.graphHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tableScroll {
+  max-block-size: 260px;
+  overflow: auto;
+}
+
+.tableScroll table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableScroll th,
+.tableScroll td {
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  border-block-end: 1px solid #d8dee8;
+  text-align: end;
+}
+
+@media (min-width: 52rem) {
+  .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+
+  .graphs {
+    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  }
+}
