@@ -1,10 +1,10 @@
 "use client";
 
-import { formatNumber } from "../../lib/format";
-import { t } from "../../lib/i18n";
-import { PLAYBACK_RATES, type PlaybackRate } from "../../lib/playback/clock";
-import type { usePlayback } from "../../lib/playback/usePlayback";
-import styles from "../../lib/lab/lab.module.css";
+import { formatNumber } from "../format";
+import { commonT as t } from "../i18n/common";
+import { PLAYBACK_RATES, type PlaybackRate } from "../playback/clock";
+import type { usePlayback } from "../playback/usePlayback";
+import styles from "./lab.module.css";
 
 interface Props {
   playback: ReturnType<typeof usePlayback>;
@@ -13,7 +13,7 @@ interface Props {
   /** With reduced motion there is no animation, so no play or speed controls. */
   reducedMotion: boolean;
   /** A prediction is pending: nothing can run, and the duration stays hidden. */
-  locked: boolean;
+  locked?: boolean;
   /** Not launched yet: Play launches, and there is no flight to scrub. */
   aiming?: boolean;
   /** With reduced motion there is no Play, so a challenge needs its own launch button. */
@@ -25,7 +25,7 @@ export function PlaybackBar({
   durationS,
   onPlay,
   reducedMotion,
-  locked,
+  locked = false,
   aiming = false,
   onLaunchStill,
 }: Props) {

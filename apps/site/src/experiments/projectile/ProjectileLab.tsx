@@ -17,7 +17,7 @@ import { EMPTY_HISTORY, ghostParams, markShown, sameParams } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
 import styles from "../../lib/lab/lab.module.css";
-import { PlaybackBar } from "./PlaybackBar";
+import { PlaybackBar } from "../../lib/lab/PlaybackBar";
 import { PredictionPanel } from "./prediction/PredictionPanel";
 import {
   commit,
