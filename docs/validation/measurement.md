@@ -161,6 +161,31 @@ Two kinds of coverage are measured:
 1. the noise-free slope 4π²R²/g lies within one standard error of m (are the statistics honest?);
 2. the true g lies within Δg of g_fit (is the answer right?).
 
+### Measured
+
+Eight lengths from 0.1 to 3 m, every mystery g for the noise-off rows, 4,000 seeds otherwise.
+
+| Noise off | g_fit / g − 1 |
+|---|---|
+| 5°, spread lengths | −0.133% to −0.063% |
+| 60°, spread lengths | −13.200% to −13.146% |
+| 5°, lengths 0.1, 0.15, 0.2 m | −0.44% to +0.28% |
+| 5°, lengths 1, 1.05, 1.1 m | −1.05% to +0.95% |
+
+| Noise on | Slope within 1 SE | t predicts | True g within Δg | Median Δg/g |
+|---|---|---|---|---|
+| 5°, 1 timing per length | 64.3% | 64.4% | 63.4% | 0.86% |
+| 5°, 5 per length | 67.2% | 67.6% | 66.0% | 0.41% |
+| 60°, 1 per length | 62.2% | 64.4% | 0.0% | 0.80% |
+| 60°, 5 per length | 67.3% | 67.6% | 0.0% | 0.38% |
+
+A separate run of 40,000 seeds gave 63.5% for one timing per length at both amplitudes: a real but
+small shortfall of about 1 point, as expected from unequal errors. The 62.2% above is mostly chance.
+
+The intercept bias σ²/N² = 0.0004 s² is as small as its own scatter at the real σ: over 40,000
+seeds it was 0.0004 at 5° and 0.0007 at 60°, each ± 0.0002. With σ tenfold it is clear (0.041 and
+0.043 ± 0.002 against 0.040), and the slope stays unbiased.
+
 ### Rounding and the choice of lengths
 
 Rounding the total to 0.01 s moves it by up to 0.005 s, which is a fraction 0.005 / total. With

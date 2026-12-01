@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CSV > is the same for the same seed, and never holds the mystery g 1`] = `
+"# PhysicsLab measurement data
+# Pendulum: find g from T squared against L
+# Random seed: 2024
+# Stopwatch: normal reaction error with sigma 0.2 s, applied once to the whole timing; rounded to 0.01 s
+# Ruler: rounded to 0.001 m
+# Mystery gravity: on
+trial,length (m),amplitude (degrees),oscillations,total time (s),period (s),period squared (s^2)
+1,0.200,5,10,8.91,0.8910,0.7939
+2,0.900,5,10,19.28,1.9280,3.7172
+3,2.700,5,10,33.58,3.3580,11.2762
+"
+`;

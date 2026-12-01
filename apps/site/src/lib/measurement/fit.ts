@@ -69,7 +69,7 @@ export interface Estimate {
  * value = factor / slope, with Δvalue = value · Δslope / slope. null when the slope is not
  * positive, which no physical setup gives.
  */
-function fromInverseSlope(factor: number, fit: LineFit): Estimate | null {
+export function fromInverseSlope(factor: number, fit: LineFit): Estimate | null {
   if (!(fit.slope > 0)) return null;
   const value = factor / fit.slope;
   return { value, uncertainty: (value * fit.slopeSe) / fit.slope };
