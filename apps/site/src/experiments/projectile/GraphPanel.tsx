@@ -1,12 +1,9 @@
 "use client";
 
-// One graph with its legend and "view as table" toggle.
-import { useState } from "react";
-import { UPlotChart } from "../../lib/charts/UPlotChart";
 import { t } from "../../lib/i18n";
+import { GraphPanel as SharedGraphPanel } from "../../lib/lab/GraphPanel";
 import { DataTable } from "./DataTable";
 import type { Graph } from "./graphs";
-import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
 interface Props {
@@ -17,59 +14,18 @@ interface Props {
 }
 
 export function GraphPanel({ graph, run, timeS, onSeek }: Props) {
-  const [asTable, setAsTable] = useState(false);
-  const title = t(graph.titleKey);
-
   return (
-    <figure className={styles.graph} data-graph={graph.id}>
-      <figcaption className={styles.graphHeader}>
-        <span>{title}</span>
-        <button
-          type="button"
-          aria-pressed={asTable}
-          aria-label={t("graph.tableToggleFor", { graph: title })}
-          onClick={() => setAsTable(!asTable)}
-        >
-          {t("graph.tableToggle")}
-        </button>
-      </figcaption>
-
-      {asTable ? (
-        <DataTable graph={graph} run={run} />
-      ) : (
-        <>
-          <UPlotChart
-            label={title}
-            xLabel={t(graph.xLabelKey)}
-            yLabel={t(graph.yLabelKey)}
-            x={graph.x}
-            xMax={graph.xMax}
-            series={graph.series}
-            cursorX={graph.xAtTime(timeS)}
-            onPickX={(x) => onSeek(graph.timeAtX(x))}
-          />
-          {graph.series.length > 1 && (
-            <ul className={styles.legend}>
-              {graph.series.map((series) => (
-                <li key={series.labelKey}>
-                  <svg width="32" height="8" aria-hidden="true">
-                    <line
-                      x1="0"
-                      y1="4"
-                      x2="32"
-                      y2="4"
-                      stroke={series.color}
-                      strokeWidth="2.5"
-                      strokeDasharray={series.dash.join(" ")}
-                    />
-                  </svg>
-                  {t(series.labelKey)}
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      )}
-    </figure>
+    <SharedGraphPanel
+      id={graph.id}
+      title={t(graph.titleKey)}
+      xLabel={t(graph.xLabelKey)}
+      yLabel={t(graph.yLabelKey)}
+      x={graph.x}
+      xMax={graph.xMax}
+      series={graph.series.map((series) => ({ ...series, label: t(series.labelKey) }))}
+      cursorX={graph.xAtTime(timeS)}
+      onPickX={(x) => onSeek(graph.timeAtX(x))}
+      table={<DataTable graph={graph} run={run} />}
+    />
   );
 }
