@@ -59,8 +59,8 @@
 
 3B (ADR-008): measurement, prediction, theory
 
-- [ ] Stage 0: ADR-008, spin note, tables not rebuilt during playback
-- [ ] Stage A: generic measurement code, pendulum adapter, statistics tests
+- [x] Stage 0: ADR-008, spin note, tables not rebuilt during playback
+- [x] Stage A: generic measurement code, pendulum adapter, statistics tests
 - [ ] Stage B: Measure mode, amplitude comparison, CSV, prediction prompts
 - [ ] Stage C: theory page
 - [ ] Stage D: browser tests, budgets, PHASE_3B_SUMMARY.md

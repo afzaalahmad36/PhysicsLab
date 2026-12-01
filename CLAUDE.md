@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 3A built ([summary](docs/PHASE_3A_SUMMARY.md)). Do not start 3B without the
-owner's go-ahead. 2A content is not yet reviewed.
+Current state: Phase 3A done ([summary](docs/PHASE_3A_SUMMARY.md)). Phase 3B (ADR-008): Stage 0
+and Stage A done; Stage B needs the owner's go-ahead. 2A content is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)
@@ -70,7 +70,12 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   (import `createT` from `./create`, so one lab never downloads the other's text).
 - Step used = max(chosen, run length / 20,000). Advanced must show a raised step.
 - Damping, solver and step apply only in Advanced. `?debug=1` shows compute time.
-- Budgets (ADR-007): pendulum as for the lab; projectile normal visit at most 187.1 KB.
+- Budgets (ADR-008): both labs' normal visits fail above 190 KB (ceiling 200); new lazy chunks
+  under 25 KB each. If a limit would be passed, report and ask.
+- `lib/measurement/`: `session`, `query`, `csv-table`, `format`, `prng`, `stats`, `fit` are shared;
+  `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep the
+  folder flat (a test reads every entry as a file).
+- Pendulum g: fit T² against L. At 60° the slope rises and g comes out about 13% low.
 
 ## Layout
 
