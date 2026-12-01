@@ -1,0 +1,47 @@
+/* Logical properties only. */
+.page {
+  max-inline-size: 44rem;
+}
+
+.page a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.banner {
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border-inline-start: 6px solid #a34700;
+  background: #fdf1e3;
+  font-weight: 700;
+}
+
+/* Wide formulas scroll inside their own box instead of widening the page. */
+.page :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+.page :global(.katex-display > .katex) {
+  white-space: nowrap;
+}
+
+.meta {
+  margin-block-start: 2rem;
+  border-block-start: 1px solid #aab2c0;
+  font-size: 0.9rem;
+}
+
+.meta dl div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.meta dt {
+  font-weight: 600;
+}
+
+.meta dd {
+  margin: 0;
+}

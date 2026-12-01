@@ -8,6 +8,9 @@ export default function Page() {
   return (
     <main>
       <h1>{t("projectile.title")}</h1>
+      <p>
+        <a href="/theory/projectile/">{t("nav.theory")}</a>
+      </p>
       <ProjectileLab />
     </main>
   );

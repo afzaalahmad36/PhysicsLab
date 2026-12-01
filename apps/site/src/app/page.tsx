@@ -9,6 +9,9 @@ export default function Page() {
             prefetch files are misnamed when built on Windows. */}
         <a href="/lab/projectile/">{t("projectile.title")}</a>
       </p>
+      <p>
+        <a href="/theory/projectile/">{t("nav.theory")}</a>
+      </p>
     </main>
   );
 }

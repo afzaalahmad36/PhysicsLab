@@ -1,6 +1,7 @@
 export const en = {
   "app.title": "PhysicsLab",
   "projectile.title": "Projectile motion",
+  "nav.theory": "Read the theory",
   "lab.loading": "Loading the lab…",
   "lab.versionWarning":
     "This link was made for a different version of the experiment. Check the values.",
