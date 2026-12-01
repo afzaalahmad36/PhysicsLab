@@ -1,0 +1,98 @@
+# Measurement mode: validation note
+
+Status: not yet reviewed by a physics teacher.
+
+Code: `apps/site/src/lib/measurement/`. The physics engine is not changed; true values come from it
+and all randomness is added outside it.
+
+## Instruments
+
+- **Stopwatch:** reading = true flight time + e, with e ~ N(0, σ²), then rounded to the resolution.
+  Defaults σ = 0.2 s, resolution 0.01 s. With noise off, e = 0.
+- **Tape:** range rounded to 0.01 m, no noise.
+- **Mystery g:** drawn from the seed, uniform on 8.00 to 12.00 m/s² in steps of 0.01.
+- **Mystery speed (task B):** drawn from the seed, 5.0 to 20.0 m/s in steps of 0.1.
+- Heights are limited to 5 to 100 m. At 5 m and g = 12 m/s² the flight lasts 0.91 s, 4.6σ, so a
+  negative reading is practically impossible (about 2 in a million). Readings are not clamped,
+  because clamping would bias them.
+
+## Random numbers
+
+mulberry32 generates uniform numbers in [0, 1). The Box-Muller transform gives a standard normal:
+
+z = √(−2 ln u₁) · cos(2π u₂), with u₁ in (0, 1] and u₂ in [0, 1)
+
+Each reading is seeded from (seed, height, attempt number at that height), so the same seed gives
+the same readings whatever order the heights are taken in.
+
+## Repeated readings
+
+For n readings x_i:
+
+- mean: x̄ = Σx_i / n
+- sample standard deviation (n ≥ 2): s = √( Σ(x_i − x̄)² / (n − 1) )
+- standard error of the mean: s / √n
+- half-range: (max − min) / 2
+
+Hand example: 1.9, 2.1, 2.0, 2.2, 1.8 gives x̄ = 2.0, s = √(0.10/4) = 0.158114,
+standard error 0.070711, half-range 0.2.
+
+## Straight-line fit (ordinary least squares), y = m x + c
+
+S_xx = Σ(x − x̄)², S_xy = Σ(x − x̄)(y − ȳ), S_yy = Σ(y − ȳ)²
+
+- m = S_xy / S_xx
+- c = ȳ − m x̄
+- residuals r = y − (m x + c), SSE = Σr²
+- s² = SSE / (n − 2)
+- standard error of m: √(s² / S_xx)
+- standard error of c: √( s² (1/n + x̄² / S_xx) )
+- R² = 1 − SSE / S_yy
+
+These standard errors assume independent errors in y only, all of the same size.
+
+A fit is refused, with a reason, when: x and y differ in length; a value is not finite; there are
+fewer than 3 distinct x values; or all y values are equal (R² would be 0/0).
+
+Hand example: x = 1, 2, 3, 4, 5 and y = 2, 4, 5, 4, 5. x̄ = 3, ȳ = 4, S_xx = 10, S_xy = 6,
+S_yy = 6, so m = 0.6, c = 2.2, residuals −0.8, 0.6, 1.0, −0.6, −0.2, SSE = 2.4, s² = 0.8,
+standard error of m = √0.08 = 0.282843, of c = √0.88 = 0.938083, R² = 0.6.
+
+## Task A: find g
+
+Horizontal launch from height h. From the vertical motion, h = g t² / 2, so
+
+t² = (2/g) h
+
+Plot t² against h: slope m = 2/g, so **g = 2/m**. First-order error propagation gives
+**Δg = g · Δm / m** (the relative uncertainties are equal). It needs m > 0.
+
+Hand example: m = 0.2041, Δm = 0.0063 gives g = 9.799, Δg = 0.302.
+
+### What the noise does
+
+With t_read = t + e, E[t_read²] = t² + σ². So:
+
+- every t² is too large on average by σ² = 0.04 s², which appears as the **intercept**;
+- the shift is the same at every height, so the **slope is unbiased**.
+
+The variance of t_read² is 4t²σ² + 2σ⁴, which **grows with height**. This breaks the equal-error
+assumption above, so the slope's standard error is only approximate. The tests measure how often
+the true slope lies within one standard error, and compare with Student's t distribution with
+n − 2 degrees of freedom.
+
+g = 2/m is not exactly unbiased, because the mean of 1/m is not 1/(mean of m). The effect is small
+when Δm/m is small.
+
+## Task B: find the launch speed
+
+Horizontal launch: R = u t, so t = R / u. The fit is **t against R**, with slope m = 1/u:
+
+**u = 1/m**, **Δu = u · Δm / m**
+
+The choice of axes matters. All the noise is in t (the tape has none). Least squares assumes the
+noise is in y, so t must be on the y axis. Fitting R against t instead puts the noise in x and
+pulls the slope towards zero; in simulation a true 10 m/s came out as 9.0 to 9.5 m/s. Here the
+noise in t has the same size at every height, so the equal-error assumption holds.
+
+Rounding to 0.01 s and 0.01 m is far smaller than σ and is ignored in the uncertainties.
