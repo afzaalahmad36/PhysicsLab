@@ -10,6 +10,9 @@ const THEORY_JS = 150_000;
 const THEORY_HTML_SOFT = 100_000;
 /** Text that only the lazy challenges chunk contains. */
 const CHALLENGE_MARKER = "Farthest from a cliff";
+/** Text that only the lazy Measure chunk contains. */
+const MEASURE_MARKER = "Mystery gravity";
+const MEASURE_CHUNK = 25_000;
 
 const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
 const gzipped = (body: Buffer) => gzipSync(body, { level: 9 }).length;
@@ -49,6 +52,7 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   // Only the challenges chunk may be left out of a normal visit (ADR-005), so it must not be
   // downloaded here.
   expect(js.filter((file) => file.body.includes(CHALLENGE_MARKER))).toEqual([]);
+  expect(js.filter((file) => file.body.includes(MEASURE_MARKER))).toEqual([]);
   const size = total(js);
   console.log(`Lab, normal visit: ${kb(size)} of ${kb(LAB_NORMAL_HARD)} (soft 190 KB)`);
   if (size > LAB_NORMAL_SOFT) console.warn("Over the soft limit: lazy-load before adding more.");
@@ -67,6 +71,8 @@ test("lab: JavaScript of every chunk", async ({ page }) => {
   await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: "Challenges" }).click();
   await page.getByRole("button", { name: CHALLENGE_MARKER }).click();
+  await page.getByRole("radio", { name: "Measure" }).check();
+  await expect(page.getByTestId("measure")).toBeVisible();
   await page.waitForLoadState("networkidle");
 
   const js = scripts(await files());
@@ -111,4 +117,30 @@ test("theory page: JavaScript, HTML, CSS and fonts", async ({ page }) => {
   expect(katexCss).toHaveLength(1);
   expect(fonts.length).toBeGreaterThan(0);
   expect(fonts.every((file) => file.path.endsWith(".woff2"))).toBe(true);
+});
+
+test("lab: the Measure chunk is under its cap", async ({ page }) => {
+  const files = record(page);
+  // Everything the other modes need first, including the graph library.
+  await openLab(page, "?mode=free");
+  await expect(page.locator("[data-graph] canvas")).toHaveCount(4);
+  await page.waitForLoadState("networkidle");
+  const before = new Set(scripts(await files()).map((file) => file.path));
+
+  // Use all of Measure mode, so that every chunk it needs is fetched.
+  await page.getByRole("radio", { name: "Measure" }).check();
+  const height = page.getByRole("spinbutton", { name: "Launch height h (m)" });
+  for (const value of ["10", "20", "30"]) {
+    await height.fill(value);
+    await page.getByRole("button", { name: "Take reading" }).click();
+  }
+  await page.getByRole("button", { name: "Fit a line" }).click();
+  await page.getByRole("button", { name: "Reveal true values" }).click();
+  await page.waitForLoadState("networkidle");
+
+  const measure = scripts(await files()).filter((file) => !before.has(file.path));
+  expect(measure.some((file) => file.body.includes(MEASURE_MARKER))).toBe(true);
+  const size = total(measure);
+  console.log(`Lab, Measure chunk: ${kb(size)} of ${kb(MEASURE_CHUNK)}`);
+  expect(size).toBeLessThan(MEASURE_CHUNK);
 });
