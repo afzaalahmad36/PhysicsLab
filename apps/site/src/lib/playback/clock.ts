@@ -5,6 +5,8 @@ export type PlaybackRate = (typeof PLAYBACK_RATES)[number];
 
 /** Longest real-time gap counted in one frame, so a hidden tab does not make the ball jump. */
 export const MAX_FRAME_S = 0.25;
+/** A seek this close to the end counts as the end. */
+const END_TOLERANCE_S = 1e-9;
 
 export interface ClockState {
   timeS: number;
@@ -36,9 +38,13 @@ export function clockReducer(state: ClockState, action: ClockAction): ClockState
       return { ...state, playing: false };
     case "reset":
       return { ...state, timeS: 0, playing: false };
-    case "seek":
+    case "seek": {
       if (!Number.isFinite(action.timeS)) return state;
-      return { ...state, timeS: clamp(action.timeS, action.durationS), playing: false };
+      const timeS = clamp(action.timeS, action.durationS);
+      // A range input rounds its value, so dragging to the end can fall short by a hair.
+      const atEnd = action.durationS - timeS < END_TOLERANCE_S;
+      return { ...state, timeS: atEnd ? action.durationS : timeS, playing: false };
+    }
     case "setRate":
       return { ...state, rate: action.rate };
     case "tick": {

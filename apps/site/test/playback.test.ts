@@ -60,6 +60,19 @@ describe("playback clock", () => {
     expect(seek(Number.NaN)).toEqual(playing);
   });
 
+  it("treats a seek that misses the end by rounding as the end", () => {
+    // What a range input reports when dragged fully to the right of this duration.
+    const duration = 3.604010097790761;
+    const rounded = apply(INITIAL_CLOCK, {
+      type: "seek",
+      timeS: 3.60401009779076,
+      durationS: duration,
+    });
+    expect(rounded.timeS).toBe(duration);
+    const short = apply(INITIAL_CLOCK, { type: "seek", timeS: 3.6, durationS: duration });
+    expect(short.timeS).toBe(3.6);
+  });
+
   it("does not play a run of zero length", () => {
     expect(apply(INITIAL_CLOCK, { type: "play", durationS: 0 })).toEqual(INITIAL_CLOCK);
   });
