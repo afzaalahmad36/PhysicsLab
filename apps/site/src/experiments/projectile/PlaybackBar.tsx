@@ -4,7 +4,7 @@ import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { PLAYBACK_RATES, type PlaybackRate } from "../../lib/playback/clock";
 import type { usePlayback } from "../../lib/playback/usePlayback";
-import styles from "./lab.module.css";
+import styles from "../../lib/lab/lab.module.css";
 
 interface Props {
   playback: ReturnType<typeof usePlayback>;

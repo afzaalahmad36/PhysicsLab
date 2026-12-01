@@ -1,7 +1,7 @@
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { tableFor, type Graph } from "./graphs";
-import styles from "./lab.module.css";
+import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
 /** The numbers behind a graph. */

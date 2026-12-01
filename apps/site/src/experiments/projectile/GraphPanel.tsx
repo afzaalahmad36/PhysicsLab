@@ -6,7 +6,7 @@ import { UPlotChart } from "../../lib/charts/UPlotChart";
 import { t } from "../../lib/i18n";
 import { DataTable } from "./DataTable";
 import type { Graph } from "./graphs";
-import styles from "./lab.module.css";
+import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
 interface Props {

@@ -4,7 +4,8 @@
 import { useId, useState } from "react";
 import { formatNumber } from "../../../lib/format";
 import { predictionT } from "../../../lib/i18n/prediction";
-import styles from "../lab.module.css";
+import styles from "../../../lib/lab/lab.module.css";
+import card from "./card.module.css";
 import { isAnswer, isCorrect } from "./check";
 import type { Prompt } from "./prompts";
 import { promptAt, type Prediction } from "./state";
@@ -35,7 +36,7 @@ export function PredictionPanel({ prediction, onCommit, onNext, onClose }: Props
   const { phase, answer } = prediction;
 
   return (
-    <section className={styles.prediction} aria-labelledby={`${id}-title`} data-testid="prediction">
+    <section className={card.prediction} aria-labelledby={`${id}-title`} data-testid="prediction">
       <h2 id={`${id}-title`}>{predictionT("prediction.title")}</h2>
 
       {phase === "predict" ? (
@@ -100,7 +101,7 @@ export function PredictionPanel({ prediction, onCommit, onNext, onClose }: Props
         {phase === "explain" && (
           <div data-testid="outcome">
             <p>{predictionT("prediction.actual", { answer: actualText(prompt) })}</p>
-            <p className={styles.verdict}>
+            <p className={card.verdict}>
               {predictionT(isCorrect(prompt, answer) ? "prediction.correct" : "prediction.wrong")}
             </p>
             <ul>

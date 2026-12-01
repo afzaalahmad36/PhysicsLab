@@ -8,7 +8,7 @@ import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
 import { useElementWidth } from "../../lib/useElementWidth";
 import { MAX_ARROW_PX, SCENE_PADDING, sceneLayout, ticks } from "./geometry";
-import styles from "./lab.module.css";
+import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
 const MAX_PIXEL_RATIO = 2;

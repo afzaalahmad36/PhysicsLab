@@ -1,0 +1,55 @@
+/* Question and challenge cards. Logical properties only. */
+.prediction {
+  margin-block: 0.5rem 1rem;
+  padding-inline: 0.75rem;
+  padding-block: 0.25rem 0.75rem;
+  border: 2px solid #0b57a4;
+  border-radius: 6px;
+}
+
+.prediction h2 {
+  margin-block: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.prediction fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.prediction fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+}
+
+.prediction input[type="radio"] {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.prediction input[type="number"] {
+  display: block;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+.prediction form button {
+  margin-block-start: 0.5rem;
+}
+
+.verdict {
+  font-weight: 700;
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}

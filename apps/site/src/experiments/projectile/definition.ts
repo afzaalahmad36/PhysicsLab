@@ -1,5 +1,6 @@
 // The single source for defaults, limits and validation: UI, URL parsing and tests all use it.
 import * as z from "zod/mini";
+import { clampedParam } from "../../lib/params";
 
 /** Limits and defaults, in the units the user sees (degrees for the angle). */
 export const PARAM_SPECS = {
@@ -21,29 +22,7 @@ export const SLIDER_STEPS: Record<ParamName, number> = {
 
 export const PARAM_NAMES = Object.keys(PARAM_SPECS) as ParamName[];
 
-const DECIMAL = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
-const MAX_INPUT_LENGTH = 32;
-
-/** A finite number from a number or a plain decimal string, otherwise undefined. */
-function toNumber(input: unknown): number | undefined {
-  if (typeof input === "number") return Number.isFinite(input) ? input : undefined;
-  if (typeof input !== "string" || input.length > MAX_INPUT_LENGTH) return undefined;
-  const text = input.trim();
-  if (!DECIMAL.test(text)) return undefined;
-  const value = Number(text);
-  return Number.isFinite(value) ? value : undefined;
-}
-
-/** Accepts anything: unusable input becomes the default, out-of-range input is clamped. */
-function param(name: ParamName) {
-  const { min, max, defaultValue } = PARAM_SPECS[name];
-  return z.pipe(
-    z.transform((input: unknown) =>
-      Math.min(max, Math.max(min, toNumber(input) ?? defaultValue)),
-    ),
-    z.number().check(z.gte(min), z.lte(max)),
-  );
-}
+const param = (name: ParamName) => clampedParam(PARAM_SPECS[name]);
 
 export const paramsSchema = z.object({
   speedMps: param("speedMps"),

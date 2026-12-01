@@ -16,7 +16,7 @@ import { MODES, PARAM_NAMES, parseParams, type Mode, type ParamName } from "./de
 import { EMPTY_HISTORY, ghostParams, markShown, sameParams } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
-import styles from "./lab.module.css";
+import styles from "../../lib/lab/lab.module.css";
 import { PlaybackBar } from "./PlaybackBar";
 import { PredictionPanel } from "./prediction/PredictionPanel";
 import {
@@ -37,7 +37,7 @@ const MeasureView = lazy(() => import("./measure/MeasureView"));
 const URL_WRITE_DELAY_MS = 250;
 /** With reduced motion, a setup counts as seen once it has stayed on screen this long. */
 const SEEN_AFTER_MS = 1000;
-/** Portrait phones get tabs under a sticky scene (PLAN §9.3). Mirrors lab.module.css. */
+/** Portrait phones get tabs under a sticky scene (PLAN §9.3). Mirrors lib/lab/lab.module.css. */
 const TABBED_QUERY = "(orientation: portrait) and (max-width: 51.99rem)";
 
 const TAB_IDS = ["controls", "graph", "data"] as const;

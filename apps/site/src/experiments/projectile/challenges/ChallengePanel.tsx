@@ -4,7 +4,8 @@ import { useEffect, useId, useRef } from "react";
 import { t } from "../../../lib/i18n";
 import { challengeT } from "../../../lib/i18n/challenges";
 import { PARAM_NAMES, type Params } from "../definition";
-import styles from "../lab.module.css";
+import styles from "../../../lib/lab/lab.module.css";
+import card from "../prediction/card.module.css";
 import { CHALLENGES, type Challenge } from "./definitions";
 
 interface Props {
@@ -42,7 +43,7 @@ export function ChallengePanel({ challenge, watched, onOpen, onList, onClose }: 
   }, [watched]);
 
   return (
-    <section className={styles.prediction} aria-labelledby={id} data-testid="challenge">
+    <section className={card.prediction} aria-labelledby={id} data-testid="challenge">
       <h2 id={id}>{challengeT(challenge ? challenge.titleKey : "challenge.title")}</h2>
 
       {challenge && limits ? (
@@ -52,7 +53,7 @@ export function ChallengePanel({ challenge, watched, onOpen, onList, onClose }: 
           <p>{challengeT("challenge.fixed", { list: limits.fixed })}</p>
           <p>{challengeT("challenge.how")}</p>
           <div ref={result} className={styles.result} aria-live="polite">
-            <p className={styles.verdict} data-testid="status">
+            <p className={card.verdict} data-testid="status">
               {challengeT(verdict?.success ? "challenge.success" : "challenge.notYet")}
             </p>
             {verdict && <p data-testid="verdict">{challengeT(verdict.key, verdict.values)}</p>}
@@ -61,7 +62,7 @@ export function ChallengePanel({ challenge, watched, onOpen, onList, onClose }: 
       ) : (
         <>
           <p>{challengeT("challenge.choose")}</p>
-          <ul className={styles.choices}>
+          <ul className={card.choices}>
             {CHALLENGES.map((item) => (
               <li key={item.id}>
                 <button type="button" onClick={() => onOpen(item)}>
