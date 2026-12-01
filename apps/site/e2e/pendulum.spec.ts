@@ -24,6 +24,8 @@ test("the home page links to the lab, which starts in Guided mode", async ({ pag
   await page.goto("/");
   await page.getByRole("link", { name: "Simple pendulum" }).click();
   await expect(page.getByTestId("timeline")).toBeVisible();
+  // A bare visit starts a question, which hides the results until it is closed.
+  await page.getByRole("button", { name: "Close the question" }).click();
   await expect(page.getByTestId("results")).toHaveText(
     "Exact period 2.041 s, small-angle period 2.006 s: the exact period is 1.74% longer (ratio 1.0174).",
   );

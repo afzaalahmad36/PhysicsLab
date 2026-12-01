@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useId, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
@@ -25,9 +25,11 @@ import {
 } from "./definition";
 import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
 import { energyText, formatStepMs, periodText, spinText } from "./results";
+import { commitAnswer, newQuestion, observed } from "./question";
 import { effectiveSettings, runPendulum } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
+import { usePrediction } from "./usePrediction";
 
 // Measure mode is its own chunk, downloaded only when the student enters it (ADR-008).
 const MeasureView = lazy(() => import("./measure/MeasureView"));
@@ -53,11 +55,18 @@ export function PendulumLab() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
   const solverId = useId();
+  // Memory only (no storage): a reload forgets predictions.
+  const { question, setQuestion, module } = usePrediction();
 
   useEffect(() => {
     // The static page cannot know the query string, so state is set once after mounting.
-    setState({ ...parseUrlState(window.location.search), edited: false });
-  }, []);
+    const parsed = parseUrlState(window.location.search);
+    setState({ ...parsed, edited: false });
+    // A question starts by itself only on a bare URL, so it never replaces a shared setup.
+    if (new URLSearchParams(window.location.search).size === 0) {
+      setQuestion(newQuestion(0, parsed.params));
+    }
+  }, [setQuestion]);
   // Measure mode writes its own URL, which must not carry the lab's values.
   useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
@@ -70,6 +79,31 @@ export function PendulumLab() {
     [key],
   );
   const playback = usePlayback(run.durationS);
+  const { seek } = playback;
+  const loaded = state !== null;
+
+  /** Everything that would reveal the answer is hidden while this is true. */
+  const locked = question?.phase === "predict";
+
+  // A question's setup arrives with its code. It does not count as an edit, so no URL is written.
+  const questionIndex = question?.index;
+  useEffect(() => {
+    if (!module || questionIndex === undefined || !loaded) return;
+    const { setup } = module.promptAt(questionIndex);
+    setState((s) => s && { ...s, params: setup });
+  }, [module, questionIndex, loaded]);
+
+  // The committed run has been watched to its end.
+  const finished = run.durationS > 0 && playback.timeS >= run.durationS;
+  useEffect(() => {
+    if (finished) setQuestion((current) => current && observed(current));
+  }, [finished, question?.phase, setQuestion]);
+
+  // Reduced motion: there is no Play, so a committed answer goes straight to the end.
+  const watching = question?.phase === "observe";
+  useEffect(() => {
+    if (reducedMotion && watching) seek(run.durationS);
+  }, [reducedMotion, watching, run.durationS, seek]);
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
@@ -77,7 +111,22 @@ export function PendulumLab() {
     const updated: State = { ...state, ...next, versionMismatch: false, edited: true };
     const after = effectiveSettings(updated.mode, updated.params, updated.solver);
     if (JSON.stringify(after) !== JSON.stringify(settings)) playback.reset();
+    // Changing the setup or the mode ends a question.
+    setQuestion(null);
     setState(updated);
+  };
+  // An unanswered question hands back the setup it replaced.
+  const restored = locked && question ? question.returnTo : params;
+  const setMode = (next: Mode) => change({ mode: next, params: restored });
+  const ask = (index: number, returnTo = params) => {
+    playback.reset();
+    setQuestion(newQuestion(index, returnTo));
+  };
+  const closeQuestion = () => {
+    if (!question) return;
+    playback.reset();
+    setQuestion(null);
+    setState({ ...state, params: question.returnTo });
   };
   const setParam = (name: ParamName, input: string) => {
     const next = parseParams({ ...params, [name]: input });
@@ -94,12 +143,32 @@ export function PendulumLab() {
       modes={MODES}
       selected={mode}
       label={(id) => t(`mode.${id}`)}
-      onSelect={(id) => change({ mode: id })}
+      onSelect={setMode}
     />
   );
 
-  const controls = (
-    <>
+  const questionCard =
+    mode !== "guided" ? null : question ? (
+      module ? (
+        <module.PredictionPanel
+          key={question.index}
+          question={question}
+          onCommit={(answer) => setQuestion(commitAnswer(question, answer))}
+          onNext={() => ask(question.index + 1, question.returnTo)}
+          onClose={closeQuestion}
+        />
+      ) : (
+        <p>{t("lab.loading")}</p>
+      )
+    ) : (
+      <button type="button" onClick={() => ask(0)}>
+        {t("prediction.start")}
+      </button>
+    );
+
+  // No controls while a question is unanswered (they could show its answer); fixed while watching.
+  const controls = locked ? null : (
+    <fieldset className={styles.plain} disabled={watching}>
       {mode === "advanced" && (
         <p className={styles.row}>
           <label htmlFor={solverId}>{t("controls.solver")}</label>
@@ -146,22 +215,25 @@ export function PendulumLab() {
           })}
         </p>
       )}
-    </>
+    </fieldset>
   );
+
+  const lockedNote = <p data-testid="locked">{t("prediction.locked")}</p>;
 
   const scene = (
     <>
-      <Scene run={run} timeS={playback.timeS} />
+      <Scene run={run} timeS={locked ? 0 : playback.timeS} />
       <PlaybackBar
         playback={playback}
         durationS={run.durationS}
         onPlay={playback.play}
         reducedMotion={reducedMotion}
+        locked={locked}
       />
     </>
   );
 
-  const position = (
+  const position = locked ? null : (
     <p data-testid="state">
       {t("playback.state", {
         timeS: formatNumber(playback.timeS, 2),
@@ -171,7 +243,7 @@ export function PendulumLab() {
     </p>
   );
 
-  const results = (
+  const results = locked ? null : (
     <>
       <p className={styles.results} data-testid="results">
         {periods}
@@ -191,7 +263,9 @@ export function PendulumLab() {
   );
 
   const graphProps = { run, timeS: playback.timeS, onSeek: playback.seek };
-  const graphs = (
+  const graphs = locked ? (
+    lockedNote
+  ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
       <AngleGraph {...graphProps} />
       {mode === "advanced" && <EnergyGraph {...graphProps} />}
@@ -214,13 +288,21 @@ export function PendulumLab() {
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-      <Announcer message={drift ? `${periods} ${drift}` : periods} />
+      <Announcer message={locked ? "" : drift ? `${periods} ${drift}` : periods} />
 
       {tabbed ? (
         <>
-          <section className={styles.sticky} aria-label={t("section.scene")}>
+          {/* An unanswered question comes first, and the scene does not stick: otherwise it would
+              push the answers off a small screen. Keys keep the typed answer on reorder. */}
+          {locked && <Fragment key="ask">{questionCard}</Fragment>}
+          <section
+            key="scene"
+            className={locked ? undefined : styles.sticky}
+            aria-label={t("section.scene")}
+          >
             {scene}
           </section>
+          {!locked && <Fragment key="ask">{questionCard}</Fragment>}
           {results}
           <Tabs<TabId>
             label={t("tabs.label")}
@@ -235,7 +317,8 @@ export function PendulumLab() {
               </div>
             )}
             {tab === "graph" && graphs}
-            {tab === "data" && (
+            {tab === "data" && locked && lockedNote}
+            {tab === "data" && !locked && (
               <>
                 {position}
                 <section>
@@ -262,7 +345,10 @@ export function PendulumLab() {
               {position}
               {results}
             </section>
-            <section aria-label={t("section.controls")}>{controls}</section>
+            <section aria-label={t("section.controls")}>
+              {questionCard}
+              {controls}
+            </section>
           </div>
           {graphs}
         </>
