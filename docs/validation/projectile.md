@@ -27,11 +27,39 @@ T = (u sin θ + √(u² sin² θ + 2gh)) / g
 
 Range: vx is constant, so R = x(T) = u cos θ · T.
 
+## Maximum height and impact
+
+These are not in PLAN.md; they follow from the equations above.
+
+**Maximum height.** For an upward launch the highest point is where vy(t) = 0, at t = u sin θ / g.
+Substituting into y(t):
+
+H = h + (u sin θ)² / 2g  (θ ≥ 0)
+
+For a downward launch the highest point is the start, H = h.
+
+**Impact speed.** Squaring the velocity at landing, vx² + vy(T)², and using y(T) = 0:
+
+vy(T)² = (u sin θ)² + 2gh, so v = √(u² + 2gh)
+
+It does not depend on θ (energy conservation).
+
+**Impact angle**, measured below the horizontal:
+
+φ = atan2(√(u² sin² θ + 2gh), u cos θ)
+
+With h = 0 this gives φ = θ for 0 ≤ θ ≤ 90°. In floating point cos 90° is about 6e-17, not 0, so
+tests compare with a tolerance.
+
+**Energy per unit mass**, e = (vx² + vy²)/2 + g·y, is constant during the flight. It is checked
+along the RK4 trace.
+
 ## Landing event
 
 The run ends where y falls to zero (or starts at zero and does not rise). The crossing time is
 found by bisection, re-integrating a sub-step from the last sample each time (PLAN §6.3).
-A horizontal or downward launch from the ground therefore ends at t = 0.
+A horizontal or downward launch from the ground therefore ends at t = 0. The located state's y is
+then set to exactly 0, removing rounding residue; nothing else changes.
 
 ## Expected numerical errors
 
@@ -52,6 +80,7 @@ A horizontal or downward launch from the ground therefore ends at t = 0.
 | Analytical agreement | `test/analytical.test.ts` |
 | Limiting cases | `test/limits.test.ts` |
 | Convergence | `test/convergence.test.ts` |
+| Max height, impact, energy | `test/quantities.test.ts` |
 | Determinism | `test/determinism.test.ts` |
 | Event detection (§6.3) | `test/events.test.ts` |
 

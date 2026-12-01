@@ -70,3 +70,22 @@ export function projectileFlightTimeS(p: ProjectileParams): number {
 export function projectileRangeM(p: ProjectileParams): number {
   return initialState(p).vxMps * projectileFlightTimeS(p);
 }
+
+/** H = h + (u sin θ)² / 2g for an upward launch, otherwise h. */
+export function projectileMaxHeightM(p: ProjectileParams): number {
+  const upwardMps = Math.max(initialState(p).vyMps, 0);
+  return p.heightM + (upwardMps * upwardMps) / (2 * p.gravityMps2);
+}
+
+/** v = √(u² + 2gh): the same for every launch angle. */
+export function projectileImpactSpeedMps(p: ProjectileParams): number {
+  assertValid(p);
+  return Math.sqrt(p.speedMps * p.speedMps + 2 * p.gravityMps2 * p.heightM);
+}
+
+/** Direction of travel at landing, radians below the horizontal. */
+export function projectileImpactAngleRad(p: ProjectileParams): number {
+  const { vxMps, vyMps } = initialState(p);
+  const downwardMps = Math.sqrt(vyMps * vyMps + 2 * p.gravityMps2 * p.heightM);
+  return Math.atan2(downwardMps, vxMps);
+}
