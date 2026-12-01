@@ -16,7 +16,7 @@
 
 - [x] Stage 0: determinism at 12 digits, landing y snapped to 0, ADR-004
 - [x] Stage A: experiment definition, URL state, engine integration, playback clock, tests
-- [ ] Stage B: scene, controls, results, uPlot graphs, table view, Guided/Free modes
+- [x] Stage B: scene, controls, results, uPlot graphs, table view, Guided/Free modes (181 KB gzip JS)
 - [ ] Stage C: mobile layout, accessibility, Playwright, bundle check in CI, PHASE_1_SUMMARY.md
 - [ ] Exit: usable on a low-end phone (needs a real device), smoke tests in CI
 

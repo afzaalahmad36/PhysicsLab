@@ -7,7 +7,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 1, Stage A done. Phase 1 runs in stages (A logic, B interface, C mobile,
+Current state: Phase 1, Stage B done. Phase 1 runs in stages (A logic, B interface, C mobile,
 accessibility and CI); stop and report after each and wait for the owner's go-ahead.
 
 ## Locked decisions (do not re-ask)
@@ -60,7 +60,8 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 
 - `packages/physics-engine/src`: `types`, `solvers`, `simulate`, `models/`; tests in `../test`.
 - `apps/site/src`: `app/` (routes), `experiments/projectile/` (definition, URL state, run, UI),
-  `lib/playback/` (clock, sampling, hook), `lib/i18n/en.ts` (catalog). Tests in `apps/site/test`.
+  `lib/playback/` (clock, sampling, hook), `lib/charts/` (uPlot wrapper, loaded on demand),
+  `lib/i18n/en.ts` (catalog). Tests in `apps/site/test`.
 
 ## Working rules
 
