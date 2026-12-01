@@ -37,7 +37,7 @@
 
 - [x] Stage 0: LaTeX snapshot, ADR-006
 - [x] Stage A: PRNG, instruments, stats, fit, CSV, validation note, tests (no UI)
-- [ ] Stage B: Measure mode UI, table, fit graph, hidden-truth lock, reveal, CSV download
+- [x] Stage B: Measure mode UI, table, fit graph, hidden-truth lock, reveal, CSV download
 - [ ] Stage C: task presets, browser tests, PHASE_2B_SUMMARY.md
 - [ ] Measurement formulas reviewed by a physics teacher
 

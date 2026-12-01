@@ -7,7 +7,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2B in progress, Stage A done (ADR-006). 2A content is not yet reviewed.
+Current state: Phase 2B in progress, Stages A and B done (ADR-006). 2A content is not yet reviewed.
 Stages: A logic, B Measure UI, C tasks and browser tests. Stop and report after each.
 
 ## Locked decisions (do not re-ask)
@@ -79,6 +79,10 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   never in the engine; never `Math.random`. Formulas: `docs/validation/measurement.md`.
   Task B fits t against R (not R against t): the noise must be on the y axis.
 - Measure mode budget (ADR-006): lazy chunk under 25 KB, outside the normal-visit total.
+- `experiments/projectile/measure/`: the Measure view, a lazy chunk. It renders none of the lab's
+  results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
+  Its session lives in memory only. Elements showing tape readings carry
+  `data-reading="range"`.
 - `test/theory-latex.test.ts` snapshots the theory formulas: proofread, then update with `-u`.
 - `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
   `build` and `dev`.
