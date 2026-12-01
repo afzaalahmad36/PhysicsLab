@@ -168,3 +168,21 @@ describe("bias from noise in t", () => {
     expect(correct).toBeLessThan(1.03);
   });
 });
+
+describe("independence", () => {
+  it("errors at different heights of one reading set are uncorrelated", () => {
+    const sets = Array.from({ length: SEEDS }, (_, i) =>
+      HEIGHTS.map(
+        (h) => takeReading(base(i + 1), h, 0, NO_ROUNDING).timeS - trueFlight(base(i + 1), h).timeS,
+      ),
+    );
+    const column = (j: number) => sets.map((set) => set[j] as number);
+    const correlation = (a: number[], b: number[]) =>
+      mean(a.map((x, i) => (x - mean(a)) * ((b[i] as number) - mean(b)))) /
+      Math.sqrt(mean(a.map((x) => (x - mean(a)) ** 2)) * mean(b.map((x) => (x - mean(b)) ** 2)));
+    // Neighbouring heights; about four standard errors of a zero correlation.
+    for (let j = 1; j < HEIGHTS.length; j++) {
+      expect(Math.abs(correlation(column(j - 1), column(j)))).toBeLessThan(4 / Math.sqrt(SEEDS));
+    }
+  }, 30_000);
+});
