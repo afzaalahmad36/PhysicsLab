@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
@@ -29,12 +29,16 @@ import { effectiveSettings, runPendulum } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
 
+// Measure mode is its own chunk, downloaded only when the student enters it (ADR-008).
+const MeasureView = lazy(() => import("./measure/MeasureView"));
+
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
 const CONTROLS: Record<Mode, readonly ParamName[]> = {
   guided: ["lengthM", "amplitudeDeg"],
   free: ["lengthM", "amplitudeDeg", "gravityMps2", "periods"],
   advanced: ["lengthM", "amplitudeDeg", "gravityMps2", "dampingPerS", "periods", "dtMs"],
+  measure: [],
 };
 
 type State = ParsedUrl & {
@@ -54,7 +58,8 @@ export function PendulumLab() {
     // The static page cannot know the query string, so state is set once after mounting.
     setState({ ...parseUrlState(window.location.search), edited: false });
   }, []);
-  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
   const { mode, params, solver, debug } = state ?? DEFAULT_STATE;
   const settings = effectiveSettings(mode, params, solver);
@@ -192,6 +197,19 @@ export function PendulumLab() {
       {mode === "advanced" && <EnergyGraph {...graphProps} />}
     </section>
   );
+
+  // Nothing of the lab below is rendered while measuring, so no true value can show through.
+  if (mode === "measure") {
+    return (
+      <div className={styles.lab}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.lab}>

@@ -37,7 +37,7 @@ export function parseParams(input: Partial<Record<ParamName, unknown>>): Params 
 
 export const DEFAULT_PARAMS: Params = parseParams({});
 
-export const MODES = ["guided", "free", "advanced"] as const;
+export const MODES = ["guided", "free", "advanced", "measure"] as const;
 export type Mode = (typeof MODES)[number];
 export const modeSchema = z.catch(z.enum(MODES), "guided");
 

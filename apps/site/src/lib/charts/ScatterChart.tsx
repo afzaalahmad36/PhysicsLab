@@ -14,6 +14,8 @@ export interface ScatterSet {
   /** The fitted line, if there is one. */
   line: { slope: number; intercept: number } | null;
   pointColor: string;
+  /** Filled points; hollow otherwise. */
+  filled?: boolean;
   lineColor: string;
   /** Dash pattern of the line, so that sets never differ by colour alone. */
   dash: number[];
@@ -62,11 +64,11 @@ export function ScatterChart({ label, xLabel, yLabel, sets }: Props) {
           scales: { x: { time: false } },
           series: [
             {},
-            ...sets.flatMap(({ pointColor, lineColor, dash }) => [
+            ...sets.flatMap(({ pointColor, lineColor, dash, filled }) => [
               {
                 stroke: pointColor,
                 paths: () => null,
-                points: { show: true, size: 9, fill: "#fff" },
+                points: { show: true, size: 9, fill: filled ? pointColor : "#fff" },
               },
               { stroke: lineColor, width: 2, dash, spanGaps: true, points: { show: false } },
             ]),

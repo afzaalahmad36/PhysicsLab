@@ -6,6 +6,7 @@ export const pendulum = {
   ...common,
   "pendulum.title": "Simple pendulum",
   "mode.advanced": "Advanced",
+  "mode.measure": "Measure",
   "param.lengthM": "Length (m)",
   "param.amplitudeDeg": "Amplitude (degrees)",
   "param.gravityMps2": "Gravity (m/s²)",
