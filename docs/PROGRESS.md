@@ -18,12 +18,22 @@
 - [x] Stage A: experiment definition, URL state, engine integration, playback clock, tests
 - [x] Stage B: scene, controls, results, uPlot graphs, table view, Guided/Free modes (181 KB gzip JS)
 - [x] Stage C: mobile layout, accessibility, Playwright, bundle check in CI, PHASE_1_SUMMARY.md
-- [ ] Browser tests verified on GitHub CI
+- [x] Browser tests verified on GitHub CI (Linux, commit febfd5e)
 - [ ] Exit: usable on a low-end phone (needs a real device)
 
 ## Phase 2: Learning layer
 
-- [ ] Theory page, prediction flow, challenges, measurement mode and CSV
+2A (ADR-005):
+
+- [x] Stage 0: ADR-005
+- [ ] Stage A: theory page with build-time KaTeX, content tests, theory budget
+- [ ] Stage B: prediction flow
+- [ ] Stage C: challenges, Playwright specs, PHASE_2A_SUMMARY.md
+
+2B:
+
+- [ ] Measurement mode and CSV
+
 - [ ] Exit: 5 students complete a task without help, teacher reviews content
 
 ## Phase 3: Pendulum

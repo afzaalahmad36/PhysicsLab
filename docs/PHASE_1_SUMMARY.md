@@ -83,7 +83,7 @@ CI fails at 200 KB (checked by lowering the limit: the test fails). It warns abo
 
 - **Not tested on a real phone.** The plan's exit criterion "usable on a low-end phone" is open,
   and so is the 60 fps target (§9.1).
-- The new browser tests have not yet run in CI on GitHub (Linux, Playwright's Chromium).
+- The browser tests passed in CI on GitHub (Linux, Playwright's Chromium, commit febfd5e).
 - Only Chrome was tested: no Firefox or Safari.
 - axe finds only part of the accessibility problems. No screen reader or 200% zoom testing.
 - Graphs can be dragged with a pointer; keyboard users use the timeline.

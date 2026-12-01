@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 1 complete ([summary](docs/PHASE_1_SUMMARY.md)) except real-phone testing.
-Do not start Phase 2 without the owner's go-ahead.
+Current state: Phase 2A in progress (ADR-005). Phase 1 is done except real-phone testing.
+Stages: A theory page, B prediction, C challenges. Stop and report after each.
 
 ## Locked decisions (do not re-ask)
 
@@ -18,9 +18,10 @@ Do not start Phase 2 without the owner's go-ahead.
 - Canvas 2D + SVG overlays. No Three.js in the MVP (ADR-002).
 - Simulate, then play back (ADR-003).
 - Graphs: uPlot. Math: KaTeX at build time. Validation: `zod/mini`. (Add each when first needed.)
+- Theory content: Markdown (not MDX) in `src/content/<locale>/`, rendered at build time.
 - Styling: plain CSS modules, no Tailwind or shadcn (ADR-004). React state only, no Zustand.
-- Gzip JS budgets: theory page < 150 KB, lab page < 200 KB including lazy chunks (ADR-004).
-  Over 190 KB: lazy-load table view and ghost trace first.
+- Gzip JS budgets (ADR-005): theory page < 150 KB; lab normal visit < 200 KB (soft 190), all
+  lab chunks < 230 KB. Over 190 KB: lazy-load before cutting features.
 - Tests: Vitest (engine and site logic), Playwright with axe (browser).
 - No backend, accounts or cookies. Sharing is URL state.
 - Code: MIT. Original content: CC BY 4.0.
