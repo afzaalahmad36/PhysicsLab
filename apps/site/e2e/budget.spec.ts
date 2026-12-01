@@ -8,6 +8,8 @@ const LAB_NORMAL_SOFT = 190_000;
 const LAB_ALL_CHUNKS = 230_000;
 const THEORY_JS = 150_000;
 const THEORY_HTML_SOFT = 100_000;
+/** Text that only the lazy challenges chunk contains. */
+const CHALLENGE_MARKER = "Farthest from a cliff";
 
 const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
 const gzipped = (body: Buffer) => gzipSync(body, { level: 9 }).length;
@@ -43,7 +45,11 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   await page.waitForLoadState("networkidle");
 
-  const size = total(scripts(await files()));
+  const js = scripts(await files());
+  // Only the challenges chunk may be left out of a normal visit (ADR-005), so it must not be
+  // downloaded here.
+  expect(js.filter((file) => file.body.includes(CHALLENGE_MARKER))).toEqual([]);
+  const size = total(js);
   console.log(`Lab, normal visit: ${kb(size)} of ${kb(LAB_NORMAL_HARD)} (soft 190 KB)`);
   if (size > LAB_NORMAL_SOFT) console.warn("Over the soft limit: lazy-load before adding more.");
   // A measurement that missed the files would pass any budget.
@@ -59,9 +65,15 @@ test("lab: JavaScript of every chunk", async ({ page }) => {
   await expect(page.locator("[data-graph] canvas")).toHaveCount(4);
   await page.getByRole("button", { name: /View as table: Velocity/ }).click();
   await page.getByRole("button", { name: "Play" }).click();
+  await page.getByRole("button", { name: "Challenges" }).click();
+  await page.getByRole("button", { name: CHALLENGE_MARKER }).click();
   await page.waitForLoadState("networkidle");
 
-  const size = total(scripts(await files()));
+  const js = scripts(await files());
+  const lazy = js.filter((file) => file.body.includes(CHALLENGE_MARKER));
+  expect(lazy.length).toBeGreaterThan(0);
+  console.log(`Lab, challenges chunk: ${kb(total(lazy))}`);
+  const size = total(js);
   console.log(`Lab, all chunks: ${kb(size)} of ${kb(LAB_ALL_CHUNKS)}`);
   expect(size).toBeGreaterThan(100_000);
   expect(size).toBeLessThan(LAB_ALL_CHUNKS);
