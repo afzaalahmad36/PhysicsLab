@@ -12,13 +12,14 @@
 - [x] PHASE_0_SUMMARY.md
 - [x] CI verified on GitHub (Linux, commit 76b675c)
 
-## Phase 1: Projectile lab (in progress)
+## Phase 1: Projectile lab (see [PHASE_1_SUMMARY.md](PHASE_1_SUMMARY.md))
 
 - [x] Stage 0: determinism at 12 digits, landing y snapped to 0, ADR-004
 - [x] Stage A: experiment definition, URL state, engine integration, playback clock, tests
 - [x] Stage B: scene, controls, results, uPlot graphs, table view, Guided/Free modes (181 KB gzip JS)
-- [ ] Stage C: mobile layout, accessibility, Playwright, bundle check in CI, PHASE_1_SUMMARY.md
-- [ ] Exit: usable on a low-end phone (needs a real device), smoke tests in CI
+- [x] Stage C: mobile layout, accessibility, Playwright, bundle check in CI, PHASE_1_SUMMARY.md
+- [ ] Browser tests verified on GitHub CI
+- [ ] Exit: usable on a low-end phone (needs a real device)
 
 ## Phase 2: Learning layer
 

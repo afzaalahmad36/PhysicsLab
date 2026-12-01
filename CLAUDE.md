@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 1, Stage B done. Phase 1 runs in stages (A logic, B interface, C mobile,
-accessibility and CI); stop and report after each and wait for the owner's go-ahead.
+Current state: Phase 1 complete ([summary](docs/PHASE_1_SUMMARY.md)) except real-phone testing.
+Do not start Phase 2 without the owner's go-ahead.
 
 ## Locked decisions (do not re-ask)
 
@@ -21,7 +21,7 @@ accessibility and CI); stop and report after each and wait for the owner's go-ah
 - Styling: plain CSS modules, no Tailwind or shadcn (ADR-004). React state only, no Zustand.
 - Gzip JS budgets: theory page < 150 KB, lab page < 200 KB including lazy chunks (ADR-004).
   Over 190 KB: lazy-load table view and ghost trace first.
-- Tests: Vitest for the engine, Playwright later.
+- Tests: Vitest (engine and site logic), Playwright with axe (browser).
 - No backend, accounts or cookies. Sharing is URL state.
 - Code: MIT. Original content: CC BY 4.0.
 
@@ -49,6 +49,9 @@ pnpm comes from Corepack (`corepack enable pnpm`), pinned in `packageManager`.
 
 - `pnpm install` (CI: `--frozen-lockfile`)
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`
+- `pnpm test:e2e`: browser tests and the JS budget, against the last `pnpm build`. Uses the
+  installed Chrome locally and Playwright's Chromium in CI.
+- In PowerShell use `mise.exe exec -- ...` (the `mise` profile function drops `--`).
 - `pnpm dev`: site dev server. Static output lands in `apps/site/out/`.
 - Update determinism snapshots only for intended numerical changes:
   `pnpm --filter @physicslab/physics-engine exec vitest run -u`
@@ -61,7 +64,7 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - `packages/physics-engine/src`: `types`, `solvers`, `simulate`, `models/`; tests in `../test`.
 - `apps/site/src`: `app/` (routes), `experiments/projectile/` (definition, URL state, run, UI),
   `lib/playback/` (clock, sampling, hook), `lib/charts/` (uPlot wrapper, loaded on demand),
-  `lib/i18n/en.ts` (catalog). Tests in `apps/site/test`.
+  `lib/i18n/en.ts` (catalog). Tests in `apps/site/test`; browser tests in `apps/site/e2e`.
 
 ## Working rules
 
