@@ -1,8 +1,10 @@
 export {
+  projectileBestAngleRad,
   projectileFlightTimeS,
   projectileImpactAngleRad,
   projectileImpactSpeedMps,
   projectileMaxHeightM,
+  projectileMinSpeedForHeightMps,
   projectileModel,
   projectileRangeM,
   type ProjectileParams,

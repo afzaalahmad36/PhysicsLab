@@ -89,3 +89,26 @@ export function projectileImpactAngleRad(p: ProjectileParams): number {
   const downwardMps = Math.sqrt(vyMps * vyMps + 2 * p.gravityMps2 * p.heightM);
   return Math.atan2(downwardMps, vxMps);
 }
+
+/** Launch angle giving the longest range: θ* = atan(u / √(u² + 2gh)). */
+export function projectileBestAngleRad(
+  p: Pick<ProjectileParams, "speedMps" | "gravityMps2" | "heightM">,
+): number {
+  assertValid({ ...p, angleRad: 0 });
+  // At zero speed every angle gives zero range, so there is no best angle.
+  if (p.speedMps === 0) throw new RangeError("speedMps must be positive");
+  return Math.atan(p.speedMps / Math.sqrt(p.speedMps ** 2 + 2 * p.gravityMps2 * p.heightM));
+}
+
+/**
+ * Lowest launch speed whose maximum height reaches `targetHeightM`: u = √(2g(H − h)), launched
+ * vertically. Zero when the target is not above the launch height: any speed reaches it.
+ */
+export function projectileMinSpeedForHeightMps(
+  targetHeightM: number,
+  p: Pick<ProjectileParams, "gravityMps2" | "heightM">,
+): number {
+  assertValid({ ...p, speedMps: 0, angleRad: 0 });
+  if (!Number.isFinite(targetHeightM)) throw new RangeError("targetHeightM must be finite");
+  return Math.sqrt(2 * p.gravityMps2 * Math.max(targetHeightM - p.heightM, 0));
+}
