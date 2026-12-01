@@ -1,7 +1,7 @@
 // axe, width and control size for every Measure and prediction view.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, openTab, test } from "./helpers";
+import { expect, isPhone, openTab, test } from "./helpers";
 
 async function check(page: Page, state: string): Promise<void> {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -102,9 +102,11 @@ test("every prediction view: choice, number, watching, explained", async ({ page
 });
 
 test("the Measure tabs work from the keyboard", async ({ page }) => {
+  test.skip(!isPhone(page), "tabs exist only on a narrow screen");
   await page.goto("/lab/pendulum/?mode=measure&seed=11");
+  // The Measure code arrives after the page, so wait for it before looking for its tabs.
+  await expect(page.getByTestId("measure")).toBeVisible();
   const tab = page.getByRole("tab", { name: "Instrument" });
-  test.skip((await tab.count()) === 0, "tabs exist only on a narrow screen");
   await tab.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Data" })).toBeFocused();
