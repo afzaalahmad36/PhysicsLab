@@ -7,8 +7,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 2B done ([summary](docs/PHASE_2B_SUMMARY.md)). Phase 3A (ADR-007): Stage 0
-to Stage B (pendulum lab) done; Stage C needs the owner's go-ahead. 2A is not yet reviewed.
+Current state: Phase 3A built ([summary](docs/PHASE_3A_SUMMARY.md)). Do not start 3B without the
+owner's go-ahead. 2A content is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)

@@ -51,7 +51,11 @@
 - [x] Stage 0: ADR-007, projectile budget cap
 - [x] Stage A: non-terminal events, pendulum model, exact period, tests
 - [x] Stage B: shared code moved, pendulum lab, home page link
-- [ ] Stage C: browser tests, budgets, PHASE_3A_SUMMARY.md
+- [x] Stage C: browser tests, budgets, [PHASE_3A_SUMMARY.md](PHASE_3A_SUMMARY.md)
+- [x] Stages 0 to B verified on GitHub CI (Linux, commit 8c802b4)
+- [ ] Stage C verified on GitHub CI
+- [ ] Compute time measured on a real phone
+- [ ] Pendulum formulas and texts reviewed by a physics teacher
 
 3B: measurement, prediction, theory
 
