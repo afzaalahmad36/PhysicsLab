@@ -4,7 +4,7 @@
 // the view is opened. The lab decides what each shortcut may do, so a locked question or a hidden
 // measurement can never be bypassed from here: an action the lab leaves out does nothing, and is
 // not listed.
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import { projectorT as t } from "../../i18n/projector";
 import styles from "./projector.module.css";
 
@@ -57,7 +57,8 @@ export default function Projector({
   const current = choices[Math.min(selected, choices.length - 1)];
   const canStep = !!onStep && choices.length > 0;
 
-  useEffect(() => {
+  // Before the first paint, so the shortcuts work from the moment the view can be seen.
+  useLayoutEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
       if (isTextEntry(event.target)) return;

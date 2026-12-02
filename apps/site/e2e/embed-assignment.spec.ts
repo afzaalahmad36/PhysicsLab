@@ -79,11 +79,14 @@ test.describe("embed pages", () => {
   test("a lab works inside an iframe of a narrow page, with no horizontal scroll", async ({
     page,
   }) => {
-    await page.goto("/lab/pendulum/?mode=guided");
-    const base = new URL(page.url()).origin;
-    await page.setContent(
-      `<body style="margin:0"><iframe id="f" title="lab" style="border:0;width:360px;height:720px" src="${base}/embed/pendulum/?mode=free&lengthM=2"></iframe></body>`,
+    // A host page of its own, served by a route: not a lab page whose hydration a document swap would race.
+    await page.route("**/__host__", (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: '<body style="margin:0"><iframe id="f" title="lab" style="border:0;width:360px;height:720px" src="/embed/pendulum/?mode=free&lengthM=2"></iframe></body>',
+      }),
     );
+    await page.goto("/__host__");
     const frame = page.frameLocator("#f");
     await expect(frame.getByTestId("timeline")).toBeVisible();
     await frame.getByRole("button", { name: "Play" }).click();

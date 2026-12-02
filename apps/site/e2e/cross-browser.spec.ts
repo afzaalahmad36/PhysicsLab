@@ -47,8 +47,13 @@ test("a theory page renders its formulas", async ({ page }) => {
 test("projector view: Space plays, R resets, the arrows change a value", async ({ page }) => {
   await page.goto("/lab/pendulum/?mode=free&view=projector");
   await expect(page.getByTestId("projector")).toBeVisible();
-  await page.keyboard.press("Space");
-  await expect.poll(() => timelineValue(page)).toBeGreaterThan(0.2);
+  // A key pressed in the first instant can be lost on a slow runner (it failed once, in WebKit on Linux),
+  // so press until the run is moving. Space toggles, so a press is repeated only while it has not started.
+  await expect(async () => {
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(500);
+    expect(await timelineValue(page)).toBeGreaterThan(0.05);
+  }).toPass({ timeout: 10_000 });
   await page.keyboard.press("r");
   expect(await timelineValue(page)).toBe(0);
   const first = page.getByTestId("projector-params").locator("li strong").first();
@@ -58,11 +63,14 @@ test("projector view: Space plays, R resets, the arrows change a value", async (
 });
 
 test("an embed page works in an iframe, and a locked value is read-only", async ({ page }) => {
-  await page.goto("/lab/pendulum/?mode=guided");
-  const base = new URL(page.url()).origin;
-  await page.setContent(
-    `<body style="margin:0"><iframe id="f" title="lab" style="border:0;width:400px;height:720px" src="${base}/embed/pendulum/?mode=free&lengthM=2&lock=lengthM"></iframe></body>`,
+  // A host page of its own, served by a route: not a lab page whose hydration a document swap would race.
+  await page.route("**/__host__", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<body style="margin:0"><iframe id="f" title="lab" style="border:0;width:400px;height:720px" src="/embed/pendulum/?mode=free&lengthM=2&lock=lengthM"></iframe></body>',
+    }),
   );
+  await page.goto("/__host__");
   const frame = page.frameLocator("#f");
   await expect(frame.getByTestId("timeline")).toBeVisible();
   await expect(frame.getByRole("spinbutton", { name: "Length (m)" })).toHaveAttribute("readonly", "");
