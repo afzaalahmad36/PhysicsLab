@@ -156,6 +156,7 @@ export function AssignmentBuilder() {
           </div>
         ))}
       </fieldset>
+      <p className={styles.note}>{teacherT("teacher.lockNote")}</p>
 
       {mode === "guided" && (
         <p>

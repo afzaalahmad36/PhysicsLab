@@ -4,13 +4,15 @@ import { createT } from "./create";
 export const teacherT = createT({
   "teacher.title": "Assignment links",
   "teacher.intro":
-    "Choose a lab and a starting setup, and copy a link or a piece of HTML for your students. Nothing is stored and nothing is sent anywhere: the setup is in the link itself. A student can change a link, so this is for setting a class up, not for marking.",
+    "Choose a lab and a starting setup, and copy a link or a piece of HTML for your students. Nothing is stored and nothing is sent anywhere: the setup is in the link itself.",
   "teacher.lab": "Lab",
   "teacher.mode": "Mode",
   "teacher.mode.guided": "Guided",
   "teacher.mode.free": "Free",
   "teacher.mode.advanced": "Advanced",
   "teacher.values": "Starting values",
+  "teacher.lockNote":
+    "Locked values are a convenience for setting a class up, not for assessment: a student can change the link.",
   "teacher.lock": "Lock this value (students see it, read-only, as set by you)",
   "teacher.question": "Start with a prediction question",
   "teacher.questionNone": "No question",
