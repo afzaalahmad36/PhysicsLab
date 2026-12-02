@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildPrecache, versionOf, workerSource, writeWorker } from "../scripts/precache";
 import { SW_REGISTER_SCRIPT } from "../src/lib/sw-register";
@@ -99,6 +100,10 @@ describe("precache manifest", () => {
 describe("the worker and its registration", () => {
   it("never skips waiting or claims clients on its own", () => {
     expect(template).not.toMatch(/skipWaiting|clients\.claim/);
+  });
+
+  it("keeps the registration snippet under 1 KB gzip (ADR-009)", () => {
+    expect(gzipSync(Buffer.from(SW_REGISTER_SCRIPT), { level: 9 }).length).toBeLessThan(1000);
   });
 
   it("registers /sw.js with root scope, once, and swallows errors", () => {

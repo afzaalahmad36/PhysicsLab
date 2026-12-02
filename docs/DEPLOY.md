@@ -83,7 +83,26 @@ this is faster than reverting the commit. Then fix `main` and let the next push 
 Preview deployments: every branch and pull request gets its own preview URL (**verify**). The
 canonical links in a preview still name the production placeholder; that is harmless.
 
-## 6. After Phase 4A Stage B
+## 6. Service worker (Stage B)
 
-The service worker adds `/sw.js` (never cached by the browser, see above). After a deploy, users
-get the new version on the visit after all tabs close; see the Stage B notes when written.
+`pnpm build` also writes `out/sw.js`, the service worker, with the list of every exported file and
+a version made from their content hashes. The first online visit saves everything on the device
+(about 1.5 MB, 395 KB compressed, 43 files; measured). It adds nothing to the user's data or cookies.
+
+- **Updates:** a new worker installs in the background and waits. It takes over on the first visit
+  after every tab of the site has closed. Nothing is switched under a student mid-lab.
+- **Pages** are fetched from the network first (4 seconds at most), then the saved copy, then
+  `/offline/`. Fetched pages are never added to the saved set, so a saved page never points at files
+  that are not saved.
+- **Check on the deployed URL** (Chrome dev tools, Application, Service workers and Cache storage):
+  1. `sw.js` is registered with scope `/`, and its response is `no-cache` (verify the `_headers` rule
+     applies to `/sw.js`; if a CDN caches it, users stay on the old version).
+  2. One cache named `physicslab-<version>` holds about 43 entries.
+  3. Offline (dev tools, Network, Offline) after one visit: reload each lab and theory page.
+  4. After a deploy: the new worker shows as "waiting"; close all tabs and reopen; the old cache is
+     gone.
+- **Remove a bad worker:** deploy a build whose `sw.js` is fixed; users get it on their next visit
+  (the `no-cache` rule makes the browser check). To unregister by hand: dev tools, Application,
+  Service workers, Unregister, then Clear site data.
+- Verify on the host: `/sw.js` served as JavaScript with no redirect; the manifest is served as
+  `application/manifest+json` or `application/json`.

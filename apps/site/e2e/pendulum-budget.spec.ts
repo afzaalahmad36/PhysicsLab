@@ -1,6 +1,7 @@
 // Pendulum JavaScript budgets (ADR-008). Sizes are gzip level 9; 1 KB = 1000 bytes.
 import type { Page } from "@playwright/test";
 import { gzipSync } from "node:zlib";
+import { SW_REGISTER_SCRIPT } from "../src/lib/sw-register";
 import { expect, openLab, openTab, test } from "./helpers";
 
 const NORMAL_HARD = 200_000;
@@ -42,7 +43,8 @@ test("pendulum: JavaScript of a normal visit, and of every chunk", async ({ page
   await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   await page.waitForLoadState("networkidle");
   const normal = await scripts();
-  const size = total(normal);
+  // ADR-009: the registration snippet is inline, so it is added to the scripts downloaded.
+  const size = total(normal) + gzipSync(Buffer.from(SW_REGISTER_SCRIPT), { level: 9 }).length;
   console.log(`Pendulum, normal visit: ${kb(size)} of ${kb(NORMAL_HARD)} (soft 190 KB)`);
   // A measurement that missed the files would pass any budget.
   expect(size).toBeGreaterThan(100_000);

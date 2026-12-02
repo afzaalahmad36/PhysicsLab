@@ -1,0 +1,259 @@
+// Phase 4A: the service worker. Each test runs its own server so that it can be stopped (the
+// network really goes away) and so that "a new build" can be simulated by changing a copy of the
+// export. Chromium only; Firefox and WebKit run the smoke specs without the worker's claims.
+import type { BrowserContext, Page } from "@playwright/test";
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
+import { buildPrecache, writeWorker } from "../scripts/precache";
+import { expect, test } from "./helpers";
+import { serve, type RunningServer } from "./static-server";
+
+const OUT = resolve(import.meta.dirname, "../out");
+const TEMPLATE = readFileSync(resolve(import.meta.dirname, "../scripts/sw-template.js"), "utf8");
+const PAGES = ["/", "/lab/projectile/", "/lab/pendulum/", "/theory/projectile/", "/theory/pendulum/"];
+const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
+
+/** The file in the export that a URL path names. */
+const fileOf = (url: string) =>
+  url === "/" ? "index.html" : url.endsWith("/") ? `${url.slice(1)}index.html` : url.slice(1);
+
+/** Waits until the worker is installed (its cache filled) and active; returns its state. */
+const workerReady = (page: Page) =>
+  page.evaluate(async () => {
+    const worker = (await navigator.serviceWorker.ready).active;
+    while (worker && worker.state !== "activated") {
+      await new Promise((done) => worker.addEventListener("statechange", done, { once: true }));
+    }
+    return worker?.state;
+  });
+
+const cacheNames = (page: Page) => page.evaluate(() => caches.keys());
+
+const cachedPaths = (page: Page, name: string) =>
+  page.evaluate(
+    async (cacheName) =>
+      (await (await caches.open(cacheName)).keys()).map((request) => new URL(request.url).pathname),
+    name,
+  );
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+async function visitAll(page: Page, origin: string) {
+  for (const path of PAGES) {
+    await page.goto(origin + path);
+    await expect(page.locator("main")).toBeVisible();
+  }
+}
+
+test("the export lists every file, within the worker cap", async () => {
+  const entries = buildPrecache(OUT);
+  const listed = new Set(entries.map((entry) => entry.url));
+  const worker = readFileSync(join(OUT, "sw.js"), "utf8");
+
+  // Every file of the build output, lazy chunks included, is precached.
+  const built = walk(join(OUT, "_next/static")).map(
+    (file) => "/" + relative(OUT, file).split("\\").join("/"),
+  );
+  expect(built.filter((url) => !listed.has(url))).toEqual([]);
+  for (const url of listed) expect(worker, url).toContain(`"${url}"`);
+  for (const url of [...PAGES, "/offline/", "/manifest.webmanifest"]) {
+    expect(listed.has(url), url).toBe(true);
+  }
+
+  const bytes = entries.map((entry) => readFileSync(join(OUT, fileOf(entry.url))));
+  const raw = bytes.reduce((sum, body) => sum + body.length, 0);
+  const zipped = bytes.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
+  console.log(`Precache: ${entries.length} files, ${kb(raw)} raw, ${kb(zipped)} gzip (level 9)`);
+  const workerSize = gzipSync(readFileSync(join(OUT, "sw.js")), { level: 9 }).length;
+  console.log(`sw.js: ${kb(workerSize)} gzip, cap 8.0 KB`);
+  expect(workerSize).toBeLessThan(8000);
+});
+
+test("nothing fetches route data files, which the worker does not precache", async ({ page }) => {
+  const server = await serve(OUT);
+  const asked: string[] = [];
+  page.on("request", (request) => {
+    if (/\/__next[^/]*$|\/index\.txt$/.test(new URL(request.url()).pathname)) {
+      asked.push(request.url());
+    }
+  });
+  try {
+    await visitAll(page, server.origin);
+    await page.goto(`${server.origin}/lab/pendulum/?mode=measure`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+  } finally {
+    await server.stop();
+  }
+  expect(asked).toEqual([]);
+});
+
+test.describe("offline after one online visit", () => {
+  let server: RunningServer;
+
+  test.beforeEach(async ({ page }) => {
+    server = await serve(OUT);
+    await visitAll(page, server.origin);
+    expect(await workerReady(page)).toBe("activated");
+    // The install filled the cache before the worker became active.
+    expect(await cacheNames(page)).toHaveLength(1);
+    await server.stop();
+  });
+
+  test("every page reloads, with KaTeX fonts and the manifest from the device", async ({ page }) => {
+    for (const path of PAGES) {
+      await page.goto(server.origin + path);
+      await expect(page.locator("main")).toBeVisible();
+      await page.reload();
+      await expect(page.locator("main")).toBeVisible();
+    }
+    await page.goto(`${server.origin}/theory/pendulum/`);
+    await expect(page.locator(".katex").first()).toBeVisible();
+    const fonts = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].filter((face) => face.status === "loaded").map((f) => f.family);
+    });
+    expect(fonts.join(" ")).toContain("KaTeX_Main");
+    const manifest = await page.evaluate(async () => (await fetch("/manifest.webmanifest")).json());
+    expect(manifest).toMatchObject({ display: "standalone", scope: "/", start_url: "/" });
+  });
+
+  test("a page that was never saved shows the offline page", async ({ page }) => {
+    await page.goto(`${server.origin}/never-saved/`);
+    await expect(page.getByRole("heading", { name: "You are offline" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Simple pendulum" })).toBeVisible();
+  });
+
+  test("the projectile lab works: parameters, prediction and Measure mode", async ({ page }) => {
+    const { origin } = server;
+    await page.goto(`${origin}/lab/projectile/?mode=guided&speedMps=25`);
+    await expect(page.getByTestId("results")).toHaveText(/Range: 63\.7 m/);
+    const speed = page.getByRole("spinbutton", { name: "Speed (m/s)" });
+    await speed.fill("40");
+    await speed.press("Enter");
+    await expect(page.getByTestId("results")).toHaveText(/Range: 163\.1 m/);
+
+    // A bare URL starts a question: the prediction chunk loads and an answer can be committed.
+    await page.goto(`${origin}/lab/projectile/`);
+    await page.locator('input[value="x4"]').check();
+    await page.getByRole("button", { name: "Lock in my answer" }).click();
+    await expect(page.getByTestId("your-prediction")).toBeVisible();
+
+    await page.goto(`${origin}/lab/projectile/?mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+  });
+
+  test("the pendulum lab works: parameters, play, prediction and Measure mode", async ({ page }) => {
+    const { origin } = server;
+    await page.goto(`${origin}/lab/pendulum/?mode=guided`);
+    const length = page.getByRole("spinbutton", { name: "Length (m)" });
+    await length.fill("2");
+    await length.press("Enter");
+    await expect(page).toHaveURL(/lengthM=2/);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect
+      .poll(async () => Number(await page.getByTestId("timeline").inputValue()))
+      .toBeGreaterThan(0.3);
+
+    await page.goto(`${origin}/lab/pendulum/`);
+    await page.locator('input[value="double"]').check();
+    await page.getByRole("button", { name: "Lock in my answer" }).click();
+    await expect(page.getByTestId("your-prediction")).toBeVisible();
+
+    await page.goto(`${origin}/lab/pendulum/?mode=measure&seed=11`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    await page.getByRole("spinbutton", { name: "Length L (m)" }).fill("1");
+    await page.getByRole("button", { name: /^Time \d+ oscillations$/ }).click();
+    await expect(page.getByTestId("last-reading")).toBeVisible();
+  });
+});
+
+test.describe("a new build", () => {
+  let dir: string;
+  let context: BrowserContext;
+
+  test.beforeEach(({ context: fixtureContext }) => {
+    context = fixtureContext;
+    dir = mkdtempSync(join(tmpdir(), "physicslab-export-"));
+    cpSync(OUT, dir, { recursive: true });
+    // A file that exists only in the old build.
+    writeFileSync(join(dir, "_next/static/chunks/only-in-old-build.js"), "// old");
+    writeWorker(dir, TEMPLATE);
+  });
+  test.afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  test("waits, takes over after every tab closes; the old cache and files are gone", async ({
+    page,
+  }) => {
+    const server = await serve(dir);
+    try {
+      await page.goto(server.origin + "/");
+      expect(await workerReady(page)).toBe("activated");
+      // Without claim, only a page loaded after activation is controlled, and only a controlled
+      // page makes a new worker wait.
+      await page.reload();
+      expect(await page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
+      const [oldCache = ""] = await cacheNames(page);
+      expect(oldCache).toMatch(/^physicslab-/);
+      expect(await cachedPaths(page, oldCache)).toContain(
+        "/_next/static/chunks/only-in-old-build.js",
+      );
+
+      // Deploy: one file gone, the home page changed.
+      rmSync(join(dir, "_next/static/chunks/only-in-old-build.js"));
+      const home = readFileSync(join(dir, "index.html"), "utf8");
+      writeFileSync(join(dir, "index.html"), home.replace("</body>", "<!-- new build --></body>"));
+      writeWorker(dir, TEMPLATE);
+
+      await page.evaluate(async () => {
+        await (await navigator.serviceWorker.ready).update();
+      });
+      // The new worker installs, fills its own cache and waits; the open page is not switched.
+      await expect
+        .poll(() =>
+          page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state),
+        )
+        .toBe("installed");
+      expect(await cacheNames(page)).toHaveLength(2);
+      const stillOld = await page.evaluate(async (name) => {
+        const hit = await (await caches.open(name)).match("/");
+        return hit ? hit.text() : "";
+      }, oldCache);
+      expect(stillOld).not.toContain("new build");
+
+      // Close every tab of the site; the next visit is served by the new worker.
+      await page.close();
+      const next = await context.newPage();
+      await next.goto(server.origin + "/");
+      await expect.poll(() => cacheNames(next), { timeout: 15_000 }).toHaveLength(1);
+      const [newCache = ""] = await cacheNames(next);
+      expect(newCache).not.toBe(oldCache);
+      const files = await cachedPaths(next, newCache);
+      expect(files).not.toContain("/_next/static/chunks/only-in-old-build.js");
+      expect(files).toContain("/");
+
+      // And it works with no network.
+      await server.stop();
+      await next.reload();
+      await expect(next.locator("main")).toBeVisible();
+      expect(await next.content()).toContain("new build");
+    } finally {
+      await server.stop().catch(() => {});
+    }
+  });
+});

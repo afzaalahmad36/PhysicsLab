@@ -6,10 +6,9 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-
-Current state: Phase 3 built ([3A](docs/PHASE_3A_SUMMARY.md), [3B](docs/PHASE_3B_SUMMARY.md)). Now
-in Phase 4A (deployment and offline, ADR-009): Stages 0 and A done; Stage B needs a
-plan and approval ([DEPLOY.md](docs/DEPLOY.md); `SITE_URL` in `lib/site.ts` is a placeholder). Firefox/WebKit run only `e2e/cross-browser.spec.ts`. No content has had a physics review.
+Current state: Phase 3 built; Phase 4A (deployment and offline, ADR-009) Stages 0, A, B built, summary
+and owner go-ahead pending. `SITE_URL` in `lib/site.ts` is a placeholder. Do not start 4B unasked.
+No content has had a physics review.
 
 ## Locked decisions (do not re-ask)
 
@@ -23,19 +22,16 @@ plan and approval ([DEPLOY.md](docs/DEPLOY.md); `SITE_URL` in `lib/site.ts` is a
 - Styling: plain CSS modules, no Tailwind or shadcn (ADR-004). React state only, no Zustand.
 - Gzip JS budgets (ADR-005): theory page < 150 KB; lab normal visit < 200 KB (soft 190), all
   lab chunks < 230 KB. Over 190 KB: lazy-load before cutting features.
-- Tests: Vitest (engine and site logic), Playwright with axe (browser).
-- No backend, accounts or cookies. Sharing is URL state.
-- Code: MIT. Original content: CC BY 4.0.
+- Tests: Vitest, Playwright with axe. No backend, accounts or cookies; sharing is URL state.
+- Code: MIT. Content: CC BY 4.0.
 
 ## Architecture rules
 
 - The engine is pure TypeScript: no DOM, React or rendering imports (ESLint enforced).
 - The engine is deterministic: same inputs give identical output. No clocks, no randomness.
-- Simulation state is authoritative; renderers only read it.
-- Events end a run unless `terminal: false`. Those add no samples, keeping the time step uniform,
+- Simulation state is authoritative; renderers only read it. Events end a run unless `terminal: false`. Those add no samples, keeping the time step uniform,
   and do not fire when a run starts on zero.
-- SI units and radians internally; degrees only in the UI.
-- All experiment state must be serialisable to a URL (from Phase 1).
+- SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
 - Extract a new package only when a second consumer exists.
 
 ## Coding standards
@@ -43,13 +39,11 @@ plan and approval ([DEPLOY.md](docs/DEPLOY.md); `SITE_URL` in `lib/site.ts` is a
 - Names carry units: `speedMps`, `angleRad`, `heightM`, `timeS`, `gravityMps2`.
 - No hard-coded UI strings: everything goes through the i18n catalog.
 - CSS logical properties only (`margin-inline`, `inline-size`) for RTL safety.
-- Traces use `Float64Array`.
-- Keep abstractions small. No speculative features.
+- Traces use `Float64Array`. Keep abstractions small; no speculative features.
 
 ## Commands
 
-Node 24 is managed by mise and may not be on PATH; prefix with `mise exec --`.
-pnpm comes from Corepack (`corepack enable pnpm`), pinned in `packageManager`.
+Node 24 is managed by mise (prefix `mise exec --`); pnpm comes from Corepack, pinned in `packageManager`.
 
 - `pnpm install` (CI: `--frozen-lockfile`)
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`
@@ -75,9 +69,17 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - `lib/measurement/`: `session`, `query`, `csv-table`, `format`, `prng`, `stats`, `fit` are shared;
   `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep the
   folder flat (a test reads every entry as a file).
-- Pendulum g: fit T² against L. At 60° the slope rises and g comes out about 13% low.
+- Pendulum g: fit T² against L; at 60° the slope rises and g is about 13% low.
 - Pendulum `measure/` and `prediction/` are lazy chunks (import them only with `import()`). A bare
   URL starts a question; use `?mode=guided` in browser tests unless that is wanted.
+
+## Offline (Phase 4A)
+
+- `pnpm build` ends with `scripts/site-files.ts` (sitemap, robots) and `scripts/precache.ts` (writes
+  `out/sw.js` from `scripts/sw-template.js`). The worker never skips waiting. Registration snippet
+  `lib/sw-register.ts` (< 1 KB, counted in budget specs). Existing e2e projects block service workers;
+  `e2e/offline.spec.ts` (own project, own servers) tests the worker; `e2e/cross-browser.spec.ts` is the
+  only spec Firefox and WebKit run. Deploy notes: `docs/DEPLOY.md`.
 
 ## Layout
 
@@ -91,14 +93,12 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - `experiments/projectile/prediction/`: prompts (data, answers computed from the engine), checker,
   state, panel. While a prediction is pending nothing may reveal the result, including DOM
   attributes and the canvas scale (`e2e/prediction.spec.ts` guards this). Memory only.
-- A bare lab URL starts a question; in browser tests use `?mode=guided` unless that is wanted.
 - `experiments/projectile/challenges/`: data, engine-based checkers and panel in a lazy chunk.
   Import it only with `import()` (types are fine); it must stay out of a normal visit.
-- `lib/measurement/`: seeded PRNG, instruments, trials, stats, fit, CSV. All randomness lives here,
-  never in the engine; never `Math.random`. Formulas: `docs/validation/measurement.md`.
+- Measurement randomness lives in `lib/measurement/` only (never the engine, never `Math.random`).
+  Formulas: `docs/validation/measurement.md`.
   Task B fits t against R (not R against t): the noise must be on the y axis. The launch speed is
   hidden in both tasks, or a tape reading would give the true time.
-- Measure mode budget (ADR-006): lazy chunk under 25 KB, outside the normal-visit total.
 - `experiments/projectile/measure/`: the Measure view, a lazy chunk. It renders none of the lab's
   results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
   Its session lives in memory only. Elements showing tape readings carry

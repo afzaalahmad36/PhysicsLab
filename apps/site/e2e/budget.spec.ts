@@ -1,6 +1,7 @@
 // JavaScript and HTML budgets (ADR-005). Sizes are gzip level 9; 1 KB = 1000 bytes.
 import type { Page, Response } from "@playwright/test";
 import { gzipSync } from "node:zlib";
+import { SW_REGISTER_SCRIPT } from "../src/lib/sw-register";
 import { expect, openLab, openTab, test } from "./helpers";
 
 const LAB_NORMAL_HARD = 200_000;
@@ -57,7 +58,8 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   // downloaded here.
   expect(js.filter((file) => file.body.includes(CHALLENGE_MARKER))).toEqual([]);
   expect(js.filter((file) => file.body.includes(MEASURE_MARKER))).toEqual([]);
-  const size = total(js);
+  // ADR-009: the registration snippet is inline, so it is added to the scripts downloaded.
+  const size = total(js) + gzipped(Buffer.from(SW_REGISTER_SCRIPT));
   console.log(`Lab, normal visit: ${kb(size)} of ${kb(LAB_NORMAL_HARD)} (soft 190 KB)`);
   // A measurement that missed the files would pass any budget.
   expect(size).toBeGreaterThan(100_000);
