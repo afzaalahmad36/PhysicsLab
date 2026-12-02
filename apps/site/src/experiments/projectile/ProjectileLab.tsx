@@ -5,6 +5,7 @@ import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { predictionT } from "../../lib/i18n/prediction";
+import { writeViewToUrl, type View } from "../../lib/lab/view";
 import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
 import { Tabs } from "../../lib/Tabs";
@@ -12,7 +13,14 @@ import { useMediaQuery } from "../../lib/useMediaQuery";
 import { useChallenges, type ChallengeState } from "./challenges/useChallenges";
 import { ParamControl } from "./Controls";
 import { DataTable } from "./DataTable";
-import { MODES, PARAM_NAMES, parseParams, type Mode, type ParamName } from "./definition";
+import {
+  MODES,
+  PARAM_NAMES,
+  parseParams,
+  SLIDER_STEPS,
+  type Mode,
+  type ParamName,
+} from "./definition";
 import { EMPTY_HISTORY, ghostParams, markShown, sameParams } from "./ghost";
 import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
@@ -34,6 +42,10 @@ import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from 
 
 // Measure mode is its own chunk, downloaded only when the student enters it (ADR-006).
 const MeasureView = lazy(() => import("./measure/MeasureView"));
+// The projector view is its own chunk too, downloaded only when it is opened (Phase 4B).
+const Projector = lazy(() => import("../../lib/lab/projector/Projector"));
+/** How much larger the scene and its labels are in the projector view. */
+const PROJECTOR_SCALE = 1.6;
 
 /** With reduced motion, a setup counts as seen once it has stayed on screen this long. */
 const SEEN_AFTER_MS = 1000;
@@ -160,6 +172,13 @@ export function ProjectileLab() {
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
+  /** The projector view; Measure mode has none (its hidden-truth lock is left exactly as it is). */
+  const projector = state.view === "projector" && state.mode !== "measure";
+  const setView = (view: View) => {
+    setState({ ...state, view });
+    writeViewToUrl(view);
+  };
+
   const setParam = (name: ParamName, input: string) => {
     const parsed = parseParams({ ...state.params, [name]: input });
     const next = openChallenge && module ? module.constrain(openChallenge, parsed) : parsed;
@@ -241,6 +260,10 @@ export function ProjectileLab() {
     seek(run.durationS);
   };
 
+  /** An arrow key in the projector view: some whole slider steps, kept inside the limits. */
+  const stepParam = (name: ParamName, steps: number) =>
+    setParam(name, String(Number((state.params[name] + steps * SLIDER_STEPS[name]).toFixed(6))));
+
   const { results } = run;
   const now = (values: Float64Array) =>
     formatNumber(sampleAt(run.t, values, playback.timeS), 2);
@@ -251,6 +274,14 @@ export function ProjectileLab() {
     impactSpeedMps: formatNumber(results.impactSpeedMps, 1),
     impactAngleDeg: formatNumber(results.impactAngleDeg, 1),
   });
+
+  const projectorButton = (
+    <p>
+      <button type="button" onClick={() => setView("projector")}>
+        {t("projector.enter")}
+      </button>
+    </p>
+  );
 
   const modePicker = (
     <ModePicker
@@ -354,6 +385,7 @@ export function ProjectileLab() {
         locked={locked}
         aim={openChallenge?.view}
         aiming={aiming}
+        scale={projector ? PROJECTOR_SCALE : 1}
       />
       <PlaybackBar
         playback={playback}
@@ -406,6 +438,52 @@ export function ProjectileLab() {
     );
   }
 
+  if (projector) {
+    // Nothing may reveal an unanswered question, so nothing can be changed or run while one is open,
+    // and nothing can be changed while an answer is being watched. A challenge still limits each
+    // parameter (setParam constrains it) and still needs its launch.
+    const adjustable = !locked && prediction?.phase !== "observe";
+    const names = openChallenge
+      ? PARAM_NAMES.filter((name) => openChallenge.ranges[name])
+      : CONTROLS[state.mode];
+    return (
+      <div className={styles.lab}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        <Announcer message={hidden ? "" : summary} />
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <Projector
+            scene={<section aria-label={t("section.scene")}>{scene}</section>}
+            readout={
+              hidden ? null : (
+                <>
+                  {position}
+                  {resultsText}
+                </>
+              )
+            }
+            question={prediction || challenge ? questionCard : null}
+            params={
+              adjustable
+                ? names.map((name) => ({
+                    name,
+                    label: t(`param.${name}`),
+                    value: String(state.params[name]),
+                  }))
+                : []
+            }
+            onPlayPause={
+              locked || reducedMotion ? undefined : playback.playing ? playback.pause : play
+            }
+            onReset={hidden ? undefined : playback.reset}
+            onStep={adjustable ? (name, steps) => stepParam(name as ParamName, steps) : undefined}
+            onExit={() => setView("standard")}
+            exitLabel={t("projector.exit")}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
@@ -434,6 +512,7 @@ export function ProjectileLab() {
             {tab === "controls" && (
               <div className={styles.tabbedControls}>
                 {modePicker}
+                {projectorButton}
                 {controls}
               </div>
             )}
@@ -455,6 +534,7 @@ export function ProjectileLab() {
       ) : (
         <>
           {modePicker}
+          {projectorButton}
           <div className={styles.columns}>
             <section className={styles.sceneColumn} aria-label={t("section.scene")}>
               {scene}

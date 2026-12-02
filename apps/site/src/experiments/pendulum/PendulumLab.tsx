@@ -9,6 +9,7 @@ import styles from "../../lib/lab/lab.module.css";
 import { ModePicker } from "../../lib/lab/ModePicker";
 import { ParamControl } from "../../lib/lab/ParamControl";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
+import { writeViewToUrl, type View } from "../../lib/lab/view";
 import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
 import { Tabs } from "../../lib/Tabs";
@@ -33,6 +34,10 @@ import { usePrediction } from "./usePrediction";
 
 // Measure mode is its own chunk, downloaded only when the student enters it (ADR-008).
 const MeasureView = lazy(() => import("./measure/MeasureView"));
+// The projector view is its own chunk too, downloaded only when it is opened (Phase 4B).
+const Projector = lazy(() => import("../../lib/lab/projector/Projector"));
+/** How much larger the scene and its labels are in the projector view. */
+const PROJECTOR_SCALE = 1.6;
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
@@ -107,6 +112,13 @@ export function PendulumLab() {
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
+  /** The projector view; Measure mode has none (its hidden-truth lock is left exactly as it is). */
+  const projector = state.view === "projector" && mode !== "measure";
+  const setView = (view: View) => {
+    setState({ ...state, view });
+    writeViewToUrl(view);
+  };
+
   const change = (next: Partial<State>) => {
     const updated: State = { ...state, ...next, versionMismatch: false, edited: true };
     const after = effectiveSettings(updated.mode, updated.params, updated.solver);
@@ -133,10 +145,22 @@ export function PendulumLab() {
     if (next[name] !== params[name]) change({ params: next });
   };
 
+  /** An arrow key in the projector view: some whole slider steps, kept inside the limits. */
+  const stepParam = (name: ParamName, steps: number) =>
+    setParam(name, String(Number((params[name] + steps * SLIDER_STEPS[name]).toFixed(6))));
+
   const now = (values: Float64Array) => formatNumber(sampleAt(run.t, values, playback.timeS), 1);
   const periods = periodText(run);
   const drift = mode === "advanced" ? energyText(run) : null;
   const spin = spinText(run);
+
+  const projectorButton = (
+    <p>
+      <button type="button" onClick={() => setView("projector")}>
+        {t("projector.enter")}
+      </button>
+    </p>
+  );
 
   const modePicker = (
     <ModePicker
@@ -222,7 +246,11 @@ export function PendulumLab() {
 
   const scene = (
     <>
-      <Scene run={run} timeS={locked ? 0 : playback.timeS} />
+      <Scene
+        run={run}
+        timeS={locked ? 0 : playback.timeS}
+        scale={projector ? PROJECTOR_SCALE : 1}
+      />
       <PlaybackBar
         playback={playback}
         durationS={run.durationS}
@@ -285,6 +313,52 @@ export function PendulumLab() {
     );
   }
 
+  if (projector) {
+    // Nothing may reveal an unanswered question, so nothing can be changed or run while one is open,
+    // and nothing can be changed while an answer is being watched.
+    const adjustable = !locked && !watching;
+    return (
+      <div className={styles.lab}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        <Announcer message={locked ? "" : drift ? `${periods} ${drift}` : periods} />
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <Projector
+            scene={<section aria-label={t("section.scene")}>{scene}</section>}
+            readout={
+              locked ? null : (
+                <>
+                  {position}
+                  {results}
+                </>
+              )
+            }
+            question={question ? questionCard : null}
+            params={
+              adjustable
+                ? CONTROLS[mode].map((name) => ({
+                    name,
+                    label: t(`param.${name}`),
+                    value: String(params[name]),
+                  }))
+                : []
+            }
+            onPlayPause={
+              locked || reducedMotion
+                ? undefined
+                : playback.playing
+                  ? playback.pause
+                  : playback.play
+            }
+            onReset={locked ? undefined : playback.reset}
+            onStep={adjustable ? (name, steps) => stepParam(name as ParamName, steps) : undefined}
+            onExit={() => setView("standard")}
+            exitLabel={t("projector.exit")}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.lab}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
@@ -313,6 +387,7 @@ export function PendulumLab() {
             {tab === "controls" && (
               <div className={styles.tabbedControls}>
                 {modePicker}
+                {projectorButton}
                 {controls}
               </div>
             )}
@@ -339,6 +414,7 @@ export function PendulumLab() {
       ) : (
         <>
           {modePicker}
+          {projectorButton}
           <div className={styles.columns}>
             <section className={styles.sceneColumn} aria-label={t("section.scene")}>
               {scene}

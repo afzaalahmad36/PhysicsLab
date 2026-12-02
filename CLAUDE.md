@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stage A built (locales). `SITE_URL` in `lib/site.ts` is a placeholder.
+Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stages A (locales), B (projector) built. `SITE_URL` in `lib/site.ts` is a placeholder.
 No content has had a physics review.
 
 ## Locked decisions (do not re-ask)
@@ -82,6 +82,7 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 
 - English stays at the current URLs (`src/app/(en)/`); other locales live under `src/app/[locale]/*.locale.tsx`,
   pages only in `pnpm build:test` (`out-test/`, pseudo-locale `xx-rtl`). No real translation. See `docs/I18N.md`.
+- Projector view `?view=projector` (`docs/PROJECTOR.md`): lazy chunk; the lab decides what each key may do.
 - Server pages take a `locale` and use `forLocale(t, locale)`; never a global. Messages are single strings.
 
 ## Layout

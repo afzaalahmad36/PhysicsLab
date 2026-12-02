@@ -85,7 +85,8 @@
 - [x] Stage 0: [ADR-010](adr/ADR-010-precache-ceiling.md) (precache 450 KB, enforced in `e2e/offline.spec.ts`)
 - [x] Stage A: locale and RTL mechanism, pseudo-locale xx-rtl ([I18N.md](I18N.md))
 - [x] Stage A verified on GitHub CI (Linux, commit f2e015a)
-- [ ] Stage B: projector mode
+- [x] Stage B: projector mode ([PROJECTOR.md](PROJECTOR.md))
+- [ ] Stage B verified on GitHub CI
 - [ ] Stage C: embed and assignment links
 - [ ] Stage D: tests and CI
 

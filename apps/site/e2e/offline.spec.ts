@@ -171,6 +171,19 @@ test.describe("offline after one online visit", () => {
     await expect(page.getByTestId("measure")).toBeVisible();
   });
 
+  test("the projector view works offline, with its shortcuts", async ({ page }) => {
+    for (const path of ["/lab/projectile/", "/lab/pendulum/"]) {
+      await page.goto(`${server.origin}${path}?mode=free&view=projector`);
+      await expect(page.getByTestId("projector")).toBeVisible();
+      await page.keyboard.press("Space");
+      await expect
+        .poll(async () => Number(await page.getByTestId("timeline").inputValue()))
+        .toBeGreaterThan(0.2);
+      await page.keyboard.press("r");
+      expect(Number(await page.getByTestId("timeline").inputValue())).toBe(0);
+    }
+  });
+
   test("the pendulum lab works: parameters, play, prediction and Measure mode", async ({ page }) => {
     const { origin } = server;
     await page.goto(`${origin}/lab/pendulum/?mode=guided`);

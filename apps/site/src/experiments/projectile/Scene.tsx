@@ -29,6 +29,8 @@ const COLORS = {
 };
 
 interface Props {
+  /** Enlarges the scene and its labels (the projector view). */
+  scale?: number;
   run: ProjectileRun;
   /** Earlier or comparison runs, drawn dashed. */
   ghosts: ProjectileRun[];
@@ -47,11 +49,11 @@ interface Props {
   aiming?: boolean;
 }
 
-export function Scene({ run, ghosts, timeS, locked, aim, aiming = false }: Props) {
+export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale = 1 }: Props) {
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const height = Math.round(
-    Math.min(MAX_HEIGHT_PX, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
+    Math.min(MAX_HEIGHT_PX * scale, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
   );
 
   // A locked scene uses a fixed extent, so that its scale says nothing about the result.
@@ -94,7 +96,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false }: Props
     }
 
     // Grid and axis labels.
-    context.font = "12px system-ui, sans-serif";
+    context.font = `${12 * scale}px system-ui, sans-serif`;
     context.fillStyle = COLORS.axis;
     context.strokeStyle = COLORS.grid;
     context.lineWidth = 1;

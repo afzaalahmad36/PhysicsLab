@@ -1,0 +1,86 @@
+/* Large type for a room. Logical properties only. Sizes follow the viewport, from a phone (1.25rem)
+   up to a projector (2rem). Everything the lab hides stays unrendered, not just invisible. */
+.projector {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.4;
+}
+
+.projector :is(button, select, input[type="range"], input[type="number"]) {
+  min-block-size: 3.5rem;
+  font-size: 1em;
+}
+
+.projector input[type="radio"],
+.projector input[type="checkbox"] {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}
+
+.projector label {
+  min-block-size: 3.5rem;
+}
+
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 0.75rem;
+}
+
+.scene {
+  margin-block-end: 1rem;
+}
+
+/* The scene's own labels (an SVG overlay and a legend) follow the large type. */
+.projector div svg {
+  font-size: 1.1em;
+}
+
+/* The legend under a scene sets its own small size (a lab style of equal weight): out-weigh it. */
+.scene ul[class] {
+  font-size: 0.9em;
+}
+
+.readout p {
+  margin-block: 0.5rem;
+}
+
+.readout [data-testid="results"] {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.params,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-block: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.params li {
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem;
+  border: 2px solid #aab2c0;
+  border-radius: 6px;
+}
+
+/* Not colour alone: the chosen parameter also has the marker and a thick border. */
+.params li[data-selected] {
+  border-color: #0b57a4;
+  border-width: 4px;
+  font-weight: 700;
+}
+
+.legend {
+  font-size: 0.8em;
+}
+
+.legend kbd {
+  padding-inline: 0.4em;
+  border: 1px solid #1b1f27;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+}

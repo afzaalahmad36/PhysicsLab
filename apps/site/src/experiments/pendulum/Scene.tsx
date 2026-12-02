@@ -20,11 +20,12 @@ const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
 const INK = "#4a5262";
 
-export function Scene({ run, timeS }: { run: PendulumRun; timeS: number }) {
+/** `scale` enlarges the scene and its labels (the projector view). */
+export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: number; scale?: number }) {
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const height = Math.round(
-    Math.min(MAX_HEIGHT_PX, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
+    Math.min(MAX_HEIGHT_PX * scale, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
   );
   const thetaDeg = sampleAt(run.t, run.thetaDeg, timeS);
   const smallDeg = sampleAt(run.t, run.smallDeg, timeS);
@@ -56,7 +57,7 @@ export function Scene({ run, timeS }: { run: PendulumRun; timeS: number }) {
     context.arc(pivotX, pivotY, arcPx, Math.min(down, rod), Math.max(down, rod));
     context.stroke();
     context.fillStyle = INK;
-    context.font = "14px system-ui, sans-serif";
+    context.font = `${14 * scale}px system-ui, sans-serif`;
     const label = bob(thetaDeg / 2, arcPx + 14);
     context.textAlign = "center";
     context.textBaseline = "middle";
@@ -87,7 +88,7 @@ export function Scene({ run, timeS }: { run: PendulumRun; timeS: number }) {
     context.beginPath();
     context.arc(pivotX, pivotY, 4, 0, 2 * Math.PI);
     context.fill();
-  }, [width, height, thetaDeg, smallDeg, lengthM, run.maxAbsDeg]);
+  }, [width, height, thetaDeg, smallDeg, lengthM, run.maxAbsDeg, scale]);
 
   const labels = seriesLabels(run.settings.solver);
   return (
