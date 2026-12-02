@@ -34,7 +34,6 @@ No content has had a physics review.
 - Extract a new package only when a second consumer exists.
 
 ## Coding standards
-
 - Names carry units: `speedMps`, `angleRad`, `heightM`, `timeS`, `gravityMps2`.
 - No hard-coded UI strings: everything goes through the i18n catalog.
 - CSS logical properties only (`margin-inline`, `inline-size`) for RTL safety.
@@ -115,6 +114,6 @@ TypeScript is pinned to 6.0 (typescript-eslint does not support 7 yet). Set `NEX
 
 - Follow the plan; if it looks wrong, say so and propose a change. Never deviate silently.
 - Small steps; after each: typecheck, lint, test, conventional commit.
-- Build only the current phase. No speculative packages, features or abstractions.
-- Never invent physics: formulas match docs/PLAN.md or are derived in docs/validation/.
-- Keep this file (under 120 lines) and docs/PROGRESS.md up to date. Keep replies terse.
+- Build only the current phase: no speculative packages, features or abstractions.
+- Never invent physics: formulas match docs/PLAN.md or docs/validation/. Keep this file under 120 lines.
+- Keep docs/PROGRESS.md up to date. Keep replies terse.
