@@ -10,13 +10,14 @@
     "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts && node scripts/precache.ts",
     "test": "vitest run",
     "build:test": "node scripts/build-test.ts",
+    "review-packet": "node scripts/review-packet.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@physicslab/physics-engine": "workspace:*",
-    "next": "^16.4.6",
-    "react": "^19",
-    "react-dom": "^19",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "uplot": "^1.6.32",
     "zod": "^4.6.7"
   },

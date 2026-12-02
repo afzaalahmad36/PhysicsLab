@@ -1,9 +1,15 @@
 name: CI
 
 on:
+  # Every branch: the owner's workflow is branch, CI, review, merge (CLAUDE.md, Working rules).
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

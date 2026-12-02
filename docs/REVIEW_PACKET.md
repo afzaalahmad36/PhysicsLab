@@ -1,0 +1,1179 @@
+# Review packet
+
+**Generated file: do not edit.** Regenerate with `pnpm review-packet` (script: `apps/site/scripts/review-packet-build.ts`). A test fails if this file is out of date.
+
+Status: **not independently reviewed.** Nothing here has had a physics review.
+
+This packet lets a physics reader review everything a student reads, without running the app. Each section names its source file. Placeholders such as `{n}` in the text tables are filled in by the program; the prediction and theory sections show the filled-in numbers.
+
+## Contents
+
+1. Prediction questions, with answers and explanations (both labs)
+2. Challenges (projectile lab)
+3. Every message of the labs and pages, by source file
+4. Theory pages (both)
+
+## 1. Prediction questions
+
+### Projectile lab
+
+#### Question 1 (`double-speed`)
+
+Source: `apps/site/src/experiments/projectile/prediction/prompts.ts`. Starting setup the student watches: speedMps = 30, angleDeg = 45, gravityMps2 = 9.81, heightM = 0.
+Drawn for comparison (dashed): speedMps = 15, angleDeg = 45, gravityMps2 = 9.81, heightM = 0.
+
+**Question:** A ball is launched from level ground at 45°. If you double the launch speed from 15 m/s to 30 m/s, what happens to the range?
+
+- It stays the same (`x1`)
+- It becomes 2 times as long (`x2`)
+- It becomes 3 times as long (`x3`)
+- **Correct:** It becomes 4 times as long (`x4`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Range went from 22.9 m (dashed line) to 91.7 m.
+
+**Explanation:** On level ground the range is u² sin 2θ / g. It grows with the square of the speed, so double the speed gives four times the range.
+
+#### Question 2 (`best-angle`)
+
+Source: `apps/site/src/experiments/projectile/prediction/prompts.ts`. Starting setup the student watches: speedMps = 25, angleDeg = 45, gravityMps2 = 9.81, heightM = 0.
+Drawn for comparison (dashed): speedMps = 25, angleDeg = 30, gravityMps2 = 9.81, heightM = 0; speedMps = 25, angleDeg = 60, gravityMps2 = 9.81, heightM = 0.
+
+**Question:** A ball is launched from level ground at 25 m/s. Which launch angle gives the longest range?
+
+- 30° (`30`)
+- **Correct:** 45° (`45`)
+- 60° (`60`)
+- 90° (`90`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Range at 30°: 55.2 m.
+- Range at 45°: 63.7 m.
+- Range at 60°: 55.2 m.
+- Range at 90°: 0.0 m.
+
+**Explanation:** On level ground the range is u² sin 2θ / g. It is largest when sin 2θ = 1, at 45°. The dashed lines show 30° and 60°. This is true only without air resistance.
+
+#### Question 3 (`heavier-ball`)
+
+Source: `apps/site/src/experiments/projectile/prediction/prompts.ts`. Starting setup the student watches: speedMps = 25, angleDeg = 45, gravityMps2 = 9.81, heightM = 0.
+
+**Question:** In this model there is no air resistance. Two balls are launched in the same way. Does the heavier ball land farther?
+
+- Yes, the heavier ball lands farther (`farther`)
+- **Correct:** No, both land at the same place (`same`)
+- No, the heavier ball lands shorter (`shorter`)
+
+Answer: follows from the model's assumptions; it is **not computed** from the engine.
+
+**What the run showed (evidence lines):**
+
+- The lab has no mass setting: the path does not depend on mass.
+
+**Explanation:** Without air resistance the only force is gravity, mg. The acceleration is mg / m = g, so the mass cancels out. With air resistance it is different: the size, shape and density of the ball then matter.
+
+#### Question 4 (`range-guess`)
+
+Source: `apps/site/src/experiments/projectile/prediction/prompts.ts`. Starting setup the student watches: speedMps = 30, angleDeg = 40, gravityMps2 = 9.81, heightM = 0.
+
+**Question:** A ball is launched from level ground at 30 m/s and 40°. How far away does it land?
+
+Numeric answer. Correct value (computed from the engine): **90.35**, accepted within 5 (metres).
+
+**What the run showed (evidence lines):**
+
+- The ball landed 90.3 m away.
+
+**Explanation:** On level ground the range is u² sin 2θ / g: here 30² × sin 80° / 9.81.
+
+### Pendulum lab
+
+#### Question 1 (`four-times-longer`)
+
+Source: `apps/site/src/experiments/pendulum/prediction/prompts.ts`. Starting setup the student watches: lengthM = 2, amplitudeDeg = 5, gravityMps2 = 9.81, dampingPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** A pendulum 0.5 m long swings through a small angle. If you make it 4 times longer (2 m), what happens to its period?
+
+- It halves (`half`)
+- It stays the same (`same`)
+- **Correct:** It doubles (`double`)
+- It becomes 4 times as long (`four`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Period at 0.5 m: 1.419 s. Period at 2 m: 2.838 s.
+
+**Explanation:** The period of a small swing is 2π√(L/g). It grows with the square root of the length, so 4 times the length gives twice the period.
+
+#### Question 2 (`heavier-bob`)
+
+Source: `apps/site/src/experiments/pendulum/prediction/prompts.ts`. Starting setup the student watches: lengthM = 1, amplitudeDeg = 30, gravityMps2 = 9.81, dampingPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** There is no air resistance. You hang a heavier bob on the same rod and release it from the same angle. What happens to the period?
+
+- It is longer (`longer`)
+- **Correct:** It is the same (`same`)
+- It is shorter (`shorter`)
+
+Answer: follows from the model's assumptions; it is **not computed** from the engine.
+
+**What the run showed (evidence lines):**
+
+- The lab has no mass setting: mass is not in the equation of motion.
+
+**Explanation:** The force that pulls the bob back and the inertia that resists it are both proportional to the mass, so the mass cancels. With air resistance it is different: the same drag slows a heavy bob less, so its swing dies away more slowly.
+
+#### Question 3 (`bigger-swing`)
+
+Source: `apps/site/src/experiments/pendulum/prediction/prompts.ts`. Starting setup the student watches: lengthM = 1, amplitudeDeg = 60, gravityMps2 = 9.81, dampingPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** A pendulum is released from 60° instead of a small angle. Does each swing take longer?
+
+- **Correct:** Yes, slightly longer (`slightly`)
+- No, exactly the same (`same`)
+- Yes, about twice as long (`twice`)
+- No, it takes less time (`shorter`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Small-angle formula: 2.006 s. Exact period at 60°: 2.153 s, which is 7.3% longer.
+
+**Explanation:** The force pulling the bob back is proportional to sin θ. The small-angle formula uses θ instead, which is larger, so it expects a stronger pull and a quicker swing. Watch the two pendulums drift apart.
+
+#### Question 4 (`how-much-longer`)
+
+Source: `apps/site/src/experiments/pendulum/prediction/prompts.ts`. Starting setup the student watches: lengthM = 1, amplitudeDeg = 60, gravityMps2 = 9.81, dampingPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** Roughly how much longer is the period when released from 60° than from 5°? Give your answer in percent.
+
+Numeric answer. Correct value (computed from the engine): **7.27**, accepted within 1 (percentage points).
+
+**What the run showed (evidence lines):**
+
+- Period from 5°: 2.007 s. Period from 60°: 2.153 s.
+
+**Explanation:** A few percent: small enough to miss by eye in one swing, large enough to make g come out about 13% low if you use the small-angle formula at 60°.
+
+## 2. Challenges (projectile lab)
+
+#### Hit the target (`target-40`)
+
+- Goal: Land the ball 40 m away, within 1 m.
+- Starts at: speedMps = 15, angleDeg = 45, gravityMps2 = 9.81, heightM = 0. The student may change: speedMps 10 to 30; angleDeg 5 to 85.
+- Other messages for this challenge are in the challenge table above (keys beginning with the same word).
+
+#### Farthest from a cliff (`cliff-angle`)
+
+- Goal: From a 10 m cliff at 25 m/s, find the angle that gives the longest range, within 2°.
+- Starts at: speedMps = 25, angleDeg = 20, gravityMps2 = 9.81, heightM = 10. The student may change: angleDeg 0 to 90.
+- Other messages for this challenge are in the challenge table above (keys beginning with the same word).
+
+#### Reach the height gently (`gentle-height`)
+
+- Goal: Reach a maximum height of 20 m (within 0.5 m) using as little speed as you can: within 0.5 m/s of the least possible.
+- Starts at: speedMps = 10, angleDeg = 45, gravityMps2 = 9.81, heightM = 0. The student may change: speedMps 1 to 40; angleDeg 5 to 90.
+- Other messages for this challenge are in the challenge table above (keys beginning with the same word).
+
+## 3. Every message, by source file
+
+Keys are the names the program uses. `{name}` marks a number or word the program fills in.
+
+### Both labs: shared text
+
+Source: `apps/site/src/lib/i18n/common.ts`. Mode names, playback, tabs, projector, locks.
+
+| Key | Text |
+|---|---|
+| `app.title` | PhysicsLab |
+| `nav.theory` | Read the theory |
+| `lab.loading` | Loading the lab… |
+| `lab.versionWarning` | This link was made for a different version of the experiment. Check the values. |
+| `lab.lockedByTeacher` | Set by your teacher |
+| `projector.enter` | Projector view |
+| `projector.exit` | Exit projector view |
+| `mode.legend` | Mode |
+| `mode.guided` | Guided |
+| `mode.free` | Free |
+| `section.scene` | Scene |
+| `section.controls` | Controls |
+| `section.graphs` | Graphs |
+| `tabs.label` | Lab panels |
+| `tabs.controls` | Controls |
+| `tabs.graph` | Graph |
+| `tabs.data` | Data |
+| `playback.play` | Play |
+| `playback.pause` | Pause |
+| `playback.reset` | Reset |
+| `playback.launch` | Launch |
+| `playback.speed` | Playback |
+| `playback.rate` | {rate}× |
+| `playback.timeline` | Time |
+| `graph.axis.time` | t (s) |
+| `graph.tableToggle` | View as table |
+| `graph.tableToggleFor` | View as table: {graph} |
+| `unit.metres` | {value} m |
+| `unit.seconds` | {value} s |
+
+### Projectile lab
+
+Source: `apps/site/src/lib/i18n/en.ts`. Controls, results, graphs, data tables.
+
+| Key | Text |
+|---|---|
+| `projectile.title` | Projectile motion |
+| `lab.fixedValues` | Gravity {gravityMps2} m/s², launch height {heightM} m. |
+| `lab.compare` | Show the previous run as a dashed line |
+| `mode.measure` | Measure |
+| `param.speedMps` | Speed (m/s) |
+| `param.angleDeg` | Angle (degrees) |
+| `param.gravityMps2` | Gravity (m/s²) |
+| `param.heightM` | Launch height (m) |
+| `playback.state` | t = {timeS} s, x = {xM} m, y = {yM} m |
+| `scene.label` | Projectile path. Range {rangeM} m, flight time {flightTimeS} s. |
+| `scene.velocity` | v = {speedMps} m/s |
+| `scene.aiming` | Not launched yet. |
+| `lab.challenges` | Challenges |
+| `lab.aiming` | Launch to see the results. |
+| `results.summary` | Range: {rangeM} m, flight time {flightTimeS} s, maximum height {maxHeightM} m, impact speed {impactSpeedMps} m/s at {impactAngleDeg}° below the horizontal. |
+| `graph.yx` | Path (y against x) |
+| `graph.xt` | Distance against time |
+| `graph.yt` | Height against time |
+| `graph.vt` | Velocity against time |
+| `graph.axis.x` | x (m) |
+| `graph.axis.y` | y (m) |
+| `graph.axis.velocity` | velocity (m/s) |
+| `graph.series.x` | x (m) |
+| `graph.series.y` | y (m) |
+| `graph.series.speed` | speed (m/s) |
+| `graph.series.vx` | vx (m/s) |
+| `graph.series.vy` | vy (m/s) |
+
+### Pendulum lab
+
+Source: `apps/site/src/lib/i18n/pendulum.ts`. Controls, results, graphs, data tables.
+
+| Key | Text |
+|---|---|
+| `pendulum.title` | Simple pendulum |
+| `mode.advanced` | Advanced |
+| `mode.measure` | Measure |
+| `param.lengthM` | Length (m) |
+| `param.amplitudeDeg` | Amplitude (degrees) |
+| `param.gravityMps2` | Gravity (m/s²) |
+| `param.dampingPerS` | Damping (per second) |
+| `param.periods` | Run length (periods) |
+| `param.dtMs` | Time step (ms) |
+| `controls.fixed` | Gravity {gravityMps2} m/s², no damping, {periods} periods. |
+| `controls.solver` | Solver |
+| `controls.stepRaised` | Step used: {used} ms, raised from {chosen} ms to keep long runs fast. |
+| `solver.rk4` | RK4 |
+| `solver.semiImplicitEuler` | Semi-implicit Euler |
+| `solver.euler` | Explicit Euler |
+| `solver.analytical` | Small-angle formula |
+| `series.full` | {solver} (solid) |
+| `series.formulaChosen` | Chosen formula (solid) |
+| `series.small` | Small angle (dashed) |
+| `prediction.start` | Start a prediction |
+| `prediction.locked` | Make your prediction first. The results are hidden until then. |
+| `scene.label` | Pendulum of length {lengthM} m, released at {amplitudeDeg} degrees. |
+| `scene.length` | L = {lengthM} m |
+| `playback.state` | t = {timeS} s. Solid: θ = {thetaDeg}°. Dashed: θ = {smallDeg}°. |
+| `results.periods` | Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}). |
+| `results.periodsUndamped` | Without damping: Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}). |
+| `results.energy` | Energy with {solver}: {end} at the end of the run, largest change {largest}, compared with the start. |
+| `results.energyDamped` | Damping removes energy, so a fall is expected. |
+| `results.tiny` | less than 0.0001% |
+| `results.spun` | The bob went over the top: the numerical error added enough energy to make it spin. |
+| `graph.theta` | Angle against time |
+| `graph.energy` | Energy against time |
+| `graph.axis.theta` | θ (degrees) |
+| `graph.axis.energy` | energy per unit mass (J/kg) |
+| `graph.column.full` | θ, solid (degrees) |
+| `graph.column.small` | θ, small angle (degrees) |
+| `graph.energyNote` | The small-angle formula does not conserve this energy, so it is not drawn. |
+| `graph.energyNone` | The small-angle formula does not conserve this energy, so there is no energy graph. Choose a numerical solver. |
+| `debug.timing` | Compute: {total} ms (simulation and series, not drawing). {steps} steps for each pendulum, step {dtMs} ms. |
+
+### Projectile lab: Measure mode
+
+Source: `apps/site/src/lib/i18n/measure.ts`. Instruments, tasks, fit, reveal.
+
+| Key | Text |
+|---|---|
+| `settings.title` | Settings |
+| `settings.noise` | Timing error (like a real stopwatch) |
+| `settings.mystery` | Mystery gravity: g is unknown |
+| `settings.seed` | Reading set number {seed} |
+| `settings.newSet` | New reading set |
+| `settings.clears` | Changing a setting starts a new, empty table. |
+| `instrument.title` | Instruments |
+| `instrument.g` | A ball is launched horizontally from the height you choose. Time its fall. |
+| `instrument.speed` | A ball is launched horizontally at an unknown speed. Time its flight and measure how far it lands. |
+| `task.legend` | Task |
+| `task.g` | Find g |
+| `task.speed` | Find the launch speed |
+| `task.stepsTitle` | What to do |
+| `task.repeat` | Choose a height and take at least 3 readings there. One reading is a poor guide: about 1 time in 20 it is wrong by more than {twoSigma} s. |
+| `task.spread` | Do the same at 5 or more heights, spread widely between {min} and {max} m. |
+| `task.fit.g` | Press "Fit a line". The slope of t² against h is 2 / g. |
+| `task.fit.speed` | Press "Fit a line". The slope of t against R is 1 / u. |
+| `task.compare` | Reveal the true value. Is it within your uncertainty? |
+| `why.title` | Which values are shown and why |
+| `why.shown` | Shown: the height, which you choose; your stopwatch time, which has a random error of about {sigma} s when timing error is on; and the range from the tape, to the nearest {tape} m. |
+| `why.hidden.g` | Hidden: g, which you are finding; the true time of each fall, which would give g at once; and the launch speed, because with it the range would give the true time. |
+| `why.hidden.speed` | Hidden: the launch speed, which you are finding; the true time of each flight; and g when mystery gravity is on, because with a known g one tape reading would give the speed without any timing. |
+| `instrument.height` | Launch height h (m) |
+| `instrument.slider` | Launch height slider |
+| `instrument.limits` | Choose a height from {min} to {max} m. |
+| `instrument.take` | Take reading |
+| `instrument.last` | Trial {trial}: height {height} m, time {time} s, range {range} m. |
+| `instrument.hidden` | The true values stay hidden until you have fitted a line and chosen to reveal them. |
+| `table.title` | Your readings |
+| `table.empty` | No readings yet. |
+| `table.delete` | Delete |
+| `table.deleteTrial` | Delete trial {trial} |
+| `table.clear` | Clear all |
+| `table.download` | Download CSV |
+| `repeats.title` | Repeated readings at each height |
+| `repeats.n` | readings |
+| `repeats.mean` | mean t (s) |
+| `repeats.sd` | standard deviation (s) |
+| `repeats.se` | standard error (s) |
+| `repeats.halfRange` | half-range (s) |
+| `repeats.none` | needs 2 |
+| `fit.title` | Graph and fit |
+| `fit.graph.g` | t² against h |
+| `fit.graph.speed` | t against R |
+| `fit.axis.h` | h (m) |
+| `fit.axis.R` | R (m) |
+| `fit.axis.t` | t (s) |
+| `fit.axis.t2` | t² (s²) |
+| `fit.legend.points` | circles: your readings |
+| `fit.legend.line` | line: best fit |
+| `fit.tableToggle` | View graph as table |
+| `fit.column.line` | line |
+| `fit.column.residual` | difference |
+| `fit.run` | Fit a line |
+| `fit.g` | Slope {slope} ± {slopeSe} s²/m, g = {value} ± {uncertainty} m/s² |
+| `fit.speed` | Slope {slope} ± {slopeSe} s/m, u = {value} ± {uncertainty} m/s |
+| `fit.rest.g` | Intercept {intercept} ± {interceptSe} s², R² = {r2}, {n} readings. |
+| `fit.rest.speed` | Intercept {intercept} ± {interceptSe} s, R² = {r2}, {n} readings. |
+| `fit.problem.tooFewX` | Take readings at 3 or more different heights to fit a line. |
+| `fit.problem.noYVariation` | All your times are equal, so a line cannot be judged. Take more readings. |
+| `fit.problem.notFinite` | A reading is not a usable number. Delete it and try again. |
+| `fit.problem.mismatched` | The readings are incomplete. Clear the table and try again. |
+| `fit.problem.slope` | The slope is not positive, so no value can be found. Take more readings. |
+| `reveal.button` | Reveal true values |
+| `reveal.needsFit` | Fit a line first. |
+| `reveal.title` | True values |
+| `reveal.g` | True gravity: g = {value} m/s². |
+| `reveal.speed` | True launch speed: u = {value} m/s. |
+| `reveal.trueTime` | true t (s) |
+| `reveal.trueRange` | true R (m) |
+| `tabs.label` | Measurement panels |
+| `tabs.instrument` | Instrument |
+| `tabs.data` | Data |
+| `tabs.graph` | Graph |
+| `csv.title` | PhysicsLab measurement data |
+| `csv.task.g` | task: find g |
+| `csv.task.speed` | task: find the launch speed |
+| `csv.seed` | seed: {seed} |
+| `csv.noise.on` | stopwatch noise: on (sigma {sigma} s, resolution {resolution} s) |
+| `csv.noise.off` | stopwatch noise: off (resolution {resolution} s) |
+| `csv.tape` | tape resolution: {resolution} m |
+| `csv.mystery.on` | mystery g: on |
+| `csv.mystery.off` | mystery g: off |
+| `csv.column.trial` | trial |
+| `csv.column.height` | launch height h (m) |
+| `csv.column.time` | time t (s) |
+| `csv.column.timeSquared` | time squared t^2 (s^2) |
+| `csv.column.range` | range R (m) |
+
+### Pendulum lab: Measure mode
+
+Source: `apps/site/src/lib/i18n/pendulum-measure.ts`. Stopwatch task, fit, reveal.
+
+| Key | Text |
+|---|---|
+| `tabs.label` | Measure panels |
+| `tabs.instrument` | Instrument |
+| `tabs.data` | Data |
+| `tabs.graph` | Graph |
+| `instrument.title` | Find g |
+| `instrument.intro` | Set the length and the amplitude, then time several oscillations together with the stopwatch. |
+| `instrument.length` | Length L (m) |
+| `instrument.lengthSlider` | Length slider |
+| `instrument.amplitude` | Amplitude θ₀ (degrees) |
+| `instrument.amplitudeSlider` | Amplitude slider |
+| `instrument.amplitudeFixed` | The amplitude is fixed while this set has readings. To change it, use “Repeat at another amplitude” or “Clear all”. |
+| `instrument.oscillations` | Oscillations to time (N) |
+| `instrument.oscillationsSlider` | Oscillations slider |
+| `instrument.limits` | Length {minL} to {maxL} m on a 1 mm ruler. Amplitude {minA}° to {maxA}°. N {minN} to {maxN}. |
+| `instrument.take` | Time {n} oscillations |
+| `instrument.last` | Reading {trial}: L = {length} m, {n} oscillations took {total} s. |
+| `task.stepsTitle` | What to do |
+| `task.spread` | Time at least 8 lengths spread from about {minL} to {maxL} m. Lengths that are short or close together make the rounding error large. |
+| `task.amplitude` | Keep the amplitude the same for all the lengths in one set. |
+| `task.fit` | Fit a line to T² against L. Its slope is 4π²/g, so g = 4π² / slope. |
+| `task.compare` | Choose “Repeat at another amplitude”, time the lengths again and compare the two slopes. |
+| `why.title` | Which values are shown and why |
+| `why.shown` | You see the length (ruler, to 1 mm) and the total time (stopwatch, with a reaction error of about {sigma} s on the whole timing). You choose the amplitude and N. |
+| `why.hidden` | g and the true period are hidden until you reveal them: finding g is the task. The pendulum is not shown swinging, because watching it would let you time it without error. |
+| `settings.title` | Settings |
+| `settings.noise` | Timing error (reaction time) |
+| `settings.mystery` | Mystery gravity |
+| `settings.seed` | Reading set: {seed} |
+| `settings.newSet` | New reading set |
+| `settings.clears` | Changing these settings clears all readings. |
+| `table.title` | Readings at θ₀ = {amplitude}° |
+| `table.empty` | No readings yet. |
+| `table.periodSquared` | period squared (s²) |
+| `table.previous` | The previous set ({n} readings at θ₀ = {amplitude}°) stays in the graph and in the CSV file. |
+| `table.delete` | Delete |
+| `table.deleteTrial` | Delete reading {trial} |
+| `table.clear` | Clear all |
+| `table.download` | Download CSV |
+| `fit.title` | Graph and fit |
+| `fit.graph` | T² against L |
+| `fit.run` | Fit a line |
+| `fit.tableToggle` | View graph as table |
+| `fit.axis.L` | L (m) |
+| `fit.axis.T2` | T² (s²) |
+| `fit.column.amplitude` | θ₀ (degrees) |
+| `fit.column.line` | Line (s²) |
+| `fit.column.residual` | Residual (s²) |
+| `fit.result` | At θ₀ = {amplitude}°: slope {slope} ± {slopeSe} s²/m, so g = 4π² / slope = {value} ± {uncertainty} m/s². |
+| `fit.rest` | Intercept {intercept} ± {interceptSe} s². R² = {r2}, from {n} readings. |
+| `fit.previous` | Previous set, θ₀ = {amplitude}°: slope {slope} ± {slopeSe} s²/m, g = {value} ± {uncertainty} m/s². |
+| `fit.legend.current` | This set, θ₀ = {amplitude}°: filled points, solid line |
+| `fit.legend.previous` | Previous set, θ₀ = {amplitude}°: hollow points, dashed line |
+| `fit.repeat` | Repeat at another amplitude |
+| `fit.problem.mismatched` | The two columns have different lengths. |
+| `fit.problem.notFinite` | A reading is not a number. |
+| `fit.problem.tooFewX` | Take readings at 3 or more different lengths to fit a line. |
+| `fit.problem.noYVariation` | All the periods are the same, so no line can be judged. |
+| `fit.problem.slope` | The fitted slope is not positive, so g cannot be worked out. |
+| `reveal.button` | Reveal true values |
+| `reveal.needsFit` | Fit a line first. |
+| `reveal.title` | True values |
+| `reveal.g` | True gravity: g = {value} m/s². |
+| `reveal.set` | At θ₀ = {amplitude}° your g = {value} ± {uncertainty} m/s² is {percent}% {side} the true value. |
+| `reveal.above` | above |
+| `reveal.below` | below |
+| `reveal.modelWrong` | At {amplitude}° the true value is outside your uncertainty: the error bar is precise but the model is wrong. |
+| `reveal.why` | A larger swing takes longer than 2π√(L/g), so the slope of T² against L rises and the g worked out from it comes out low: at {amplitude}° the period is {longer}% longer and g is {low}% low. |
+| `csv.title` | PhysicsLab measurement data |
+| `csv.task` | Pendulum: find g from T squared against L |
+| `csv.seed` | Random seed: {seed} |
+| `csv.noise.on` | Stopwatch: normal reaction error with sigma {sigma} s, applied once to the whole timing; rounded to {resolution} s |
+| `csv.noise.off` | Stopwatch: timing error off; rounded to {resolution} s |
+| `csv.ruler` | Ruler: rounded to {resolution} m |
+| `csv.mystery.on` | Mystery gravity: on |
+| `csv.mystery.off` | Mystery gravity: off |
+| `csv.column.trial` | trial |
+| `csv.column.length` | length (m) |
+| `csv.column.amplitude` | amplitude (degrees) |
+| `csv.column.oscillations` | oscillations |
+| `csv.column.total` | total time (s) |
+| `csv.column.period` | period (s) |
+| `csv.column.periodSquared` | period squared (s^2) |
+
+### Projectile lab: prediction text
+
+Source: `apps/site/src/lib/i18n/prediction.ts`. Questions, options, explanations, feedback.
+
+| Key | Text |
+|---|---|
+| `prediction.title` | Predict first |
+| `prediction.start` | Start a prediction |
+| `prediction.commit` | Lock in my answer |
+| `prediction.close` | Close the question |
+| `prediction.next` | Next question |
+| `prediction.locked` | Make your prediction first. The results are hidden until then. |
+| `prediction.sceneLabel` | The launch is hidden until you make your prediction. |
+| `prediction.watch` | Now press Play and watch the whole flight. |
+| `prediction.yours` | Your prediction: {answer} |
+| `prediction.actual` | Result: {answer} |
+| `prediction.correct` | You were right. |
+| `prediction.wrong` | Not this time. |
+| `prediction.number` | Your answer in metres |
+| `prediction.tolerance` | You are right if you are within {tolerance} m. |
+| `prediction.metres` | {value} m |
+| `speed.question` | A ball is launched from level ground at 45°. If you double the launch speed from 15 m/s to 30 m/s, what happens to the range? |
+| `speed.x1` | It stays the same |
+| `speed.x2` | It becomes 2 times as long |
+| `speed.x3` | It becomes 3 times as long |
+| `speed.x4` | It becomes 4 times as long |
+| `speed.evidence` | Range went from {before} m (dashed line) to {after} m. |
+| `speed.explanation` | On level ground the range is u² sin 2θ / g. It grows with the square of the speed, so double the speed gives four times the range. |
+| `angle.question` | A ball is launched from level ground at 25 m/s. Which launch angle gives the longest range? |
+| `angle.30` | 30° |
+| `angle.45` | 45° |
+| `angle.60` | 60° |
+| `angle.90` | 90° |
+| `angle.evidence` | Range at {angle}°: {range} m. |
+| `angle.explanation` | On level ground the range is u² sin 2θ / g. It is largest when sin 2θ = 1, at 45°. The dashed lines show 30° and 60°. This is true only without air resistance. |
+| `mass.question` | In this model there is no air resistance. Two balls are launched in the same way. Does the heavier ball land farther? |
+| `mass.farther` | Yes, the heavier ball lands farther |
+| `mass.same` | No, both land at the same place |
+| `mass.shorter` | No, the heavier ball lands shorter |
+| `mass.evidence` | The lab has no mass setting: the path does not depend on mass. |
+| `mass.explanation` | Without air resistance the only force is gravity, mg. The acceleration is mg / m = g, so the mass cancels out. With air resistance it is different: the size, shape and density of the ball then matter. |
+| `guess.question` | A ball is launched from level ground at 30 m/s and 40°. How far away does it land? |
+| `guess.evidence` | The ball landed {range} m away. |
+| `guess.explanation` | On level ground the range is u² sin 2θ / g: here 30² × sin 80° / 9.81. |
+
+### Pendulum lab: prediction text
+
+Source: `apps/site/src/lib/i18n/pendulum-prediction.ts`. Questions, options, explanations, feedback.
+
+| Key | Text |
+|---|---|
+| `prediction.title` | Predict first |
+| `prediction.commit` | Lock in my answer |
+| `prediction.close` | Close the question |
+| `prediction.next` | Next question |
+| `prediction.watch` | Now press Play and watch to the end. |
+| `prediction.yours` | Your prediction: {answer} |
+| `prediction.actual` | Result: {answer} |
+| `prediction.correct` | You were right. |
+| `prediction.wrong` | Not this time. |
+| `prediction.number` | Your answer in percent |
+| `prediction.tolerance` | You are right if you are within {tolerance} percentage point. |
+| `prediction.percent` | {value}% |
+| `length.question` | A pendulum 0.5 m long swings through a small angle. If you make it 4 times longer (2 m), what happens to its period? |
+| `length.half` | It halves |
+| `length.same` | It stays the same |
+| `length.double` | It doubles |
+| `length.four` | It becomes 4 times as long |
+| `length.evidence` | Period at 0.5 m: {before} s. Period at 2 m: {after} s. |
+| `length.explanation` | The period of a small swing is 2π√(L/g). It grows with the square root of the length, so 4 times the length gives twice the period. |
+| `mass.question` | There is no air resistance. You hang a heavier bob on the same rod and release it from the same angle. What happens to the period? |
+| `mass.longer` | It is longer |
+| `mass.same` | It is the same |
+| `mass.shorter` | It is shorter |
+| `mass.evidence` | The lab has no mass setting: mass is not in the equation of motion. |
+| `mass.explanation` | The force that pulls the bob back and the inertia that resists it are both proportional to the mass, so the mass cancels. With air resistance it is different: the same drag slows a heavy bob less, so its swing dies away more slowly. |
+| `swing.question` | A pendulum is released from 60° instead of a small angle. Does each swing take longer? |
+| `swing.slightly` | Yes, slightly longer |
+| `swing.same` | No, exactly the same |
+| `swing.twice` | Yes, about twice as long |
+| `swing.shorter` | No, it takes less time |
+| `swing.evidence` | Small-angle formula: {small} s. Exact period at 60°: {exact} s, which is {percent}% longer. |
+| `swing.explanation` | The force pulling the bob back is proportional to sin θ. The small-angle formula uses θ instead, which is larger, so it expects a stronger pull and a quicker swing. Watch the two pendulums drift apart. |
+| `percent.question` | Roughly how much longer is the period when released from 60° than from 5°? Give your answer in percent. |
+| `percent.evidence` | Period from 5°: {small} s. Period from 60°: {large} s. |
+| `percent.explanation` | A few percent: small enough to miss by eye in one swing, large enough to make g come out about 13% low if you use the small-angle formula at 60°. |
+
+### Projectile lab: challenges
+
+Source: `apps/site/src/lib/i18n/challenges.ts`. Goals, results, panel text.
+
+| Key | Text |
+|---|---|
+| `challenge.title` | Challenges |
+| `challenge.choose` | Pick a challenge. |
+| `challenge.change` | You can change: {list}. |
+| `challenge.fixed` | Fixed: {list}. |
+| `challenge.range` | {name} {min} to {max} |
+| `challenge.separator` | ;  |
+| `challenge.value` | {name} {value} |
+| `challenge.how` | Set your values, then launch. The results stay hidden until you do. |
+| `challenge.notYet` | Not yet |
+| `challenge.success` | Success |
+| `challenge.others` | Other challenges |
+| `challenge.close` | Close challenges |
+| `target.title` | Hit the target |
+| `target.goal` | Land the ball {target} m away, within {tolerance} m. |
+| `target.result` | Your ball landed {range} m away. |
+| `cliff.title` | Farthest from a cliff |
+| `cliff.goal` | From a {height} m cliff at {speed} m/s, find the angle that gives the longest range, within {tolerance}°. |
+| `cliff.miss` | {angle}° gave {range} m. Another angle goes farther. |
+| `cliff.hit` | {angle}° gave {range} m. The best angle is {best}°, giving {bestRange} m. |
+| `height.title` | Reach the height gently |
+| `height.goal` | Reach a maximum height of {target} m (within {tolerance} m) using as little speed as you can: within {slack} m/s of the least possible. |
+| `height.miss` | Your highest point was {height} m. |
+| `height.fast` | You reached {height} m, but a slower launch can do it too. |
+| `height.hit` | You reached {height} m. The least possible speed is {least} m/s. |
+
+### Projector view
+
+Source: `apps/site/src/lib/i18n/projector.ts`. Shortcut legend.
+
+| Key | Text |
+|---|---|
+| `projector.label` | Projector view |
+| `projector.params` | Parameters |
+| `projector.shortcuts` | Keyboard shortcuts |
+| `projector.space` | Space |
+| `projector.key.play` | Play or pause |
+| `projector.key.reset` | Reset |
+| `projector.key.step` | Change {name} (Shift: ten steps) |
+| `projector.key.choose` | Choose the parameter |
+| `projector.key.exit` | Exit projector view |
+
+### Theory pages: page text around the content
+
+Source: `apps/site/src/lib/i18n/theory.ts`. Banner, table headings, labels.
+
+| Key | Text |
+|---|---|
+| `theory.draftBanner` | Draft: not independently reviewed |
+| `theory.author` | Author |
+| `theory.reviewer` | Reviewer |
+| `theory.reviewStatus` | Review status |
+| `theory.lastReviewed` | Last reviewed |
+| `theory.syllabus` | Syllabus tags |
+| `theory.syllabusTag` | {board}: class {class}, chapter {chapter}, outcome {outcome} |
+| `theory.references` | References |
+| `theory.license` | Text on this page: CC BY 4.0. |
+| `theory.toLab` | Try it in the projectile lab |
+| `theory.toPendulumLab` | Try it in the pendulum lab |
+| `theory.table.caption` | The small-angle approximation at different amplitudes |
+| `theory.table.degrees` | Amplitude |
+| `theory.table.radians` | θ (radians) |
+| `theory.table.sine` | sin θ |
+| `theory.table.force` | Force overstated by |
+| `theory.table.period` | Period longer by |
+| `theory.pendulumLink` | Pendulum theory |
+
+### Site pages
+
+Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
+
+| Key | Text |
+|---|---|
+| `site.description` | A free, open-source virtual physics lab for secondary school students: projectile motion and the simple pendulum, with measurement tasks and theory. |
+| `site.title` | {page} \| {app} |
+| `site.language` | Language |
+| `embed.open` | Open in PhysicsLab |
+| `notfound.title` | Page not found |
+| `notfound.home` | Go to the home page |
+| `offline.title` | You are offline |
+| `offline.body` | This page is not saved on this device. Pages you have already opened here still work: choose one. |
+
+### Teacher page (assignment links)
+
+Source: `apps/site/src/lib/i18n/teacher.ts`. Form labels and notes for teachers.
+
+| Key | Text |
+|---|---|
+| `teacher.title` | Assignment links |
+| `teacher.intro` | Choose a lab and a starting setup, and copy a link or a piece of HTML for your students. Nothing is stored and nothing is sent anywhere: the setup is in the link itself. |
+| `teacher.lab` | Lab |
+| `teacher.mode` | Mode |
+| `teacher.mode.guided` | Guided |
+| `teacher.mode.free` | Free |
+| `teacher.mode.advanced` | Advanced |
+| `teacher.values` | Starting values |
+| `teacher.lockNote` | Locked values are a convenience for setting a class up, not for assessment: a student can change the link. |
+| `teacher.lock` | Lock this value (students see it, read-only, as set by you) |
+| `teacher.question` | Start with a prediction question |
+| `teacher.questionNone` | No question |
+| `teacher.questionOption` | {number}. {text} |
+| `teacher.challenge` | Start with a challenge |
+| `teacher.challengeNone` | No challenge |
+| `teacher.questionChallengeNote` | A question and a challenge cannot both be chosen. |
+| `teacher.projector` | Open in the projector view |
+| `teacher.link` | Link for students |
+| `teacher.copyLink` | Copy link |
+| `teacher.embed` | HTML to embed the lab in a page |
+| `teacher.copyEmbed` | Copy HTML |
+| `teacher.copied` | Copied. |
+| `teacher.copyFailed` | Could not copy. Select the text and copy it yourself. |
+| `teacher.preview` | Preview |
+| `teacher.showPreview` | Show the preview |
+| `teacher.hidePreview` | Hide the preview |
+| `teacher.previewTitle` | Preview of the lab as students will see it |
+| `teacher.embedTitle` | {lab}: PhysicsLab |
+
+## 4. Theory pages
+
+### Projectile motion
+
+Source: `apps/site/src/content/en/theory/projectile.md` (Markdown; formulas are LaTeX between `$` signs; numbers are the ones the page shows, computed by the engine).
+
+````markdown
+---
+title: "Projectile motion: the theory"
+author: "Afzaal Ahmad"
+reviewer: "Afzaal Ahmad"
+lastReviewed: "never"
+reviewStatus: "draft, not yet reviewed"
+syllabus:
+  - TODO-verify-punjab
+  - TODO-verify-federal
+  - TODO-verify-cambridge
+references:
+  - "D. Halliday, R. Resnick and J. Walker, Fundamentals of Physics, section on projectile motion (verify edition and chapter)."
+  - "H. D. Young and R. A. Freedman, University Physics, section on projectile motion (verify edition and chapter)."
+---
+
+## The question
+
+You launch a ball. Where does it land? How long is it in the air? Which angle sends it farthest?
+
+## Assumptions
+
+The results on this page are true only for a simple model:
+
+- The ball is a point. It does not spin.
+- Gravity has the same strength everywhere and points straight down.
+- There is **no air resistance**.
+- The landing ground is flat. The Earth's curve and rotation are ignored.
+- The launch point is on the ground or above it.
+
+A real ball in air lands shorter, especially if it is light, large or fast.
+
+## Derivation
+
+We call the launch speed $u$, the launch angle $\theta$, the launch height $h$ and gravity $g$.
+Distance along the ground is $x$. Height is $y$.
+
+### 1. Split the velocity into two parts
+
+At the start, the velocity has a horizontal part and a vertical part.
+
+<!-- formula: components -->
+
+$$
+u_x = u\cos\theta \qquad u_y = u\sin\theta
+$$
+
+Gravity acts only downwards. So the two directions can be treated separately.
+
+### 2. Horizontal motion
+
+Nothing pushes or pulls sideways. The horizontal speed stays the same.
+
+<!-- formula: x-of-t -->
+
+$$
+x(t) = u t\cos\theta
+$$
+
+### 3. Vertical motion
+
+Gravity gives a constant downward acceleration $g$.
+
+<!-- formula: y-of-t -->
+
+$$
+y(t) = h + u t\sin\theta - \tfrac{1}{2} g t^2
+$$
+
+The velocity at time $t$ is:
+
+<!-- formula: velocity -->
+
+$$
+v_x = u\cos\theta \qquad v_y = u\sin\theta - g t
+$$
+
+### 4. The shape of the path
+
+Use $t = x / (u\cos\theta)$ in the equation for $y$. This works for any angle below $90^\circ$.
+
+<!-- formula: trajectory -->
+
+$$
+y = h + x\tan\theta - \frac{g x^2}{2 u^2\cos^2\theta}
+$$
+
+This is a parabola.
+
+### 5. Flight time
+
+The ball lands when $y = 0$. Solve the equation for $y(t)$ and keep the positive answer.
+
+<!-- formula: flight-time -->
+
+$$
+T = \frac{u\sin\theta + \sqrt{u^2\sin^2\theta + 2 g h}}{g}
+$$
+
+The horizontal distance travelled in that time is the range.
+
+<!-- formula: range -->
+
+$$
+R = u T\cos\theta
+$$
+
+### 6. Maximum height
+
+At the highest point the vertical velocity is zero. This happens at $t = u\sin\theta / g$.
+
+<!-- formula: max-height -->
+
+$$
+H = h + \frac{u^2\sin^2\theta}{2 g}
+$$
+
+### 7. Range from level ground
+
+If $h = 0$, the flight time is $2u\sin\theta / g$. Then:
+
+<!-- formula: level-range -->
+
+$$
+R = \frac{u^2\sin 2\theta}{g}
+$$
+
+The largest value of $\sin 2\theta$ is 1. It happens when $\theta = 45^\circ$.
+
+### 8. Why the best angle is below 45° from a height
+
+From a height, the ball already has extra time to fall. It pays to use more of the speed
+sideways and less upwards.
+
+To find the best angle, put $x = R$ and $y = 0$ into the path. Write $k = \tan\theta$ and use
+$1/\cos^2\theta = 1 + k^2$.
+
+<!-- formula: landing-condition -->
+
+$$
+0 = h + R k - \frac{g R^2 (1 + k^2)}{2 u^2}
+$$
+
+At the longest range, a small change in $k$ does not change $R$. Differentiate with respect to
+$k$ and set $\mathrm{d}R/\mathrm{d}k = 0$:
+
+<!-- formula: best-tangent -->
+
+$$
+k = \frac{u^2}{g R}
+$$
+
+Put this back into the equation above and solve for $R$:
+
+<!-- formula: best-range -->
+
+$$
+R_{\max} = \frac{u}{g}\sqrt{u^2 + 2 g h}
+$$
+
+<!-- formula: best-angle -->
+
+$$
+\theta^* = \arctan\frac{u}{\sqrt{u^2 + 2 g h}}
+$$
+
+When $h = 0$ the fraction equals 1, so $\theta^* = 45^\circ$. When $h > 0$ the fraction is less
+than 1, so $\theta^*$ is **less than** $45^\circ$.
+
+## Worked example
+
+A ball is launched at 20 m/s, 30° above the horizontal, from 15 m above
+the ground. Take $g = 9.81\ \mathrm{m/s^2}$.
+
+**Velocity parts**
+
+$$
+u_x = 17.32\ \mathrm{m/s} \qquad u_y = 10.00\ \mathrm{m/s}
+$$
+
+**Highest point.** It is reached after 1.02 s.
+
+$$
+H = 20.10\ \mathrm{m}
+$$
+
+**Flight time**
+
+$$
+T = \frac{ 10.00 + 19.86 }{ 9.81 } = 3.04\ \mathrm{s}
+$$
+
+Here 19.86 m/s is the value of the square root. It is also the downward speed at landing.
+
+**Range**
+
+$$
+R = u_x T = 52.72\ \mathrm{m}
+$$
+
+If you multiply the rounded values of $u_x$ and $T$, you get a slightly different answer. Keep
+extra digits until the last step.
+
+**Landing.** The ball hits the ground at 26.35 m/s, at 48.90° below the
+horizontal.
+
+**Could another angle go farther?** Yes. For this speed and height the best angle is
+37.20°, which gives 53.72 m.
+
+The numbers shown are rounded. The calculations use the unrounded values.
+
+## Common misconceptions
+
+**"A heavier ball lands farther."** In this model the mass cancels out, so it makes no
+difference. In real air, size, shape and density matter.
+
+**"At the highest point the ball stops."** Only the vertical velocity is zero there. The ball is
+still moving sideways, unless it was launched straight up.
+
+**"At the highest point there is no acceleration."** Gravity still acts. The acceleration is $g$
+downwards during the whole flight.
+
+**"45° always gives the longest range."** Only from level ground and without air resistance.
+
+**"The ball slows down sideways."** Without air resistance the horizontal speed never changes.
+
+**"A ball thrown sideways takes longer to fall than a dropped ball."** From the same height they
+take the same time, because both start with no vertical velocity.
+````
+
+### Simple pendulum
+
+Source: `apps/site/src/content/en/theory/pendulum.md` (Markdown; formulas are LaTeX between `$` signs; numbers are the ones the page shows, computed by the engine).
+
+````markdown
+---
+title: "Simple pendulum: the theory"
+author: "Afzaal Ahmad"
+reviewer: "Afzaal Ahmad"
+lastReviewed: "never"
+reviewStatus: "draft, not independently reviewed"
+syllabus:
+  - TODO-verify-punjab
+  - TODO-verify-federal
+  - TODO-verify-cambridge
+references:
+  - "D. Halliday, R. Resnick and J. Walker, Fundamentals of Physics, section on pendulums (verify edition and chapter)."
+  - "H. D. Young and R. A. Freedman, University Physics, section on the simple pendulum (verify edition and chapter)."
+  - "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, chapter on elliptic integrals (verify edition and chapter)."
+---
+
+## The question
+
+A weight swings on the end of a rod. How long does one swing take? What can change that time, and
+what cannot?
+
+## Assumptions
+
+The results on this page are true only for a simple model:
+
+- The bob is a point. All the mass is in it.
+- The rod is rigid and has no mass.
+- The pendulum swings in one flat plane.
+- Gravity has the same strength everywhere and points straight down.
+- It is released from rest.
+- There is no friction and **no air resistance**, until the section on damping.
+
+## Derivation
+
+We call the length of the rod $L$, the mass of the bob $m$ and gravity $g$. The angle from the
+downward vertical is $\theta$, in radians. The pendulum is released at the angle $\theta_0$, called
+the **amplitude**.
+
+### 1. The restoring force
+
+Gravity pulls the bob down with a force $mg$. Only the part of it along the arc changes how fast the
+bob moves. It always points back towards the lowest point, so it carries a minus sign.
+
+<!-- formula: restoring-force -->
+
+$$
+F = -mg\sin\theta
+$$
+
+### 2. The equation of motion
+
+The bob moves along an arc, so its acceleration along the arc is $L\ddot\theta$. Here
+$\ddot\theta$ is the angular acceleration. Newton's second law gives:
+
+<!-- formula: newton -->
+
+$$
+mL\ddot\theta = -mg\sin\theta
+$$
+
+<!-- formula: equation -->
+
+$$
+\ddot\theta = -\frac{g}{L}\sin\theta
+$$
+
+### 3. Why the mass does not matter
+
+The mass $m$ appears on both sides, so it cancels. A heavier bob is pulled harder, but it is also
+harder to move, in exactly the same proportion. The motion depends only on $g$, $L$ and the starting
+angle.
+
+### 4. The small-angle approximation
+
+The equation above has no simple solution, because of the sine. For a small angle in radians,
+$\sin\theta$ is nearly equal to $\theta$:
+
+<!-- formula: linear -->
+
+$$
+\ddot\theta = -\frac{g}{L}\theta
+$$
+
+For a release from rest, its solution is:
+
+<!-- formula: solution -->
+
+$$
+\theta(t) = \theta_0\cos(\sqrt{g/L}\,t)
+$$
+
+How good is the approximation? The table shows how much larger $\theta$ is than $\sin\theta$, and so
+how much it overstates the restoring force, and how much longer the true period is than the formula
+in the next section.
+
+[[small-angle-table]]
+
+### 5. The period
+
+One full swing, there and back, ends when the cosine has turned through a full circle. So the
+period of a small swing is:
+
+<!-- formula: small-period -->
+
+$$
+T_0 = 2\pi\sqrt{\frac{L}{g}}
+$$
+
+A longer pendulum is slower. Four times the length gives twice the period.
+
+### 6. Larger swings take longer
+
+At a large angle $\sin\theta$ is smaller than $\theta$. The real pull back is weaker than the
+approximation says, so the swing takes longer. The exact period uses $K$, the complete elliptic
+integral of the first kind. It is a standard function, and we state the result without deriving it:
+
+<!-- formula: exact-period -->
+
+$$
+T = \frac{2T_0}{\pi}K(k) \qquad k = \sin\frac{\theta_0}{2}
+$$
+
+For amplitudes that are not too large, this series is very close:
+
+<!-- formula: series -->
+
+$$
+\frac{T}{T_0} = 1 + \frac{\theta_0^2}{16} + \frac{11\theta_0^4}{3072} + \cdots
+$$
+
+At 60° the exact period is 7.3% longer than $T_0$.
+
+This matters when you measure $g$. If you time a large swing and then use the small-angle formula,
+the value you find is:
+
+<!-- formula: g-found -->
+
+$$
+g_{\mathrm{found}} = g\,\frac{T_0^2}{T^2}
+$$
+
+At 60° that is 13.2% too low, however carefully you time it.
+
+### 7. Damping
+
+Friction and air take energy away, so the swings grow smaller. A simple model adds a term in
+proportion to the angular velocity $\dot\theta$, with a coefficient $c$:
+
+<!-- formula: damped -->
+
+$$
+\ddot\theta = -\frac{g}{L}\sin\theta - c\dot\theta
+$$
+
+For small angles and light damping, the swing has a slightly lower angular frequency:
+
+<!-- formula: damped-frequency -->
+
+$$
+\omega_d = \sqrt{\frac{g}{L} - \frac{c^2}{4}}
+$$
+
+Released from rest, the angle is then:
+
+<!-- formula: damped-solution -->
+
+$$
+\theta(t) = \theta_0 e^{-ct/2} f(t)
+$$
+
+where
+
+<!-- formula: damped-shape -->
+
+$$
+f(t) = \cos\omega_d t + \frac{c}{2\omega_d}\sin\omega_d t
+$$
+
+The mass is not in these equations because $c$ is given directly. For a real bob in air, the same
+drag slows a heavy bob less than a light one, so then the mass does matter.
+
+## Worked example
+
+A pendulum 0.75 m long is released at 45°. Take $g = 9.81\ \mathrm{m/s^2}$.
+
+**Small-angle period**
+
+$$
+T_0 = 2\pi\sqrt{\frac{ 0.75 }{ 9.81 }} = 1.737\ \mathrm{s}
+$$
+
+**Exact period.** The amplitude is 0.7854 radians, and $k = 0.3827$.
+
+$$
+T = 1.807\ \mathrm{s}
+$$
+
+The exact period is 4.00% longer than $T_0$. The first terms of the series give a ratio of
+1.03992, and the exact ratio is 1.03997.
+
+**Ten swings.** The small-angle formula expects 17.37 s. A real pendulum takes
+18.07 s.
+
+**Finding g.** If you put the real period into the small-angle formula, you get
+$9.07\ \mathrm{m/s^2}$, which is 7.5% too low.
+
+The numbers shown are rounded. The calculations use the unrounded values.
+
+## Common misconceptions
+
+**"A heavier bob swings faster."** In this model the mass cancels out, so it makes no difference.
+
+**"The period does not depend on the amplitude at all."** It is nearly true for small swings only.
+A swing released at 60° takes 7.3% longer.
+
+**"Twice the length gives twice the period."** The period grows with the square root of the length.
+It takes four times the length to double it.
+
+**"At the lowest point there is no force on the bob."** The bob is moving in a circle there, so
+there is a force towards the pivot. Only the force along the arc is zero.
+
+**"At the end of a swing the bob has no acceleration."** It is momentarily at rest there, but the
+restoring force is at its largest.
+
+**"Damping changes nothing but the size of the swing."** It also makes each swing take slightly
+longer, though with light damping the change is very small.
+````
+
+The page also contains this computed table (from `apps/site/src/experiments/pendulum/theory-values.ts`), at the place marked `[[small-angle-table]]` above:
+
+| degrees | radians | sine | force | period |
+|---|---|---|---|---|
+| 5° | 0.0873 | 0.0872 | 0.13% | 0.05% |
+| 10° | 0.1745 | 0.1736 | 0.51% | 0.19% |
+| 20° | 0.3491 | 0.3420 | 2.06% | 0.77% |
+| 30° | 0.5236 | 0.5000 | 4.72% | 1.74% |
+| 45° | 0.7854 | 0.7071 | 11.07% | 4.00% |
+| 60° | 1.0472 | 0.8660 | 20.92% | 7.32% |
+| 90° | 1.5708 | 1.0000 | 57.08% | 18.03% |
