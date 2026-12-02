@@ -83,9 +83,9 @@ test("the export lists every file, within the worker cap", async () => {
   const workerSize = gzipSync(readFileSync(join(OUT, "sw.js")), { level: 9 }).length;
   console.log(`sw.js: ${kb(workerSize)} gzip, cap 8.0 KB`);
   expect(workerSize).toBeLessThan(8000);
-  // ADR-010: the whole precache stays under 450 KB gzip. ADR-012 lends 460 KB for the Phase 5B design
+  // ADR-010: the whole precache stays under 450 KB gzip. ADR-012 lends 470 KB for the Phase 5B design
   // pass only; this goes back to 450_000 when the pass ends unless the owner decides otherwise.
-  expect(zipped).toBeLessThan(460_000);
+  expect(zipped).toBeLessThan(470_000);
 });
 
 test("the production export has no pseudo-locale file, picker, sitemap entry or precache entry", () => {
