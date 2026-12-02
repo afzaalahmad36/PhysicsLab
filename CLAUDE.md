@@ -7,8 +7,9 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
-Current state: Phase 3 built ([3A](docs/PHASE_3A_SUMMARY.md), [3B](docs/PHASE_3B_SUMMARY.md)). Do not
-start Phase 4 without the owner's go-ahead. 2A content is not yet reviewed.
+Current state: Phase 3 built ([3A](docs/PHASE_3A_SUMMARY.md), [3B](docs/PHASE_3B_SUMMARY.md)). Now
+in Phase 4A (deployment and offline, ADR-009): Stage 0 done, wait for plan approval before
+Stage A. Firefox/WebKit run only `e2e/cross-browser.spec.ts`. 2A content is not yet reviewed.
 No content or formulas have been reviewed by a physics teacher.
 
 ## Locked decisions (do not re-ask)

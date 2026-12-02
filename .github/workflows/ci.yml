@@ -26,6 +26,6 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm --filter @physicslab/site exec playwright install --with-deps chromium
-      # Smoke tests, axe and the JavaScript budget (ADR-004), against the build above.
+      - run: pnpm --filter @physicslab/site exec playwright install --with-deps chromium firefox webkit
+      # Chromium: full suite, axe and the JavaScript budget. Firefox and WebKit: smoke specs only.
       - run: pnpm test:e2e

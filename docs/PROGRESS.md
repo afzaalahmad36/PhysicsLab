@@ -71,6 +71,15 @@
 
 ## Phase 4: Platform hardening
 
+### Phase 4A: deployment and offline
+
+- [x] Stage 0: CI green on a3e3a38; [ADR-009](adr/ADR-009-phase-4-budgets.md); Firefox and WebKit smoke specs (6 pass locally)
+- [ ] Stage 0 verified on GitHub CI (not pushed yet)
+- [ ] Stage A: deployment config (`_headers`, DEPLOY.md, metadata, robots, sitemap)
+- [ ] Stage B: service worker, manifest, offline tests
+
+### Phase 4 (rest)
+
 - [ ] PWA offline, i18n/RTL pass, accessibility, performance budgets, embed and projector modes
 - [ ] Exit: budgets green, axe passes, works offline
 
