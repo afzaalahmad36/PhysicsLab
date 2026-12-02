@@ -4,6 +4,7 @@
 import type { BrowserContext, Page } from "@playwright/test";
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -298,5 +299,35 @@ test.describe("a new build", () => {
     } finally {
       await server.stop().catch(() => {});
     }
+  });
+});
+
+// The test build (out-test/) also has the pseudo-locale, so locale files can be tested offline.
+const OUT_TEST = resolve(import.meta.dirname, "../out-test");
+
+test.describe("pseudo-locale pages offline (test build)", () => {
+  test.skip(!existsSync(OUT_TEST), "run `pnpm build:test` first");
+
+  test("are in the precache of the test build only, and work offline", async ({ page }) => {
+    const listed = buildPrecache(OUT_TEST).map((entry) => entry.url);
+    for (const path of ["/xx-rtl/", "/xx-rtl/lab/pendulum/", "/xx-rtl/lab/projectile/", "/xx-rtl/theory/pendulum/", "/xx-rtl/offline/"]) {
+      expect(listed, path).toContain(path);
+    }
+    const server = await serve(OUT_TEST);
+    for (const path of ["/", "/xx-rtl/", "/xx-rtl/lab/pendulum/?mode=guided", "/xx-rtl/lab/projectile/?mode=guided", "/xx-rtl/theory/pendulum/"]) {
+      await page.goto(server.origin + path);
+      await expect(page.locator("main")).toBeVisible();
+    }
+    expect(await workerReady(page)).toBe("activated");
+    await server.stop();
+
+    await page.goto(`${server.origin}/xx-rtl/lab/pendulum/?mode=guided`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
+    await page.goto(`${server.origin}/xx-rtl/theory/pendulum/`);
+    await expect(page.locator(".katex").first()).toBeVisible();
+    // A pseudo page that was never visited shows that locale's offline page.
+    await page.goto(`${server.origin}/xx-rtl/never-saved/`);
+    await expect(page.locator("main h1")).toBeVisible();
   });
 });

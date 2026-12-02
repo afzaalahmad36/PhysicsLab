@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stages A (locales), B (projector), C (embed, assignments) built. `SITE_URL` in `lib/site.ts` is a placeholder.
+Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B built ([summary](docs/PHASE_4B_SUMMARY.md)). Do not start Phase 5 unasked. `SITE_URL` in `lib/site.ts` is a placeholder.
 No content has had a physics review.
 
 ## Locked decisions (do not re-ask)

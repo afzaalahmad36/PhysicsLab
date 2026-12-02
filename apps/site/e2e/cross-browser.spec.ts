@@ -43,3 +43,40 @@ test("a theory page renders its formulas", async ({ page }) => {
   await page.goto("/theory/pendulum/");
   await expect(page.locator(".katex").first()).toBeVisible();
 });
+
+test("projector view: Space plays, R resets, the arrows change a value", async ({ page }) => {
+  await page.goto("/lab/pendulum/?mode=free&view=projector");
+  await expect(page.getByTestId("projector")).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect.poll(() => timelineValue(page)).toBeGreaterThan(0.2);
+  await page.keyboard.press("r");
+  expect(await timelineValue(page)).toBe(0);
+  const first = page.getByTestId("projector-params").locator("li strong").first();
+  const before = await first.textContent();
+  await page.keyboard.press("ArrowRight");
+  await expect(first).not.toHaveText(before ?? "");
+});
+
+test("an embed page works in an iframe, and a locked value is read-only", async ({ page }) => {
+  await page.goto("/lab/pendulum/?mode=guided");
+  const base = new URL(page.url()).origin;
+  await page.setContent(
+    `<body style="margin:0"><iframe id="f" title="lab" style="border:0;width:400px;height:720px" src="${base}/embed/pendulum/?mode=free&lengthM=2&lock=lengthM"></iframe></body>`,
+  );
+  const frame = page.frameLocator("#f");
+  await expect(frame.getByTestId("timeline")).toBeVisible();
+  await expect(frame.getByRole("spinbutton", { name: "Length (m)" })).toHaveAttribute("readonly", "");
+  await expect(frame.getByText("Set by your teacher")).toBeVisible();
+});
+
+test("the link builder makes a link that opens the lab with the lock", async ({ page, context }) => {
+  await page.goto("/teacher/");
+  await page.getByRole("radio", { name: "Simple pendulum" }).check();
+  await page.getByRole("radio", { name: "Free" }).check();
+  await page.getByRole("checkbox", { name: /Lock this value/ }).first().check();
+  const link = await page.getByTestId("student-link").inputValue();
+  expect(new URL(link).searchParams.get("lock")).toBe("lengthM");
+  const student = await context.newPage();
+  await student.goto(link);
+  await expect(student.getByRole("spinbutton", { name: "Length (m)" })).toHaveAttribute("readonly", "");
+});

@@ -88,8 +88,9 @@
 - [x] Stage B: projector mode ([PROJECTOR.md](PROJECTOR.md))
 - [ ] Stage B verified on GitHub CI
 - [x] Stage C: embed and assignment links ([EMBED_AND_ASSIGNMENTS.md](EMBED_AND_ASSIGNMENTS.md))
-- [ ] Stage C verified on GitHub CI
-- [ ] Stage D: tests and CI
+- [x] Stage C verified on GitHub CI (Linux, head commit of the push, docs: keep CLAUDE.md under 120 lines)
+- [x] Stage D: tests and CI, [PHASE_4B_SUMMARY.md](PHASE_4B_SUMMARY.md)
+- [ ] Stage D verified on GitHub CI
 
 ### Phase 4 (rest)
 

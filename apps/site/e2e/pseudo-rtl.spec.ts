@@ -141,6 +141,35 @@ test("lab text comes from the catalog: no plain English words are left", async (
   });
 });
 
+// The prediction and challenge chunks load on demand, so they are checked in their open states too.
+const QUESTIONS = [
+  "/xx-rtl/lab/projectile/",
+  "/xx-rtl/lab/pendulum/",
+  "/xx-rtl/lab/projectile/?mode=guided&challenge=target-40",
+  "/xx-rtl/lab/projectile/?mode=free&lock=speedMps",
+  "/xx-rtl/lab/pendulum/?mode=guided&question=3",
+];
+for (const path of QUESTIONS) {
+  test(`${path}: open question or challenge, locks: axe, width, no plain English`, async ({
+    page,
+  }) => {
+    await open(page, path);
+    // The question or challenge card has arrived (a radio group, or the challenge panel).
+    await expect(
+      page.locator("input[type=radio][value], [data-testid=challenge], input[readonly]").first(),
+    ).toBeVisible();
+    await checkLayout(page, path);
+    expect(await untouchedText(page)).toEqual([]);
+  });
+}
+
+test("a locked value is labelled in the pseudo-locale", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/projectile/?mode=free&lock=speedMps");
+  await expect(page.locator("input[readonly]")).toHaveCount(1);
+  // "Set by your teacher", accented and longer: the catalog supplied it.
+  await expect(page.locator("p", { hasText: /S.{1,3}t b.{1,3}y/ }).first()).toBeVisible();
+});
+
 test("the check for untranslated words does find them (on the English lab)", async ({ page }) => {
   await open(page, "/lab/pendulum/?mode=guided");
   expect((await untouchedText(page)).length).toBeGreaterThan(10);
