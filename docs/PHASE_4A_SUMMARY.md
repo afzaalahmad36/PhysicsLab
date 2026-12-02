@@ -67,7 +67,7 @@ passed on GitHub CI (Linux) at Stage 0 and Stage A; and Stage B passed on CI at 
 | Registration snippet | about 0.2 | 1 |
 | `sw.js` | 2.5 | 8 |
 | All chunks | 196.1 projectile, 195.1 pendulum | 230 |
-| Precache (43 files) | 394.5 gzip, 1516.5 raw | no limit set; owner decides |
+| Precache (43 files) | 394.5 gzip, 1516.5 raw | 450 ([ADR-010](adr/ADR-010-precache-ceiling.md)), tested |
 
 ## Cross-browser
 
@@ -102,7 +102,7 @@ passed on GitHub CI (Linux) at Stage 0 and Stage A; and Stage B passed on CI at 
 
 ## What 4B needs
 
-- Owner: final domain, hosting account, the precache ceiling, whether to add an "update ready"
+- Owner: final domain, hosting account, whether to add an "update ready"
   notice (and the budget for it), a logo.
 - Embed mode needs framing headers in `_headers`, which are deliberately absent now.
 - Locale and RTL work, projector mode and assignment links, as in the Phase 4 plan. Adding a locale

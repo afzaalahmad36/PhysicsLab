@@ -80,6 +80,14 @@
 - [x] Stage B: service worker, precache builder, manifest, icons, offline page, offline specs (7)
 - [x] Stage B verified on GitHub CI (Linux, commit 12b1a01)
 
+### Phase 4B: locale mechanism, projector, embed, assignment links
+
+- [x] Stage 0: [ADR-010](adr/ADR-010-precache-ceiling.md) (precache 450 KB, enforced in `e2e/offline.spec.ts`)
+- [ ] Stage A: locale and RTL mechanism (no real translations)
+- [ ] Stage B: projector mode
+- [ ] Stage C: embed and assignment links
+- [ ] Stage D: tests and CI
+
 ### Phase 4 (rest)
 
 - [ ] PWA offline, i18n/RTL pass, accessibility, performance budgets, embed and projector modes

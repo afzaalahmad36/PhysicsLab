@@ -82,6 +82,8 @@ test("the export lists every file, within the worker cap", async () => {
   const workerSize = gzipSync(readFileSync(join(OUT, "sw.js")), { level: 9 }).length;
   console.log(`sw.js: ${kb(workerSize)} gzip, cap 8.0 KB`);
   expect(workerSize).toBeLessThan(8000);
+  // ADR-010: the whole precache stays under 450 KB gzip.
+  expect(zipped).toBeLessThan(450_000);
 });
 
 test("nothing fetches route data files, which the worker does not precache", async ({ page }) => {

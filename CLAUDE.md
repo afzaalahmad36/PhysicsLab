@@ -6,8 +6,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 3 built; Phase 4A (deployment and offline, ADR-009) Stages 0, A, B built, summary
-and owner go-ahead pending. `SITE_URL` in `lib/site.ts` is a placeholder. Do not start 4B unasked.
+Current state: Phase 4A done (deployment, offline; ADR-009/010: precache < 450 KB, tested). Phase 4B
+in progress. `SITE_URL` in `lib/site.ts` is a placeholder.
 No content has had a physics review.
 
 ## Locked decisions (do not re-ask)

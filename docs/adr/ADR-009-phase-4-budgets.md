@@ -1,7 +1,6 @@
 # ADR-009: Budgets for Phase 4 (deployment and offline)
 
-Status: accepted (product owner instruction, 2 December 2026). Precache ceiling: proposed after
-measuring, not yet decided.
+Status: accepted (product owner instruction, 2 December 2026). Precache ceiling: see ADR-010.
 
 ## Decision
 
@@ -14,7 +13,7 @@ Gzip level 9, 1 KB = 1000 bytes.
 | Service worker file | 8 KB |
 | Each lab, all chunks | under 230 KB (unchanged) |
 | Each new lazy chunk | under 25 KB (unchanged) |
-| Total precache | no limit yet; the owner decides after the measured size is reported |
+| Total precache | 450 KB, set in [ADR-010](ADR-010-precache-ceiling.md) (it was open when this was written) |
 
 The browser tests fail above any limit above. If a limit would be exceeded, report it and ask the
 owner; do not change limits.
