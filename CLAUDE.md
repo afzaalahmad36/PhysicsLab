@@ -28,12 +28,13 @@ in `lib/site.ts` is a placeholder. No content has had a physics review. Do not s
 
 - The engine is pure TypeScript: no DOM, React or rendering imports (ESLint enforced).
 - The engine is deterministic: same inputs give identical output. No clocks, no randomness.
-- Simulation state is authoritative; renderers only read it. Events end a run unless `terminal: false`. Those add no samples, keeping the time step uniform,
-  and do not fire when a run starts on zero.
+- Simulation state is authoritative; renderers only read it.
+- Events end a run unless `terminal: false`; those add no samples and do not fire on a run starting at zero.
 - SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
-- Extract a new package only when a second consumer exists.
+- Extract a package only when a second consumer exists.
 
 ## Coding standards
+
 - Names carry units: `speedMps`, `angleRad`, `heightM`, `timeS`, `gravityMps2`.
 - No hard-coded UI strings: everything goes through the i18n catalog.
 - CSS logical properties only (`margin-inline`, `inline-size`) for RTL safety.
@@ -61,14 +62,12 @@ TypeScript is pinned to 6.0 (typescript-eslint does not support 7 yet). Set `NEX
   (import `createT` from `./create`, so one lab never downloads the other's text).
 - Step used = max(chosen, run length / 20,000); Advanced must show a raised step. Damping, solver and
   step apply only in Advanced. `?debug=1` shows compute time.
-- Budgets (ADR-008): both labs' normal visits fail above 190 KB (ceiling 200); new lazy chunks
-  under 25 KB each. If a limit would be passed, report and ask.
+- Budgets (ADR-008): normal visits fail above 190 KB (ceiling 200); lazy chunks under 25 KB. If a
+  limit would be passed, report and ask.
 - `lib/measurement/`: `session`, `query`, `csv-table`, `format`, `prng`, `stats`, `fit` are shared;
-  `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep the
-  folder flat (a test reads every entry as a file).
-- Pendulum g: fit T² against L; at 60° the slope rises and g is about 13% low.
-- Pendulum `measure/` and `prediction/` are lazy chunks (import only with `import()`). A bare URL
-  starts a question; use `?mode=guided` in browser tests unless that is wanted.
+  `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep it flat.
+- Pendulum g: fit T² against L (at 60° g is about 13% low). `measure/` and `prediction/` are lazy
+  chunks. A bare URL starts a question; use `?mode=guided` in browser tests unless that is wanted.
 
 ## Offline and locales (Phase 4)
 
@@ -94,19 +93,16 @@ TypeScript is pinned to 6.0 (typescript-eslint does not support 7 yet). Set `NEX
   `content/syllabus.ts` (tag vocabulary; placeholders, never invent codes),
   `lib/i18n/` (`en.ts` is bundled into the lab; page-only strings get their own catalog).
   Tests in `apps/site/test`; browser tests in `apps/site/e2e`.
-- `experiments/projectile/prediction/`: prompts (data, answers computed from the engine), checker,
-  state, panel. While a prediction is pending nothing may reveal the result, including DOM
-  attributes and the canvas scale (`e2e/prediction.spec.ts` guards this). Memory only.
-- `experiments/projectile/challenges/`: data, engine-based checkers and panel in a lazy chunk.
-  Import it only with `import()` (types are fine); it must stay out of a normal visit.
+- `experiments/projectile/prediction/`: prompts (answers computed from the engine), checker, state,
+  panel. While a prediction is pending nothing may reveal the result, including DOM attributes and
+  the canvas scale (`e2e/prediction.spec.ts`). Memory only.
+- `experiments/projectile/challenges/`: lazy chunk; import only with `import()` (types are fine).
 - Measurement randomness lives in `lib/measurement/` only (never the engine, never `Math.random`).
   Formulas: `docs/validation/measurement.md`. Task B fits t against R (noise on the y axis); the
   launch speed is hidden in both tasks, or a tape reading would give the true time.
-- `experiments/projectile/measure/`: the Measure view, a lazy chunk. It renders none of the lab's
-  results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
-  Its session lives in memory only. Tape readings carry `data-reading="range"`.
+- `experiments/projectile/measure/`: lazy chunk. It renders none of the lab's results, graphs or
+  timeline, which keeps true values hidden (`e2e/measure.spec.ts`). Memory only.
 - `test/*theory-latex.test.ts` snapshot the theory formulas: proofread, then update with `-u`.
-- `scripts/katex-assets.ts` writes `public/katex/` (CSS, fonts in use) before `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check
   in `test/*theory.test.ts`. Computed numbers are `{{placeholders}}` (letters only) from the engine.
 
