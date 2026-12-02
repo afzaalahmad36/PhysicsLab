@@ -86,6 +86,17 @@ test("the export lists every file, within the worker cap", async () => {
   expect(zipped).toBeLessThan(450_000);
 });
 
+test("the production export has no pseudo-locale file, picker, sitemap entry or precache entry", () => {
+  // Phase 4B: xx-rtl exists only in a test build (out-test/). English is the only locale shipped.
+  const files = walk(OUT).map((file) => relative(OUT, file).split("\\").join("/"));
+  expect(files.filter((file) => /xx-rtl/i.test(file))).toEqual([]);
+  expect(buildPrecache(OUT).filter((entry) => /xx-rtl/i.test(entry.url))).toEqual([]);
+  for (const file of ["sw.js", "sitemap.xml", "robots.txt", "index.html", "lab/pendulum/index.html"]) {
+    const text = readFileSync(join(OUT, file), "utf8");
+    expect(text, file).not.toMatch(/xx-rtl|language-picker/i);
+  }
+});
+
 test("nothing fetches route data files, which the worker does not precache", async ({ page }) => {
   const server = await serve(OUT);
   const asked: string[] = [];

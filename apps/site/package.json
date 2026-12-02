@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc",
     "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts && node scripts/precache.ts",
     "test": "vitest run",
+    "build:test": "node scripts/build-test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -31,7 +31,8 @@ export const pendulum = {
   "playback.state": "t = {timeS} s. Solid: θ = {thetaDeg}°. Dashed: θ = {smallDeg}°.",
   "results.periods":
     "Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}).",
-  "results.undamped": "Without damping:",
+  "results.periodsUndamped":
+    "Without damping: Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}).",
   "results.energy":
     "Energy with {solver}: {end} at the end of the run, largest change {largest}, compared with the start.",
   "results.energyDamped": "Damping removes energy, so a fall is expected.",

@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 const engineMessage = "The physics engine must stay pure and deterministic (docs/PLAN.md §5.2).";
 
 export default tseslint.config(
-  { ignores: ["**/node_modules/**", "**/.next/**", "**/out/**", "**/next-env.d.ts", "**/test-results/**", "**/playwright-report/**"] },
+  { ignores: ["**/node_modules/**", "**/.next/**", "**/out/**", "**/out-test/**", "**/next-env.d.ts", "**/test-results/**", "**/playwright-report/**"] },
   js.configs.recommended,
   tseslint.configs.strict,
   {

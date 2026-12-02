@@ -20,6 +20,10 @@ the owner; do not change limits.
 
 ## Consequences
 
+- **Next-locale decision (open, not decided here):** one real locale under a path prefix will use nearly all of
+  the 55 KB headroom (measured parts: HTML of the 6 pages 45.1 KB gzip, catalogs about 7 KB or more). When it
+  arrives the owner chooses between raising the ceiling, precaching only the active locale, or dropping the
+  theory pages from the precache. Measure first.
 - Headroom is about 55 KB. Estimates for one more locale are in the Phase 4B plan; under a path prefix
   they use most of it, so the precache must be measured again when a locale is added.
 - Options if the ceiling is reached: precache only labs and theory pages and fetch the Measure and

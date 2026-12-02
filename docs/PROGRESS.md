@@ -83,7 +83,8 @@
 ### Phase 4B: locale mechanism, projector, embed, assignment links
 
 - [x] Stage 0: [ADR-010](adr/ADR-010-precache-ceiling.md) (precache 450 KB, enforced in `e2e/offline.spec.ts`)
-- [ ] Stage A: locale and RTL mechanism (no real translations)
+- [x] Stage A: locale and RTL mechanism, pseudo-locale xx-rtl ([I18N.md](I18N.md))
+- [ ] Stage A verified on GitHub CI
 - [ ] Stage B: projector mode
 - [ ] Stage C: embed and assignment links
 - [ ] Stage D: tests and CI

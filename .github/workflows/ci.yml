@@ -26,6 +26,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      # The test build adds the pseudo-locale (xx-rtl) for layout specs; out/ is untouched.
+      - run: pnpm build:test
       - run: pnpm --filter @physicslab/site exec playwright install --with-deps chromium firefox webkit
       # Chromium: full suite, axe and the JavaScript budget. Firefox and WebKit: smoke specs only.
       - run: pnpm test:e2e

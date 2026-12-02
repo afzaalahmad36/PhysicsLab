@@ -19,6 +19,7 @@ interface Props {
 }
 
 function allowed(challenge: Challenge) {
+  const separator = challengeT("challenge.separator");
   const free = PARAM_NAMES.flatMap((name) => {
     const range = challenge.ranges[name];
     return range
@@ -28,7 +29,7 @@ function allowed(challenge: Challenge) {
   const fixed = PARAM_NAMES.filter((name) => !challenge.ranges[name]).map((name) =>
     challengeT("challenge.value", { name: t(`param.${name}`), value: challenge.start[name] }),
   );
-  return { free: free.join("; "), fixed: fixed.join("; ") };
+  return { free: free.join(separator), fixed: fixed.join(separator) };
 }
 
 export function ChallengePanel({ challenge, watched, onOpen, onList, onClose }: Props) {

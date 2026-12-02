@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+out-test/
 dist/
 coverage/
 test-results/

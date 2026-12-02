@@ -6,8 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 4A done (deployment, offline; ADR-009/010: precache < 450 KB, tested). Phase 4B
-in progress. `SITE_URL` in `lib/site.ts` is a placeholder.
+Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stage A built (locales). `SITE_URL` in `lib/site.ts` is a placeholder.
 No content has had a physics review.
 
 ## Locked decisions (do not re-ask)
@@ -43,7 +42,7 @@ No content has had a physics review.
 
 ## Commands
 
-Node 24 is managed by mise (prefix `mise exec --`); pnpm comes from Corepack, pinned in `packageManager`.
+Node 24 via mise (prefix `mise exec --`); pnpm via Corepack, pinned in `packageManager`.
 
 - `pnpm install` (CI: `--frozen-lockfile`)
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`
@@ -73,13 +72,17 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - Pendulum `measure/` and `prediction/` are lazy chunks (import them only with `import()`). A bare
   URL starts a question; use `?mode=guided` in browser tests unless that is wanted.
 
-## Offline (Phase 4A)
+## Offline and locales (Phase 4)
 
 - `pnpm build` ends with `scripts/site-files.ts` (sitemap, robots) and `scripts/precache.ts` (writes
   `out/sw.js` from `scripts/sw-template.js`). The worker never skips waiting. Registration snippet
   `lib/sw-register.ts` (< 1 KB, counted in budget specs). Existing e2e projects block service workers;
   `e2e/offline.spec.ts` (own project, own servers) tests the worker; `e2e/cross-browser.spec.ts` is the
   only spec Firefox and WebKit run. Deploy notes: `docs/DEPLOY.md`.
+
+- English stays at the current URLs (`src/app/(en)/`); other locales live under `src/app/[locale]/*.locale.tsx`,
+  pages only in `pnpm build:test` (`out-test/`, pseudo-locale `xx-rtl`). No real translation. See `docs/I18N.md`.
+- Server pages take a `locale` and use `forLocale(t, locale)`; never a global. Messages are single strings.
 
 ## Layout
 
@@ -96,24 +99,20 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
 - `experiments/projectile/challenges/`: data, engine-based checkers and panel in a lazy chunk.
   Import it only with `import()` (types are fine); it must stay out of a normal visit.
 - Measurement randomness lives in `lib/measurement/` only (never the engine, never `Math.random`).
-  Formulas: `docs/validation/measurement.md`.
-  Task B fits t against R (not R against t): the noise must be on the y axis. The launch speed is
-  hidden in both tasks, or a tape reading would give the true time.
+  Formulas: `docs/validation/measurement.md`. Task B fits t against R (noise on the y axis); the
+  launch speed is hidden in both tasks, or a tape reading would give the true time.
 - `experiments/projectile/measure/`: the Measure view, a lazy chunk. It renders none of the lab's
   results, graphs or timeline, which is what keeps true values hidden (`e2e/measure.spec.ts`).
-  Its session lives in memory only. Elements showing tape readings carry
-  `data-reading="range"`.
+  Its session lives in memory only. Tape readings carry `data-reading="range"`.
 - `test/*theory-latex.test.ts` snapshot the theory formulas: proofread, then update with `-u`.
-- `apps/site/scripts/katex-assets.ts` writes `public/katex/` (CSS and the fonts in use) before
-  `build` and `dev`.
+- `scripts/katex-assets.ts` writes `public/katex/` (CSS, fonts in use) before `build` and `dev`.
 - Every displayed formula in a theory page's derivation needs a `<!-- formula: id -->` and a check
   in `test/*theory.test.ts`. Computed numbers are `{{placeholders}}` (letters only) from the engine.
 
 ## Working rules
 
-- Follow the plan. If it looks wrong, say so briefly and propose a change; never deviate silently.
-- Work in small steps. After each: typecheck, lint, test, then a conventional commit.
+- Follow the plan; if it looks wrong, say so and propose a change. Never deviate silently.
+- Small steps; after each: typecheck, lint, test, conventional commit.
 - Build only the current phase. No speculative packages, features or abstractions.
-- Never invent physics: every formula matches docs/PLAN.md or is derived in docs/validation/.
-- Keep this file (under 120 lines) and docs/PROGRESS.md up to date.
-- Keep replies terse. Do not paste large files back.
+- Never invent physics: formulas match docs/PLAN.md or are derived in docs/validation/.
+- Keep this file (under 120 lines) and docs/PROGRESS.md up to date. Keep replies terse.

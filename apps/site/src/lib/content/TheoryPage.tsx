@@ -2,7 +2,9 @@
 // its own.
 import type { ReactNode } from "react";
 import { SYLLABUS_TAGS, type SyllabusTagId } from "../../content/syllabus";
-import { theoryT } from "../i18n/theory";
+import { forLocale } from "../i18n/server";
+import { theoryT as englishTheoryT } from "../i18n/theory";
+import type { Locale } from "../locale";
 import type { Frontmatter } from "./render";
 import styles from "./theory.module.css";
 
@@ -12,13 +14,15 @@ function syllabusTag(id: string) {
 }
 
 interface Props {
+  locale: Locale;
   frontmatter: Frontmatter;
   lab: { href: string; label: string };
   /** The rendered content. */
   children: ReactNode;
 }
 
-export function TheoryPage({ frontmatter, lab, children }: Props) {
+export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
+  const theoryT = forLocale(englishTheoryT, locale);
   const meta = [
     ["theory.author", frontmatter.author],
     ["theory.reviewer", frontmatter.reviewer],

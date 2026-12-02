@@ -1,7 +1,8 @@
 // After `next build`: writes sitemap.xml and robots.txt into out/ from the exported routes.
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { join, relative, sep } from "node:path";
 import { SITE_URL } from "../src/lib/site.ts";
+import { outDir } from "./out-dir.ts";
 
 /** Routes of a static export: every folder holding an index.html, except the error pages. */
 export function exportedRoutes(outDir: string): string[] {
@@ -31,7 +32,7 @@ export const robotsTxt = (siteUrl: string): string =>
   `User-agent: *\nDisallow:\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 
 if (import.meta.main) {
-  const out = resolve(import.meta.dirname, "../out");
+  const out = outDir();
   writeFileSync(join(out, "sitemap.xml"), sitemapXml(exportedRoutes(out), SITE_URL));
   writeFileSync(join(out, "robots.txt"), robotsTxt(SITE_URL));
 }

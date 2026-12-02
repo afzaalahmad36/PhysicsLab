@@ -3,7 +3,8 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
-const root = resolve(import.meta.dirname, "../out");
+// SERVE_DIR: the test build (out-test) is served on its own port for the pseudo-locale specs.
+const root = resolve(import.meta.dirname, "..", process.env.SERVE_DIR ?? "out");
 const port = Number(process.env.PORT ?? 4173);
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

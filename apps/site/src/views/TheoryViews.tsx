@@ -1,0 +1,109 @@
+// The theory pages: server components only, so they ship no JavaScript of their own.
+import { smallAngleTable, theoryValues } from "../experiments/pendulum/theory-values";
+import { workedExampleValues } from "../experiments/projectile/worked-example";
+import { loadTheory } from "../lib/content/load";
+import { TheoryPage } from "../lib/content/TheoryPage";
+import { formatNumber } from "../lib/format";
+import { forLocale } from "../lib/i18n/server";
+import { theoryT } from "../lib/i18n/theory";
+import { LanguagePicker } from "../lib/LanguagePicker";
+import { localePath, type Locale } from "../lib/locale";
+import { pageMetadata, pageTitle, siteTFor } from "./shared";
+
+const loadProjectile = (locale: Locale) =>
+  loadTheory(locale, "projectile", workedExampleValues());
+const loadPendulum = (locale: Locale) => loadTheory(locale, "pendulum", theoryValues());
+
+export async function projectileTheoryMetadata(locale: Locale) {
+  const { frontmatter } = await loadProjectile(locale);
+  return pageMetadata(locale, pageTitle(locale, frontmatter.title), "/theory/projectile/");
+}
+
+export async function ProjectileTheoryView({ locale }: { locale: Locale }) {
+  const { frontmatter, html } = await loadProjectile(locale);
+  return (
+    <>
+      <LanguagePicker locale={locale} path="/theory/projectile/" label={siteTFor(locale)("site.language")} />
+      <TheoryPage
+        locale={locale}
+        frontmatter={frontmatter}
+        lab={{
+          href: localePath(locale, "/lab/projectile/"),
+          label: forLocale(theoryT, locale)("theory.toLab"),
+        }}
+      >
+        <article dangerouslySetInnerHTML={{ __html: html }} />
+      </TheoryPage>
+    </>
+  );
+}
+
+/** Where the computed table goes in the text. */
+const TABLE_MARK = "<p>[[small-angle-table]]</p>";
+
+function SmallAngleTable({ locale }: { locale: Locale }) {
+  const t = forLocale(theoryT, locale);
+  // i18n:TRANSLATOR: the % sign is written here; digits stay Latin with a decimal dot (docs/I18N.md).
+  const percent = (fraction: number) => `${formatNumber(100 * fraction, 2)}%`;
+  const columns = ["degrees", "radians", "sine", "force", "period"] as const;
+  return (
+    // Focusable so that a narrow screen can scroll it from the keyboard.
+    <div role="region" aria-label={t("theory.table.caption")} tabIndex={0}>
+      <table data-testid="small-angle-table">
+        <caption>{t("theory.table.caption")}</caption>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col">
+                {t(`theory.table.${column}`)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {smallAngleTable().map((row) => (
+            <tr key={row.degrees}>
+              <th scope="row">{row.degrees}°</th>
+              <td>{formatNumber(row.radians, 4)}</td>
+              <td>{formatNumber(row.sine, 4)}</td>
+              <td>{percent(row.forceExcess)}</td>
+              <td>{percent(row.periodExcess)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export async function pendulumTheoryMetadata(locale: Locale) {
+  const { frontmatter } = await loadPendulum(locale);
+  return pageMetadata(locale, pageTitle(locale, frontmatter.title), "/theory/pendulum/");
+}
+
+export async function PendulumTheoryView({ locale }: { locale: Locale }) {
+  const { frontmatter, html } = await loadPendulum(locale);
+  const [before, after, ...more] = html.split(TABLE_MARK);
+  if (before === undefined || after === undefined || more.length > 0) {
+    throw new Error("The pendulum theory text needs exactly one table mark");
+  }
+  return (
+    <>
+      <LanguagePicker locale={locale} path="/theory/pendulum/" label={siteTFor(locale)("site.language")} />
+      <TheoryPage
+        locale={locale}
+        frontmatter={frontmatter}
+        lab={{
+          href: localePath(locale, "/lab/pendulum/"),
+          label: forLocale(theoryT, locale)("theory.toPendulumLab"),
+        }}
+      >
+        <article>
+          <div dangerouslySetInnerHTML={{ __html: before }} />
+          <SmallAngleTable locale={locale} />
+          <div dangerouslySetInnerHTML={{ __html: after }} />
+        </article>
+      </TheoryPage>
+    </>
+  );
+}

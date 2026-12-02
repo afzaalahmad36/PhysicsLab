@@ -14,6 +14,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "pnpm -r --if-present test",
     "build": "pnpm -r --if-present build",
+    "build:test": "pnpm --filter @physicslab/site build:test",
     "test:e2e": "pnpm --filter @physicslab/site test:e2e"
   },
   "devDependencies": {

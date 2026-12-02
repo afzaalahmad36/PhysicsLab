@@ -5,15 +5,17 @@ import type { PendulumRun } from "./run";
 
 export function periodText(run: PendulumRun): string {
   const ratio = run.exactPeriodS / run.smallPeriodS;
-  const text = t("results.periods", {
+  const key = run.settings.dampingPerS > 0 ? "results.periodsUndamped" : "results.periods";
+  return t(key, {
     exact: formatNumber(run.exactPeriodS, 3),
     small: formatNumber(run.smallPeriodS, 3),
     percent: formatNumber((ratio - 1) * 100, 2),
     ratio: formatNumber(ratio, 4),
   });
-  return run.settings.dampingPerS > 0 ? `${t("results.undamped")} ${text}` : text;
 }
 
+// i18n:TRANSLATOR: the sign (+ or −) and the % sign are written here, not in the catalog; numbers keep
+// Latin digits and a decimal dot in every locale (docs/I18N.md).
 /** A fraction as a percentage with three figures, so that large and tiny drifts both read well. */
 const percent = (size: number): string =>
   size < 1e-6 ? t("results.tiny") : `${Number((size * 100).toPrecision(3))}%`;

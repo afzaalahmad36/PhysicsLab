@@ -7,6 +7,8 @@ const catalog = {
   "challenge.change": "You can change: {list}.",
   "challenge.fixed": "Fixed: {list}.",
   "challenge.range": "{name} {min} to {max}",
+  // i18n:TRANSLATOR: what goes between the items of a list ("a; b; c").
+  "challenge.separator": "; ",
   "challenge.value": "{name} {value}",
   "challenge.how": "Set your values, then launch. The results stay hidden until you do.",
   "challenge.notYet": "Not yet",

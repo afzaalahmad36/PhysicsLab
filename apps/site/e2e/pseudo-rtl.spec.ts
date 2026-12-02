@@ -1,0 +1,167 @@
+// Phase 4B, Stage A: the pseudo-locale (xx-rtl) in the test build, out-test/. It is mirrored, accented
+// and at least 30% longer, so these specs find text that skips the catalog, layouts that break on
+// long words, and anything that assumes left to right. No real language is involved.
+import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./helpers";
+
+const PAGES = [
+  "/xx-rtl/",
+  "/xx-rtl/offline/",
+  "/xx-rtl/theory/projectile/",
+  "/xx-rtl/theory/pendulum/",
+];
+const LABS = [
+  "/xx-rtl/lab/projectile/?mode=guided",
+  "/xx-rtl/lab/pendulum/?mode=guided",
+  "/xx-rtl/lab/projectile/?mode=measure&seed=4242",
+  "/xx-rtl/lab/pendulum/?mode=measure&seed=11",
+];
+
+async function open(page: Page, path: string) {
+  await page.goto(path);
+  await expect(page.locator("main")).toBeVisible();
+  // A lab appears once the locale is loaded.
+  if (path.includes("/lab/")) {
+    await expect(page.locator("main [data-testid]").first()).toBeVisible();
+    await expect(page.getByRole("button").first()).toBeVisible();
+  }
+}
+
+async function checkLayout(page: Page, state: string) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(
+    violations.map(({ id, nodes }) => ({ id, targets: nodes.map((n) => n.target) })),
+    state,
+  ).toEqual([]);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    `${state}: horizontal overflow`,
+  ).toBeLessThanOrEqual(0);
+  const heights = await page
+    .locator(
+      "main button, main select, main input[type=number], main input[type=range], main label:has(input[type=radio]), main label:has(input[type=checkbox])",
+    )
+    .evaluateAll((elements) =>
+      elements.map((e) => e.getBoundingClientRect().height).filter((height) => height > 0),
+    );
+  if (heights.length > 0) {
+    expect(Math.min(...heights), `${state}: smallest control`).toBeGreaterThanOrEqual(44);
+  }
+}
+
+/**
+ * Visible words of four letters or more that the pseudo-locale did not touch: a pseudo message has
+ * doubled, accented vowels or ends in "~", so a word with plain vowels only never went through the
+ * catalog. Text in a formula, a chart canvas and the picker are not messages.
+ */
+async function untouchedText(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const found = new Set<string>();
+    const walker = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest(".katex, script, style, canvas, svg, [data-testid=language-picker], article")) continue;
+      const style = getComputedStyle(parent);
+      if (style.display === "none" || style.visibility === "hidden") continue;
+      for (const word of (node.textContent ?? "").split(/\s+/)) {
+        const letters = word.replace(/[^A-Za-z]/g, "");
+        if (letters.length >= 4 && /^[A-Za-z.,:;!?()'"-]+$/.test(word) && !word.includes("~")) {
+          found.add(word);
+        }
+      }
+    }
+    // Text that is not on screen but is read out or shown on hover.
+    for (const element of document.querySelectorAll("main [aria-label], main [title], main [alt]")) {
+      if (element.closest(".katex, canvas, [data-testid=language-picker]")) continue;
+      for (const name of ["aria-label", "title", "alt"]) {
+        for (const word of (element.getAttribute(name) ?? "").split(/\s+/)) {
+          if (word.replace(/[^A-Za-z]/g, "").length >= 4 && /^[A-Za-z.,:;!?()'"-]+$/.test(word)) found.add(`[${name}] ${word}`);
+        }
+      }
+    }
+    return [...found];
+  });
+}
+
+test("the pages are right to left, in the pseudo-locale's language tag", async ({ page }) => {
+  for (const path of [...PAGES, LABS[0] ?? ""]) {
+    await open(page, path);
+    expect(await page.evaluate(() => document.documentElement.lang), path).toBe("ar-XB");
+    expect(await page.evaluate(() => document.documentElement.dir), path).toBe("rtl");
+  }
+});
+
+test("pages: no overflow at 360 px, axe clean", async ({ page }) => {
+  for (const path of PAGES) {
+    await open(page, path);
+    await checkLayout(page, path);
+  }
+});
+
+for (const path of LABS) {
+  test(`${path}: no overflow, axe clean, controls at least 44 px`, async ({ page }) => {
+    await open(page, path);
+    await checkLayout(page, path);
+  });
+}
+
+test("the labs run in the pseudo-locale: a parameter changes the results, play moves", async ({
+  page,
+}) => {
+  for (const lab of [LABS[0], LABS[1]]) {
+    await open(page, lab ?? "");
+    const before = (await page.getByTestId("results").textContent()) ?? "";
+    expect(before.length).toBeGreaterThan(0);
+    await page.locator("input[type=number]").first().fill("2");
+    await page.locator("input[type=number]").first().press("Enter");
+    await expect.poll(async () => (await page.getByTestId("results").textContent()) ?? "").not.toBe(before);
+    const timeline = page.getByTestId("timeline");
+    const max = (await timeline.getAttribute("max")) ?? "0";
+    await timeline.fill(max);
+    expect(Number(await timeline.inputValue())).toBeCloseTo(Number(max), 6);
+  }
+});
+
+test("lab text comes from the catalog: no plain English words are left", async ({ page }) => {
+  const left: Record<string, string[]> = {};
+  for (const path of [...LABS]) {
+    await open(page, path);
+    left[path] = await untouchedText(page);
+  }
+  expect(left).toEqual({
+    [LABS[0] ?? ""]: [],
+    [LABS[1] ?? ""]: [],
+    [LABS[2] ?? ""]: [],
+    [LABS[3] ?? ""]: [],
+  });
+});
+
+test("the check for untranslated words does find them (on the English lab)", async ({ page }) => {
+  await open(page, "/lab/pendulum/?mode=guided");
+  expect((await untouchedText(page)).length).toBeGreaterThan(10);
+});
+
+test("numbers keep a decimal dot and Latin digits", async ({ page }) => {
+  await open(page, LABS[0] ?? "");
+  const text = (await page.getByTestId("results").textContent()) ?? "";
+  expect(text).toMatch(/\d+\.\d/);
+  expect(text).not.toMatch(/[٠-٩۰-۹٫]/);
+});
+
+test("formulas stay left to right inside right-to-left pages", async ({ page }) => {
+  await open(page, "/xx-rtl/theory/pendulum/");
+  const direction = await page
+    .locator(".katex")
+    .first()
+    .evaluate((element) => getComputedStyle(element).direction);
+  expect(direction).toBe("ltr");
+});
+
+test("the language picker is shown in the test build and links to the same page", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/pendulum/?mode=guided");
+  const links = await page.getByTestId("language-picker").getByRole("link").evaluateAll(
+    (anchors) => anchors.map((a) => a.getAttribute("href")),
+  );
+  expect(links).toEqual(["/lab/pendulum/", "/xx-rtl/lab/pendulum/"]);
+});

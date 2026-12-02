@@ -2,7 +2,8 @@
 // content hash, and writes out/sw.js (the worker with that list inside).
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { join, relative, sep } from "node:path";
+import { outDir } from "./out-dir.ts";
 
 export interface PrecacheEntry {
   /** The URL path a browser requests, e.g. "/lab/pendulum/" or "/_next/static/chunks/a.js". */
@@ -79,7 +80,7 @@ export function writeWorker(outDir: string, template: string): PrecacheEntry[] {
 }
 
 if (import.meta.main) {
-  const out = resolve(import.meta.dirname, "../out");
+  const out = outDir();
   const template = readFileSync(join(import.meta.dirname, "sw-template.js"), "utf8");
   const entries = writeWorker(out, template);
   console.log(`precache: ${entries.length} files, version ${versionOf(entries)}`);
