@@ -1,6 +1,6 @@
 # Phase 4A summary: deployment and offline
 
-Engineering is built and passes locally. **Stage B is not yet verified on GitHub CI.** Hosting
+Engineering is built and passes locally and on GitHub CI (Linux, commit 12b1a01). Hosting
 behaviour that could not be confirmed here is marked "verify" in [DEPLOY.md](DEPLOY.md).
 
 ## What was built
@@ -48,7 +48,7 @@ behaviour that could not be confirmed here is marked "verify" in [DEPLOY.md](DEP
 | Firefox and WebKit smoke | | 3 each |
 
 Local total: 212 passed, 13 skipped. The offline tests ran three times in a row. Firefox and WebKit
-passed on GitHub CI (Linux) at Stage 0 and Stage A; Stage B is not yet pushed.
+passed on GitHub CI (Linux) at Stage 0 and Stage A; and Stage B passed on CI at commit 12b1a01.
 
 ### Edits to earlier tests and config
 

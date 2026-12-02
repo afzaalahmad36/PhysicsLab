@@ -78,7 +78,7 @@
 - [x] Stage A: deployment config ([DEPLOY.md](DEPLOY.md), `_headers`, metadata, robots, sitemap)
 - [x] Stage A verified on GitHub CI (Linux, commit 68ad292)
 - [x] Stage B: service worker, precache builder, manifest, icons, offline page, offline specs (7)
-- [ ] Stage B verified on GitHub CI
+- [x] Stage B verified on GitHub CI (Linux, commit 12b1a01)
 
 ### Phase 4 (rest)
 
