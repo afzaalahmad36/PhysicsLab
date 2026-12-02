@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/katex-assets.ts && next dev",
     "typecheck": "next typegen && tsc",
-    "build": "node scripts/katex-assets.ts && next build",
+    "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

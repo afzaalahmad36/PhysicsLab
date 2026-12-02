@@ -21,7 +21,10 @@ const loadPage = async () =>
 
 export async function generateMetadata(): Promise<Metadata> {
   const { frontmatter } = await loadPage();
-  return { title: `${frontmatter.title} | ${t("app.title")}` };
+  return {
+    title: `${frontmatter.title} | ${t("app.title")}`,
+    alternates: { canonical: "/theory/pendulum/" },
+  };
 }
 
 function SmallAngleTable() {

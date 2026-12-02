@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { t } from "../lib/i18n";
 import { pendulumT } from "../lib/i18n/pendulum";
 import { theoryT } from "../lib/i18n/theory";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Page() {
   return (

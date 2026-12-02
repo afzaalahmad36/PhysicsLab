@@ -1,0 +1,45 @@
+# Cloudflare Pages response headers (verify the syntax and matching on the deployed URL; see docs/DEPLOY.md).
+# Rules that match a path ADD their headers, so no broad rule sets a Cache-Control that a narrower
+# one would have to override: every path gets exactly one Cache-Control from the rules below.
+# No framing headers yet: embed mode is Phase 4B.
+
+# Security headers, every path.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Hashed build output: the file name changes when the content does.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# KaTeX CSS and fonts: fixed names, so only the fonts are immutable (they change only with a KaTeX upgrade).
+/katex/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/katex/katex.css
+  Cache-Control: no-cache
+
+# Pages and everything that names other files must be revalidated.
+/
+  Cache-Control: no-cache
+/lab/*
+  Cache-Control: no-cache
+/theory/*
+  Cache-Control: no-cache
+/404.html
+  Cache-Control: no-cache
+/index.txt
+  Cache-Control: no-cache
+/__next*
+  Cache-Control: no-cache
+/robots.txt
+  Cache-Control: no-cache
+/sitemap.xml
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/icon.svg
+  Cache-Control: no-cache
+
+# The service worker (Stage B): the browser must always be able to fetch a new one.
+/sw.js
+  Cache-Control: no-cache

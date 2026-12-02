@@ -1,0 +1,37 @@
+// After `next build`: writes sitemap.xml and robots.txt into out/ from the exported routes.
+import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { join, relative, resolve, sep } from "node:path";
+import { SITE_URL } from "../src/lib/site.ts";
+
+/** Routes of a static export: every folder holding an index.html, except the error pages. */
+export function exportedRoutes(outDir: string): string[] {
+  const routes: string[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir).sort()) {
+      const path = join(dir, name);
+      if (name === "_next" || name === "katex" || name === "404" || name === "_not-found") continue;
+      if (statSync(path).isDirectory()) walk(path);
+    }
+    if (existsSync(join(dir, "index.html"))) {
+      const rel = relative(outDir, dir).split(sep).join("/");
+      routes.push(rel === "" ? "/" : `/${rel}/`);
+    }
+  };
+  walk(outDir);
+  return routes.sort();
+}
+
+export function sitemapXml(routes: readonly string[], siteUrl: string): string {
+  const urls = routes.map((route) => `  <url><loc>${siteUrl}${route}</loc></url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+/** Allow everything; point at the sitemap. */
+export const robotsTxt = (siteUrl: string): string =>
+  `User-agent: *\nDisallow:\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+
+if (import.meta.main) {
+  const out = resolve(import.meta.dirname, "../out");
+  writeFileSync(join(out, "sitemap.xml"), sitemapXml(exportedRoutes(out), SITE_URL));
+  writeFileSync(join(out, "robots.txt"), robotsTxt(SITE_URL));
+}
