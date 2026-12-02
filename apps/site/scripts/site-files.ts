@@ -9,7 +9,7 @@ export function exportedRoutes(outDir: string): string[] {
   const walk = (dir: string) => {
     for (const name of readdirSync(dir).sort()) {
       const path = join(dir, name);
-      if (name === "_next" || name === "katex" || name === "404" || name === "_not-found") continue;
+      if (name === "_next" || name === "katex" || name === "404" || name === "_not-found" || name === "offline") continue;
       if (statSync(path).isDirectory()) walk(path);
     }
     if (existsSync(join(dir, "index.html"))) {

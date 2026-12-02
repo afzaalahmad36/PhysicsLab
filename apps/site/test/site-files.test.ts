@@ -84,6 +84,8 @@ describe("_headers", () => {
       "/katex/fonts/KaTeX_Main-Regular.woff2",
       "/katex/katex.css",
       "/sw.js",
+      "/offline/",
+      "/icons/icon-192.png",
       "/icon.svg",
       "/_next/static/media/icon.1ssh55j5o-5w5.svg",
       "/index.txt",

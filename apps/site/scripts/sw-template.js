@@ -1,0 +1,92 @@
+/* global self, caches, fetch, URL, setTimeout, clearTimeout, Response */
+// PhysicsLab service worker. Hand-written. `scripts/precache.ts` replaces the placeholder below with
+// the list of every exported file and a version made from their hashes, and writes out/sw.js.
+// It stores no user data and sets no cookies. A new worker waits; it takes over on the first visit
+// after every tab of the site has closed (it never takes over early).
+const VERSION = "__VERSION__";
+// url -> content hash. The hashes make VERSION change whenever any file does.
+const MANIFEST = /*FILES*/ {};
+const FILES = Object.keys(MANIFEST);
+const OFFLINE = "/offline/";
+const PREFIX = "physicslab-";
+const CACHE = PREFIX + VERSION;
+// On a slow or half-dead connection a page request should not hang until the browser gives up.
+const NETWORK_WAIT_MS = 4000;
+const paths = new Set(FILES);
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        Promise.all(
+          FILES.map((path) =>
+            // "reload": never fill the cache from the browser's HTTP cache.
+            fetch(path, { cache: "reload" }).then((response) => {
+              if (!response.ok) throw new Error(path + " " + response.status);
+              return cache.put(path, response);
+            }),
+          ),
+        ),
+      )
+      // One file failing fails the install, so a half-filled cache is never used.
+      .catch((error) => caches.delete(CACHE).then(() => Promise.reject(error))),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) =>
+        Promise.all(
+          names.filter((n) => n.startsWith(PREFIX) && n !== CACHE).map((n) => caches.delete(n)),
+        ),
+      ),
+  );
+});
+
+const fromCache = (request) => caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true }));
+
+/** Pages: the network if it answers in time, otherwise this version's copy, otherwise /offline/. */
+function page(request) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const fallback = () =>
+      fromCache(request)
+        .then((hit) => hit || fromCache(OFFLINE))
+        .then((hit) => hit || Response.error());
+    const finish = (response) => {
+      if (!settled) {
+        settled = true;
+        resolve(response);
+      }
+    };
+    const timer = setTimeout(() => fallback().then(finish), NETWORK_WAIT_MS);
+    fetch(request).then(
+      (response) => {
+        clearTimeout(timer);
+        // A server error is not an answer worth showing over a good cached page.
+        if (response.status >= 500) fallback().then((hit) => finish(hit || response));
+        else finish(response);
+      },
+      () => {
+        clearTimeout(timer);
+        fallback().then(finish);
+      },
+    );
+  });
+}
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.mode === "navigate") {
+    event.respondWith(page(request));
+  } else if (paths.has(url.pathname)) {
+    // Files of this version, hashed or fixed: cache-first, the network if somehow missing.
+    event.respondWith(fromCache(request).then((hit) => hit || fetch(request)));
+  }
+});
