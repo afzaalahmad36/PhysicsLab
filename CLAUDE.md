@@ -6,8 +6,8 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B built ([summary](docs/PHASE_4B_SUMMARY.md)). Do not start Phase 5 unasked. `SITE_URL` in `lib/site.ts` is a placeholder.
-No content has had a physics review.
+Current state: Phase 4 built (summaries in docs/). Phase 5A (pilot readiness) on its branch. `SITE_URL`
+in `lib/site.ts` is a placeholder. No content has had a physics review. Do not start a phase unasked.
 
 ## Locked decisions (do not re-ask)
 
@@ -112,8 +112,12 @@ TypeScript is pinned to 6.0 (typescript-eslint does not support 7 yet). Set `NEX
 
 ## Working rules
 
+- Never commit to main. Branch per phase from an up-to-date main: `phase-<n><letter>-<name>`, `fix/<name>`,
+  `docs/<name>`. Stages of a phase stay on its branch. Report branch state before the first branch.
+- On the branch: small steps, conventional commits, typecheck, lint and test after each. Push the branch,
+  wait for CI, fix failures there and report what differed on Linux.
+- Never merge to main. When a stage is done and CI is green, stop and report (branch, commits, tests, CI):
+  the owner merges. No next phase before the previous branch is merged and main pulled.
 - Follow the plan; if it looks wrong, say so and propose a change. Never deviate silently.
-- Small steps; after each: typecheck, lint, test, conventional commit.
-- Build only the current phase: no speculative packages, features or abstractions.
-- Never invent physics: formulas match docs/PLAN.md or docs/validation/. Keep this file under 120 lines.
-- Keep docs/PROGRESS.md up to date. Keep replies terse.
+- Build only the current phase. Never invent physics: formulas match docs/PLAN.md or docs/validation/.
+- Keep docs/PROGRESS.md up to date and this file under 120 lines. Keep replies terse.
