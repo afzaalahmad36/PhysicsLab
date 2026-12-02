@@ -74,8 +74,9 @@
 ### Phase 4A: deployment and offline
 
 - [x] Stage 0: CI green on a3e3a38; [ADR-009](adr/ADR-009-phase-4-budgets.md); Firefox and WebKit smoke specs (6 pass locally)
-- [ ] Stage 0 verified on GitHub CI (not pushed yet)
-- [ ] Stage A: deployment config (`_headers`, DEPLOY.md, metadata, robots, sitemap)
+- [x] Stage 0 verified on GitHub CI (Linux, commit e11e315)
+- [x] Stage A: deployment config ([DEPLOY.md](DEPLOY.md), `_headers`, metadata, robots, sitemap)
+- [ ] Stage A verified on GitHub CI
 - [ ] Stage B: service worker, manifest, offline tests
 
 ### Phase 4 (rest)

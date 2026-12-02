@@ -8,8 +8,8 @@ Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGR
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
 
 Current state: Phase 3 built ([3A](docs/PHASE_3A_SUMMARY.md), [3B](docs/PHASE_3B_SUMMARY.md)). Now
-in Phase 4A (deployment and offline, ADR-009): Stage 0 done, wait for plan approval before
-Stage A. Firefox/WebKit run only `e2e/cross-browser.spec.ts`. No content has had a physics review.
+in Phase 4A (deployment and offline, ADR-009): Stages 0 and A done; Stage B needs a
+plan and approval ([DEPLOY.md](docs/DEPLOY.md); `SITE_URL` in `lib/site.ts` is a placeholder). Firefox/WebKit run only `e2e/cross-browser.spec.ts`. No content has had a physics review.
 
 ## Locked decisions (do not re-ask)
 
