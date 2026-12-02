@@ -10,6 +10,7 @@
     "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts && node scripts/precache.ts",
     "test": "vitest run",
     "build:test": "node scripts/build-test.ts",
+    "review-packet": "node scripts/review-packet.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
