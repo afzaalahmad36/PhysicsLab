@@ -13,7 +13,8 @@ const TEST_PORT = 4174;
 export default defineConfig({
   testDir: "e2e",
   forbidOnly: !!process.env.CI,
-  reporter: "list",
+  // On CI the "github" reporter also writes each failure as an annotation on the run.
+  reporter: process.env.CI ? [["list"], ["github"]] : "list",
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
   },
