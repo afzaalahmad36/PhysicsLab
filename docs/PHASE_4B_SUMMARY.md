@@ -1,6 +1,6 @@
 # Phase 4B summary: locales, projector, embed and assignment links
 
-Engineering is built and passes locally three times in a row. The texts, questions and formulas are
+Engineering is built and passes locally three times in a row and on GitHub CI (Linux, commit 6a13398). The first Stage D run failed on one WebKit smoke test (a lost key press, and an iframe test that raced a hydrating page); both were test and timing faults, fixed. The texts, questions and formulas are
 **not independently reviewed**, and **no real translation exists**. Hosting behaviour that could not be
 confirmed here is marked "verify" in [DEPLOY.md](DEPLOY.md).
 
@@ -103,6 +103,9 @@ Growth of the English normal visits over Phase 4B: projectile +1.0 KB, pendulum 
   one fallback).
 
 ## Known issues and limits
+
+- **Failures on Linux can only be read from annotations:** GitHub gives no job log without admin rights, so CI now
+  also writes Playwright's failures as annotations (`reporter: github`).
 
 - **Not verified on a real host:** the framing headers, `_headers` rule merging, the worker inside a
   third-party iframe (DEPLOY.md sections 6 and 7).

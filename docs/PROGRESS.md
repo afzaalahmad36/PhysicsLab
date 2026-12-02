@@ -65,7 +65,7 @@
 - [x] Stage C: theory page
 - [x] Stage D: browser tests, budgets, [PHASE_3B_SUMMARY.md](PHASE_3B_SUMMARY.md)
 - [x] Stages 0 to C verified on GitHub CI (Linux, commit a3e3a38)
-- [ ] Stage D verified on GitHub CI
+- [x] Stage D verified on GitHub CI (Linux, commit 6a13398; the first run, f6a63b9, failed on one WebKit smoke test, fixed)
 - [ ] Pendulum theory page, questions and measurement task reviewed by a physics teacher
 - [ ] Exit: invariant and model-contrast tests pass
 
