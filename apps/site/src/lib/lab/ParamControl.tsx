@@ -2,6 +2,7 @@
 
 // A slider paired with a numeric input, with one visible label that names the unit.
 import { useId, useState } from "react";
+import { commonT as t } from "../i18n/common";
 import styles from "./lab.module.css";
 
 interface Props<Name extends string> {
@@ -14,6 +15,8 @@ interface Props<Name extends string> {
   step: number;
   /** Receives raw input; the caller clamps it. */
   onChange(name: Name, input: string): void;
+  /** Read-only: an assignment link fixed this value. */
+  locked?: boolean;
 }
 
 export function ParamControl<Name extends string>({
@@ -24,8 +27,10 @@ export function ParamControl<Name extends string>({
   max,
   step,
   onChange,
+  locked = false,
 }: Props<Name>) {
   const id = useId();
+  const noteId = `${id}-locked`;
   // What is being typed. Committed on Enter or when leaving the field, so typing is not clamped.
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -48,6 +53,8 @@ export function ParamControl<Name extends string>({
         min={min}
         max={max}
         step="any"
+        readOnly={locked}
+        aria-describedby={locked ? noteId : undefined}
         value={draft ?? String(value)}
         onChange={(event) => setDraft(event.target.value)}
         onBlur={commit}
@@ -63,11 +70,17 @@ export function ParamControl<Name extends string>({
         max={max}
         step={step}
         value={value}
+        disabled={locked}
         onChange={(event) => {
           setDraft(null);
           onChange(name, event.target.value);
         }}
       />
+      {locked && (
+        <p id={noteId} className={styles.lockedNote}>
+          {t("lab.lockedByTeacher")}
+        </p>
+      )}
     </div>
   );
 }

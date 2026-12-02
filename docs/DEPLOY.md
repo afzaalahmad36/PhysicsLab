@@ -106,3 +106,20 @@ a version made from their content hashes. The first online visit saves everythin
   Service workers, Unregister, then Clear site data.
 - Verify on the host: `/sw.js` served as JavaScript with no redirect; the manifest is served as
   `application/manifest+json` or `application/json`.
+
+## 7. Framing and embed pages (Phase 4B)
+
+Only `/embed/*` may be put in an iframe; every other page is sent with `X-Frame-Options: DENY` and
+`Content-Security-Policy: frame-ancestors 'none'`. See [EMBED_AND_ASSIGNMENTS.md](EMBED_AND_ASSIGNMENTS.md).
+Check on the deployed URL (`curl -I`), and mark any difference:
+
+1. `/embed/pendulum/` and `/embed/projectile/`: `Content-Security-Policy: frame-ancestors *`, and **no**
+   `X-Frame-Options` header.
+2. `/`, `/lab/pendulum/`, `/theory/pendulum/`, `/teacher/` and an unknown path (404): both framing headers.
+3. Each page has **one** `Cache-Control: no-cache`, not two joined (the framing rules are separate lines
+   from the cache rules; **verify** that Cloudflare Pages merges rules that match one path as documented).
+4. From a page on another origin (any local test page), the embed page loads in an iframe and a lab page
+   shows the browser's refusal to frame it.
+5. The service worker still registers inside the iframe (**verify**: browsers may partition or block storage
+   and workers for third-party frames; the lab itself needs neither).
+6. `/teacher/`'s preview frame loads (same origin).

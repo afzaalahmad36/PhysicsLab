@@ -7,6 +7,7 @@ export const common = {
   "lab.loading": "Loading the lab…",
   "lab.versionWarning":
     "This link was made for a different version of the experiment. Check the values.",
+  "lab.lockedByTeacher": "Set by your teacher",
   "projector.enter": "Projector view",
   "projector.exit": "Exit projector view",
   "mode.legend": "Mode",

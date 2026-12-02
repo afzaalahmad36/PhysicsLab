@@ -1,0 +1,72 @@
+/* Logical properties only. */
+.builder fieldset {
+  min-inline-size: 0;
+  margin-block-end: 1rem;
+}
+
+/* A question can be long: the menu shrinks to the screen instead of widening the page. */
+.builder select {
+  max-inline-size: 100%;
+}
+
+.builder button,
+.builder select,
+.builder input[type="number"],
+.builder input[type="text"] {
+  min-block-size: 44px;
+  font: inherit;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+}
+
+.choice input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin-block-end: 1rem;
+}
+
+.param input[type="number"] {
+  inline-size: 8rem;
+}
+
+.copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.copy input,
+.copy textarea {
+  inline-size: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+.preview {
+  inline-size: 100%;
+  block-size: 46rem;
+  border: 1px solid #aab2c0;
+}
+
+@media (min-width: 52rem) {
+  .copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}

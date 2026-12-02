@@ -13,6 +13,7 @@ import { useMediaQuery } from "../../lib/useMediaQuery";
 import { useChallenges, type ChallengeState } from "./challenges/useChallenges";
 import { ParamControl } from "./Controls";
 import { DataTable } from "./DataTable";
+import { CONTROLS } from "./mode-controls";
 import {
   MODES,
   PARAM_NAMES,
@@ -52,11 +53,6 @@ const SEEN_AFTER_MS = 1000;
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
-const CONTROLS: Record<Mode, readonly ParamName[]> = {
-  guided: ["speedMps", "angleDeg"],
-  free: PARAM_NAMES,
-  measure: [],
-};
 const GRAPHS: Record<Mode, readonly GraphId[]> = {
   guided: ["yt"],
   free: ["yx", "xt", "yt", "vt"],
@@ -85,8 +81,15 @@ export function ProjectileLab() {
     const parsed = parseUrlState(window.location.search);
     // A question starts by itself only on a bare URL, so it never replaces a shared setup.
     const bare = new URLSearchParams(window.location.search).size === 0;
-    setState({ ...parsed, params: bare ? promptAt(0).setup : parsed.params, edited: false });
-    if (bare) setPrediction(startPrediction(0, parsed.params));
+    // An assignment link can ask for a particular question; the other keys keep their meaning.
+    const asked = parsed.question !== undefined && parsed.mode === "guided" ? parsed.question : null;
+    const first = bare ? 0 : asked;
+    setState({
+      ...parsed,
+      params: first === null ? parsed.params : promptAt(first).setup,
+      edited: false,
+    });
+    if (first !== null) setPrediction(startPrediction(first, parsed.params));
     if (parsed.challenge && parsed.mode !== "measure") {
       setChallenge({
         id: parsed.challenge,
@@ -179,7 +182,10 @@ export function ProjectileLab() {
     writeViewToUrl(view);
   };
 
+  /** Parameters an assignment link fixed. Checked here as well as shown, so no shortcut can change one. */
+  const fixed = state.lock ?? [];
   const setParam = (name: ParamName, input: string) => {
+    if (fixed.includes(name)) return;
     const parsed = parseParams({ ...state.params, [name]: input });
     const next = openChallenge && module ? module.constrain(openChallenge, parsed) : parsed;
     if (next[name] === state.params[name]) return;
@@ -346,6 +352,7 @@ export function ProjectileLab() {
           value={state.params[name]}
           range={openChallenge?.ranges[name]}
           onChange={setParam}
+          locked={fixed.includes(name)}
         />
       ))}
       {state.mode === "guided" && !openChallenge && (
@@ -468,6 +475,7 @@ export function ProjectileLab() {
                     name,
                     label: t(`param.${name}`),
                     value: String(state.params[name]),
+                    locked: fixed.includes(name),
                   }))
                 : []
             }
@@ -478,6 +486,7 @@ export function ProjectileLab() {
             onStep={adjustable ? (name, steps) => stepParam(name as ParamName, steps) : undefined}
             onExit={() => setView("standard")}
             exitLabel={t("projector.exit")}
+            lockedLabel={t("lab.lockedByTeacher")}
           />
         </Suspense>
       </div>

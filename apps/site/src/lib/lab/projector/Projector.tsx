@@ -12,6 +12,8 @@ export interface ProjectorParam {
   name: string;
   label: string;
   value: string;
+  /** Fixed by an assignment link: shown, but the arrows skip it. */
+  locked?: boolean;
 }
 
 interface Props {
@@ -28,6 +30,8 @@ interface Props {
   onStep?: ((name: string, steps: number) => void) | undefined;
   onExit: () => void;
   exitLabel: string;
+  /** "Set by your teacher", shown beside a locked parameter. */
+  lockedLabel: string;
 }
 
 /** Keys typed into a field belong to the field. */
@@ -45,10 +49,13 @@ export default function Projector({
   onStep,
   onExit,
   exitLabel,
+  lockedLabel,
 }: Props) {
   const [selected, setSelected] = useState(0);
-  const current = params[Math.min(selected, params.length - 1)];
-  const canStep = !!onStep && params.length > 0;
+  // The arrows choose among the parameters that can change.
+  const choices = params.filter((param) => !param.locked);
+  const current = choices[Math.min(selected, choices.length - 1)];
+  const canStep = !!onStep && choices.length > 0;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -68,12 +75,12 @@ export default function Projector({
         const steps = (key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 10 : 1);
         act(() => onStep?.(current.name, steps));
       } else if (canStep && (key === "ArrowUp" || key === "ArrowDown")) {
-        act(() => setSelected((i) => (i + (key === "ArrowDown" ? 1 : -1) + params.length) % params.length));
+        act(() => setSelected((i) => (i + (key === "ArrowDown" ? 1 : -1) + choices.length) % choices.length));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onPlayPause, onReset, onStep, onExit, canStep, current, params.length]);
+  }, [onPlayPause, onReset, onStep, onExit, canStep, current, choices.length]);
 
   return (
     <section className={styles.projector} aria-label={t("projector.label")} data-testid="projector">
@@ -85,7 +92,7 @@ export default function Projector({
       {question}
       <div className={styles.scene}>{scene}</div>
       {readout && <div className={styles.readout}>{readout}</div>}
-      {canStep && (
+      {params.length > 0 && (
         <ul className={styles.params} aria-label={t("projector.params")} data-testid="projector-params">
           {params.map((param) => (
             <li
@@ -95,6 +102,7 @@ export default function Projector({
             >
               <span aria-hidden="true">{param === current ? "▶" : ""}</span>
               {param.label}: <strong>{param.value}</strong>
+              {param.locked && <small> ({lockedLabel})</small>}
             </li>
           ))}
         </ul>

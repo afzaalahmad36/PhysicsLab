@@ -1,5 +1,6 @@
 import { pendulumT } from "../lib/i18n/pendulum";
 import { forLocale } from "../lib/i18n/server";
+import { teacherT } from "../lib/i18n/teacher";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
@@ -12,6 +13,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const t = tFor(locale);
   const pT = forLocale(pendulumT, locale);
   const thT = forLocale(theoryT, locale);
+  const teachT = forLocale(teacherT, locale);
   const href = (path: string) => localePath(locale, path);
   return (
     <main>
@@ -30,6 +32,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       </p>
       <p>
         <a href={href("/theory/pendulum/")}>{thT("theory.pendulumLink")}</a>
+      </p>
+      <p>
+        {/* English only for now: the page has no other locale yet. */}
+        <a href="/teacher/">{teachT("teacher.title")}</a>
       </p>
     </main>
   );

@@ -87,7 +87,8 @@
 - [x] Stage A verified on GitHub CI (Linux, commit f2e015a)
 - [x] Stage B: projector mode ([PROJECTOR.md](PROJECTOR.md))
 - [ ] Stage B verified on GitHub CI
-- [ ] Stage C: embed and assignment links
+- [x] Stage C: embed and assignment links ([EMBED_AND_ASSIGNMENTS.md](EMBED_AND_ASSIGNMENTS.md))
+- [ ] Stage C verified on GitHub CI
 - [ ] Stage D: tests and CI
 
 ### Phase 4 (rest)

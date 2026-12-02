@@ -11,10 +11,11 @@ interface Props {
   range?: { min: number; max: number } | undefined;
   /** Receives raw input; the caller clamps it. */
   onChange(name: ParamName, input: string): void;
+  locked?: boolean;
 }
 
 /** One projectile parameter, with its label, limits and slider step. */
-export function ParamControl({ name, value, range, onChange }: Props) {
+export function ParamControl({ name, value, range, onChange, locked }: Props) {
   const { min, max } = range ?? PARAM_SPECS[name];
   return (
     <SharedParamControl
@@ -25,6 +26,7 @@ export function ParamControl({ name, value, range, onChange }: Props) {
       max={max}
       step={SLIDER_STEPS[name]}
       onChange={onChange}
+      locked={locked ?? false}
     />
   );
 }

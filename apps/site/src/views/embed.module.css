@@ -1,0 +1,16 @@
+/* A lab inside someone else's page: no site chrome, tight spacing, the whole frame is the lab. */
+.embed {
+  max-inline-size: none;
+  padding-inline: 0.5rem;
+  padding-block: 0.25rem 0.5rem;
+}
+
+.title {
+  margin-block: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.footer {
+  margin-block: 0.5rem 0;
+  font-size: 0.875rem;
+}

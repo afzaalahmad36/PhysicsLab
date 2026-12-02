@@ -24,6 +24,7 @@ import {
   type ParamName,
   type Solver,
 } from "./definition";
+import { CONTROLS } from "./mode-controls";
 import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
 import { energyText, formatStepMs, periodText, spinText } from "./results";
 import { commitAnswer, newQuestion, observed } from "./question";
@@ -41,13 +42,6 @@ const PROJECTOR_SCALE = 1.6;
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
-const CONTROLS: Record<Mode, readonly ParamName[]> = {
-  guided: ["lengthM", "amplitudeDeg"],
-  free: ["lengthM", "amplitudeDeg", "gravityMps2", "periods"],
-  advanced: ["lengthM", "amplitudeDeg", "gravityMps2", "dampingPerS", "periods", "dtMs"],
-  measure: [],
-};
-
 type State = ParsedUrl & {
   /** The URL is left as it arrived until the user changes something. */
   edited: boolean;
@@ -70,6 +64,9 @@ export function PendulumLab() {
     // A question starts by itself only on a bare URL, so it never replaces a shared setup.
     if (new URLSearchParams(window.location.search).size === 0) {
       setQuestion(newQuestion(0, parsed.params));
+    } else if (parsed.question !== undefined && parsed.mode === "guided") {
+      // An assignment link asked for a particular question.
+      setQuestion(newQuestion(parsed.question, parsed.params));
     }
   }, [setQuestion]);
   // Measure mode writes its own URL, which must not carry the lab's values.
@@ -140,7 +137,10 @@ export function PendulumLab() {
     setQuestion(null);
     setState({ ...state, params: question.returnTo });
   };
+  /** Parameters an assignment link fixed. Checked here as well as shown, so no shortcut can change one. */
+  const fixed = state.lock ?? [];
   const setParam = (name: ParamName, input: string) => {
+    if (fixed.includes(name)) return;
     const next = parseParams({ ...params, [name]: input });
     if (next[name] !== params[name]) change({ params: next });
   };
@@ -219,6 +219,7 @@ export function PendulumLab() {
             max={PARAM_SPECS[name].max}
             step={SLIDER_STEPS[name]}
             onChange={setParam}
+            locked={fixed.includes(name)}
           />
           {/* The step on screen must never differ silently from the one that runs. */}
           {name === "dtMs" && run.dtS > run.chosenDtS && (
@@ -339,6 +340,7 @@ export function PendulumLab() {
                     name,
                     label: t(`param.${name}`),
                     value: String(params[name]),
+                    locked: fixed.includes(name),
                   }))
                 : []
             }
@@ -353,6 +355,7 @@ export function PendulumLab() {
             onStep={adjustable ? (name, steps) => stepParam(name as ParamName, steps) : undefined}
             onExit={() => setView("standard")}
             exitLabel={t("projector.exit")}
+            lockedLabel={t("lab.lockedByTeacher")}
           />
         </Suspense>
       </div>

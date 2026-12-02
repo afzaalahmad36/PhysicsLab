@@ -103,6 +103,12 @@
   inline-size: 100%;
 }
 
+.lockedNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
 .graphs {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -6,6 +6,7 @@ export const siteT = createT({
     "A free, open-source virtual physics lab for secondary school students: projectile motion and the simple pendulum, with measurement tasks and theory.",
   "site.title": "{page} | {app}",
   "site.language": "Language",
+  "embed.open": "Open in PhysicsLab",
   "notfound.title": "Page not found",
   "notfound.home": "Go to the home page",
   "offline.title": "You are offline",

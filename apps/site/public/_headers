@@ -1,12 +1,40 @@
 # Cloudflare Pages response headers (verify the syntax and matching on the deployed URL; see docs/DEPLOY.md).
 # Rules that match a path ADD their headers, so no broad rule sets a Cache-Control that a narrower
 # one would have to override: every path gets exactly one Cache-Control from the rules below.
-# No framing headers yet: embed mode is Phase 4B.
+# Framing (Phase 4B): only /embed/* may be put in an iframe. Every other page says it may not, so these
+# are listed by page and not as a catch-all: a rule that matches a path ADDS its headers, and a header
+# added to /* could not be taken back for /embed/*. A page added later needs a line here
+# (test/site-files.test.ts checks every route of the export).
 
 # Security headers, every path.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Pages that must not be framed.
+/
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/lab/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/theory/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/teacher/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/offline/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+/404.html
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+
+# The embeddable labs: any page may frame them (teachers' own sites). X-Frame-Options has no way to
+# say "anyone", so this route has none; the modern header is the one that applies.
+/embed/*
+  Content-Security-Policy: frame-ancestors *
 
 # Hashed build output: the file name changes when the content does.
 /_next/static/*
@@ -30,6 +58,10 @@
 /icons/*
   Cache-Control: no-cache
 /404.html
+  Cache-Control: no-cache
+/embed/*
+  Cache-Control: no-cache
+/teacher/*
   Cache-Control: no-cache
 /index.txt
   Cache-Control: no-cache

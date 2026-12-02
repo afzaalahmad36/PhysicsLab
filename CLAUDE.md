@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stages A (locales), B (projector) built. `SITE_URL` in `lib/site.ts` is a placeholder.
+Current state: Phase 4A done (ADR-009/010: precache < 450 KB, tested). Phase 4B Stages A (locales), B (projector), C (embed, assignments) built. `SITE_URL` in `lib/site.ts` is a placeholder.
 No content has had a physics review.
 
 ## Locked decisions (do not re-ask)
@@ -53,24 +53,23 @@ Node 24 via mise (prefix `mise exec --`); pnpm via Corepack, pinned in `packageM
 - Update determinism snapshots only for intended numerical changes:
   `pnpm --filter @physicslab/physics-engine exec vitest run -u`
 
-TypeScript is pinned to 6.0 because typescript-eslint does not support 7 yet.
-Set `NEXT_TELEMETRY_DISABLED=1`.
+TypeScript is pinned to 6.0 (typescript-eslint does not support 7 yet). Set `NEXT_TELEMETRY_DISABLED=1`.
 
 ## Pendulum
 
 - `experiments/pendulum/`: definition, URL state, run, scene, graphs, UI. Strings:
   `lib/i18n/pendulum.ts`. Shared lab parts: `lib/lab/`; strings both labs use: `lib/i18n/common.ts`
   (import `createT` from `./create`, so one lab never downloads the other's text).
-- Step used = max(chosen, run length / 20,000). Advanced must show a raised step.
-- Damping, solver and step apply only in Advanced. `?debug=1` shows compute time.
+- Step used = max(chosen, run length / 20,000); Advanced must show a raised step. Damping, solver and
+  step apply only in Advanced. `?debug=1` shows compute time.
 - Budgets (ADR-008): both labs' normal visits fail above 190 KB (ceiling 200); new lazy chunks
   under 25 KB each. If a limit would be passed, report and ask.
 - `lib/measurement/`: `session`, `query`, `csv-table`, `format`, `prng`, `stats`, `fit` are shared;
   `readings`, `points`, `csv`, `url` are the projectile's, `pendulum-*` the pendulum's. Keep the
   folder flat (a test reads every entry as a file).
 - Pendulum g: fit T² against L; at 60° the slope rises and g is about 13% low.
-- Pendulum `measure/` and `prediction/` are lazy chunks (import them only with `import()`). A bare
-  URL starts a question; use `?mode=guided` in browser tests unless that is wanted.
+- Pendulum `measure/` and `prediction/` are lazy chunks (import only with `import()`). A bare URL
+  starts a question; use `?mode=guided` in browser tests unless that is wanted.
 
 ## Offline and locales (Phase 4)
 
@@ -79,11 +78,13 @@ Set `NEXT_TELEMETRY_DISABLED=1`.
   `lib/sw-register.ts` (< 1 KB, counted in budget specs). Existing e2e projects block service workers;
   `e2e/offline.spec.ts` (own project, own servers) tests the worker; `e2e/cross-browser.spec.ts` is the
   only spec Firefox and WebKit run. Deploy notes: `docs/DEPLOY.md`.
-
 - English stays at the current URLs (`src/app/(en)/`); other locales live under `src/app/[locale]/*.locale.tsx`,
-  pages only in `pnpm build:test` (`out-test/`, pseudo-locale `xx-rtl`). No real translation. See `docs/I18N.md`.
+  pages only in `pnpm build:test` (`out-test/`, pseudo-locale `xx-rtl`). No real translation (`docs/I18N.md`).
 - Projector view `?view=projector` (`docs/PROJECTOR.md`): lazy chunk; the lab decides what each key may do.
-- Server pages take a `locale` and use `forLocale(t, locale)`; never a global. Messages are single strings.
+- Embed `/embed/*`, `/teacher/` builder, link keys `lock`, `question` (`docs/EMBED_AND_ASSIGNMENTS.md`). Only
+  `/embed/*` may be framed: a new page needs lines in `public/_headers` (a test checks). Keep each lab's view
+  in its own file: one file importing both labs doubles the bundle.
+- Server pages take a `locale` and use `forLocale(t, locale)`, never a global. One string per message.
 
 ## Layout
 

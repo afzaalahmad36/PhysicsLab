@@ -2,8 +2,9 @@
 // Run by hand (`node scripts/make-icons.ts`) when the icon changes; the PNGs are committed.
 // Set CHANNEL=chrome to use the installed Chrome instead of Playwright's Chromium.
 import { chromium } from "@playwright/test";
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { toPalettePng } from "./palette-png.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const svg = readFileSync(resolve(root, "src/app/icon.svg"), "utf8");
@@ -14,7 +15,9 @@ for (const size of [192, 512]) {
   await page.setContent(
     `<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`,
   );
-  await page.screenshot({ path: resolve(root, `public/icons/icon-${size}.png`), omitBackground: true });
+  const shot = await page.screenshot({ omitBackground: true });
+  // Flat artwork: a palette PNG is several times smaller, and the offline copy counts every byte (ADR-010).
+  writeFileSync(resolve(root, `public/icons/icon-${size}.png`), toPalettePng(shot));
   await page.close();
 }
 await browser.close();
