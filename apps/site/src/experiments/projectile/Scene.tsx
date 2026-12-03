@@ -18,16 +18,10 @@ const HEIGHT_PER_WIDTH = 0.6;
 const BALL_RADIUS_PX = 7;
 
 // The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
-const COLORS = {
-  grid: "#1c2a48",
-  axis: "#aebcd8",
-  ground: "#8da2c8",
-  path: "#38bdf8",
-  ghost: "#7f93b8",
-  ball: "#e6edf8",
-  vector: "#fbbf24",
-  target: "#6ee7a8",
-};
+const AXIS = "#aebcd8";
+const GROUND = "#8da2c8";
+const BALL = "#e6edf8";
+const VECTOR = "#fbbf24";
 
 interface Props {
   /** Enlarges the scene and its labels (the projector view). */
@@ -85,21 +79,28 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
       context.stroke();
     };
 
-    if (locked) {
-      context.strokeStyle = COLORS.ground;
+    const ground = () => {
+      context.strokeStyle = GROUND;
       context.lineWidth = 3;
       line(0, toY(0), width, toY(0));
-      context.fillStyle = COLORS.ball;
+    };
+    const ball = (x: number, y: number) => {
+      context.fillStyle = BALL;
       context.beginPath();
-      context.arc(toX(0), toY(0), BALL_RADIUS_PX, 0, 2 * Math.PI);
+      context.arc(toX(x), toY(y), BALL_RADIUS_PX, 0, 2 * Math.PI);
       context.fill();
+    };
+
+    if (locked) {
+      ground();
+      ball(0, 0);
       return;
     }
 
     // Grid and axis labels.
     context.font = `${12 * scale}px system-ui, sans-serif`;
-    context.fillStyle = COLORS.axis;
-    context.strokeStyle = COLORS.grid;
+    context.fillStyle = AXIS;
+    context.strokeStyle = "#1c2a48";
     context.lineWidth = 1;
     const right = width - SCENE_PADDING.end;
     context.textAlign = "center";
@@ -120,7 +121,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
 
     // The target of a challenge, with its tolerance.
     if (aim?.toleranceM !== undefined) {
-      context.fillStyle = COLORS.target;
+      context.fillStyle = "#6ee7a8";
       const band = Math.max(2 * aim.toleranceM * layout.pxPerM, 4);
       if (aim.targetXM !== undefined) {
         context.fillRect(toX(aim.targetXM) - band / 2, toY(0) - 14, band, 14);
@@ -131,9 +132,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
     }
 
     // Ground, and the launch platform when above it.
-    context.strokeStyle = COLORS.ground;
-    context.lineWidth = 3;
-    line(0, toY(0), width, toY(0));
+    ground();
     const launchHeightM = run.yM[0] ?? 0;
     if (launchHeightM > 0) line(toX(0), toY(0), toX(0), toY(launchHeightM));
 
@@ -149,11 +148,11 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
       context.stroke();
     };
     context.lineWidth = 2;
-    context.strokeStyle = COLORS.ghost;
+    context.strokeStyle = "#7f93b8";
     context.setLineDash([6, 5]);
     for (const ghost of ghosts) path(ghost, ghost.durationS);
     context.setLineDash([]);
-    context.strokeStyle = COLORS.path;
+    context.strokeStyle = "#38bdf8";
     if (!aiming) {
       // A glow without a blur: the path once wide and faint, then thin and solid.
       context.globalAlpha = 0.2;
@@ -164,10 +163,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
       path(run, timeS);
     }
 
-    context.fillStyle = COLORS.ball;
-    context.beginPath();
-    context.arc(toX(xM), toY(yM), BALL_RADIUS_PX, 0, 2 * Math.PI);
-    context.fill();
+    ball(xM, yM);
   });
 
   const fastest = Math.max(run.results.impactSpeedMps, 1);
@@ -205,7 +201,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
               markerHeight="5"
               orient="auto"
             >
-              <path d="M0 0 L10 5 L0 10 Z" fill={COLORS.vector} />
+              <path d="M0 0 L10 5 L0 10 Z" fill={VECTOR} />
             </marker>
           </defs>
           {speed * arrowPxPerMps > 1 && (
@@ -215,7 +211,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
               y1={toY(yM)}
               x2={tipX}
               y2={tipY}
-              stroke={COLORS.vector}
+              stroke={VECTOR}
               strokeWidth="2.5"
               markerEnd="url(#velocity-head)"
             />
