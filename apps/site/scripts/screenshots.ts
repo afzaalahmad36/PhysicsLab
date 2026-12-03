@@ -33,12 +33,19 @@ async function fitted(page: Page) {
   await page.getByRole("button", { name: "Fit a line" }).click();
 }
 
+/** Plays the run to its end, so the path and its glow are drawn. */
+async function played(page: Page) {
+  await page.getByRole("button", { name: "Play" }).click();
+  await page.waitForTimeout(4500);
+}
+
 const VIEWS: View[] = [
   { name: "home", path: "/" },
   { name: "projectile-question", path: "/lab/projectile/" },
   { name: "projectile-guided", path: "/lab/projectile/?mode=guided" },
   { name: "projectile-free", path: "/lab/projectile/?mode=free" },
   { name: "projectile-measure", path: "/lab/projectile/?mode=measure&seed=4242" },
+  { name: "projectile-played", path: "/lab/projectile/?mode=free", steps: played },
   { name: "projectile-projector", path: "/lab/projectile/?mode=free&view=projector" },
   { name: "pendulum-question", path: "/lab/pendulum/" },
   { name: "pendulum-guided", path: "/lab/pendulum/?mode=guided" },

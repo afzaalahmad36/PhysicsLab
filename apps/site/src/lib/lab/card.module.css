@@ -1,10 +1,11 @@
 /* Question and challenge cards. Logical properties only. */
 .prediction {
-  margin-block: 0.5rem 1rem;
-  padding-inline: 0.75rem;
-  padding-block: 0.25rem 0.75rem;
-  border: 2px solid #0b57a4;
-  border-radius: 6px;
+  margin-block: var(--s3) var(--s4);
+  padding-inline: var(--s4);
+  padding-block: var(--s2) var(--s4);
+  border: 2px solid var(--accent);
+  border-radius: var(--r-lg);
+  background: var(--surface);
 }
 
 .prediction h2 {
@@ -22,8 +23,20 @@
 .prediction fieldset label {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-block-size: 44px;
+  gap: var(--s3);
+  min-block-size: 48px;
+  padding-inline: var(--s3);
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+/* The chosen option has the filled background and the accent edge as well as its radio mark. */
+.prediction fieldset label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--soft);
+  font-weight: 650;
 }
 
 .prediction input[type="radio"] {

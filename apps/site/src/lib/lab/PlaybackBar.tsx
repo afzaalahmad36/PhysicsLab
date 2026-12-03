@@ -37,6 +37,7 @@ export function PlaybackBar({
         {!reducedMotion && (
           <button
             type="button"
+            className="primary"
             disabled={locked}
             onClick={playback.playing ? playback.pause : onPlay}
           >

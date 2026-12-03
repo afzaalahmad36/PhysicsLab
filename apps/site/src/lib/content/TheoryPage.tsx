@@ -5,6 +5,7 @@ import { SYLLABUS_TAGS, type SyllabusTagId } from "../../content/syllabus";
 import { forLocale } from "../i18n/server";
 import { theoryT as englishTheoryT } from "../i18n/theory";
 import type { Locale } from "../locale";
+import { SiteHeader } from "../../views/SiteHeader";
 import type { Frontmatter } from "./render";
 import styles from "./theory.module.css";
 
@@ -37,6 +38,8 @@ export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
   );
 
   return (
+    <>
+    <SiteHeader locale={locale} />
     <main className={styles.page}>
       {/* Built by scripts/katex-assets.ts. React moves this into <head>. */}
       <link rel="stylesheet" href="/katex/katex.css" precedence="default" />
@@ -81,5 +84,6 @@ export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
         <p>{theoryT("theory.license")}</p>
       </footer>
     </main>
+    </>
   );
 }

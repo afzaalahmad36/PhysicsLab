@@ -61,7 +61,9 @@
 .preview {
   inline-size: 100%;
   block-size: 46rem;
-  border: 1px solid #aab2c0;
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
 }
 
 @media (min-width: 52rem) {

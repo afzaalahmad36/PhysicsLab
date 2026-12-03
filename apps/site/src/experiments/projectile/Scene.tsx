@@ -16,16 +16,22 @@ const MIN_HEIGHT_PX = 220;
 const MAX_HEIGHT_PX = 420;
 const HEIGHT_PER_WIDTH = 0.6;
 const BALL_RADIUS_PX = 7;
+const GLOW = [
+  [12, 0.12],
+  [6, 0.28],
+  [2.5, 1],
+] as const;
 
+// The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
 const COLORS = {
-  grid: "#d8dee8",
-  axis: "#4a5262",
-  ground: "#5b4a2f",
-  path: "#0b57a4",
-  ghost: "#6b7280",
-  ball: "#1b1f27",
-  vector: "#a34700",
-  target: "#3f8f4f",
+  grid: "#1c2a48",
+  axis: "#aebcd8",
+  ground: "#8da2c8",
+  path: "#38bdf8",
+  ghost: "#7f93b8",
+  ball: "#e6edf8",
+  vector: "#fbbf24",
+  target: "#6ee7a8",
 };
 
 interface Props {
@@ -153,8 +159,15 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
     for (const ghost of ghosts) path(ghost, ghost.durationS);
     context.setLineDash([]);
     context.strokeStyle = COLORS.path;
-    context.lineWidth = 2.5;
-    if (!aiming) path(run, timeS);
+    if (!aiming) {
+      // A glow without a blur: the same path three times, wide and faint to thin and solid.
+      for (const [width, alpha] of GLOW) {
+        context.globalAlpha = alpha;
+        context.lineWidth = width;
+        path(run, timeS);
+      }
+      context.globalAlpha = 1;
+    }
 
     context.fillStyle = COLORS.ball;
     context.beginPath();

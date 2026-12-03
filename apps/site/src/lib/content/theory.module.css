@@ -11,8 +11,8 @@
 .banner {
   padding-block: 0.5rem;
   padding-inline: 0.75rem;
-  border-inline-start: 6px solid #a34700;
-  background: #fdf1e3;
+  border-inline-start: 6px solid var(--warm);
+  background: var(--soft);
   font-weight: 700;
 }
 
@@ -29,7 +29,7 @@
 
 .meta {
   margin-block-start: 2rem;
-  border-block-start: 1px solid #aab2c0;
+  border-block-start: 1px solid var(--line);
   font-size: 0.9rem;
 }
 
@@ -61,7 +61,7 @@
 .page td {
   padding-block: 0.25rem;
   padding-inline: 0.3rem;
-  border-block-end: 1px solid #d8dee8;
+  border-block-end: 1px solid var(--line);
   text-align: end;
   font-size: 0.9rem;
 }
