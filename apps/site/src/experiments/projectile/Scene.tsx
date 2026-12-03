@@ -16,11 +16,6 @@ const MIN_HEIGHT_PX = 220;
 const MAX_HEIGHT_PX = 420;
 const HEIGHT_PER_WIDTH = 0.6;
 const BALL_RADIUS_PX = 7;
-const GLOW = [
-  [12, 0.12],
-  [6, 0.28],
-  [2.5, 1],
-] as const;
 
 // The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
 const COLORS = {
@@ -160,13 +155,13 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
     context.setLineDash([]);
     context.strokeStyle = COLORS.path;
     if (!aiming) {
-      // A glow without a blur: the same path three times, wide and faint to thin and solid.
-      for (const [width, alpha] of GLOW) {
-        context.globalAlpha = alpha;
-        context.lineWidth = width;
-        path(run, timeS);
-      }
+      // A glow without a blur: the path once wide and faint, then thin and solid.
+      context.globalAlpha = 0.2;
+      context.lineWidth = 10;
+      path(run, timeS);
       context.globalAlpha = 1;
+      context.lineWidth = 2.5;
+      path(run, timeS);
     }
 
     context.fillStyle = COLORS.ball;

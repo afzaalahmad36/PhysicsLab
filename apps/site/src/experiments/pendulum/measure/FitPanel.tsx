@@ -20,8 +20,8 @@ interface Props {
 
 /** Told apart by filled or hollow points and by line style, not only by colour. */
 const STYLE = {
-  current: { pointColor: "#0b57a4", lineColor: "#0b57a4", dash: [] as number[], filled: true },
-  previous: { pointColor: "#a34700", lineColor: "#a34700", dash: [8, 5], filled: false },
+  current: { pointColor: "var(--accent)", lineColor: "var(--accent)", dash: [] as number[], filled: true },
+  previous: { pointColor: "var(--warm)", lineColor: "var(--warm)", dash: [8, 5], filled: false },
 };
 
 export function FitPanel({ state, onFit, onRepeat, onReveal }: Props) {

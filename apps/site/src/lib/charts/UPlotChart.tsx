@@ -6,6 +6,16 @@ import type uPlot from "uplot";
 import "uplot/dist/uPlot.min.css";
 import styles from "./chart.module.css";
 
+// Colours are the page's tokens (globals.css), read when the chart is built; a series names one as
+// "var(--token)", which also draws its SVG legend swatch.
+const token = (name: string) => getComputedStyle(document.body).getPropertyValue(name);
+const resolveColor = (value: string) => (value.startsWith("var(") ? token(value.slice(4, -1)) : value);
+const axisTheme = () => ({
+  stroke: token("--muted"),
+  grid: { stroke: token("--grid") },
+  ticks: { stroke: token("--line") },
+});
+
 const HEIGHT_PX = 220;
 
 export interface ChartSeries {
@@ -90,15 +100,15 @@ export function UPlotChart(props: Props) {
           series: [
             {},
             ...series.map(({ color, dash }) => ({
-              stroke: color,
+              stroke: resolveColor(color),
               dash,
-              width: 2,
+              width: 2.5,
               points: { show: false },
             })),
           ],
           axes: [
-            { label: xLabel, labelSize: 20, size: 32 },
-            { label: yLabel, labelSize: 20, size: 52 },
+            { ...axisTheme(), label: xLabel, labelSize: 20, size: 32 },
+            { ...axisTheme(), label: yLabel, labelSize: 20, size: 52 },
           ],
         },
         data(),

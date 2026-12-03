@@ -110,7 +110,7 @@
 - [x] Stage 0: [ADR-012](adr/ADR-012-design-pass-budgets.md), before screenshots (`design/before/`), [DESIGN_BRIEF.md](design/DESIGN_BRIEF.md), three proposals
 - [x] Direction chosen by the owner: Midnight (dark-led, light by `prefers-color-scheme`)
 - [x] Stage A: tokens and base stylesheet, header, home hero and lab cards, buttons, tabs, mode switch, inputs, sliders, cards, dark scene card
-- [ ] Stage B: labs (uPlot and result charts, Measure tables, projector)
+- [x] Stage B: graphs (uPlot theme), Measure tables and fit chart, graph and measure cards (built; see summary for the JS growth finding)
 - [ ] Stage C: theory, teacher, embed, offline and 404, polish; after screenshots; PHASE_5B_SUMMARY.md
 
 ## Phase 5: Pilot and launch
