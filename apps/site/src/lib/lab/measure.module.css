@@ -62,9 +62,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin: 0;
+  margin: 0 0 var(--s4);
+  padding: var(--s2) var(--s3);
   border: 1px solid var(--line);
   border-radius: var(--r);
+  background: var(--surface);
 }
 
 .check {

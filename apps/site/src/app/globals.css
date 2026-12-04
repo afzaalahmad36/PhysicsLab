@@ -207,7 +207,8 @@ input[type="radio"] {
 }
 
 /* Sliders: a filled track and a large ring thumb. The filled part needs the custom property --p
-   (the value as 0 to 1), which the slider component sets; without it the track shows no fill. */
+   (the value as 0 to 1), which the slider component sets. Unset, the default of -1 puts the fill
+   outside the track, so there is none. */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -223,7 +224,7 @@ input[type="range"]::-webkit-slider-runnable-track {
   border-radius: 99px;
   background: linear-gradient(
     to right,
-    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, 0)),
+    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, -1)),
     var(--track) 0
   );
 }

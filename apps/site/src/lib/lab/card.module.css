@@ -33,6 +33,10 @@
 }
 
 /* The chosen option has the filled background and the accent edge as well as its radio mark. */
+.prediction fieldset label + label {
+  margin-block-start: var(--s2);
+}
+
 .prediction fieldset label:has(input:checked) {
   border-color: var(--accent);
   background: var(--soft);
