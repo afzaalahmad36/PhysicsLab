@@ -1,6 +1,18 @@
 /* Logical properties only. */
 .page {
-  max-inline-size: 44rem;
+  max-inline-size: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.page h2 {
+  margin-block: var(--s7) var(--s3);
+  padding-block-start: var(--s4);
+  border-block-start: 1px solid var(--line);
+}
+
+.page h3 {
+  margin-block: var(--s5) var(--s2);
 }
 
 .page a {
@@ -9,9 +21,10 @@
 }
 
 .banner {
-  padding-block: 0.5rem;
-  padding-inline: 0.75rem;
+  padding-block: var(--s3);
+  padding-inline: var(--s4);
   border-inline-start: 6px solid var(--warm);
+  border-radius: var(--r);
   background: var(--soft);
   font-weight: 700;
 }
@@ -20,7 +33,11 @@
 .page :global(.katex-display) {
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block: 0.25rem;
+  padding-block: var(--s3);
+  padding-inline: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
 }
 
 .page :global(.katex-display > .katex) {
@@ -28,8 +45,12 @@
 }
 
 .meta {
-  margin-block-start: 2rem;
-  border-block-start: 1px solid var(--line);
+  margin-block-start: var(--s6);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -64,4 +85,13 @@
   border-block-end: 1px solid var(--line);
   text-align: end;
   font-size: 0.9rem;
+}
+
+.page th {
+  background: var(--surface2);
+  color: var(--muted);
+}
+
+.page tbody tr:nth-child(even) > * {
+  background: var(--surface);
 }

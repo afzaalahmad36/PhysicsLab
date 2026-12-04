@@ -6,11 +6,18 @@
 }
 
 .title {
-  margin-block: 0.25rem;
-  font-size: 1.1rem;
+  margin-block: var(--s1) var(--s2);
+  font-size: 1.125rem;
 }
 
 .footer {
-  margin-block: 0.5rem 0;
+  margin-block: var(--s3) 0;
   font-size: 0.875rem;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
 }

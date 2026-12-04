@@ -33,7 +33,9 @@ export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
   const labLink = (
     <p>
       {/* Plain links, not next/link: see the note in docs/PHASE_1_SUMMARY.md. */}
-      <a href={lab.href}>{lab.label}</a>
+      <a className="button primary" href={lab.href}>
+        {lab.label}
+      </a>
     </p>
   );
 

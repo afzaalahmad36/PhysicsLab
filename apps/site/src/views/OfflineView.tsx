@@ -16,10 +16,10 @@ export function OfflineView({ locale }: { locale: Locale }) {
   return (
     <>
       <SiteHeader locale={locale} />
-      <main>
+      <main className="narrow">
       <h1>{site("offline.title")}</h1>
       <p>{site("offline.body")}</p>
-      <ul>
+      <ul className="more">
         <li>
           <a href={localePath(locale, "/")}>{t("app.title")}</a>
         </li>

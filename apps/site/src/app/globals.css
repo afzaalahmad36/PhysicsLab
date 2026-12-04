@@ -111,6 +111,11 @@ main {
   padding-block: var(--s4) var(--s7);
 }
 
+/* Pages that are read or filled in, not worked in. */
+main.narrow {
+  max-inline-size: 48rem;
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
