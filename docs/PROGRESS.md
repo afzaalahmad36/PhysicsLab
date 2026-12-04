@@ -65,7 +65,7 @@
 - [x] Stage C: theory page
 - [x] Stage D: browser tests, budgets, [PHASE_3B_SUMMARY.md](PHASE_3B_SUMMARY.md)
 - [x] Stages 0 to C verified on GitHub CI (Linux, commit a3e3a38)
-- [x] Stage D verified on GitHub CI (Linux, commit 6a13398; the first run, f6a63b9, failed on one WebKit smoke test, fixed)
+- [x] Stage D verified on GitHub CI (Linux, commit e11e315, the first run that included it)
 - [ ] Pendulum theory page, questions and measurement task reviewed by a physics teacher
 - [ ] Exit: invariant and model-contrast tests pass
 
@@ -82,20 +82,22 @@
 
 ### Phase 4B: locale mechanism, projector, embed, assignment links
 
-- [x] Stage 0: [ADR-010](adr/ADR-010-precache-ceiling.md) (precache 450 KB, enforced in `e2e/offline.spec.ts`)
+- [x] Stage 0: [ADR-010](adr/ADR-010-precache-ceiling.md) (precache 450 KB, enforced in `e2e/offline.spec.ts`; 460 since Phase 5B)
 - [x] Stage A: locale and RTL mechanism, pseudo-locale xx-rtl ([I18N.md](I18N.md))
 - [x] Stage A verified on GitHub CI (Linux, commit f2e015a)
 - [x] Stage B: projector mode ([PROJECTOR.md](PROJECTOR.md))
-- [ ] Stage B verified on GitHub CI
+- [x] Stage B verified on GitHub CI (Linux, commit 9e9a10a)
 - [x] Stage C: embed and assignment links ([EMBED_AND_ASSIGNMENTS.md](EMBED_AND_ASSIGNMENTS.md))
-- [x] Stage C verified on GitHub CI (Linux, head commit of the push, docs: keep CLAUDE.md under 120 lines)
+- [x] Stage C verified on GitHub CI (Linux, commit a87f34a)
 - [x] Stage D: tests and CI, [PHASE_4B_SUMMARY.md](PHASE_4B_SUMMARY.md)
-- [ ] Stage D verified on GitHub CI
+- [x] Stage D verified on GitHub CI (Linux, commit 6a13398; the first run, f6a63b9, failed on one WebKit smoke test, fixed)
 
 ### Phase 4 (rest)
 
-- [ ] PWA offline, i18n/RTL pass, accessibility, performance budgets, embed and projector modes
-- [ ] Exit: budgets green, axe passes, works offline
+- [x] PWA offline (4A); locale and RTL mechanism, embed and projector modes (4B); performance budgets
+- [x] Exit: budgets green, axe passes, works offline (in the automated tests)
+- [ ] Not yet checked: a screen reader, a real phone, a real projector and a real host ([PILOT.md](PILOT.md),
+      [DEPLOY.md](DEPLOY.md)); no real translation exists
 
 ## Phase 5A: pilot readiness (merged, PR #1)
 
