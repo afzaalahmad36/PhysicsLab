@@ -22,6 +22,8 @@ Gzip level 9, 1 KB = 1000 bytes. The redesign is CSS and inline SVG work with no
 Starting figures (Phase 5A, `main` at `5c72cd4`): projectile normal visit 188.0 KB, pendulum 188.5 KB,
 teacher page 158.9 KB, precache 445.1 KB.
 
+The pass has ended: the ceiling is now 460 KB ([ADR-010](ADR-010-precache-ceiling.md), amendment).
+
 ## Why the precache ceiling moves
 
 The offline copy includes every stylesheet, and a redesign adds CSS (tokens, a dark theme, panels, an

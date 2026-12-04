@@ -39,7 +39,7 @@ Screenshots, same views and sizes: [design/before/](design/before/) and [design/
 | Embed projectile / pendulum, JS | 187.8 / 185.4 | 187.9 / 185.5 | 190 |
 | Teacher page, JS | 158.9 | 158.9 | 190 |
 | Theory pages, JS | 134.9 | 134.9 | 150 |
-| Precache | 445.1 | 451.6 | 470 on loan; 450 before the pass |
+| Precache | 445.1 | 451.6 | 460 (ADR-010, amended; 470 was lent during the pass) |
 
 **The 0.3 KB rule and a fragile split point.** Stage A and B first grew the projectile visit by up to 0.9 KB:
 a few hundred bytes of new code pushed the lab chunk past the size where the bundler splits it in two, which
@@ -65,16 +65,18 @@ velocity arrow 11.8. The scene grid (1.4) is decoration.
 
 ## Tests
 
-207 engine, 487 site, 318 browser passed (17 skipped), locally. **No existing test was changed in the
-stages**; the only spec change in the pass is Stage 0's precache ceiling in `e2e/offline.spec.ts` (450 to
-470 KB, ADR-012). The committed axe checks run in the light theme. A one-off scan, not committed, of 19 views
-in both themes at 360 and 1280 px found no violation and no sideways scrolling.
+207 engine, 487 site, 335 browser passed (34 skipped), locally. No existing test was changed, except the
+precache ceiling in `e2e/offline.spec.ts`: 450 to 470 KB for the pass (ADR-012), then **460 KB** by the
+owner's decision (ADR-010). New: `e2e/dark-theme.spec.ts` (17 tests) runs axe and a sideways-scroll check in
+the **dark** theme at 360 px on the home page, every mode of both labs, an open and an explained prediction, a
+fitted Measure graph, both theory pages, the teacher page and the projector view. The older axe checks run in
+the light theme.
 
 ## Deviations from the brief and ADR-012
 
 - Scene colours are fixed constants for a dark panel, not read from the tokens.
 - No footer: it would need new translatable text.
-- The playback time slider has no filled track.
+- Only the parameter sliders have a filled track; the playback time slider and the Measure sliders do not.
 - Transitions change border colour only: a fading text colour failed a contrast check.
 - The 404 page had no `<title>` (before this pass too); it has one now.
 - The teacher page's own "PhysicsLab" link became the shared header link.
@@ -86,10 +88,7 @@ in both themes at 360 and 1280 px found no violation and no sideways scrolling.
 - The install icon is still the placeholder.
 - Not tried on a real low-end phone, a projector, or with a screen reader.
 
-## Decisions needed
+## Owner decisions
 
-1. **Precache ceiling.** At 451.6 KB the pass does not fit the old 450 KB, so the spec still tests 470 KB.
-   Options: keep a higher ceiling (suggested: 460 KB, with a new line in ADR-010), or spend a follow-up on
-   finding 2 KB or more.
-2. A real logo and icon.
-3. A footer, and its wording.
+1. Precache ceiling: 460 KB, final for now; a real locale needs a separate decision (ADR-010).
+2. Logo, icon and footer: deferred.

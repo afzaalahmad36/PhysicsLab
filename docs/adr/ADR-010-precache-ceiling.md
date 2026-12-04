@@ -10,13 +10,21 @@ service worker lists (`e2e/offline.spec.ts` computes it).
 
 | What | Limit |
 |---|---|
-| Total precache | **450 KB** (measured at the end of Phase 4A: 394.5 KB) |
+| Total precache | **460 KB** (was 450; raised after Phase 5B, see below) |
 | Normal visits | 190 KB soft, 200 KB hard (unchanged) |
 | All chunks of a lab | under 230 KB (unchanged) |
 | Catalogs of non-English locales | lazy chunks, never part of a normal visit |
 
 The offline test fails above the precache ceiling. If a limit would be exceeded, report it and ask
 the owner; do not change limits.
+
+## Amendment: 460 KB (product owner decision, 4 December 2026)
+
+After the Phase 5B redesign the precache is 451.6 KB (445.1 KB before it). The ceiling is **460 KB**, replacing
+both the original 450 KB and the 470 KB that ADR-012 lent for the pass. **This is the final ceiling for now.
+A real locale will need a separate decision**: it does not fit in what is left.
+
+The headroom figures under Consequences are those of the original decision.
 
 ## Consequences
 
