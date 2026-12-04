@@ -67,7 +67,7 @@
 - [x] Stages 0 to C verified on GitHub CI (Linux, commit a3e3a38)
 - [x] Stage D verified on GitHub CI (Linux, commit e11e315, the first run that included it)
 - [ ] Pendulum theory page, questions and measurement task reviewed by a physics teacher
-- [ ] Exit: invariant and model-contrast tests pass
+- [x] Exit: invariant and model-contrast tests pass (engine suite, locally and on GitHub CI)
 
 ## Phase 4: Platform hardening
 
