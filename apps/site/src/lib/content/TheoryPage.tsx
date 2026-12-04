@@ -5,6 +5,7 @@ import { SYLLABUS_TAGS, type SyllabusTagId } from "../../content/syllabus";
 import { forLocale } from "../i18n/server";
 import { theoryT as englishTheoryT } from "../i18n/theory";
 import type { Locale } from "../locale";
+import { SiteHeader } from "../../views/SiteHeader";
 import type { Frontmatter } from "./render";
 import styles from "./theory.module.css";
 
@@ -32,11 +33,15 @@ export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
   const labLink = (
     <p>
       {/* Plain links, not next/link: see the note in docs/PHASE_1_SUMMARY.md. */}
-      <a href={lab.href}>{lab.label}</a>
+      <a className="button primary" href={lab.href}>
+        {lab.label}
+      </a>
     </p>
   );
 
   return (
+    <>
+    <SiteHeader locale={locale} />
     <main className={styles.page}>
       {/* Built by scripts/katex-assets.ts. React moves this into <head>. */}
       <link rel="stylesheet" href="/katex/katex.css" precedence="default" />
@@ -81,5 +86,6 @@ export function TheoryPage({ locale, frontmatter, lab, children }: Props) {
         <p>{theoryT("theory.license")}</p>
       </footer>
     </main>
+    </>
   );
 }

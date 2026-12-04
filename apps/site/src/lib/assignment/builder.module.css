@@ -1,7 +1,20 @@
 /* Logical properties only. */
 .builder fieldset {
   min-inline-size: 0;
-  margin-block-end: 1rem;
+  margin: 0 0 var(--s4);
+  padding: var(--s3) var(--s4) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.builder legend {
+  padding-inline: var(--s2);
+  font-weight: 650;
+}
+
+.builder h2 {
+  margin-block: var(--s6) var(--s3);
 }
 
 /* A question can be long: the menu shrinks to the screen instead of widening the page. */
@@ -47,6 +60,11 @@
 
 .copy input,
 .copy textarea {
+  padding: var(--s2) var(--s3);
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface2);
+  color: var(--text);
   inline-size: 100%;
   box-sizing: border-box;
   font: inherit;
@@ -55,13 +73,16 @@
 }
 
 .note {
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
 .preview {
   inline-size: 100%;
   block-size: 46rem;
-  border: 1px solid #aab2c0;
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
 }
 
 @media (min-width: 52rem) {

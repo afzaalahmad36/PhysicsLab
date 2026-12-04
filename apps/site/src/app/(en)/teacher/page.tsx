@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { AssignmentBuilder } from "../../../lib/assignment/AssignmentBuilder";
-import { t } from "../../../lib/i18n";
 import { teacherT } from "../../../lib/i18n/teacher";
 import { pageMetadata, pageTitle } from "../../../views/shared";
+import { SiteHeader } from "../../../views/SiteHeader";
 
 export const metadata: Metadata = pageMetadata(
   "en",
@@ -12,12 +12,12 @@ export const metadata: Metadata = pageMetadata(
 
 export default function Page() {
   return (
-    <main>
-      <h1>{teacherT("teacher.title")}</h1>
-      <p>
-        <a href="/">{t("app.title")}</a>
-      </p>
-      <AssignmentBuilder />
-    </main>
+    <>
+      <SiteHeader locale="en" />
+      <main className="narrow">
+        <h1>{teacherT("teacher.title")}</h1>
+        <AssignmentBuilder />
+      </main>
+    </>
   );
 }

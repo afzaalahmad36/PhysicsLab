@@ -1,6 +1,6 @@
 .list {
   display: flex;
-  border-block-end: 1px solid #aab2c0;
+  border-block-end: 1px solid var(--line);
 }
 
 .tab {
@@ -8,14 +8,18 @@
   min-block-size: 44px;
   border: 0;
   border-block-end: 3px solid transparent;
+  border-radius: 0;
   background: none;
+  color: var(--muted);
   font: inherit;
-  color: #1b1f27;
+  font-weight: 600;
   cursor: pointer;
 }
 
+/* The selected tab has the underline and bold text as well as the colour. */
 .tab[aria-selected="true"] {
-  border-block-end-color: #0b57a4;
+  border-block-end-color: var(--accent);
+  color: var(--accent);
   font-weight: 700;
 }
 

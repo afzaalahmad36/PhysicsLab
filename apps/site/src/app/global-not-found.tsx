@@ -2,15 +2,21 @@
 // layout can wrap it. Next.js marks this file convention experimental (next.config.ts).
 import "./globals.css";
 import { RootShell } from "../views/RootShell";
-import { siteTFor } from "../views/shared";
+import { pageTitle, siteTFor } from "../views/shared";
+import { SiteHeader } from "../views/SiteHeader";
+
+export const metadata = { title: pageTitle("en", siteTFor("en")("notfound.title")) };
 
 export default function GlobalNotFound() {
   return (
     <RootShell locale="en">
-      <main>
+      <SiteHeader locale="en" />
+      <main className="narrow">
         <h1>{siteTFor("en")("notfound.title")}</h1>
         <p>
-          <a href="/">{siteTFor("en")("notfound.home")}</a>
+          <a className="button primary" href="/">
+            {siteTFor("en")("notfound.home")}
+          </a>
         </p>
       </main>
     </RootShell>

@@ -6,6 +6,16 @@ import type uPlot from "uplot";
 import "uplot/dist/uPlot.min.css";
 import styles from "./chart.module.css";
 
+// Colours are the page's tokens (globals.css), read when the chart is built; a series names one as
+// "var(--token)", which also draws its SVG legend swatch.
+const token = (name: string) => getComputedStyle(document.body).getPropertyValue(name);
+const resolveColor = (value: string) => (value.startsWith("var(") ? token(value.slice(4, -1)) : value);
+const axisTheme = () => ({
+  stroke: token("--muted"),
+  grid: { stroke: token("--grid") },
+  ticks: { stroke: token("--line") },
+});
+
 const HEIGHT_PX = 240;
 
 export interface ScatterSet {
@@ -66,16 +76,26 @@ export function ScatterChart({ label, xLabel, yLabel, sets }: Props) {
             {},
             ...sets.flatMap(({ pointColor, lineColor, dash, filled }) => [
               {
-                stroke: pointColor,
+                stroke: resolveColor(pointColor),
                 paths: () => null,
-                points: { show: true, size: 9, fill: filled ? pointColor : "#fff" },
+                points: {
+                  show: true,
+                  size: 9,
+                  fill: resolveColor(filled ? pointColor : "var(--surface)"),
+                },
               },
-              { stroke: lineColor, width: 2, dash, spanGaps: true, points: { show: false } },
+              {
+                stroke: resolveColor(lineColor),
+                width: 2.5,
+                dash,
+                spanGaps: true,
+                points: { show: false },
+              },
             ]),
           ],
           axes: [
-            { label: xLabel, labelSize: 20, size: 32 },
-            { label: yLabel, labelSize: 20, size: 52 },
+            { ...axisTheme(), label: xLabel, labelSize: 20, size: 32 },
+            { ...axisTheme(), label: yLabel, labelSize: 20, size: 52 },
           ],
         },
         chartData(sets),

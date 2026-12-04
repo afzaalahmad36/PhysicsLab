@@ -1,19 +1,388 @@
+/* Design tokens and the base stylesheet (Phase 5B, "Midnight"). Dark first; the light theme follows the
+   phone's setting (no toggle, no script). System fonts only. Logical properties only. Every text pair
+   and control edge passes WCAG AA: the figures are in docs/design/proposals/contrast.md. */
+:root {
+  color-scheme: dark light;
+  --bg: #080e1c;
+  --surface: #101a30;
+  --surface2: #16223d;
+  --soft: #16335a;
+  --text: #e6edf8;
+  --muted: #9fb0cc;
+  --border: #5f7096;
+  --line: #1f2c49;
+  --track: #2d3d63;
+  --accent: #38bdf8;
+  --on: #04121f;
+  --warm: #fbbf24;
+  --good: #6ee7a8;
+  --bad: #ff9a8f;
+  --grid: #1a2742;
+
+  /* The scene is a dark instrument panel in both themes, so the canvas colours are fixed. */
+  --scene: #060b18;
+  --scene-line: #1c2a48;
+  --scene-text: #aebcd8;
+
+  --r: 10px;
+  --r-lg: 16px;
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --thumb: 26px;
+  --bar: 6px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef3fb;
+    --surface: #ffffff;
+    --surface2: #e6edf8;
+    --soft: #dcecfb;
+    --text: #0c1730;
+    --muted: #415077;
+    --border: #7584a6;
+    --line: #d5deee;
+    --track: #c3cde2;
+    --accent: #0369a1;
+    --on: #ffffff;
+    --warm: #a84b07;
+    --good: #166534;
+    --bad: #b42318;
+    --grid: #dde5f2;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1f27;
-  background: #fff;
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin-block: 0 var(--s3);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin-block: 0 var(--s3);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
 }
 
 main {
-  max-inline-size: 70rem;
+  max-inline-size: 72rem;
   margin-inline: auto;
-  padding-inline: 1rem;
-  padding-block: 0.5rem 2rem;
+  padding-inline: var(--s4);
+  padding-block: var(--s4) var(--s7);
+}
+
+/* Pages that are read or filled in, not worked in. */
+main.narrow {
+  max-inline-size: 48rem;
 }
 
 :focus-visible {
-  outline: 3px solid #0b57a4;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Site header: the wordmark is text. A real logo is the owner's decision. */
+.siteHeader {
+  border-block-end: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.siteHeader a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-inline: var(--s4);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Buttons. A native button keeps its keyboard and screen reader behaviour; only its look changes. */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--s4);
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  border-style: dashed;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on);
+}
+
+.primary:disabled {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+button.primary:hover:not(:disabled),
+.primary.button:hover {
+  border-color: var(--text);
+}
+
+/* Inputs and selects. The border is 3:1 or better against the page in both themes. */
+input[type="number"],
+input[type="text"],
+input:not([type]),
+select,
+textarea {
+  min-block-size: 44px;
+  padding-inline: var(--s3);
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+/* Sliders: a filled track and a large ring thumb. The filled part needs the custom property --p
+   (the value as 0 to 1), which the slider component sets. Unset, the default of -1 puts the fill
+   outside the track, so there is none. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--bar);
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, -1)),
+    var(--track) 0
+  );
+}
+
+input[type="range"]::-moz-range-track {
+  block-size: var(--bar);
+  border-radius: 99px;
+  background: var(--track);
+}
+
+input[type="range"]::-moz-range-progress {
+  block-size: var(--bar);
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  margin-block-start: calc((var(--bar) - var(--thumb)) / 2);
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .button,
+  [role="tab"],
+  label {
+    /* Edges only: a text or background colour caught mid-transition would fail a contrast check. */
+    transition: border-color 0.15s;
+  }
+}
+
+/* Home page */
+.hero {
+  display: grid;
+  gap: var(--s5);
+  align-items: center;
+  padding-block: var(--s5) var(--s6);
+}
+
+.hero p {
+  max-inline-size: 34rem;
+  font-size: 1.1875rem;
+  color: var(--muted);
+}
+
+.heroArt {
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--scene);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.labCards {
+  display: grid;
+  gap: var(--s4);
+  padding: 0;
+  margin-block: var(--s5);
+  list-style: none;
+}
+
+.labCard {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.labCard svg {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  padding: var(--s2);
+  border-radius: var(--r);
+  background: var(--soft);
+}
+
+.labCard h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.labCard a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  padding: 0;
+  list-style: none;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .labCards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A whole lab card is one tap target: the link's box stretches over the card. */
+.labCard {
+  position: relative;
+}
+
+.labCard a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+
+.labCard:focus-within {
+  border-color: var(--accent);
 }

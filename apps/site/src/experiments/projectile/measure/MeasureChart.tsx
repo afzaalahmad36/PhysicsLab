@@ -16,7 +16,7 @@ interface Props {
 
 export function MeasureChart({ x, y, line, ...labels }: Props) {
   const sets = useMemo(
-    () => [{ x, y, line, pointColor: "#1b1f27", lineColor: "#0b57a4", dash: [] }],
+    () => [{ x, y, line, pointColor: "var(--text)", lineColor: "var(--accent)", dash: [] }],
     [x, y, line],
   );
   return <ScatterChart {...labels} sets={sets} />;

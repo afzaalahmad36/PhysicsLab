@@ -27,9 +27,10 @@ export interface Graph {
   timeAtX(x: number): number;
 }
 
-const BLUE = "#0b57a4";
-const ORANGE = "#a34700";
-const BLACK = "#1b1f27";
+// Colour tokens (see globals.css), resolved when a chart is drawn.
+const BLUE = "var(--accent)";
+const ORANGE = "var(--warm)";
+const BLACK = "var(--text)";
 
 export const TABLE_ROWS = 21;
 

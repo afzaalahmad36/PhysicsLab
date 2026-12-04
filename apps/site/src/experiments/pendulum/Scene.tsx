@@ -18,7 +18,10 @@ const MAX_HEIGHT_PX = 380;
 const HEIGHT_PER_WIDTH = 0.55;
 const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
-const INK = "#4a5262";
+// The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
+const INK = "#aebcd8";
+const FULL = "#38bdf8";
+const SMALL = "#fbbf24";
 
 /** `scale` enlarges the scene and its labels (the projector view). */
 export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: number; scale?: number }) {
@@ -67,7 +70,7 @@ export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: numb
 
     // Small angle: dashed rod and a hollow bob, drawn first so the solid one shows inside it.
     const small = bob(smallDeg);
-    context.strokeStyle = SERIES.small.color;
+    context.strokeStyle = SMALL;
     context.lineWidth = 2;
     context.setLineDash([...SERIES.small.dash]);
     line(small.x, small.y);
@@ -77,8 +80,8 @@ export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: numb
     context.stroke();
 
     const full = bob(thetaDeg);
-    context.strokeStyle = SERIES.full.color;
-    context.fillStyle = SERIES.full.color;
+    context.strokeStyle = FULL;
+    context.fillStyle = FULL;
     line(full.x, full.y);
     context.beginPath();
     context.arc(full.x, full.y, BOB_RADIUS_PX, 0, 2 * Math.PI);

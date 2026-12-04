@@ -12,7 +12,15 @@ export const rootMetadata = (locale: Locale): Metadata => ({
   title: tFor(locale)("app.title"),
   description: siteTFor(locale)("site.description"),
 });
-export const rootViewport: Viewport = { width: "device-width", initialScale: 1 };
+export const rootViewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // The browser's own bar takes the page colour of the theme in use (globals.css, --bg).
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef3fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#080e1c" },
+  ],
+};
 
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const { htmlLang, dir } = LOCALES[locale];

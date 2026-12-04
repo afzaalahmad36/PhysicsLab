@@ -105,6 +105,17 @@
 - [x] Teacher page: locks are for convenience, not assessment
 - [ ] CI green on the branch; owner merges
 
+## Phase 5B: visual design pass (branch `phase-5b-visual-design`)
+
+- [x] Stage 0: [ADR-012](adr/ADR-012-design-pass-budgets.md), before screenshots (`design/before/`), [DESIGN_BRIEF.md](design/DESIGN_BRIEF.md), three proposals
+- [x] Direction chosen by the owner: Midnight (dark-led, light by `prefers-color-scheme`)
+- [x] Stage A: tokens and base stylesheet, header, home hero and lab cards, buttons, tabs, mode switch, inputs, sliders, cards, dark scene card
+- [x] Stage B: graphs (uPlot theme), Measure tables and fit chart, graph and measure cards; projectile lab chunk trimmed to stay unsplit (188.2 KB)
+- [x] Stage C: theory, teacher, embed, offline and 404 pages; after screenshots; [PHASE_5B_SUMMARY.md](PHASE_5B_SUMMARY.md)
+- [x] Owner decisions: precache ceiling 460 KB (ADR-010); logo and footer deferred
+- [x] Dark theme axe checks at 360 px (`e2e/dark-theme.spec.ts`)
+- [ ] Owner merges
+
 ## Phase 5: Pilot and launch
 
 - [ ] Classroom pilot, fixes, docs, public launch

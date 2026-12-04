@@ -1,7 +1,7 @@
 "use client";
 
 // A slider paired with a numeric input, with one visible label that names the unit.
-import { useId, useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { commonT as t } from "../i18n/common";
 import styles from "./lab.module.css";
 
@@ -70,6 +70,7 @@ export function ParamControl<Name extends string>({
         max={max}
         step={step}
         value={value}
+        style={{ "--p": (value - min) / (max - min) } as CSSProperties}
         disabled={locked}
         onChange={(event) => {
           setDraft(null);
