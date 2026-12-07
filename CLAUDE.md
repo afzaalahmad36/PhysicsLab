@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phases 4 to 5C are on main; 5D (single-frame lab layout, docs/PHASE_5D_SUMMARY.md) is on its branch. `SITE_URL`
+Current state: Phases 4 to 5D are on main (latest: 5D single-frame layout, docs/PHASE_5D_SUMMARY.md). `SITE_URL`
 in `lib/site.ts` is a placeholder. No content has had a physics review. Do not start a phase unasked.
 
 ## Locked decisions (do not re-ask)
