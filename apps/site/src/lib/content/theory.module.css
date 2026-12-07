@@ -1,6 +1,6 @@
 /* Logical properties only. */
 .page {
-  max-inline-size: 46rem;
+  max-inline-size: 65ch;
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -9,6 +9,27 @@
   margin-block: var(--s7) var(--s3);
   padding-block-start: var(--s4);
   border-block-start: 1px solid var(--border);
+}
+
+/* Assumptions and misconceptions are callouts: a tinted card with a coloured edge. */
+.page section[data-kind] {
+  margin-block: var(--s6);
+  padding-block: 0 var(--s3);
+  padding-inline: var(--s4);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--secondary);
+  border-radius: var(--radius-control);
+  background: var(--bg-2);
+}
+
+.page section[data-kind="misconceptions"] {
+  border-inline-start-color: var(--accent);
+}
+
+.page section[data-kind] h2 {
+  margin-block-start: var(--s4);
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 
 .page h3 {

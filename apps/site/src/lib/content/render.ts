@@ -50,6 +50,35 @@ function accessibleMath() {
   return visit;
 }
 
+/**
+ * Wraps each `##` section in a <section>, so a page can style them. By convention (docs/PHASE_5C_SUMMARY.md)
+ * the second section lists the assumptions and the last one the misconceptions: they get a data-kind that
+ * the stylesheet turns into a callout. The text and its order do not change.
+ */
+function sections() {
+  return (tree: Root) => {
+    const out: Root["children"] = [];
+    let current: Element | null = null;
+    for (const node of tree.children) {
+      if (node.type === "element" && node.tagName === "h2") {
+        current = { type: "element", tagName: "section", properties: {}, children: [] };
+        out.push(current);
+      }
+      (current ? current.children : out).push(node);
+    }
+    const groups = out.filter((node): node is Element => node.type === "element" && node.tagName === "section");
+    const kinds = new Map<Element | undefined, string>([
+      [groups[1], "assumptions"],
+      [groups[groups.length - 1], "misconceptions"],
+    ]);
+    for (const group of groups) {
+      const kind = kinds.get(group);
+      if (kind) group.properties["dataKind"] = kind;
+    }
+    tree.children = out;
+  };
+}
+
 export async function renderMarkdown(source: string, values: Record<string, string> = {}) {
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source.replace(/\r\n/g, "\n"));
   if (!match) throw new Error("Content must start with YAML frontmatter");
@@ -61,6 +90,7 @@ export async function renderMarkdown(source: string, values: Record<string, stri
     .use(remarkRehype)
     .use(rehypeKatex)
     .use(accessibleMath)
+    .use(sections)
     .use(rehypeStringify)
     .process(fillPlaceholders(body, values));
 

@@ -69,6 +69,7 @@ const VIEWS: View[] = [
   { name: "teacher", path: "/teacher/" },
   { name: "embed-pendulum", path: "/embed/pendulum/?mode=guided" },
   { name: "offline", path: "/offline/" },
+  { name: "notfound", path: "/404.html" },
 ];
 
 mkdirSync(TARGET, { recursive: true });

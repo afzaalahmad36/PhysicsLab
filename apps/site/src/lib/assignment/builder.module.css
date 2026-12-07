@@ -91,3 +91,17 @@
     align-items: start;
   }
 }
+
+/* Choices of one kind sit in a row; a menu sits under its label, all with the same layout. */
+.builder fieldset:has(> .choice) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s6);
+}
+
+.builder p:has(> select) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  margin-block-end: var(--s3);
+}
