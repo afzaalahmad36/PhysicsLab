@@ -39,12 +39,22 @@ async function played(page: Page) {
   await page.waitForTimeout(4500);
 }
 
+/** A prediction answered, then the run played to its end, so the explanation and the results show. */
+async function explained(page: Page) {
+  await page.locator('input[value="x4"]').check();
+  await page.getByRole("button", { name: "Lock in my answer" }).click();
+  await page.getByTestId("timeline").focus();
+  await page.keyboard.press("End");
+}
+
 const VIEWS: View[] = [
   { name: "home", path: "/" },
   { name: "projectile-question", path: "/lab/projectile/" },
   { name: "projectile-guided", path: "/lab/projectile/?mode=guided" },
   { name: "projectile-free", path: "/lab/projectile/?mode=free" },
   { name: "projectile-measure", path: "/lab/projectile/?mode=measure&seed=4242" },
+  { name: "projectile-explained", path: "/lab/projectile/", steps: explained },
+  { name: "projectile-challenge", path: "/lab/projectile/?mode=guided&challenge=target-40" },
   { name: "projectile-played", path: "/lab/projectile/?mode=free", steps: played },
   { name: "projectile-projector", path: "/lab/projectile/?mode=free&view=projector" },
   { name: "pendulum-question", path: "/lab/pendulum/" },

@@ -128,3 +128,19 @@
   background: var(--primary-tint);
   font-weight: 700;
 }
+
+/* Buttons that sit loose in a card get room around them. */
+.measure section > button {
+  margin-block-end: var(--s2);
+  margin-inline-end: var(--s2);
+}
+
+.measure button + p {
+  margin-block-start: var(--s2);
+}
+
+/* The legend of the fit chart: a line sample and its words, no bullet. */
+.measure ul:not([class]) {
+  padding: 0;
+  list-style: none;
+}

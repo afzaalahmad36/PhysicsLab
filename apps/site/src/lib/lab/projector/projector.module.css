@@ -35,6 +35,11 @@
   font-size: 1.1em;
 }
 
+/* The speed label hangs from its y, so it stays inside the scene at the large size. */
+.projector div svg text {
+  dominant-baseline: hanging;
+}
+
 /* The legend under a scene sets its own small size (a lab style of equal weight): out-weigh it. */
 .scene ul[class] {
   font-size: 0.9em;

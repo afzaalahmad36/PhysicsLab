@@ -80,7 +80,7 @@
   position: relative;
   inline-size: 100%;
   overflow: hidden;
-  border: 1px solid var(--screen-grid);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--screen);
 }
@@ -124,13 +124,17 @@
 
 .results {
   margin-block: var(--s3);
-  padding: var(--s3) var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--border);
   border-inline-start: 4px solid var(--primary);
   border-radius: var(--radius-control);
   background: var(--primary-tint);
-  font-size: 1.125rem;
-  font-weight: 650;
-  line-height: 1.4;
+  /* The largest numbers on a lab page: the whole sentence, so its text and markup stay as they were. */
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-22);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* The controls column and the results are cards: the page reads as scene, then controls, then results. */
@@ -141,6 +145,12 @@
   border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+
+/* The Challenges and prediction buttons that sit above the controls. */
+.columns > section:not(.sceneColumn) > button {
+  margin-block-end: var(--s3);
+  margin-inline-end: var(--s2);
 }
 
 .columns > section:not(.sceneColumn) > :last-child {
@@ -287,6 +297,8 @@
 
   .results {
     margin-block: 0.5rem;
+    padding: var(--s3);
+    font-size: var(--fs-18);
   }
 }
 

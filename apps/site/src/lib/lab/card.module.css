@@ -56,8 +56,9 @@
   font: inherit;
 }
 
-.prediction form button {
-  margin-block-start: 0.5rem;
+.prediction button {
+  margin-block-start: var(--s2);
+  margin-inline-end: var(--s2);
 }
 
 .verdict {
