@@ -13,8 +13,6 @@ import { sceneLayout } from "./geometry";
 import type { PendulumRun } from "./run";
 import { SERIES, seriesLabels } from "./series";
 
-// The height of the scene is set by the page's CSS (lab.module.css) and only read here.
-const MAX_HEIGHT_PX = 380;
 const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
 // The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
@@ -95,7 +93,6 @@ export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: numb
       <div
         ref={containerRef}
         className={`${styles.scene} ${styles.pendulumScene}`}
-        style={scale === 1 ? undefined : { maxBlockSize: MAX_HEIGHT_PX * scale }}
       >
         <canvas
           ref={canvasRef}

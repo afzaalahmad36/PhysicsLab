@@ -26,7 +26,7 @@ import {
   type Solver,
 } from "./definition";
 import { CONTROLS } from "./mode-controls";
-import { AngleGraph, AngleTable, EnergyGraph, EnergyNote, EnergyTable } from "./Graphs";
+import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
 import { energyText, formatStepMs, periodText, spinText } from "./results";
 import { commitAnswer, newQuestion, observed } from "./question";
 import { effectiveSettings, runPendulum } from "./run";
@@ -43,7 +43,6 @@ const PROJECTOR_SCALE = 1.6;
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
-type GraphId = "theta" | "energy";
 type State = ParsedUrl & {
   /** The URL is left as it arrived until the user changes something. */
   edited: boolean;
@@ -54,7 +53,7 @@ export function PendulumLab() {
   const [state, setState] = useState<State | null>(null);
   const [tab, setTab] = useState<TabId>("controls");
   // Which graph a wide screen shows (Advanced has two); a phone shows them all.
-  const [graphId, setGraphId] = useState<GraphId>("theta");
+  const [graphId, setGraphId] = useState("theta");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
   const solverId = useId();
@@ -159,7 +158,7 @@ export function PendulumLab() {
   const spin = spinText(run);
 
   const projectorButton = (
-    <p className={styles.projectorLink}>
+    <p>
       <button type="button" onClick={() => setView("projector")}>
         {t("projector.enter")}
       </button>
@@ -299,32 +298,31 @@ export function PendulumLab() {
 
   const graphProps = { run, timeS: playback.timeS, onSeek: playback.seek };
   // With room for one graph at a time the other is only hidden, so both stay in the page.
-  const hasEnergy = mode === "advanced" && run.energyChange !== null;
-  const shown = hasEnergy ? graphId : "theta";
-  const switcher =
-    hasEnergy ? (
-      <GraphSwitch<GraphId>
-        graphs={[
-          { id: "theta", title: t("graph.theta") },
-          { id: "energy", title: t("graph.energy") },
-        ]}
-        selected={shown}
-        onSelect={setGraphId}
-      />
-    ) : undefined;
+  const energy = mode === "advanced" && run.energyChange;
+  const shown = energy ? graphId : "theta";
   const graphs = locked ? (
     lockedNote
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
-      <div className={styles.graphSlot} data-inactive={shown !== "theta" || undefined}>
-        <AngleGraph {...graphProps} switcher={switcher} />
+      {energy && (
+        <GraphSwitch
+          graphs={[
+            { id: "theta", title: t("graph.theta") },
+            { id: "energy", title: t("graph.energy") },
+          ]}
+          selected={shown}
+          onSelect={setGraphId}
+        />
+      )}
+      <div data-inactive={shown !== "theta"}>
+        <AngleGraph {...graphProps} />
       </div>
-      {hasEnergy && (
-        <div className={styles.graphSlot} data-inactive={shown !== "energy" || undefined}>
-          <EnergyGraph {...graphProps} switcher={switcher} />
+      {energy && (
+        <div data-inactive={shown !== "energy"}>
+          <EnergyGraph {...graphProps} />
         </div>
       )}
-      {mode === "advanced" && <EnergyNote run={run} />}
+      {mode === "advanced" && <p>{t(energy ? "graph.energyNote" : "graph.energyNone")}</p>}
     </section>
   );
 
@@ -446,14 +444,14 @@ export function PendulumLab() {
           {modePicker}
           {projectorButton}
           <div className={styles.columns}>
-            <div className={styles.mainColumn}>
+            <div>
               <section className={styles.sceneColumn} aria-label={t("section.scene")}>
                 {sceneView}
               </section>
               {graphs}
-              <div className={styles.playbackSlot}>{playbackBar}</div>
+              {playbackBar}
             </div>
-            <section className={styles.sideColumn} aria-label={t("section.controls")}>
+            <section aria-label={t("section.controls")}>
               {results}
               {position}
               {questionCard}

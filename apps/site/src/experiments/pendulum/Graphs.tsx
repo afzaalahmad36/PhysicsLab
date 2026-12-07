@@ -1,7 +1,7 @@
 "use client";
 
 // The angle graph, the energy graph (Advanced) and the tables behind them.
-import { memo, type ReactNode } from "react";
+import { memo } from "react";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { DataTable } from "../../lib/lab/DataTable";
@@ -42,7 +42,6 @@ interface Props {
   run: PendulumRun;
   timeS: number;
   onSeek(timeS: number): void;
-  switcher?: ReactNode;
 }
 
 const cursor = ({ run, timeS, onSeek }: Props) => ({
@@ -66,13 +65,12 @@ export function AngleGraph(props: Props) {
         { ...SERIES.small, label: labels.small, values: run.smallDeg },
       ]}
       table={<AngleTable run={run} />}
-      switcher={props.switcher}
       {...cursor(props)}
     />
   );
 }
 
-/** Energy of the chosen solver; nothing when the solver has none (the note below says so). */
+/** Energy of the chosen solver; nothing when the solver has none (the lab shows a note then). */
 export function EnergyGraph(props: Props) {
   const { run } = props;
   if (!run.energyChange) return null;
@@ -88,13 +86,7 @@ export function EnergyGraph(props: Props) {
         { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
       ]}
       table={<EnergyTable run={run} />}
-      switcher={props.switcher}
       {...cursor(props)}
     />
   );
-}
-
-/** Why the energy graph is missing, or what it leaves out. Always shown, whichever graph is chosen. */
-export function EnergyNote({ run }: { run: PendulumRun }) {
-  return <p>{t(run.energyChange ? "graph.energyNote" : "graph.energyNone")}</p>;
 }

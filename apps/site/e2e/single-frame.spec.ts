@@ -1,5 +1,6 @@
 // The single frame (Phase 5D): on a 1280 x 720 window the whole experiment is in view and the page does
 // not scroll. The scene, a graph, the controls, the result and the playback bar are each checked.
+import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./helpers";
 
@@ -32,5 +33,29 @@ for (const [name, query, control] of [
     await expect(page.getByTestId("timeline")).toBeVisible();
     await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
     await expectOneFrame(page, control);
+  });
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`pendulum frame, ${scheme} theme: axe finds nothing and nothing is wider than the window`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      colorScheme: scheme,
+      viewport: { width: 1280, height: 720 },
+      serviceWorkers: "block",
+    });
+    const page = await context.newPage();
+    for (const mode of ["guided", "advanced"]) {
+      await page.goto(`/lab/pendulum/?mode=${mode}`);
+      await expect(page.getByTestId("timeline")).toBeVisible();
+      await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map(({ id }) => id)).toEqual([]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      ).toBeLessThanOrEqual(0);
+    }
+    await context.close();
   });
 }

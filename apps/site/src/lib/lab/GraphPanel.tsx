@@ -20,18 +20,15 @@ interface Props {
   onPickX(x: number): void;
   /** Shown in place of the chart; only rendered when asked for. */
   table: ReactNode;
-  /** Lets the student pick which graph to see when the page shows one at a time (see lab.module.css). */
-  switcher?: ReactNode;
 }
 
-export function GraphPanel({ id, title, series, table, switcher, ...chart }: Props) {
+export function GraphPanel({ id, title, series, table, ...chart }: Props) {
   const [asTable, setAsTable] = useState(false);
 
   return (
     <figure className={styles.graph} data-graph={id}>
       <figcaption className={styles.graphHeader}>
-        <span className={switcher ? styles.graphTitle : undefined}>{title}</span>
-        {switcher}
+        <span>{title}</span>
         <button
           type="button"
           aria-pressed={asTable}

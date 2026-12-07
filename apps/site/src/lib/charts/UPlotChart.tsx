@@ -136,9 +136,7 @@ export function UPlotChart(props: Props) {
       observer = new ResizeObserver(() => {
         // The host's height is set by the page's CSS; a size of zero means it is not shown.
         const { clientWidth: width, clientHeight: height } = host;
-        if (width > 0 && height > 0 && (width !== plot.width || height !== plot.height)) {
-          plot.setSize({ width, height });
-        }
+        if (width > 0 && height > 0) plot.setSize({ width, height });
       });
       observer.observe(host);
     });

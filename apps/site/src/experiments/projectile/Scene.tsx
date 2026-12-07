@@ -12,8 +12,6 @@ import { prepareCanvas } from "../../lib/lab/canvas";
 import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
-// The height of the scene is set by the page's CSS (lab.module.css) and only read here.
-const MAX_HEIGHT_PX = 420;
 const BALL_RADIUS_PX = 7;
 
 // The scene is the dark instrument screen in both themes (--screen-* in globals.css), so these are fixed.
@@ -169,7 +167,6 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
       ref={containerRef}
       className={styles.scene}
       dir="ltr"
-      style={scale === 1 ? undefined : { maxBlockSize: MAX_HEIGHT_PX * scale }}
     >
       <canvas
         ref={canvasRef}
