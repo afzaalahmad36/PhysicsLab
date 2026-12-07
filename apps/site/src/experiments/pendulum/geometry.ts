@@ -3,13 +3,12 @@
 
 /** Room above the pivot and below the lowest bob. */
 export const SCENE_MARGIN_PX = 18;
-/** Beyond this the bob rises well above the pivot (explicit Euler can), so the pivot moves down. */
-const HIGH_SWING_DEG = 100;
 
 export function sceneLayout(widthPx: number, heightPx: number, maxAbsDeg: number) {
   const usable = heightPx - 2 * SCENE_MARGIN_PX;
-  // cos 100° is about −0.17: leave a fifth of the radius above the pivot, or all of it.
-  const above = maxAbsDeg > HIGH_SWING_DEG ? 1 : 0.2;
+  // Below 90° the bob stays under the pivot, so the rod can fill the height. Past it (explicit Euler
+  // can) the bob rises by −cos θ of the radius, and the pivot moves down by that much.
+  const above = Math.min(1, Math.max(0, -Math.cos((maxAbsDeg * Math.PI) / 180)));
   const radiusPx = Math.max(0, Math.min(usable / (1 + above), widthPx / 2 - SCENE_MARGIN_PX));
   const pivotX = widthPx / 2;
   const pivotY = SCENE_MARGIN_PX + above * radiusPx;

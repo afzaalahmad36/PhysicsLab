@@ -29,6 +29,10 @@ export const pendulum = {
   "scene.label": "Pendulum of length {lengthM} m, released at {amplitudeDeg} degrees.",
   "scene.length": "L = {lengthM} m",
   "playback.state": "t = {timeS} s. Solid: θ = {thetaDeg}°. Dashed: θ = {smallDeg}°.",
+  "results.exact": "Exact period",
+  "results.small": "Small-angle period",
+  "results.difference": "Difference",
+  "unit.percent": "{value}%",
   "results.periods":
     "Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}).",
   "results.periodsUndamped":

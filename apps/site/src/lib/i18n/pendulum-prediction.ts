@@ -3,6 +3,7 @@ import { createT } from "./create";
 
 const catalog = {
   "prediction.title": "Predict first",
+  "prediction.why": "Explanation",
   "prediction.commit": "Lock in my answer",
   "prediction.close": "Close the question",
   "prediction.next": "Next question",

@@ -61,6 +61,14 @@
   margin-inline-end: var(--s2);
 }
 
+.prediction summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .verdict {
   font-weight: 700;
 }

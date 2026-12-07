@@ -63,6 +63,9 @@ test("a bare visit asks four questions in turn, each locked until committed", as
     await answer(page, prompt);
     await expect(page.getByTestId("your-prediction")).toBeVisible();
     await expect(page.getByTestId("outcome")).toHaveCount(0);
+    // The result stays hidden until the run is played.
+    await expect(page.getByTestId("results")).toHaveCount(0);
+    await page.getByRole("button", { name: "Play" }).click();
     await expect(page.getByTestId("results")).toBeVisible();
     await watch(page);
     await expect(page.getByTestId("outcome")).toContainText(/You were right|Not this time/);

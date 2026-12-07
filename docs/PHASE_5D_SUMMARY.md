@@ -70,3 +70,35 @@ be clicked.
 - The 1280x720 right column scrolls inside itself in Free mode (the fifth control is below the fold).
 - The projector readouts need a scroll at 720 px high.
 - Not tried on a real phone, a projector or with a screen reader.
+
+## Follow-up (branch `phase-5d-followup`)
+
+- **Lock before Play (found in review).** In Guided, a committed prediction showed the result sentence, the
+  readouts and the whole height curve before Play. **Cause: older than 5D.** The lock was `phase === "predict"`
+  only, so it ended at the commit. Fix: while the phase is `observe` and the run has not started (time 0, not
+  playing), results, position, graphs, announcer and the scene's scale are hidden, in both labs. Nothing is
+  hidden once Play is pressed or the question is closed. New `e2e/lock-before-play.spec.ts` (desktop and phone).
+  Specs edited because they read the result or the graph before Play: `budget.spec.ts`, `pendulum-budget.spec.ts`,
+  `pendulum-lazy-budget.spec.ts` (press Play before waiting for the graph canvas) and `pendulum-prediction.spec.ts`
+  (the result is absent before Play, then visible after it). No catalog text exists for "press Play to see the
+  result", so the pendulum graph area is empty until Play (the projectile reuses "Launch to see the results.").
+- **Pendulum legend once:** the scene's legend is hidden while the angle graph, which has the same legend, is on
+  the page (CSS). It stays on a phone and in the projector, where there is no graph, and when the energy graph is
+  chosen.
+- **"Start" tooltip:** not found in the site. No element has a `title` or text "Start" in the playback bar
+  (checked in the DOM of Guided, the bare URL and Free). It is likely the browser or operating system (for
+  example the Windows Start button's tooltip) captured in a screenshot. Nothing changed.
+- **Result tiles:** Range, Flight time, Max height (projectile) and Exact period, Small-angle period, Difference
+  (pendulum) as large mono values with small labels (new catalog labels). They are `aria-hidden`; the full
+  sentence stays below as a smaller line, with its test id and text unchanged.
+- **Scenes:** the pendulum rod uses the full height below 90° (the room above the pivot is only reserved when
+  the swing rises past it). The projectile's height axis reaches the peak and a tenth more, with both axes on one
+  scale so launch angles stay true; the scene takes the height its flight needs and the graph takes the rest.
+  I did not stretch the y axis alone: that would draw wrong angles.
+- **Prediction card:** the evidence and explanation sit in a closed "Explanation" disclosure; the verdict stays
+  in view. The controls come before the question card in the right column once a question is answered or a
+  prediction is off (a challenge card still comes first), so the sliders are in view at 1280x720.
+- **Width:** the frame may grow to 1600 px.
+- **Bytes:** projectile normal visit 189.117 to 189.372 KB (+0.255), pendulum 188.862 to 189.106 KB (+0.244),
+  precache 448.6 KB.
+- Screenshots: `design/after-5d-followup/` (1280x720, 1366x768, 360x740; dark at 1280x720 and 360x740).

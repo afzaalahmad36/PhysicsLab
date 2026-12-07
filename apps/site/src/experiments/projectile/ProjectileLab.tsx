@@ -27,7 +27,7 @@ import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
 import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
 import styles from "../../lib/lab/lab.module.css";
-import { GraphSwitch, ModePicker } from "../../lib/lab/ModePicker";
+import { GraphSwitch, ModePicker, ResultTiles } from "../../lib/lab/ModePicker";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
 import { PredictionPanel } from "./prediction/PredictionPanel";
 import {
@@ -144,7 +144,10 @@ export function ProjectileLab() {
   // A question draws its own comparison runs; otherwise the last watched setup is the ghost.
   const ghost = prompt ? null : ghostParams(history, params);
   /** No results, graphs or flight: a question is unanswered or a challenge not yet launched. */
-  const hidden = locked || aiming;
+  // Nor may a committed answer's result show before its flight is played: the numbers and the whole
+  // curve would give the answer away.
+  const unplayed = prediction?.phase === "observe" && !playback.playing && playback.timeS === 0;
+  const hidden = locked || aiming || unplayed;
   const ghosts = useMemo(
     () => (prompt ? prompt.compare : ghost ? [ghost] : []).map(runProjectile),
     [prompt, ghost],
@@ -389,7 +392,7 @@ export function ProjectileLab() {
       run={run}
       ghosts={locked || (!prompt && !compare) ? [] : ghosts}
       timeS={aiming ? 0 : playback.timeS}
-      locked={locked}
+      locked={locked || unplayed}
       aim={openChallenge?.view}
       aiming={aiming}
       scale={projector ? PROJECTOR_SCALE : 1}
@@ -424,9 +427,18 @@ export function ProjectileLab() {
   );
 
   const resultsText = hidden ? null : (
-    <p className={styles.results} data-testid="results">
-      {summary}
-    </p>
+    <div className={styles.resultCard}>
+      <ResultTiles
+        items={[
+          [t("results.range"), t("unit.metres", { value: formatNumber(results.rangeM, 1) })],
+          [t("results.flightTime"), t("unit.seconds", { value: formatNumber(results.flightTimeS, 1) })],
+          [t("results.maxHeight"), t("unit.metres", { value: formatNumber(results.maxHeightM, 1) })],
+        ]}
+      />
+      <p className={styles.results} data-testid="results">
+        {summary}
+      </p>
+    </div>
   );
 
   // With room for one graph at a time the others are only hidden, so every graph stays in the page.
@@ -574,8 +586,9 @@ export function ProjectileLab() {
             <section aria-label={t("section.controls")}>
               {resultsText}
               {position}
-              {questionCard}
+              {challenge && questionCard}
               {controls}
+              {!challenge && questionCard}
             </section>
           </div>
         </>

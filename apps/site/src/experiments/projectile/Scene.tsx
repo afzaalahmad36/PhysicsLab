@@ -1,13 +1,13 @@
 "use client";
 
 // Canvas 2D for axes and paths, SVG overlay for the velocity vector. Reads the run; never changes it.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
 import { useElementSize } from "../../lib/useElementSize";
-import { MAX_ARROW_PX, SCENE_PADDING, sceneLayout, ticks } from "./geometry";
+import { MAX_ARROW_PX, SCENE_PADDING, sceneHeightPx, sceneLayout, ticks } from "./geometry";
 import { prepareCanvas } from "../../lib/lab/canvas";
 import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
@@ -52,12 +52,10 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
   // A locked scene uses a fixed extent, so that its scale says nothing about the result.
   // While aiming, the coming flight must not change the scale.
   const shown = aiming ? ghosts : [run, ...ghosts];
-  const layout = sceneLayout(
-    width,
-    height,
-    locked ? 10 : Math.max(aim?.xMaxM ?? 0, ...shown.map((r) => r.results.rangeM)),
-    locked ? 5 : Math.max(aim?.yMaxM ?? 0, ...shown.map((r) => r.results.maxHeightM)),
-  );
+  // The height axis reaches the peak and a tenth more.
+  const xExtentM = locked ? 10 : Math.max(aim?.xMaxM ?? 0, ...shown.map((r) => r.results.rangeM));
+  const yExtentM = locked ? 5 : 1.1 * Math.max(aim?.yMaxM ?? 0, ...shown.map((r) => r.results.maxHeightM));
+  const layout = sceneLayout(width, height, xExtentM, yExtentM);
   const { toX, toY } = layout;
 
   const xM = sampleAt(run.t, run.xM, timeS);
@@ -166,6 +164,8 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
     <div
       ref={containerRef}
       className={styles.scene}
+      // The height this flight needs at this width, with both axes on one scale (see lab.module.css).
+      style={{ "--need": `${sceneHeightPx(width, xExtentM, yExtentM)}px` } as CSSProperties}
       dir="ltr"
     >
       <canvas

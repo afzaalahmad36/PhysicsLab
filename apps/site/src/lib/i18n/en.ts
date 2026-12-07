@@ -17,6 +17,9 @@ export const en = {
   "scene.aiming": "Not launched yet.",
   "lab.challenges": "Challenges",
   "lab.aiming": "Launch to see the results.",
+  "results.range": "Range",
+  "results.flightTime": "Flight time",
+  "results.maxHeight": "Max height",
   "results.summary":
     "Range: {rangeM} m, flight time {flightTimeS} s, maximum height {maxHeightM} m, impact speed {impactSpeedMps} m/s at {impactAngleDeg}° below the horizontal.",
   "graph.yx": "Path (y against x)",

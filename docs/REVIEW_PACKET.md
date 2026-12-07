@@ -244,6 +244,9 @@ Source: `apps/site/src/lib/i18n/en.ts`. Controls, results, graphs, data tables.
 | `scene.aiming` | Not launched yet. |
 | `lab.challenges` | Challenges |
 | `lab.aiming` | Launch to see the results. |
+| `results.range` | Range |
+| `results.flightTime` | Flight time |
+| `results.maxHeight` | Max height |
 | `results.summary` | Range: {rangeM} m, flight time {flightTimeS} s, maximum height {maxHeightM} m, impact speed {impactSpeedMps} m/s at {impactAngleDeg}° below the horizontal. |
 | `graph.yx` | Path (y against x) |
 | `graph.xt` | Distance against time |
@@ -288,6 +291,10 @@ Source: `apps/site/src/lib/i18n/pendulum.ts`. Controls, results, graphs, data ta
 | `scene.label` | Pendulum of length {lengthM} m, released at {amplitudeDeg} degrees. |
 | `scene.length` | L = {lengthM} m |
 | `playback.state` | t = {timeS} s. Solid: θ = {thetaDeg}°. Dashed: θ = {smallDeg}°. |
+| `results.exact` | Exact period |
+| `results.small` | Small-angle period |
+| `results.difference` | Difference |
+| `unit.percent` | {value}% |
 | `results.periods` | Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}). |
 | `results.periodsUndamped` | Without damping: Exact period {exact} s, small-angle period {small} s: the exact period is {percent}% longer (ratio {ratio}). |
 | `results.energy` | Energy with {solver}: {end} at the end of the run, largest change {largest}, compared with the start. |
@@ -495,6 +502,7 @@ Source: `apps/site/src/lib/i18n/prediction.ts`. Questions, options, explanations
 | Key | Text |
 |---|---|
 | `prediction.title` | Predict first |
+| `prediction.why` | Explanation |
 | `prediction.start` | Start a prediction |
 | `prediction.commit` | Lock in my answer |
 | `prediction.close` | Close the question |
@@ -540,6 +548,7 @@ Source: `apps/site/src/lib/i18n/pendulum-prediction.ts`. Questions, options, exp
 | Key | Text |
 |---|---|
 | `prediction.title` | Predict first |
+| `prediction.why` | Explanation |
 | `prediction.commit` | Lock in my answer |
 | `prediction.close` | Close the question |
 | `prediction.next` | Next question |
