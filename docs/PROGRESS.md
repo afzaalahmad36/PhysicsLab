@@ -126,12 +126,12 @@
 - [x] Stage C: theory callouts, teacher, embed, offline, 404, install colours; design review; [PHASE_5C_SUMMARY.md](PHASE_5C_SUMMARY.md)
 - [x] CI green; merged by the owner
 
-## Phase 5D: single-frame lab layout (on branch `phase-5d-single-frame`, not merged)
+## Phase 5D: single-frame lab layout (merged, PR #5)
 
 - [x] Stage A: pendulum lab fits one frame at 1280x720; graph switch; charts follow their container
 - [x] Stage B: projectile lab, same pattern (+0.98 KB accepted by the owner)
 - [x] Stage C: Measure, projector, embed; design review; [PHASE_5D_SUMMARY.md](PHASE_5D_SUMMARY.md)
-- [ ] CI green; merged by the owner
+- [x] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch
 
