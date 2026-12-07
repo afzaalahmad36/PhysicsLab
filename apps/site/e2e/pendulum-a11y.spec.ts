@@ -21,7 +21,7 @@ for (const mode of ["guided", "free", "advanced"]) {
     await expect(page.getByTestId("timeline")).toBeVisible();
     for (const tab of ["Controls", "Graph", "Data"] as const) {
       await openTab(page, tab);
-      await expect(page.locator("canvas").last()).toBeVisible();
+      await expect(page.locator("canvas:visible").last()).toBeVisible();
       await check(page, `${mode}, ${tab}`);
     }
     await openTab(page, "Graph");

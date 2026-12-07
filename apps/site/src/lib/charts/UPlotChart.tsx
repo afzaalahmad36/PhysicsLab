@@ -16,8 +16,6 @@ const axisTheme = () => ({
   ticks: { stroke: token("--border") },
 });
 
-const HEIGHT_PX = 220;
-
 export interface ChartSeries {
   values: Float64Array;
   color: string;
@@ -86,7 +84,7 @@ export function UPlotChart(props: Props) {
       const plot = new UPlot(
         {
           width: Math.max(host.clientWidth, 1),
-          height: HEIGHT_PX,
+          height: Math.max(host.clientHeight, 1),
           // No snapping to whole pixels, which makes smooth curves look stepped.
           pxAlign: 0,
           legend: { show: false },
@@ -136,9 +134,9 @@ export function UPlotChart(props: Props) {
       plotRef.current = { plot, marker };
 
       observer = new ResizeObserver(() => {
-        if (host.clientWidth > 0 && host.clientWidth !== plot.width) {
-          plot.setSize({ width: host.clientWidth, height: HEIGHT_PX });
-        }
+        // The host's height is set by the page's CSS; a size of zero means it is not shown.
+        const { clientWidth: width, clientHeight: height } = host;
+        if (width > 0 && height > 0) plot.setSize({ width, height });
       });
       observer.observe(host);
     });

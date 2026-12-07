@@ -30,6 +30,11 @@
   margin-block-end: 1rem;
 }
 
+/* The scene may grow taller than on a page (its height is set by lab.module.css). */
+.scene section > div:first-child {
+  max-block-size: 42rem;
+}
+
 /* The scene's own labels (an SVG overlay and a legend) follow the large type. */
 .projector div svg {
   font-size: 1.1em;
@@ -88,4 +93,11 @@
   border-radius: 4px;
   font: inherit;
   font-weight: 700;
+}
+
+/* In the single frame the readouts and the playback bar stay near the scene: it takes under half the height. */
+@media (min-width: 52rem) and (min-height: 45rem) {
+  .scene section > div:first-child {
+    max-block-size: 45dvh;
+  }
 }

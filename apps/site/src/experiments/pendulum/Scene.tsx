@@ -8,14 +8,11 @@ import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { prepareCanvas } from "../../lib/lab/canvas";
 import styles from "../../lib/lab/lab.module.css";
 import { sampleAt } from "../../lib/playback/sample";
-import { useElementWidth } from "../../lib/useElementWidth";
+import { useElementSize } from "../../lib/useElementSize";
 import { sceneLayout } from "./geometry";
 import type { PendulumRun } from "./run";
 import { SERIES, seriesLabels } from "./series";
 
-const MIN_HEIGHT_PX = 180;
-const MAX_HEIGHT_PX = 380;
-const HEIGHT_PER_WIDTH = 0.55;
 const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
 // The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
@@ -25,11 +22,8 @@ const SMALL = "#7fe3cb";
 
 /** `scale` enlarges the scene and its labels (the projector view). */
 export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: number; scale?: number }) {
-  const [containerRef, width] = useElementWidth<HTMLDivElement>();
+  const [containerRef, width, height] = useElementSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const height = Math.round(
-    Math.min(MAX_HEIGHT_PX * scale, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
-  );
   const thetaDeg = sampleAt(run.t, run.thetaDeg, timeS);
   const smallDeg = sampleAt(run.t, run.smallDeg, timeS);
   const { lengthM, amplitudeDeg } = run.settings;
@@ -96,7 +90,10 @@ export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: numb
   const labels = seriesLabels(run.settings.solver);
   return (
     <>
-      <div ref={containerRef} className={styles.scene}>
+      <div
+        ref={containerRef}
+        className={`${styles.scene} ${styles.pendulumScene}`}
+      >
         <canvas
           ref={canvasRef}
           role="img"

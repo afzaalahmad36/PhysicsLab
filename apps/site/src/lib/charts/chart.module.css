@@ -1,6 +1,7 @@
+/* Fills the box its page gives it (lab.module.css, .chart); the chart follows that box's size. */
 .host {
-  inline-size: 100%;
-  min-block-size: 220px;
+  position: absolute;
+  inset: 0;
 }
 
 .over {

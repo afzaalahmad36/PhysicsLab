@@ -70,26 +70,23 @@ export function AngleGraph(props: Props) {
   );
 }
 
-/** Energy of the chosen solver. The note says why the small-angle pendulum has no curve. */
+/** Energy of the chosen solver; nothing when the solver has none (the lab shows a note then). */
 export function EnergyGraph(props: Props) {
   const { run } = props;
-  if (!run.energyChange) return <p>{t("graph.energyNone")}</p>;
+  if (!run.energyChange) return null;
   return (
-    <div>
-      <GraphPanel
-        id="energy"
-        title={t("graph.energy")}
-        xLabel={t("graph.axis.time")}
-        yLabel={t("graph.axis.energy")}
-        // Energies can be far below 1 J/kg, so the axis fits the data.
-        minYTop={0}
-        series={[
-          { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
-        ]}
-        table={<EnergyTable run={run} />}
-        {...cursor(props)}
-      />
-      <p>{t("graph.energyNote")}</p>
-    </div>
+    <GraphPanel
+      id="energy"
+      title={t("graph.energy")}
+      xLabel={t("graph.axis.time")}
+      yLabel={t("graph.axis.energy")}
+      // Energies can be far below 1 J/kg, so the axis fits the data.
+      minYTop={0}
+      series={[
+        { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
+      ]}
+      table={<EnergyTable run={run} />}
+      {...cursor(props)}
+    />
   );
 }

@@ -1,4 +1,4 @@
-import { expect, isPhone, openLab, openTab, test, timelineValue } from "./helpers";
+import { expect, isPhone, openLab, openTab, showGraph, test, timelineValue } from "./helpers";
 
 const DEFAULT_RESULTS = /Range: 63\.7 m, flight time 3\.6 s, maximum height 15\.9 m/;
 
@@ -128,6 +128,7 @@ test("graph cursor follows the timeline, and dragging a graph seeks", async ({ p
 test("each graph can be viewed as a table", async ({ page }) => {
   await openLab(page, "?mode=free");
   await openTab(page, "Graph");
+  await showGraph(page, "Velocity against time");
   const toggle = page.getByRole("button", { name: "View as table: Velocity against time" });
   await toggle.click();
   await expect(page.locator('[data-graph="vt"] tbody tr')).toHaveCount(21);

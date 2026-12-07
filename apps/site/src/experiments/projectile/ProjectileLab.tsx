@@ -27,7 +27,7 @@ import { GraphPanel } from "./GraphPanel";
 import { buildGraphs, type GraphId } from "./graphs";
 import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
 import styles from "../../lib/lab/lab.module.css";
-import { ModePicker } from "../../lib/lab/ModePicker";
+import { GraphSwitch, ModePicker } from "../../lib/lab/ModePicker";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
 import { PredictionPanel } from "./prediction/PredictionPanel";
 import {
@@ -70,6 +70,7 @@ export function ProjectileLab() {
   const [history, setHistory] = useState(EMPTY_HISTORY);
   const [compare, setCompare] = useState(true);
   const [tab, setTab] = useState<TabId>("controls");
+  const [graphId, setGraphId] = useState("yx");
   // Memory only (no storage): a reload forgets predictions.
   const [prediction, setPrediction] = useState<Prediction | null>(null);
   const { challenge, setChallenge, module } = useChallenges();
@@ -383,26 +384,32 @@ export function ProjectileLab() {
     </p>
   );
 
+  const sceneView = (
+    <Scene
+      run={run}
+      ghosts={locked || (!prompt && !compare) ? [] : ghosts}
+      timeS={aiming ? 0 : playback.timeS}
+      locked={locked}
+      aim={openChallenge?.view}
+      aiming={aiming}
+      scale={projector ? PROJECTOR_SCALE : 1}
+    />
+  );
+  const playbackBar = (
+    <PlaybackBar
+      playback={playback}
+      durationS={run.durationS}
+      onPlay={play}
+      reducedMotion={reducedMotion}
+      locked={locked}
+      aiming={aiming}
+      onLaunchStill={openChallenge ? launchStill : undefined}
+    />
+  );
   const scene = (
     <>
-      <Scene
-        run={run}
-        ghosts={locked || (!prompt && !compare) ? [] : ghosts}
-        timeS={aiming ? 0 : playback.timeS}
-        locked={locked}
-        aim={openChallenge?.view}
-        aiming={aiming}
-        scale={projector ? PROJECTOR_SCALE : 1}
-      />
-      <PlaybackBar
-        playback={playback}
-        durationS={run.durationS}
-        onPlay={play}
-        reducedMotion={reducedMotion}
-        locked={locked}
-        aiming={aiming}
-        onLaunchStill={openChallenge ? launchStill : undefined}
-      />
+      {sceneView}
+      {playbackBar}
     </>
   );
 
@@ -422,12 +429,24 @@ export function ProjectileLab() {
     </p>
   );
 
+  // With room for one graph at a time the others are only hidden, so every graph stays in the page.
+  const ids = GRAPHS[state.mode];
+  const shown = ids.includes(graphId as GraphId) ? graphId : ids[0];
   const graphPanels = hidden ? (
     lockedNote
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
-      {GRAPHS[state.mode].map((id) => (
-        <GraphPanel key={id} graph={graphs[id]} run={run} timeS={playback.timeS} onSeek={seek} />
+      {ids.length > 1 && (
+        <GraphSwitch
+          graphs={ids.map((id) => ({ id, title: t(graphs[id].titleKey) }))}
+          selected={shown ?? ""}
+          onSelect={setGraphId}
+        />
+      )}
+      {ids.map((id) => (
+        <div key={id} data-inactive={id !== shown}>
+          <GraphPanel graph={graphs[id]} run={run} timeS={playback.timeS} onSeek={seek} />
+        </div>
       ))}
     </section>
   );
@@ -435,7 +454,7 @@ export function ProjectileLab() {
   // Nothing of the lab below is rendered while measuring, so no true value can show through.
   if (state.mode === "measure") {
     return (
-      <div className={styles.lab}>
+      <div className={`${styles.lab} ${styles.standard}`}>
         {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
         {modePicker}
         <Suspense fallback={<p>{t("lab.loading")}</p>}>
@@ -494,7 +513,7 @@ export function ProjectileLab() {
   }
 
   return (
-    <div className={styles.lab}>
+    <div className={`${styles.lab} ${styles.standard}`}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
       <Announcer message={hidden ? "" : summary} />
 
@@ -530,7 +549,7 @@ export function ProjectileLab() {
             {tab === "data" && !hidden && (
               <>
                 {position}
-                {GRAPHS[state.mode].map((id) => (
+                {ids.map((id) => (
                   <section key={id}>
                     <h2 className={styles.dataTitle}>{t(graphs[id].titleKey)}</h2>
                     <DataTable graph={graphs[id]} run={run} />
@@ -545,17 +564,20 @@ export function ProjectileLab() {
           {modePicker}
           {projectorButton}
           <div className={styles.columns}>
-            <section className={styles.sceneColumn} aria-label={t("section.scene")}>
-              {scene}
-              {position}
-              {resultsText}
-            </section>
+            <div>
+              <section className={styles.sceneColumn} aria-label={t("section.scene")}>
+                {sceneView}
+              </section>
+              {graphPanels}
+              {playbackBar}
+            </div>
             <section aria-label={t("section.controls")}>
+              {resultsText}
+              {position}
               {questionCard}
               {controls}
             </section>
           </div>
-          {graphPanels}
         </>
       )}
     </div>

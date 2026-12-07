@@ -43,7 +43,9 @@ export function GraphPanel({ id, title, series, table, ...chart }: Props) {
         table
       ) : (
         <>
-          <UPlotChart label={title} series={series} {...chart} />
+          <div className={styles.chart}>
+            <UPlotChart label={title} series={series} {...chart} />
+          </div>
           {series.length > 1 && (
             <ul className={styles.legend}>
               {series.map((item) => (
