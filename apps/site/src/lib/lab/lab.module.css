@@ -562,13 +562,17 @@
     inset-inline-start: calc(var(--s4) + 1px);
     display: flex;
     inline-size: max-content;
+    /* Four names (Free projectile) do not fit in one line beside "View as table": they wrap in two. */
+    max-inline-size: calc(100% - 11rem);
     gap: var(--s2);
     background: var(--surface);
   }
 
   .frame .graphs > [role="group"] button {
-    padding-inline: var(--s3);
-    font-size: 0.875rem;
+    min-inline-size: 0;
+    padding-inline: var(--s2);
+    font-size: 0.8125rem;
+    line-height: 1.15;
   }
 
   .frame .graphs > [role="group"] button[aria-pressed="true"] {

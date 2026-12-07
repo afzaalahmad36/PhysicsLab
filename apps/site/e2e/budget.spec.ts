@@ -2,7 +2,7 @@
 import type { Page, Response } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import { SW_REGISTER_SCRIPT } from "../src/lib/sw-register";
-import { expect, openLab, openTab, test } from "./helpers";
+import { expect, openLab, openTab, showGraph, test } from "./helpers";
 
 const LAB_NORMAL_HARD = 200_000;
 const LAB_NORMAL_SOFT = 190_000;
@@ -74,6 +74,7 @@ test("lab: JavaScript of every chunk", async ({ page }) => {
   await openLab(page, "?mode=free");
   await openTab(page, "Graph");
   await expect(page.locator("[data-graph] canvas")).toHaveCount(4);
+  await showGraph(page, "Velocity against time");
   await page.getByRole("button", { name: /View as table: Velocity/ }).click();
   await page.getByRole("button", { name: "Play" }).click();
   await page.getByRole("button", { name: "Challenges" }).click();

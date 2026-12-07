@@ -30,6 +30,12 @@ export async function openTab(page: Page, name: "Controls" | "Graph" | "Data"): 
   if (await tab.count()) await tab.click();
 }
 
+/** With room for one graph at a time (Phase 5D) the others are hidden until chosen in the graph switch. */
+export async function showGraph(page: Page, title: string): Promise<void> {
+  const choice = page.getByRole("button", { name: title, exact: true });
+  if (await choice.isVisible()) await choice.click();
+}
+
 export const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 600;
 
 export const timelineValue = async (page: Page) =>

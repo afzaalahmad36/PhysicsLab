@@ -23,21 +23,32 @@ async function expectOneFrame(page: Page, firstControl: string) {
   await expect(page.getByRole("spinbutton", { name: firstControl })).toBeInViewport({ ratio: 1 });
 }
 
-for (const [name, query, control] of [
-  ["guided", "?mode=guided", "Length (m)"],
-  ["free", "?mode=free", "Length (m)"],
-  ["advanced", "?mode=advanced", "Length (m)"],
+for (const [lab, name, query, control] of [
+  ["pendulum", "guided", "?mode=guided", "Length (m)"],
+  ["pendulum", "free", "?mode=free", "Length (m)"],
+  ["pendulum", "advanced", "?mode=advanced", "Length (m)"],
+  ["projectile", "guided", "?mode=guided", "Speed (m/s)"],
+  ["projectile", "free", "?mode=free", "Speed (m/s)"],
 ] as const) {
-  test(`pendulum, ${name}: everything is in one frame at 1280 x 720`, async ({ page }) => {
-    await page.goto(`/lab/pendulum/${query}`);
+  test(`${lab}, ${name}: everything is in one frame at 1280 x 720`, async ({ page }) => {
+    await page.goto(`/lab/${lab}/${query}`);
     await expect(page.getByTestId("timeline")).toBeVisible();
     await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
     await expectOneFrame(page, control);
   });
 }
 
+test("projectile, free: the graph switch shows one graph at a time", async ({ page }) => {
+  await page.goto("/lab/projectile/?mode=free");
+  await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
+  await page.getByRole("group", { name: "Graphs" }).getByRole("button", { name: "Velocity against time" }).click();
+  await expect(page.locator('[data-graph="vt"]:visible canvas')).toHaveCount(1);
+  await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
+  await expectOneFrame(page, "Speed (m/s)");
+});
+
 for (const scheme of ["light", "dark"] as const) {
-  test(`pendulum frame, ${scheme} theme: axe finds nothing and nothing is wider than the window`, async ({
+  test(`lab frames, ${scheme} theme: axe finds nothing and nothing is wider than the window`, async ({
     browser,
   }) => {
     const context = await browser.newContext({
@@ -46,8 +57,13 @@ for (const scheme of ["light", "dark"] as const) {
       serviceWorkers: "block",
     });
     const page = await context.newPage();
-    for (const mode of ["guided", "advanced"]) {
-      await page.goto(`/lab/pendulum/?mode=${mode}`);
+    for (const url of [
+      "pendulum/?mode=guided",
+      "pendulum/?mode=advanced",
+      "projectile/?mode=guided",
+      "projectile/?mode=free",
+    ]) {
+      await page.goto(`/lab/${url}`);
       await expect(page.getByTestId("timeline")).toBeVisible();
       await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
       const { violations } = await new AxeBuilder({ page }).analyze();

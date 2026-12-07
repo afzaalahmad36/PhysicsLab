@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, openLab, openTab, test } from "./helpers";
+import { expect, openLab, openTab, showGraph, test } from "./helpers";
 
 async function expectNoViolations(page: Page): Promise<void> {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -16,7 +16,7 @@ for (const mode of ["guided", "free"]) {
     await expectNoViolations(page);
     for (const tab of ["Graph", "Data"] as const) {
       await openTab(page, tab);
-      await expect(page.locator("canvas").last()).toBeVisible();
+      await expect(page.locator("canvas:visible").last()).toBeVisible();
       await expectNoViolations(page);
     }
   });
@@ -25,6 +25,7 @@ for (const mode of ["guided", "free"]) {
 test("axe: no violations with a table and the version warning", async ({ page }) => {
   await openLab(page, "?v=9&mode=free");
   await openTab(page, "Graph");
+  await showGraph(page, "Velocity against time");
   await page.getByRole("button", { name: /View as table: Velocity/ }).click();
   await expect(page.locator("table")).toHaveCount(1);
   await expectNoViolations(page);

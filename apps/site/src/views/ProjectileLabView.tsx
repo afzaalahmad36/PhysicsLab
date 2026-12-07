@@ -1,5 +1,6 @@
 // The server-rendered frame around the projectile lab. Its own file, so the pendulum's code stays out.
 import { ProjectileLab } from "../experiments/projectile/ProjectileLab";
+import styles from "../lib/lab/lab.module.css";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
 import { gated } from "./gated";
@@ -14,7 +15,7 @@ export function ProjectileLabView({ locale }: { locale: Locale }) {
   return (
     <>
       <SiteHeader locale={locale} />
-      <main>
+      <main className={styles.frame}>
       <LanguagePicker locale={locale} path="/lab/projectile/" label={siteTFor(locale)("site.language")} />
       <h1>{t("projectile.title")}</h1>
       <p>
