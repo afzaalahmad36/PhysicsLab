@@ -38,6 +38,27 @@ for (const [lab, name, query, control] of [
   });
 }
 
+for (const [lab, query] of [
+  ["pendulum", "?mode=measure&seed=11"],
+  ["projectile", "?mode=measure&seed=4242"],
+  ["pendulum", "?mode=free&view=projector"],
+  ["projectile", "?mode=free&view=projector"],
+] as const) {
+  test(`${lab} ${query}: Measure and the projector scroll inside the frame, not the page`, async ({ page }) => {
+    await page.goto(`/lab/${lab}/${query}`);
+    await expect(page.locator("main button, main [data-testid]").first()).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    ).toBeLessThanOrEqual(0);
+    await expect(page.locator("main h1")).toBeInViewport({ ratio: 1 });
+    if (query.includes("measure")) {
+      await expect(page.getByRole("radio", { name: "Measure" })).toBeInViewport({ ratio: 1 });
+    } else {
+      await expect(page.getByRole("button", { name: "Exit projector view" })).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
 test("projectile, free: the graph switch shows one graph at a time", async ({ page }) => {
   await page.goto("/lab/projectile/?mode=free");
   await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);

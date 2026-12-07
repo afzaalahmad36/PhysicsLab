@@ -118,12 +118,19 @@
 - [x] Dark theme axe checks at 360 px (`e2e/dark-theme.spec.ts`)
 - [x] CI green on the branch; merged by the owner
 
-## Phase 5C: Lab Notebook redesign (on branch `phase-5c-redesign`, not merged)
+## Phase 5C: Lab Notebook redesign (merged, PR #4)
 
 - [x] Direction decided by the owner: warm paper with a dark instrument screen, teal and vermilion
 - [x] Stage A: tokens, base styles, header, home (hero, steps, lab cards), buttons, inputs, sliders, tabs
 - [x] Stage B: labs, scene palette, graphs, results, Measure, prediction, challenges, projector; [TOKENS.md](design/TOKENS.md)
 - [x] Stage C: theory callouts, teacher, embed, offline, 404, install colours; design review; [PHASE_5C_SUMMARY.md](PHASE_5C_SUMMARY.md)
+- [x] CI green; merged by the owner
+
+## Phase 5D: single-frame lab layout (on branch `phase-5d-single-frame`, not merged)
+
+- [x] Stage A: pendulum lab fits one frame at 1280x720; graph switch; charts follow their container
+- [x] Stage B: projectile lab, same pattern (+0.98 KB accepted by the owner)
+- [x] Stage C: Measure, projector, embed; design review; [PHASE_5D_SUMMARY.md](PHASE_5D_SUMMARY.md)
 - [ ] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch

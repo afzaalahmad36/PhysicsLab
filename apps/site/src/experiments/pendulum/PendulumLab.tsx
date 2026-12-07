@@ -328,7 +328,7 @@ export function PendulumLab() {
   // Nothing of the lab below is rendered while measuring, so no true value can show through.
   if (mode === "measure") {
     return (
-      <div className={styles.lab}>
+      <div className={`${styles.lab} ${styles.standard}`}>
         {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
         {modePicker}
         <Suspense fallback={<p>{t("lab.loading")}</p>}>

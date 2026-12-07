@@ -428,8 +428,9 @@
     display: contents;
   }
 
-  /* Measure and the projector keep their own layout, scrolling inside the frame. */
-  .frame > .lab:not(.standard) {
+  /* The projector keeps its own layout, and Measure its columns: they scroll inside the frame. */
+  .frame > .lab:not(.standard),
+  .frame .standard > [data-testid="measure"] {
     align-self: stretch;
     grid-row: 2;
     grid-column: 1 / -1;
@@ -439,6 +440,10 @@
 
   .frame .standard > * {
     grid-row: 1;
+  }
+
+  .frame .standard > [data-testid="measure"] {
+    grid-row: 2;
   }
 
   .frame .standard > p:not([role="alert"]) {
