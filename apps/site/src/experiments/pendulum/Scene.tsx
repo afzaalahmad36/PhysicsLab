@@ -19,9 +19,9 @@ const HEIGHT_PER_WIDTH = 0.55;
 const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
 // The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
-const INK = "#aebcd8";
-const FULL = "#38bdf8";
-const SMALL = "#fbbf24";
+const INK = "#c9d6cf";
+const FULL = "#ffb347";
+const SMALL = "#7fe3cb";
 
 /** `scale` enlarges the scene and its labels (the projector view). */
 export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: number; scale?: number }) {

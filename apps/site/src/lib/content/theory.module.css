@@ -8,7 +8,7 @@
 .page h2 {
   margin-block: var(--s7) var(--s3);
   padding-block-start: var(--s4);
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--border);
 }
 
 .page h3 {
@@ -23,9 +23,9 @@
 .banner {
   padding-block: var(--s3);
   padding-inline: var(--s4);
-  border-inline-start: 6px solid var(--warm);
-  border-radius: var(--r);
-  background: var(--soft);
+  border-inline-start: 6px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--primary-tint);
   font-weight: 700;
 }
 
@@ -35,8 +35,8 @@
   overflow-y: hidden;
   padding-block: var(--s3);
   padding-inline: var(--s3);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--surface);
 }
 
@@ -47,8 +47,8 @@
 .meta {
   margin-block-start: var(--s6);
   padding: var(--s3) var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--muted);
   font-size: 0.9rem;
@@ -82,13 +82,13 @@
 .page td {
   padding-block: 0.25rem;
   padding-inline: 0.3rem;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
   text-align: end;
   font-size: 0.9rem;
 }
 
 .page th {
-  background: var(--surface2);
+  background: var(--bg-2);
   color: var(--muted);
 }
 

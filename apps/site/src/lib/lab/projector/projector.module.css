@@ -62,13 +62,13 @@
 .params li {
   padding-block: 0.25rem;
   padding-inline: 0.75rem;
-  border: 2px solid var(--border);
-  border-radius: var(--r);
+  border: 2px solid var(--control);
+  border-radius: var(--radius-control);
 }
 
 /* Not colour alone: the chosen parameter also has the marker and a thick border. */
 .params li[data-selected] {
-  border-color: var(--accent);
+  border-color: var(--primary);
   border-width: 4px;
   font-weight: 700;
 }

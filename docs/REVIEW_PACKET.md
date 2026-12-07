@@ -662,6 +662,31 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `offline.title` | You are offline |
 | `offline.body` | This page is not saved on this device. Pages you have already opened here still work: choose one. |
 
+### Home page
+
+Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and the four steps.
+
+| Key | Text |
+|---|---|
+| `home.tagline` | Run it. Measure it. Explain it. |
+| `home.openProjectile` | Open projectile lab |
+| `home.openPendulum` | Open pendulum lab |
+| `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
+| `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
+| `home.tag2d` | 2D |
+| `home.tagMeasure` | Measure mode |
+| `home.tagTheory` | Theory |
+| `home.open` | Open lab |
+| `home.stepsLabel` | How a lab works |
+| `home.step1` | Predict |
+| `home.step1Body` | Commit to an answer first. |
+| `home.step2` | Run |
+| `home.step2Body` | Change a value and watch. |
+| `home.step3` | Measure |
+| `home.step3Body` | Read it off, with noise. |
+| `home.step4` | Explain |
+| `home.step4Body` | Match it to the theory. |
+
 ### Teacher page (assignment links)
 
 Source: `apps/site/src/lib/i18n/teacher.ts`. Form labels and notes for teachers.

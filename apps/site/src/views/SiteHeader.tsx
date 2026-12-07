@@ -2,10 +2,12 @@
 import { localePath, type Locale } from "../lib/locale";
 import { tFor } from "./shared";
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+export function SiteHeader({ locale, current = false }: { locale: Locale; current?: boolean }) {
   return (
     <header className="siteHeader">
-      <a href={localePath(locale, "/")}>{tFor(locale)("app.title")}</a>
+      <a href={localePath(locale, "/")} aria-current={current ? "page" : undefined}>
+        {tFor(locale)("app.title")}
+      </a>
     </header>
   );
 }

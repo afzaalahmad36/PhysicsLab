@@ -24,10 +24,10 @@
 .columns > section {
   min-inline-size: 0;
   padding: var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: var(--shadow);
 }
 
 @media (min-width: 52rem) {
@@ -64,8 +64,8 @@
   gap: 1rem;
   margin: 0 0 var(--s4);
   padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--surface);
 }
 
@@ -92,8 +92,8 @@
 .scroll {
   max-block-size: 22rem;
   overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .scroll table {
@@ -106,25 +106,25 @@
 .scroll td {
   padding-block: 0.25rem;
   padding-inline: 0.4rem;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
   text-align: end;
 }
 
 .scroll th {
-  background: var(--surface2);
+  background: var(--bg-2);
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .scroll tbody tr:nth-child(even) td {
-  background: var(--surface2);
+  background: var(--bg-2);
 }
 
 .result {
   padding: var(--s3) var(--s4);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: var(--r);
-  background: var(--soft);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--primary-tint);
   font-weight: 700;
 }

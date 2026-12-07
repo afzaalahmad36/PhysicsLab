@@ -17,11 +17,15 @@ const MAX_HEIGHT_PX = 420;
 const HEIGHT_PER_WIDTH = 0.6;
 const BALL_RADIUS_PX = 7;
 
-// The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
-const AXIS = "#aebcd8";
-const GROUND = "#8da2c8";
-const BALL = "#e6edf8";
-const VECTOR = "#fbbf24";
+// The scene is the dark instrument screen in both themes (--screen-* in globals.css), so these are fixed.
+const AXIS = "#c9d6cf";
+const GRID = "#1f2e28";
+const GROUND = "#8fa39a";
+const BALL = "#ff7a4d";
+const VECTOR = "#7fe3cb";
+const PATH = "#ffb347";
+const GHOST = "#6f8f84";
+const TARGET = "#4cc38a";
 
 interface Props {
   /** Enlarges the scene and its labels (the projector view). */
@@ -100,7 +104,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
     // Grid and axis labels.
     context.font = `${12 * scale}px system-ui, sans-serif`;
     context.fillStyle = AXIS;
-    context.strokeStyle = "#1c2a48";
+    context.strokeStyle = GRID;
     context.lineWidth = 1;
     const right = width - SCENE_PADDING.end;
     context.textAlign = "center";
@@ -121,7 +125,7 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
 
     // The target of a challenge, with its tolerance.
     if (aim?.toleranceM !== undefined) {
-      context.fillStyle = "#6ee7a8";
+      context.fillStyle = TARGET;
       const band = Math.max(2 * aim.toleranceM * layout.pxPerM, 4);
       if (aim.targetXM !== undefined) {
         context.fillRect(toX(aim.targetXM) - band / 2, toY(0) - 14, band, 14);
@@ -148,20 +152,12 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
       context.stroke();
     };
     context.lineWidth = 2;
-    context.strokeStyle = "#7f93b8";
-    context.setLineDash([6, 5]);
+    context.strokeStyle = GHOST;
+    context.setLineDash([2, 4]);
     for (const ghost of ghosts) path(ghost, ghost.durationS);
     context.setLineDash([]);
-    context.strokeStyle = "#38bdf8";
-    if (!aiming) {
-      // A glow without a blur: the path once wide and faint, then thin and solid.
-      context.globalAlpha = 0.2;
-      context.lineWidth = 10;
-      path(run, timeS);
-      context.globalAlpha = 1;
-      context.lineWidth = 2.5;
-      path(run, timeS);
-    }
+    context.strokeStyle = PATH;
+    if (!aiming) path(run, timeS);
 
     ball(xM, yM);
   });
