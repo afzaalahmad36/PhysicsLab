@@ -6,6 +6,7 @@ import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
 import styles from "../../lib/lab/lab.module.css";
+import { GraphSwitch } from "../../lib/lab/GraphSwitch";
 import { ModePicker } from "../../lib/lab/ModePicker";
 import { ParamControl } from "../../lib/lab/ParamControl";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
@@ -25,7 +26,7 @@ import {
   type Solver,
 } from "./definition";
 import { CONTROLS } from "./mode-controls";
-import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
+import { AngleGraph, AngleTable, EnergyGraph, EnergyNote, EnergyTable } from "./Graphs";
 import { energyText, formatStepMs, periodText, spinText } from "./results";
 import { commitAnswer, newQuestion, observed } from "./question";
 import { effectiveSettings, runPendulum } from "./run";
@@ -42,6 +43,7 @@ const PROJECTOR_SCALE = 1.6;
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
+type GraphId = "theta" | "energy";
 type State = ParsedUrl & {
   /** The URL is left as it arrived until the user changes something. */
   edited: boolean;
@@ -51,6 +53,8 @@ export function PendulumLab() {
   // null until the URL has been read, which can only happen in the browser.
   const [state, setState] = useState<State | null>(null);
   const [tab, setTab] = useState<TabId>("controls");
+  // Which graph a wide screen shows (Advanced has two); a phone shows them all.
+  const [graphId, setGraphId] = useState<GraphId>("theta");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
   const solverId = useId();
@@ -155,7 +159,7 @@ export function PendulumLab() {
   const spin = spinText(run);
 
   const projectorButton = (
-    <p>
+    <p className={styles.projectorLink}>
       <button type="button" onClick={() => setView("projector")}>
         {t("projector.enter")}
       </button>
@@ -245,20 +249,22 @@ export function PendulumLab() {
 
   const lockedNote = <p data-testid="locked">{t("prediction.locked")}</p>;
 
+  const sceneView = (
+    <Scene run={run} timeS={locked ? 0 : playback.timeS} scale={projector ? PROJECTOR_SCALE : 1} />
+  );
+  const playbackBar = (
+    <PlaybackBar
+      playback={playback}
+      durationS={run.durationS}
+      onPlay={playback.play}
+      reducedMotion={reducedMotion}
+      locked={locked}
+    />
+  );
   const scene = (
     <>
-      <Scene
-        run={run}
-        timeS={locked ? 0 : playback.timeS}
-        scale={projector ? PROJECTOR_SCALE : 1}
-      />
-      <PlaybackBar
-        playback={playback}
-        durationS={run.durationS}
-        onPlay={playback.play}
-        reducedMotion={reducedMotion}
-        locked={locked}
-      />
+      {sceneView}
+      {playbackBar}
     </>
   );
 
@@ -292,12 +298,33 @@ export function PendulumLab() {
   );
 
   const graphProps = { run, timeS: playback.timeS, onSeek: playback.seek };
+  // With room for one graph at a time the other is only hidden, so both stay in the page.
+  const hasEnergy = mode === "advanced" && run.energyChange !== null;
+  const shown = hasEnergy ? graphId : "theta";
+  const switcher =
+    hasEnergy ? (
+      <GraphSwitch<GraphId>
+        graphs={[
+          { id: "theta", title: t("graph.theta") },
+          { id: "energy", title: t("graph.energy") },
+        ]}
+        selected={shown}
+        onSelect={setGraphId}
+      />
+    ) : undefined;
   const graphs = locked ? (
     lockedNote
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
-      <AngleGraph {...graphProps} />
-      {mode === "advanced" && <EnergyGraph {...graphProps} />}
+      <div className={styles.graphSlot} data-inactive={shown !== "theta" || undefined}>
+        <AngleGraph {...graphProps} switcher={switcher} />
+      </div>
+      {hasEnergy && (
+        <div className={styles.graphSlot} data-inactive={shown !== "energy" || undefined}>
+          <EnergyGraph {...graphProps} switcher={switcher} />
+        </div>
+      )}
+      {mode === "advanced" && <EnergyNote run={run} />}
     </section>
   );
 
@@ -363,7 +390,7 @@ export function PendulumLab() {
   }
 
   return (
-    <div className={styles.lab}>
+    <div className={`${styles.lab} ${styles.standard}`}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
       <Announcer message={locked ? "" : drift ? `${periods} ${drift}` : periods} />
 
@@ -419,17 +446,20 @@ export function PendulumLab() {
           {modePicker}
           {projectorButton}
           <div className={styles.columns}>
-            <section className={styles.sceneColumn} aria-label={t("section.scene")}>
-              {scene}
-              {position}
+            <div className={styles.mainColumn}>
+              <section className={styles.sceneColumn} aria-label={t("section.scene")}>
+                {sceneView}
+              </section>
+              {graphs}
+              <div className={styles.playbackSlot}>{playbackBar}</div>
+            </div>
+            <section className={styles.sideColumn} aria-label={t("section.controls")}>
               {results}
-            </section>
-            <section aria-label={t("section.controls")}>
+              {position}
               {questionCard}
               {controls}
             </section>
           </div>
-          {graphs}
         </>
       )}
     </div>

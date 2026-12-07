@@ -1,7 +1,7 @@
 "use client";
 
 // The angle graph, the energy graph (Advanced) and the tables behind them.
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { DataTable } from "../../lib/lab/DataTable";
@@ -42,6 +42,7 @@ interface Props {
   run: PendulumRun;
   timeS: number;
   onSeek(timeS: number): void;
+  switcher?: ReactNode;
 }
 
 const cursor = ({ run, timeS, onSeek }: Props) => ({
@@ -65,31 +66,35 @@ export function AngleGraph(props: Props) {
         { ...SERIES.small, label: labels.small, values: run.smallDeg },
       ]}
       table={<AngleTable run={run} />}
+      switcher={props.switcher}
       {...cursor(props)}
     />
   );
 }
 
-/** Energy of the chosen solver. The note says why the small-angle pendulum has no curve. */
+/** Energy of the chosen solver; nothing when the solver has none (the note below says so). */
 export function EnergyGraph(props: Props) {
   const { run } = props;
-  if (!run.energyChange) return <p>{t("graph.energyNone")}</p>;
+  if (!run.energyChange) return null;
   return (
-    <div>
-      <GraphPanel
-        id="energy"
-        title={t("graph.energy")}
-        xLabel={t("graph.axis.time")}
-        yLabel={t("graph.axis.energy")}
-        // Energies can be far below 1 J/kg, so the axis fits the data.
-        minYTop={0}
-        series={[
-          { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
-        ]}
-        table={<EnergyTable run={run} />}
-        {...cursor(props)}
-      />
-      <p>{t("graph.energyNote")}</p>
-    </div>
+    <GraphPanel
+      id="energy"
+      title={t("graph.energy")}
+      xLabel={t("graph.axis.time")}
+      yLabel={t("graph.axis.energy")}
+      // Energies can be far below 1 J/kg, so the axis fits the data.
+      minYTop={0}
+      series={[
+        { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
+      ]}
+      table={<EnergyTable run={run} />}
+      switcher={props.switcher}
+      {...cursor(props)}
+    />
   );
+}
+
+/** Why the energy graph is missing, or what it leaves out. Always shown, whichever graph is chosen. */
+export function EnergyNote({ run }: { run: PendulumRun }) {
+  return <p>{t(run.energyChange ? "graph.energyNote" : "graph.energyNone")}</p>;
 }

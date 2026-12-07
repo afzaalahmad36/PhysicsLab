@@ -76,16 +76,29 @@
   min-inline-size: 0;
 }
 
+/* The scene's size comes from here (the code only reads it): a ratio of its width, between two heights.
+   Where the page has the room (.frame, below) it takes whatever height is left instead. */
 .scene {
   position: relative;
   inline-size: 100%;
+  aspect-ratio: 5 / 3;
+  min-block-size: 220px;
+  max-block-size: 420px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--screen);
 }
 
+.pendulumScene {
+  aspect-ratio: 20 / 11;
+  min-block-size: 180px;
+  max-block-size: 380px;
+}
+
 .scene canvas {
+  position: absolute;
+  inset: 0;
   display: block;
 }
 
@@ -187,6 +200,26 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin-block-start: 1.5rem;
+}
+
+.graphSlot {
+  min-inline-size: 0;
+}
+
+.graphs > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* A chart fills this box; its height is set here and the chart follows it. */
+.chart {
+  position: relative;
+  block-size: 220px;
+}
+
+/* Only for a page that shows one graph at a time (.frame, below). */
+.graphSwitch {
+  display: none;
 }
 
 .graph {
@@ -326,4 +359,258 @@
   padding: 0;
   border: 0;
   min-inline-size: 0;
+}
+
+/* Where the frame does not apply: the playback bar follows the scene, then the graphs. */
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.mainColumn > .graphs {
+  order: 2;
+}
+
+.mainColumn > .playbackSlot {
+  order: 1;
+}
+
+/* Wide screens that are not tall: the page scrolls, and the scene keeps a usable height. */
+@media (min-width: 52rem) and (max-height: 44.99rem) {
+  .scene {
+    min-block-size: 280px;
+  }
+}
+
+/* ----- The single frame (Phase 5D) -----
+   On a wide screen that is at least 720 px tall the lab fits the window and the page does not scroll:
+   one slim bar (title, theory link, mode switch, projector button), then two columns. Left: the scene,
+   one graph, the playback bar. Right: results, question, controls; this column scrolls inside itself.
+   The pieces are in the page in this order and styled here; a phone uses tabs (TABBED_QUERY) and a short
+   or narrow window keeps the page layout above. The lab's own element takes no box of its own, so that
+   its mode switch and projector button join the page title in the bar. */
+@media (min-width: 52rem) and (min-height: 45rem) {
+  .frame {
+    display: grid;
+    grid-template-columns: repeat(5, auto) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s4);
+    row-gap: var(--s2);
+    box-sizing: border-box;
+    /* The site header is 48 px and its border 1 px (globals.css). */
+    block-size: calc(100dvh - 49px);
+    padding-block: var(--s2) var(--s3);
+  }
+
+  .frame > :is(h1, p, nav) {
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .frame > h1 {
+    font-size: var(--fs-22);
+  }
+
+  .frame > p a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  .frame > .standard {
+    display: contents;
+  }
+
+  /* Measure and the projector keep their own layout, scrolling inside the frame. */
+  .frame > .lab:not(.standard) {
+    align-self: stretch;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  .frame .standard > * {
+    grid-row: 1;
+  }
+
+  .frame .standard > .projectorLink {
+    grid-column: 6;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .frame .standard .modes {
+    margin: 0;
+  }
+
+  /* The mode switch's label is for a screen reader here; the pills say what they are. */
+  .frame .standard .modes legend {
+    position: absolute;
+    float: none;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .frame .standard > .columns {
+    align-self: stretch;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--s4);
+    min-block-size: 0;
+  }
+
+  .frame .mainColumn {
+    gap: var(--s2);
+    min-block-size: 0;
+  }
+
+  .frame .mainColumn > .sceneColumn {
+    flex: 3 1 0;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 12rem;
+  }
+
+  /* The scene takes what the graph and the playback bar leave. */
+  .frame .sceneColumn .scene {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-block-size: 0;
+    max-block-size: none;
+  }
+
+  .frame .mainColumn > .graphs {
+    flex: 2 1 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--s1);
+    min-block-size: 15rem;
+    margin: 0;
+  }
+
+  .frame .graphs > p {
+    grid-area: 2 / 1;
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  /* Every graph is in the page, stacked; the one that is not chosen is not shown. */
+  .frame .graphSlot {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .frame .graphSlot[data-inactive] {
+    visibility: hidden;
+  }
+
+  .frame .graphSlot > .graph {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    padding-block: var(--s2);
+  }
+
+  .frame .graph .chart {
+    flex: 1 1 0;
+    block-size: auto;
+    min-block-size: 6rem;
+  }
+
+  .frame .graph .tableScroll {
+    flex: 1 1 0;
+    min-block-size: 0;
+    max-block-size: none;
+  }
+
+  .frame .graph .legend {
+    margin-block: var(--s1) 0;
+  }
+
+  .frame .graphHeader {
+    flex-wrap: nowrap;
+  }
+
+  .frame .graphSwitch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .frame .graphSwitch button {
+    padding-inline: var(--s3);
+    font-size: 0.875rem;
+  }
+
+  .frame .graphSwitch button[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* The graph's own name is replaced by the switch, but stays for a screen reader. */
+  .frame .graphTitle {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .frame .mainColumn > .playbackSlot {
+    order: 3;
+  }
+
+  .frame .mainColumn > .playbackSlot > .playback {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    margin: 0;
+  }
+
+  .frame .playback .timeline {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .frame .playback .timeline input {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .frame .sideColumn {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--s3);
+  }
+
+  .frame .sideColumn .results {
+    margin-block: 0 var(--s2);
+    padding: var(--s3);
+    font-size: var(--fs-18);
+  }
+
+  .frame .sideColumn > p {
+    margin-block: 0 var(--s2);
+  }
+
+  .frame .sideColumn .param {
+    margin-block-end: var(--s2);
+  }
 }

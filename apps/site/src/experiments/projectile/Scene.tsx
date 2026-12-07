@@ -6,15 +6,14 @@ import { formatNumber } from "../../lib/format";
 import { t } from "../../lib/i18n";
 import { predictionT } from "../../lib/i18n/prediction";
 import { sampleAt } from "../../lib/playback/sample";
-import { useElementWidth } from "../../lib/useElementWidth";
+import { useElementSize } from "../../lib/useElementSize";
 import { MAX_ARROW_PX, SCENE_PADDING, sceneLayout, ticks } from "./geometry";
 import { prepareCanvas } from "../../lib/lab/canvas";
 import styles from "../../lib/lab/lab.module.css";
 import type { ProjectileRun } from "./run";
 
-const MIN_HEIGHT_PX = 220;
+// The height of the scene is set by the page's CSS (lab.module.css) and only read here.
 const MAX_HEIGHT_PX = 420;
-const HEIGHT_PER_WIDTH = 0.6;
 const BALL_RADIUS_PX = 7;
 
 // The scene is the dark instrument screen in both themes (--screen-* in globals.css), so these are fixed.
@@ -49,11 +48,8 @@ interface Props {
 }
 
 export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale = 1 }: Props) {
-  const [containerRef, width] = useElementWidth<HTMLDivElement>();
+  const [containerRef, width, height] = useElementSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const height = Math.round(
-    Math.min(MAX_HEIGHT_PX * scale, Math.max(MIN_HEIGHT_PX, width * HEIGHT_PER_WIDTH)),
-  );
 
   // A locked scene uses a fixed extent, so that its scale says nothing about the result.
   // While aiming, the coming flight must not change the scale.
@@ -169,7 +165,12 @@ export function Scene({ run, ghosts, timeS, locked, aim, aiming = false, scale =
   const tipY = toY(yM) - vy * arrowPxPerMps;
 
   return (
-    <div ref={containerRef} className={styles.scene} dir="ltr">
+    <div
+      ref={containerRef}
+      className={styles.scene}
+      dir="ltr"
+      style={scale === 1 ? undefined : { maxBlockSize: MAX_HEIGHT_PX * scale }}
+    >
       <canvas
         ref={canvasRef}
         role="img"
