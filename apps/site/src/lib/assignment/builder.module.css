@@ -3,8 +3,8 @@
   min-inline-size: 0;
   margin: 0 0 var(--s4);
   padding: var(--s3) var(--s4) var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 
@@ -61,9 +61,9 @@
 .copy input,
 .copy textarea {
   padding: var(--s2) var(--s3);
-  border: 2px solid var(--border);
-  border-radius: var(--r);
-  background: var(--surface2);
+  border: 2px solid var(--control);
+  border-radius: var(--radius-control);
+  background: var(--bg-2);
   color: var(--text);
   inline-size: 100%;
   box-sizing: border-box;
@@ -80,8 +80,8 @@
 .preview {
   inline-size: 100%;
   block-size: 46rem;
-  border: 2px solid var(--border);
-  border-radius: var(--r);
+  border: 2px solid var(--control);
+  border-radius: var(--radius-control);
   background: var(--bg);
 }
 
@@ -90,4 +90,18 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
   }
+}
+
+/* Choices of one kind sit in a row; a menu sits under its label, all with the same layout. */
+.builder fieldset:has(> .choice) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s6);
+}
+
+.builder p:has(> select) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  margin-block-end: var(--s3);
 }

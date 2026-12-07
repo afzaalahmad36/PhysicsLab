@@ -1,31 +1,66 @@
-/* Design tokens and the base stylesheet (Phase 5B, "Midnight"). Dark first; the light theme follows the
-   phone's setting (no toggle, no script). System fonts only. Logical properties only. Every text pair
-   and control edge passes WCAG AA: the figures are in docs/design/proposals/contrast.md. */
+/* Design tokens and base styles (Phase 5C, "Lab Notebook"): a warm paper interface with a dark
+   instrument screen for the experiment. Light first; the dark theme follows the device setting
+   (no toggle, no script). System fonts only. Logical properties only. No gradients, glows or blur:
+   depth comes from hairline borders and one very small shadow. Every text pair and control edge is
+   listed, with its contrast ratio, in docs/PHASE_5C_SUMMARY.md. */
 :root {
-  color-scheme: dark light;
-  --bg: #080e1c;
-  --surface: #101a30;
-  --surface2: #16223d;
-  --soft: #16335a;
-  --text: #e6edf8;
-  --muted: #9fb0cc;
-  --border: #5f7096;
-  --line: #1f2c49;
-  --track: #2d3d63;
-  --accent: #38bdf8;
-  --on: #04121f;
-  --warm: #fbbf24;
-  --good: #6ee7a8;
-  --bad: #ff9a8f;
-  --grid: #1a2742;
+  color-scheme: light dark;
 
-  /* The scene is a dark instrument panel in both themes, so the canvas colours are fixed. */
-  --scene: #060b18;
-  --scene-line: #1c2a48;
-  --scene-text: #aebcd8;
+  /* Paper */
+  --bg: #f6f4ee;
+  --bg-2: #eeebe2;
+  --surface: #ffffff;
+  --surface-raised: #fbfaf6;
+  --border: #ddd8cb;
+  --divider: #e8e4d9;
+  /* The edge of a control (button, input, option) needs 3:1 against the page: --border does not. */
+  --control: #7e796b;
+  --track: #cfc9b8;
+  --text: #16191c;
+  --text-2: #4a5159;
+  --muted: #5c636a;
 
-  --r: 10px;
-  --r-lg: 16px;
+  /* One brand colour, one signal colour */
+  --primary: #0b5d52;
+  --primary-hover: #084a41;
+  --primary-active: #063a33;
+  --on-primary: #ffffff;
+  --primary-tint: #dcebe7;
+  --secondary: #2f4858;
+  --accent: #e4572e;
+  --accent-text: #b93a16;
+
+  /* Status: text, and the tint of its banner */
+  --success: #1e7b4a;
+  --success-tint: #e3f2ea;
+  --warning: #9a5b00;
+  --warning-tint: #fbf0dc;
+  --error: #b3261e;
+  --error-tint: #fbe6e4;
+  --focus: #2b6cde;
+
+  /* Graph lines on paper. The same three roles as the instrument screen below: exact (solid), small
+     angle (dashed), a third (dotted). Darker than the screen's, so they pass 3:1 on a white card. */
+  --series-1: #9a5b00;
+  --series-2: #0f7a68;
+  --series-3: #b93a16;
+
+  /* The instrument screen: the same in both themes. The drawing code reads these as constants. */
+  --screen: #0c1512;
+  --screen-grid: #1f2e28;
+  --screen-ground: #8fa39a;
+  --screen-label: #c9d6cf;
+  --screen-amber: #ffb347;
+  --screen-mint: #7fe3cb;
+  --screen-ghost: #6f8f84;
+  --screen-bob: #ff7a4d;
+
+  --shadow: 0 1px 2px rgb(22 25 28 / 0.07);
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
   --s1: 0.25rem;
   --s2: 0.5rem;
   --s3: 0.75rem;
@@ -33,27 +68,62 @@
   --s5: 1.5rem;
   --s6: 2rem;
   --s7: 3rem;
-  --thumb: 26px;
-  --bar: 6px;
+  --s8: 4.5rem;
+
+  /* Type scale: 12, 14, 16, 18, 22, 28, 40, 56 px. */
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --thumb: 28px;
+  --bar: 8px;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #eef3fb;
-    --surface: #ffffff;
-    --surface2: #e6edf8;
-    --soft: #dcecfb;
-    --text: #0c1730;
-    --muted: #415077;
-    --border: #7584a6;
-    --line: #d5deee;
-    --track: #c3cde2;
-    --accent: #0369a1;
-    --on: #ffffff;
-    --warm: #a84b07;
-    --good: #166534;
-    --bad: #b42318;
-    --grid: #dde5f2;
+    --bg: #0e1412;
+    --bg-2: #131b18;
+    --surface: #18221e;
+    --surface-raised: #1e2a25;
+    --border: #2c3a34;
+    --divider: #222e29;
+    --control: #6f8179;
+    --track: #34453f;
+    --text: #edf1ee;
+    --text-2: #b4c0b9;
+    --muted: #8c9993;
+
+    --primary: #4fd1b0;
+    --primary-hover: #7be0c6;
+    --primary-active: #3ab596;
+    --on-primary: #06231d;
+    --primary-tint: #1b3b34;
+    --secondary: #8fb3c7;
+    --accent: #ff7a4d;
+    --accent-text: #ff9a75;
+
+    --success: #4cc38a;
+    --success-tint: #16301f;
+    --warning: #f2b24a;
+    --warning-tint: #33270f;
+    --error: #ff6b63;
+    --error-tint: #3a1a18;
+    --focus: #7fb0ff;
+
+    --series-1: #ffb347;
+    --series-2: #7fe3cb;
+    --series-3: #ff7a4d;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
 }
 
@@ -67,32 +137,33 @@ html {
 
 body {
   margin: 0;
-  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 400 var(--fs-16) / 1.5 var(--font-sans);
   color: var(--text);
   background: var(--bg);
 }
 
 h1,
-h2,
-h3 {
+h2 {
   margin-block: 0 var(--s3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin-block: 0 var(--s2);
+  font-size: var(--fs-18);
   font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(var(--fs-28), 4.5vw + 0.5rem, var(--fs-40));
 }
 
 h2 {
-  font-size: 1.375rem;
-}
-
-h3 {
-  font-size: 1.125rem;
+  font-size: var(--fs-22);
 }
 
 p {
@@ -100,7 +171,7 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--primary);
   text-underline-offset: 0.2em;
 }
 
@@ -108,7 +179,7 @@ main {
   max-inline-size: 72rem;
   margin-inline: auto;
   padding-inline: var(--s4);
-  padding-block: var(--s4) var(--s7);
+  padding-block: var(--s5) var(--s8);
 }
 
 /* Pages that are read or filled in, not worked in. */
@@ -117,76 +188,120 @@ main.narrow {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Numbers that are read, not written: readouts, tables, fields. */
+code,
+kbd,
+samp,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Site header: the wordmark is text. A real logo is the owner's decision. */
 .siteHeader {
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
   background: var(--bg);
 }
 
 .siteHeader a {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: 48px;
   margin-inline: var(--s4);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
   color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-22);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-/* Buttons. A native button keeps its keyboard and screen reader behaviour; only its look changes. */
+/* The page you are on: an accent underline, not colour alone. */
+.siteHeader a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+/* Buttons. A native button keeps its keyboard and screen reader behaviour; only its look changes.
+   Plain: outlined slate (secondary). .primary: solid teal. .quiet: text only. */
 button,
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--s2);
   min-block-size: 44px;
   min-inline-size: 44px;
   padding-inline: var(--s4);
-  border: 2px solid var(--border);
-  border-radius: var(--r);
-  background: var(--surface);
-  color: var(--text);
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--secondary);
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
 }
 
 button:hover:not(:disabled),
 .button:hover {
-  border-color: var(--accent);
+  background: var(--bg-2);
+}
+
+button:active:not(:disabled),
+.button:active {
+  background: var(--divider);
 }
 
 button:disabled {
+  border-color: var(--control);
   border-style: dashed;
+  background: transparent;
   color: var(--muted);
   cursor: not-allowed;
 }
 
 .primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on);
-}
-
-.primary:disabled {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--muted);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 button.primary:hover:not(:disabled),
 .primary.button:hover {
-  border-color: var(--text);
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
 }
 
-/* Inputs and selects. The border is 3:1 or better against the page in both themes. */
+button.primary:active:not(:disabled),
+.primary.button:active {
+  border-color: var(--primary-active);
+  background: var(--primary-active);
+}
+
+.primary:disabled {
+  border-color: var(--control);
+  background: transparent;
+  color: var(--muted);
+}
+
+.quiet {
+  border-color: transparent;
+  color: var(--primary);
+}
+
+button.quiet:hover:not(:disabled),
+.quiet.button:hover {
+  background: var(--primary-tint);
+}
+
+/* Fields: the edge is 3:1 against the page in both themes. */
 input[type="number"],
 input[type="text"],
 input:not([type]),
@@ -194,20 +309,51 @@ select,
 textarea {
   min-block-size: 44px;
   padding-inline: var(--s3);
-  border: 2px solid var(--border);
-  border-radius: var(--r);
+  border: 2px solid var(--control);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
   font: inherit;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
-  accent-color: var(--accent);
+input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Sliders: a filled track and a large ring thumb. The filled part needs the custom property --p
-   (the value as 0 to 1), which the slider component sets. Unset, the default of -1 puts the fill
+input[readonly] {
+  background: var(--bg-2);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+/* A drawn radio: the browser's dark-theme radio is a grey disc even when unchosen. A chosen one is a
+   teal disc inside a ring. */
+input[type="radio"] {
+  appearance: none;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0.125rem;
+  border: 2px solid var(--control);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+input[type="radio"]:disabled {
+  opacity: 0.5;
+}
+
+/* Sliders: a filled teal track and a large ring thumb. The filled part needs the custom property
+   --p (the value as 0 to 1), which the slider component sets. Unset, the default of -1 puts the fill
    outside the track, so there is none. */
 input[type="range"] {
   -webkit-appearance: none;
@@ -221,24 +367,24 @@ input[type="range"] {
 
 input[type="range"]::-webkit-slider-runnable-track {
   block-size: var(--bar);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     to right,
-    var(--accent) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, -1)),
+    var(--primary) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, -1)),
     var(--track) 0
   );
 }
 
 input[type="range"]::-moz-range-track {
   block-size: var(--bar);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: var(--track);
 }
 
 input[type="range"]::-moz-range-progress {
   block-size: var(--bar);
-  border-radius: 99px;
-  background: var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -246,16 +392,17 @@ input[type="range"]::-webkit-slider-thumb {
   inline-size: var(--thumb);
   block-size: var(--thumb);
   margin-block-start: calc((var(--bar) - var(--thumb)) / 2);
-  border: 4px solid var(--accent);
+  border: 4px solid var(--primary);
   border-radius: 50%;
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 input[type="range"]::-moz-range-thumb {
   box-sizing: border-box;
   inline-size: var(--thumb);
   block-size: var(--thumb);
-  border: 4px solid var(--accent);
+  border: 4px solid var(--primary);
   border-radius: 50%;
   background: var(--surface);
 }
@@ -279,32 +426,122 @@ table {
   }
 }
 
+/* Banners: a status, its tint and a bar down the start edge. The words carry the meaning too. */
+.banner {
+  margin-block: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--secondary);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.banner.success {
+  border-color: var(--success);
+  background: var(--success-tint);
+}
+
+.banner.warning {
+  border-color: var(--warning);
+  background: var(--warning-tint);
+}
+
+.banner.error {
+  border-color: var(--error);
+  background: var(--error-tint);
+}
+
+/* Pills: tags and counters. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 2px var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
 /* Home page */
 .hero {
   display: grid;
-  gap: var(--s5);
+  gap: var(--s6);
   align-items: center;
-  padding-block: var(--s5) var(--s6);
+  padding-block: var(--s6) var(--s7);
+}
+
+.hero h1 {
+  font-size: clamp(var(--fs-40), 9vw, var(--fs-56));
+  line-height: 1.05;
 }
 
 .hero p {
   max-inline-size: 34rem;
-  font-size: 1.1875rem;
-  color: var(--muted);
+  color: var(--text-2);
+  font-size: var(--fs-18);
+}
+
+.hero .tagline {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-22);
+  font-weight: 600;
 }
 
 .heroArt {
   inline-size: 100%;
   block-size: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--scene);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--screen);
+  box-shadow: var(--shadow);
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s2);
+  gap: var(--s3);
+  margin-block-start: var(--s5);
+}
+
+.steps {
+  display: grid;
+  gap: var(--s3);
+  margin: 0 0 var(--s7);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  gap: var(--s1);
+  padding-block: var(--s3);
+  padding-inline: var(--s4);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--bg-2);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.steps b {
+  font-family: var(--font-display);
+  font-size: var(--fs-22);
+  font-weight: 600;
+}
+
+.steps span {
+  color: var(--text-2);
+  font-size: var(--fs-14);
 }
 
 .labCards {
@@ -316,35 +553,62 @@ table {
 }
 
 .labCard {
+  position: relative;
   display: grid;
-  gap: var(--s2);
+  gap: var(--s3);
   align-content: start;
-  padding: var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: var(--shadow);
 }
 
 .labCard svg {
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  padding: var(--s2);
-  border-radius: var(--r);
-  background: var(--soft);
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-control);
+  background: var(--screen);
 }
 
 .labCard h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--fs-28);
 }
 
-.labCard a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  color: var(--accent);
-  font-weight: 650;
+.labCard p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* The whole card is one tap target: the title link's box stretches over the card. */
+.labCard h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.labCard h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.labCard:hover {
+  border-color: var(--control);
+}
+
+.labCard:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.labCard h2 a:focus-visible {
+  outline: none;
+}
+
+.labCard .button {
+  justify-self: start;
 }
 
 .more {
@@ -359,6 +623,7 @@ table {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
+  font-weight: 600;
 }
 
 @media (min-width: 48rem) {
@@ -369,20 +634,8 @@ table {
   .labCards {
     grid-template-columns: 1fr 1fr;
   }
-}
 
-/* A whole lab card is one tap target: the link's box stretches over the card. */
-.labCard {
-  position: relative;
-}
-
-.labCard a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-lg);
-}
-
-.labCard:focus-within {
-  border-color: var(--accent);
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

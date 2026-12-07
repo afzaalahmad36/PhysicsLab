@@ -3,8 +3,8 @@ import { pendulumT as t } from "../../lib/i18n/pendulum";
 import type { Solver } from "./definition";
 
 export const SERIES = {
-  full: { color: "var(--accent)", dash: [] as number[] },
-  small: { color: "var(--warm)", dash: [8, 5] },
+  full: { color: "var(--series-1)", dash: [] as number[] },
+  small: { color: "var(--series-2)", dash: [8, 5] },
 };
 
 export function seriesLabels(solver: Solver) {

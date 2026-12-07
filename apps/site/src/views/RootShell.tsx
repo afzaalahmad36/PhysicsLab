@@ -17,8 +17,8 @@ export const rootViewport: Viewport = {
   initialScale: 1,
   // The browser's own bar takes the page colour of the theme in use (globals.css, --bg).
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef3fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#080e1c" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1412" },
   ],
 };
 

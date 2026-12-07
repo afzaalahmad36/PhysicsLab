@@ -5,7 +5,7 @@ inline SVG, with no change to physics, text of the labs, locks or test ids. Brie
 [design/DESIGN_BRIEF.md](design/DESIGN_BRIEF.md). Limits:
 [ADR-012](adr/ADR-012-design-pass-budgets.md).
 
-Screenshots, same views and sizes: [design/before/](design/before/) and [design/after/](design/after/)
+Screenshots, same views and sizes: [design/before/](design/before/) and [design/after-5b/](design/after-5b/) (the Phase 5C screenshots are in design/after/)
 (after: light and `-dark`, 360 and 1280 px, plus `projectile-played` with the path drawn).
 
 ## Built

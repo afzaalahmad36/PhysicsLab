@@ -28,8 +28,9 @@ export interface Graph {
 }
 
 // Colour tokens (see globals.css), resolved when a chart is drawn.
-const BLUE = "var(--accent)";
-const ORANGE = "var(--warm)";
+const BLUE = "var(--series-1)";
+const GREEN = "var(--series-2)";
+const ORANGE = "var(--series-3)";
 const BLACK = "var(--text)";
 
 export const TABLE_ROWS = 21;
@@ -79,7 +80,7 @@ export function buildGraphs(run: ProjectileRun): Record<GraphId, Graph> {
     yt: overTime("yt", "graph.yt", "graph.axis.y", [solid("graph.series.y", yM)]),
     vt: overTime("vt", "graph.vt", "graph.axis.velocity", [
       { labelKey: "graph.series.speed", values: speed, color: BLACK, dash: [] },
-      { labelKey: "graph.series.vx", values: vxMps, color: BLUE, dash: [10, 5] },
+      { labelKey: "graph.series.vx", values: vxMps, color: GREEN, dash: [10, 5] },
       { labelKey: "graph.series.vy", values: vyMps, color: ORANGE, dash: [3, 3] },
     ]),
   };

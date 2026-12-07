@@ -1,6 +1,6 @@
 .list {
   display: flex;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
 }
 
 .tab {
@@ -18,8 +18,8 @@
 
 /* The selected tab has the underline and bold text as well as the colour. */
 .tab[aria-selected="true"] {
-  border-block-end-color: var(--accent);
-  color: var(--accent);
+  border-block-end-color: var(--primary);
+  color: var(--primary);
   font-weight: 700;
 }
 

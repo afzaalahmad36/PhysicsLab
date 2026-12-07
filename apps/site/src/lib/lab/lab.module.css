@@ -41,15 +41,15 @@
   gap: var(--s2);
   min-block-size: 44px;
   padding-inline: var(--s3);
-  border: 2px solid var(--line);
-  border-radius: var(--r);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--surface);
   cursor: pointer;
 }
 
 .modes label:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--soft);
+  border-color: var(--primary);
+  background: var(--primary-tint);
   font-weight: 700;
 }
 
@@ -80,9 +80,9 @@
   position: relative;
   inline-size: 100%;
   overflow: hidden;
-  border: 1px solid var(--scene-line);
-  border-radius: var(--r-lg);
-  background: var(--scene);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--screen);
 }
 
 .scene canvas {
@@ -98,7 +98,7 @@
 }
 
 .scene svg text {
-  fill: var(--scene-text);
+  fill: var(--screen-label);
 }
 
 .row {
@@ -124,23 +124,33 @@
 
 .results {
   margin-block: var(--s3);
-  padding: var(--s3) var(--s4);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: var(--r);
-  background: var(--soft);
-  font-size: 1.125rem;
-  font-weight: 650;
-  line-height: 1.4;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--primary-tint);
+  /* The largest numbers on a lab page: the whole sentence, so its text and markup stay as they were. */
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-22);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* The controls column and the results are cards: the page reads as scene, then controls, then results. */
 .columns > section:not(.sceneColumn),
 .tabbedControls {
   padding: var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: var(--shadow);
+}
+
+/* The Challenges and prediction buttons that sit above the controls. */
+.columns > section:not(.sceneColumn) > button {
+  margin-block-end: var(--s3);
+  margin-inline-end: var(--s2);
 }
 
 .columns > section:not(.sceneColumn) > :last-child {
@@ -183,10 +193,10 @@
   margin: 0;
   min-inline-size: 0;
   padding: var(--s3) var(--s4) var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: var(--shadow);
 }
 
 .graphHeader {
@@ -223,8 +233,8 @@
 .tableScroll {
   max-block-size: 260px;
   overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .tableScroll table {
@@ -237,19 +247,19 @@
 .tableScroll td {
   padding-block: 0.25rem;
   padding-inline: 0.5rem;
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--border);
   text-align: end;
 }
 
 .tableScroll th {
-  background: var(--surface2);
+  background: var(--bg-2);
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .tableScroll tbody tr:nth-child(even) td {
-  background: var(--surface2);
+  background: var(--bg-2);
 }
 
 @media (min-width: 52rem) {
@@ -287,6 +297,8 @@
 
   .results {
     margin-block: 0.5rem;
+    padding: var(--s3);
+    font-size: var(--fs-18);
   }
 }
 
@@ -297,7 +309,7 @@
     inset-block-start: 0;
     z-index: 1;
     background: var(--bg);
-    border-block-end: 1px solid var(--line);
+    border-block-end: 1px solid var(--border);
     padding-block-end: 0.25rem;
   }
 

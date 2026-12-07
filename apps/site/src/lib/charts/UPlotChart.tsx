@@ -12,8 +12,8 @@ const token = (name: string) => getComputedStyle(document.body).getPropertyValue
 const resolveColor = (value: string) => (value.startsWith("var(") ? token(value.slice(4, -1)) : value);
 const axisTheme = () => ({
   stroke: token("--muted"),
-  grid: { stroke: token("--grid") },
-  ticks: { stroke: token("--line") },
+  grid: { stroke: token("--divider") },
+  ticks: { stroke: token("--border") },
 });
 
 const HEIGHT_PX = 220;
