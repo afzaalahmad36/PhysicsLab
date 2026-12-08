@@ -346,6 +346,21 @@
     padding-inline: 0.75rem;
   }
 
+  /* The projector button sits in the page bar, on the row of the theory link, not in the controls. */
+  .standard {
+    position: relative;
+  }
+
+  .topAction {
+    position: absolute;
+    inset-block-start: -2.6rem;
+    inset-inline-end: 0;
+  }
+
+  .topAction p {
+    margin: 0;
+  }
+
   .timeline {
     display: flex;
     align-items: center;
@@ -370,18 +385,23 @@
 
 /* Only stick when enough height is left below, e.g. not at large browser zoom. */
 @media (orientation: portrait) and (max-width: 51.99rem) and (min-height: 36rem) {
+  /* Solid, with a hairline as its bottom edge, so content scrolling under it never shows at the seam. */
   .sticky {
     position: sticky;
     inset-block-start: 0;
-    z-index: 1;
+    z-index: 2;
     background: var(--bg);
-    border-block-end: 1px solid var(--border);
-    padding-block-end: 0.25rem;
+    box-shadow: 0 1px 0 var(--border);
+    padding-block: 0.125rem 0.25rem;
   }
 
-  /* A tall portrait screen (a tablet) still leaves most of its height below the scene. */
+  /* The scene and its playback bar together take about 35% of the height (the bar is about 5.5rem), never under 200px of scene. */
+  .sticky .scene:not(.pendulumScene) {
+    min-block-size: 200px;
+  }
+
   .sticky .scene {
-    max-block-size: max(220px, 30dvh);
+    max-block-size: max(200px, calc(35dvh - 6rem));
   }
 
   /* Keep focused controls from being scrolled underneath the sticky scene. */

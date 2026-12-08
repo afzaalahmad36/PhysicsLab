@@ -132,7 +132,8 @@
 - [x] Stage B: projectile lab, same pattern (+0.98 KB accepted by the owner)
 - [x] Stage C: Measure, projector, embed; design review; [PHASE_5D_SUMMARY.md](PHASE_5D_SUMMARY.md)
 - [x] CI green; merged by the owner
-- [ ] Follow-up on `phase-5d-followup`: lock before Play, result tiles, legend once, collapsible explanation, wider frame
+- [x] Follow-up on `phase-5d-followup`: lock before Play, result tiles, legend once, collapsible explanation, wider frame
+- [ ] Phone fix on `fix/phone-lock-and-bar`: lock verified at 360 and 390 px (no leak), projector button in the top bar, sticky scene about 35%
 
 ## Phase 5: Pilot and launch
 
