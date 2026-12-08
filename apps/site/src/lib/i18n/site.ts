@@ -8,6 +8,7 @@ export const siteT = createT({
   "site.language": "Language",
   "embed.open": "Open in PhysicsLab",
   "notfound.title": "Page not found",
+  "notfound.body": "There is no page at this address. It may have moved, or the address may have a typo.",
   "notfound.home": "Go to the home page",
   "offline.title": "You are offline",
   "offline.body":

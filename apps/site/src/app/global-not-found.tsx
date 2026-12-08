@@ -13,6 +13,7 @@ export default function GlobalNotFound() {
       <SiteHeader locale="en" />
       <main className="narrow">
         <h1>{siteTFor("en")("notfound.title")}</h1>
+        <p>{siteTFor("en")("notfound.body")}</p>
         <p>
           <a className="button primary" href="/">
             {siteTFor("en")("notfound.home")}

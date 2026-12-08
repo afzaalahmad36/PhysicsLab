@@ -669,6 +669,7 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `site.language` | Language |
 | `embed.open` | Open in PhysicsLab |
 | `notfound.title` | Page not found |
+| `notfound.body` | There is no page at this address. It may have moved, or the address may have a typo. |
 | `notfound.home` | Go to the home page |
 | `offline.title` | You are offline |
 | `offline.body` | This page is not saved on this device. Pages you have already opened here still work: choose one. |
