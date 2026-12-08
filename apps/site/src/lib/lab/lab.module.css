@@ -293,28 +293,38 @@
   gap: 0.4rem;
 }
 
+/* A numeric table is as wide as its columns, at the start of its card, not stretched across it. Numbers and
+   their headers are right-aligned in mono, so each header sits over its digits. The header row sticks at the
+   top and the last row at the bottom, so the first and last values show while the rest scrolls. */
 .tableScroll {
+  inline-size: fit-content;
+  max-inline-size: 100%;
   max-block-size: 260px;
+  isolation: isolate;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
 }
 
 .tableScroll table {
-  inline-size: 100%;
   border-collapse: collapse;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .tableScroll th,
 .tableScroll td {
+  min-inline-size: 6rem;
   padding-block: 0.25rem;
-  padding-inline: 0.5rem;
+  padding-inline: 1rem;
   border-block-end: 1px solid var(--border);
   text-align: end;
 }
 
 .tableScroll th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
   background: var(--bg-2);
   color: var(--muted);
   font-size: 0.8125rem;
@@ -323,6 +333,13 @@
 
 .tableScroll tbody tr:nth-child(even) td {
   background: var(--bg-2);
+}
+
+.tableScroll tbody tr:last-child td {
+  position: sticky;
+  inset-block-end: 0;
+  background: var(--bg-2);
+  box-shadow: inset 0 1px 0 var(--border);
 }
 
 @media (min-width: 52rem) {

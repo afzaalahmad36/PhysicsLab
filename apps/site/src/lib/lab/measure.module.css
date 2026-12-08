@@ -91,6 +91,7 @@
 
 .scroll {
   max-block-size: 22rem;
+  isolation: isolate;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
@@ -111,6 +112,9 @@
 }
 
 .scroll th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
   background: var(--bg-2);
   color: var(--muted);
   font-size: 0.8125rem;
@@ -119,6 +123,13 @@
 
 .scroll tbody tr:nth-child(even) td {
   background: var(--bg-2);
+}
+
+.scroll tbody tr:last-child td {
+  position: sticky;
+  inset-block-end: 0;
+  background: var(--bg-2);
+  box-shadow: inset 0 1px 0 var(--border);
 }
 
 .result {
