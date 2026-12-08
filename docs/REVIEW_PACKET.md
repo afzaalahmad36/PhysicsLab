@@ -221,6 +221,8 @@ Source: `apps/site/src/lib/i18n/common.ts`. Mode names, playback, tabs, projecto
 | `graph.axis.time` | t (s) |
 | `graph.tableToggle` | View as table |
 | `graph.tableToggleFor` | View as table: {graph} |
+| `graph.graphToggle` | View as graph |
+| `graph.graphToggleFor` | View as graph: {graph} |
 | `unit.metres` | {value} m |
 | `unit.seconds` | {value} s |
 

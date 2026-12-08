@@ -129,7 +129,7 @@ test("each graph can be viewed as a table", async ({ page }) => {
   await openLab(page, "?mode=free");
   await openTab(page, "Graph");
   await showGraph(page, "Velocity against time");
-  const toggle = page.getByRole("button", { name: "View as table: Velocity against time" });
+  const toggle = page.getByRole("button", { name: /^View as (table|graph): Velocity against time/ });
   await toggle.click();
   await expect(page.locator('[data-graph="vt"] tbody tr')).toHaveCount(21);
   await toggle.click();
@@ -187,7 +187,7 @@ test("a graph opened after scrubbing shows the cursor at that time", async ({ pa
   await openTab(page, "Graph");
   if (!isPhone(page)) {
     // Remount the chart, as opening the Graph tab does on a phone.
-    const toggle = page.getByRole("button", { name: /View as table/ });
+    const toggle = page.getByRole("button", { name: /View as (table|graph)/ });
     await toggle.click();
     await toggle.click();
   }
