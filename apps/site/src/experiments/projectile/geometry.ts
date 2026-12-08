@@ -21,6 +21,13 @@ export function ticks(max: number, step: number): number[] {
   return Array.from({ length: count + 1 }, (_, i) => Number((i * step).toPrecision(12)));
 }
 
+/** The height at which this flight fills the width, so that the plot has no room to spare above it. */
+export const sceneHeightPx = (widthPx: number, xExtentM: number, yExtentM: number) =>
+  SCENE_PADDING.top +
+  SCENE_PADDING.bottom +
+  (Math.max(yExtentM, MIN_EXTENT_M) * Math.max(widthPx - SCENE_PADDING.start - SCENE_PADDING.end, 1)) /
+    Math.max(xExtentM, MIN_EXTENT_M);
+
 export function sceneLayout(widthPx: number, heightPx: number, xExtentM: number, yExtentM: number) {
   const plotWidth = Math.max(widthPx - SCENE_PADDING.start - SCENE_PADDING.end, 1);
   const plotHeight = Math.max(heightPx - SCENE_PADDING.top - SCENE_PADDING.bottom, 1);

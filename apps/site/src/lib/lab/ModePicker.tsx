@@ -28,6 +28,21 @@ export function ModePicker<Mode extends string>({ modes, selected, label, onSele
   );
 }
 
+/** The main results as a few large values with small labels. The full sentence follows it, so a screen
+ *  reader is given that and not these. */
+export function ResultTiles({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <div className={styles.tiles} aria-hidden="true">
+      {items.map(([label, value]) => (
+        <div key={label}>
+          <small>{label}</small>
+          <b>{value}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Which graph to show when the page has room for one at a time (see lab.module.css; with more room
 // than that, or on a phone, every graph is shown and this is hidden). The buttons are the graphs' titles.
 export function GraphSwitch({

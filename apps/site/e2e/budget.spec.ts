@@ -50,6 +50,8 @@ test("lab: JavaScript of a normal visit", async ({ page }) => {
   await openLab(page, "");
   await page.locator('input[value="x4"]').check();
   await page.getByRole("button", { name: "Lock in my answer" }).click();
+  // The result and the graph stay hidden until the run is played.
+  await page.getByRole("button", { name: "Play" }).click();
   await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   await page.waitForLoadState("networkidle");
 

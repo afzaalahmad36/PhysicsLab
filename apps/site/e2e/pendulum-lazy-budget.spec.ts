@@ -67,6 +67,8 @@ test("the Measure chunk is under its cap, and all chunks under theirs", async ({
   await page.goto("/lab/pendulum/");
   await page.locator('input[value="double"]').check();
   await page.getByRole("button", { name: "Lock in my answer" }).click();
+  // The result and the graph stay hidden until the run is played.
+  await page.getByRole("button", { name: "Play" }).click();
   await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   await page.getByRole("radio", { name: "Advanced" }).check();
   await expect(page.locator("[data-graph] canvas")).toHaveCount(2);

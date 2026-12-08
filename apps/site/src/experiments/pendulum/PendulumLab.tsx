@@ -6,7 +6,7 @@ import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
 import styles from "../../lib/lab/lab.module.css";
-import { GraphSwitch, ModePicker } from "../../lib/lab/ModePicker";
+import { GraphSwitch, ModePicker, ResultTiles } from "../../lib/lab/ModePicker";
 import { ParamControl } from "../../lib/lab/ParamControl";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
 import { writeViewToUrl, type View } from "../../lib/lab/view";
@@ -26,7 +26,7 @@ import {
 } from "./definition";
 import { CONTROLS } from "./mode-controls";
 import { AngleGraph, AngleTable, EnergyGraph, EnergyTable } from "./Graphs";
-import { energyText, formatStepMs, periodText, spinText } from "./results";
+import { energyText, formatStepMs, periodText, periodTiles, spinText } from "./results";
 import { commitAnswer, newQuestion, observed } from "./question";
 import { effectiveSettings, runPendulum } from "./run";
 import { Scene } from "./Scene";
@@ -105,6 +105,9 @@ export function PendulumLab() {
 
   // Reduced motion: there is no Play, so a committed answer goes straight to the end.
   const watching = question?.phase === "observe";
+  // A committed answer's result stays hidden until its run is played: the numbers and the whole curve
+  // would give the answer away.
+  const veiled = locked || (watching && !playback.playing && playback.timeS === 0);
   useEffect(() => {
     if (reducedMotion && watching) seek(run.durationS);
   }, [reducedMotion, watching, run.durationS, seek]);
@@ -266,7 +269,7 @@ export function PendulumLab() {
     </>
   );
 
-  const position = locked ? null : (
+  const position = veiled ? null : (
     <p data-testid="state">
       {t("playback.state", {
         timeS: formatNumber(playback.timeS, 2),
@@ -276,11 +279,14 @@ export function PendulumLab() {
     </p>
   );
 
-  const results = locked ? null : (
+  const results = veiled ? null : (
     <>
-      <p className={styles.results} data-testid="results">
-        {periods}
-      </p>
+      <div className={styles.resultCard}>
+        <ResultTiles items={periodTiles(run)} />
+        <p className={styles.results} data-testid="results">
+          {periods}
+        </p>
+      </div>
       {drift && <p data-testid="energy-drift">{drift}</p>}
       {spin && <p data-testid="spin">{spin}</p>}
       {debug && (
@@ -299,8 +305,8 @@ export function PendulumLab() {
   // With room for one graph at a time the other is only hidden, so both stay in the page.
   const energy = mode === "advanced" && run.energyChange;
   const shown = energy ? graphId : "theta";
-  const graphs = locked ? (
-    lockedNote
+  const graphs = veiled ? (
+    locked ? lockedNote : null
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
       {energy && (
@@ -345,12 +351,12 @@ export function PendulumLab() {
     return (
       <div className={styles.lab}>
         {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-        <Announcer message={locked ? "" : drift ? `${periods} ${drift}` : periods} />
+        <Announcer message={veiled ? "" : drift ? `${periods} ${drift}` : periods} />
         <Suspense fallback={<p>{t("lab.loading")}</p>}>
           <Projector
             scene={<section aria-label={t("section.scene")}>{scene}</section>}
             readout={
-              locked ? null : (
+              veiled ? null : (
                 <>
                   {position}
                   {results}
@@ -389,7 +395,7 @@ export function PendulumLab() {
   return (
     <div className={`${styles.lab} ${styles.standard}`}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-      <Announcer message={locked ? "" : drift ? `${periods} ${drift}` : periods} />
+      <Announcer message={veiled ? "" : drift ? `${periods} ${drift}` : periods} />
 
       {tabbed ? (
         <>
@@ -420,7 +426,7 @@ export function PendulumLab() {
             )}
             {tab === "graph" && graphs}
             {tab === "data" && locked && lockedNote}
-            {tab === "data" && !locked && (
+            {tab === "data" && !veiled && (
               <>
                 {position}
                 <section>
@@ -453,8 +459,8 @@ export function PendulumLab() {
             <section aria-label={t("section.controls")}>
               {results}
               {position}
-              {questionCard}
               {controls}
+              {questionCard}
             </section>
           </div>
         </>

@@ -3,6 +3,16 @@ import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
 import type { PendulumRun } from "./run";
 
+/** The three numbers of the sentence below, for the large tiles. */
+export const periodTiles = (run: PendulumRun): [string, string][] => [
+  [t("results.exact"), t("unit.seconds", { value: formatNumber(run.exactPeriodS, 3) })],
+  [t("results.small"), t("unit.seconds", { value: formatNumber(run.smallPeriodS, 3) })],
+  [
+    t("results.difference"),
+    t("unit.percent", { value: formatNumber((run.exactPeriodS / run.smallPeriodS - 1) * 100, 2) }),
+  ],
+];
+
 export function periodText(run: PendulumRun): string {
   const ratio = run.exactPeriodS / run.smallPeriodS;
   const key = run.settings.dampingPerS > 0 ? "results.periodsUndamped" : "results.periods";

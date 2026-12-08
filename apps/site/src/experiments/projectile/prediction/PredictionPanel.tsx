@@ -104,12 +104,16 @@ export function PredictionPanel({ prediction, onCommit, onNext, onClose }: Props
             <p className={card.verdict}>
               {predictionT(isCorrect(prompt, answer) ? "prediction.correct" : "prediction.wrong")}
             </p>
-            <ul>
-              {prompt.evidence().map((item, i) => (
-                <li key={i}>{predictionT(item.key, item.values)}</li>
-              ))}
-            </ul>
-            <p>{predictionT(prompt.explanationKey)}</p>
+            {/* Closed at first, so that the controls stay in view. */}
+            <details>
+              <summary>{predictionT("prediction.why")}</summary>
+              <ul>
+                {prompt.evidence().map((item, i) => (
+                  <li key={i}>{predictionT(item.key, item.values)}</li>
+                ))}
+              </ul>
+              <p>{predictionT(prompt.explanationKey)}</p>
+            </details>
           </div>
         )}
       </div>

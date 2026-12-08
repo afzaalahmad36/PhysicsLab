@@ -101,3 +101,13 @@
     max-block-size: 45dvh;
   }
 }
+
+/* The result tiles follow the large type. */
+.readout [data-testid="results"] {
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.readout b {
+  font-size: 1.5em;
+}
