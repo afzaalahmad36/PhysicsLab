@@ -531,6 +531,7 @@ export function ProjectileLab() {
 
       {tabbed ? (
         <>
+          <div className={styles.topAction}>{projectorButton}</div>
           {/* An unanswered question comes first, and the empty scene does not stick: otherwise it
               would push the answers off a small screen. Keys keep the typed answer on reorder. */}
           {locked && <Fragment key="ask">{questionCard}</Fragment>}
@@ -552,7 +553,6 @@ export function ProjectileLab() {
             {tab === "controls" && (
               <div className={styles.tabbedControls}>
                 {modePicker}
-                {projectorButton}
                 {controls}
               </div>
             )}

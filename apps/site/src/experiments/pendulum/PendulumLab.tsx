@@ -399,6 +399,7 @@ export function PendulumLab() {
 
       {tabbed ? (
         <>
+          <div className={styles.topAction}>{projectorButton}</div>
           {/* An unanswered question comes first, and the scene does not stick: otherwise it would
               push the answers off a small screen. Keys keep the typed answer on reorder. */}
           {locked && <Fragment key="ask">{questionCard}</Fragment>}
@@ -420,7 +421,6 @@ export function PendulumLab() {
             {tab === "controls" && (
               <div className={styles.tabbedControls}>
                 {modePicker}
-                {projectorButton}
                 {controls}
               </div>
             )}
