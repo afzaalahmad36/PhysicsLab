@@ -25,9 +25,9 @@ for (const mode of ["guided", "free", "advanced"]) {
       await check(page, `${mode}, ${tab}`);
     }
     await openTab(page, "Graph");
-    for (const button of await page.getByRole("button", { name: /View as table/ }).all()) {
-      await button.click();
-    }
+    // Each button turns into "View as graph" once pressed, so the next one is always the first left.
+    const toggles = page.getByRole("button", { name: /View as table/ });
+    while (await toggles.count()) await toggles.first().click();
     await check(page, `${mode}, graphs as tables`);
   });
 }

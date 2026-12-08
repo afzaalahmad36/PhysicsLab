@@ -31,11 +31,10 @@ export function GraphPanel({ id, title, series, table, ...chart }: Props) {
         <span>{title}</span>
         <button
           type="button"
-          aria-pressed={asTable}
-          aria-label={t("graph.tableToggleFor", { graph: title })}
+          aria-label={t(asTable ? "graph.graphToggleFor" : "graph.tableToggleFor", { graph: title })}
           onClick={() => setAsTable(!asTable)}
         >
-          {t("graph.tableToggle")}
+          {t(asTable ? "graph.graphToggle" : "graph.tableToggle")}
         </button>
       </figcaption>
 
