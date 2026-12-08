@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { formatNumber } from "../format";
 import { commonT as t } from "../i18n/common";
 import { PLAYBACK_RATES, type PlaybackRate } from "../playback/clock";
@@ -79,6 +80,7 @@ export function PlaybackBar({
           max={noFlight ? 1 : durationS}
           step="any"
           value={noFlight ? 0 : playback.timeS}
+          style={{ "--p": noFlight ? 0 : playback.timeS / durationS } as CSSProperties}
           aria-valuetext={noFlight ? undefined : t("unit.seconds", { value: time })}
           onChange={(event) => playback.seek(Number(event.target.value))}
         />
