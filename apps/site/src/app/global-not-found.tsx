@@ -3,6 +3,7 @@
 import "./globals.css";
 import { RootShell } from "../views/RootShell";
 import { pageTitle, siteTFor } from "../views/shared";
+import { SiteFooter } from "../views/SiteFooter";
 import { SiteHeader } from "../views/SiteHeader";
 
 export const metadata = { title: pageTitle("en", siteTFor("en")("notfound.title")) };
@@ -20,6 +21,7 @@ export default function GlobalNotFound() {
           </a>
         </p>
       </main>
+      <SiteFooter locale="en" />
     </RootShell>
   );
 }

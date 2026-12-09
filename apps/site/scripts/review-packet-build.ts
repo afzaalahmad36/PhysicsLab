@@ -34,6 +34,7 @@ const CATALOGS: readonly { file: string; title: string; note: string }[] = [
   { file: "src/lib/i18n/theory.ts", title: "Theory pages: page text around the content", note: "Banner, table headings, labels." },
   { file: "src/lib/i18n/site.ts", title: "Site pages", note: "Description, offline and 404 pages." },
   { file: "src/lib/i18n/home.ts", title: "Home page", note: "Tagline, lab descriptions, tags and the four steps." },
+  { file: "src/lib/i18n/about.ts", title: "Footer and About page", note: "Licence line, draft status, mission, review status, attribution and the privacy note." },
   { file: "src/lib/i18n/teacher.ts", title: "Teacher page (assignment links)", note: "Form labels and notes for teachers." },
 ];
 

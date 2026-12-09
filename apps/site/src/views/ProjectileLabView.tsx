@@ -4,6 +4,7 @@ import styles from "../lib/lab/lab.module.css";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
 import { gated } from "./gated";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { pageMetadata, pageTitle, siteTFor, tFor } from "./shared";
 
@@ -23,6 +24,7 @@ export function ProjectileLabView({ locale }: { locale: Locale }) {
       </p>
       {gated(locale, <ProjectileLab />)}
       </main>
+      <SiteFooter locale={locale} />
     </>
   );
 }

@@ -480,6 +480,16 @@
    or narrow window keeps the page layout above. The lab's own element takes no box of its own, so that
    its mode switch and projector button join the page title in the bar. */
 @media (min-width: 52rem) and (min-height: 45rem) {
+  :global(body):has(> .frame) {
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvh;
+  }
+
+  :global(body):has(> .frame) > :is(header, footer) {
+    flex: none;
+  }
+
   .frame {
     display: grid;
     max-inline-size: 100rem;
@@ -489,8 +499,11 @@
     column-gap: var(--s4);
     row-gap: var(--s2);
     box-sizing: border-box;
-    /* The site header is 48 px and its border 1 px (globals.css). */
-    block-size: calc(100dvh - 49px);
+    /* The page is a column of the site header, this frame and the site footer (Phase 5F): the frame
+       takes what they leave, so the footer may wrap without moving anything out of view. */
+    flex: 1 1 0;
+    inline-size: 100%;
+    min-block-size: 0;
     padding-block: var(--s2) var(--s3);
   }
 

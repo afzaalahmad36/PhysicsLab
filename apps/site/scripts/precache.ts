@@ -20,7 +20,9 @@ const EXCLUDED = [
   /^sitemap\.xml$/,
   // Next's route data for client-side navigation. The site uses plain links, so nothing asks for
   // these (e2e/offline.spec.ts checks that no page does).
-  /(^|\/)__next[^/]*$/,
+  // This includes the per-page files in a `__next.*` folder (`__next.x/lab/pendulum/__PAGE__.txt`), which
+  // an earlier pattern, matching only the last path segment, let through (Phase 5F, about 38 KB gzip).
+  /(^|\/)__next[^/]*(\/|$)/,
   /(^|\/)index\.txt$/,
   // Error pages the browser never navigates to by itself.
   /^404\.html$/,

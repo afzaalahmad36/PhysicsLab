@@ -6,6 +6,7 @@ import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
 import { HeroArt, PendulumIcon, ProjectileIcon } from "./art";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { pageMetadata, siteTFor, tFor } from "./shared";
 
@@ -88,6 +89,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </li>
         </ul>
       </main>
+      <SiteFooter locale={locale} />
     </>
   );
 }

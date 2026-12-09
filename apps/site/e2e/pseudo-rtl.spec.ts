@@ -8,6 +8,7 @@ import { expect, test } from "./helpers";
 const PAGES = [
   "/xx-rtl/",
   "/xx-rtl/offline/",
+  "/xx-rtl/about/",
   "/xx-rtl/theory/projectile/",
   "/xx-rtl/theory/pendulum/",
 ];

@@ -1,6 +1,7 @@
 import { pendulumT } from "../lib/i18n/pendulum";
 import { forLocale } from "../lib/i18n/server";
 import { localePath, type Locale } from "../lib/locale";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { pageMetadata, pageTitle, siteTFor, tFor } from "./shared";
 
@@ -31,6 +32,7 @@ export function OfflineView({ locale }: { locale: Locale }) {
         </li>
       </ul>
       </main>
+      <SiteFooter locale={locale} />
     </>
   );
 }

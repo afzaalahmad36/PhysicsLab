@@ -642,3 +642,62 @@ table {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Site footer (Phase 5F): licences, draft status, About and repository. On a wide, tall window the lab
+   frame shares the page with it (lab.module.css), so it stays short. */
+.siteFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s5);
+  padding-block: var(--s2);
+  padding-inline: max(var(--s4), calc((100% - 72rem) / 2 + var(--s4)));
+  border-block-start: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+.siteFooter p,
+.siteFooter ul {
+  margin: 0;
+}
+
+.siteFooter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+.siteFooter a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+}
+
+/* The projector view is for a room, not for reading: no footer. The lab's own code is not touched
+   (a lab's JavaScript must not grow for this), so the page is asked whether the projector is open. */
+body:has([data-testid="projector"]) .siteFooter {
+  display: none;
+}
+
+/* The About page: text that is read. */
+.prose h2 {
+  margin-block: var(--s6) var(--s2);
+}
+
+.prose ul {
+  padding-inline-start: var(--s5);
+}
+
+.prose li {
+  margin-block-end: var(--s2);
+}
+
+.prose a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+}
