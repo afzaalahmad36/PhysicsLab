@@ -133,7 +133,13 @@
 - [x] Stage C: Measure, projector, embed; design review; [PHASE_5D_SUMMARY.md](PHASE_5D_SUMMARY.md)
 - [x] CI green; merged by the owner
 - [x] Follow-up on `phase-5d-followup`: lock before Play, result tiles, legend once, collapsible explanation, wider frame
-- [ ] Phone fix on `fix/phone-lock-and-bar`: lock verified at 360 and 390 px (no leak), projector button in the top bar, sticky scene about 35%
+- [x] Phone fix on `fix/phone-lock-and-bar`: lock verified at 360 and 390 px (no leak), projector button in the top bar, sticky scene about 35%
+
+## Phase 5E: polish (byte-neutral)
+
+- [x] Explanation open by default, with tests; dark screen and edge; time slider fill; 404 sentence; Measure tables; CONTRIBUTING.md; [PHASE_5E_SUMMARY.md](PHASE_5E_SUMMARY.md)
+- [ ] Pendulum placeholder before Play: waiting for the owner (new string, +0.028 KB)
+- [ ] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch
 
