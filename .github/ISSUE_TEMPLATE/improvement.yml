@@ -1,0 +1,16 @@
+name: Suggestion
+description: An idea for the labs, the theory pages, the teacher tools or the documentation.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would help a student or a teacher, and in what situation.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything similar you have used
+      description: Describe it in your own words. Please do not paste text or pictures from other sites.

@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  # TODO-owner: replace with a real contact address or private reporting page before launch.
+  - name: Contact the maintainers
+    url: https://example.invalid/TODO-owner-contact
+    about: TODO-owner (contact address)
