@@ -138,7 +138,7 @@
 ## Phase 5E: polish (byte-neutral)
 
 - [x] Explanation open by default, with tests; dark screen and edge; time slider fill; 404 sentence; Measure tables; CONTRIBUTING.md; [PHASE_5E_SUMMARY.md](PHASE_5E_SUMMARY.md)
-- [ ] Pendulum placeholder before Play: waiting for the owner (new string, +0.028 KB)
+- [x] Pendulum placeholder before Play (approved: `graph.press`, +0.028 KB)
 - [ ] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch

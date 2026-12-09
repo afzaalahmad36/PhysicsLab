@@ -306,7 +306,7 @@ export function PendulumLab() {
   const energy = mode === "advanced" && run.energyChange;
   const shown = energy ? graphId : "theta";
   const graphs = veiled ? (
-    locked ? lockedNote : null
+    locked ? lockedNote : <p>{t("graph.press")}</p>
   ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
       {energy && (

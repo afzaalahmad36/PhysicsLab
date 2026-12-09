@@ -10,7 +10,7 @@ Screenshots: `docs/design/before-5e/` and `docs/design/after-5e/`, 20 views at 1
 |---|---|---|
 | 1 | Tables | Lab tables were done in PR #9. Here the Measure tables follow: up to four columns they are as wide as their columns, five or more (the trials) keep the full width; mono right-aligned numbers, sticky header and last row, scrolling inside the card. |
 | 2 | Explanation text | **Fixed.** The catalog is complete (every question has an explanation and evidence, checked by a unit test), but the `<details>` was closed by default, so the heading had nothing under it. It is now open (`<details open>`); a student may still fold it. New e2e test walks every question in both labs. |
-| 3 | Pendulum blank graph before Play | **Not done: needs your decision.** No existing pendulum string fits (see below). |
+| 3 | Pendulum blank graph before Play | **Done** (approved by the owner): new string `graph.press`, "Press Play to see the graph.", shown in the graph area after committing and before Play. The projectile already shows "Launch to see the results." there, so it is unchanged. |
 | 4 | Dark theme | Screen `#050a08` (was `#0c1512`, 1.00:1 against the page) with a `#5b6d65` edge, 3.4:1 against the page. `accent-color` is now on `:root` (one rule, the checkbox rule removed); `color-scheme: light dark` was already set. |
 | 5 | Time slider | Filled track, using the existing `--p` mechanism: 2 lines in `PlaybackBar.tsx`, +0.005 KB. |
 | 6 | 404 | Heading and link existed; one sentence added (`notfound.body`). Server page: no JS. |
@@ -20,11 +20,9 @@ Screenshots: `docs/design/before-5e/` and `docs/design/after-5e/`, 20 views at 1
 **Item 2 reverses part of the 5D follow-up** (item 6 there asked for the explanation to be collapsed after the
 answer). The controls stay in view because they come before the question card in the right column.
 
-**Item 3.** The pendulum catalog has only `prediction.locked` ("Make your prediction first...", wrong after
-committing) and the lazy prediction chunk has `prediction.watch` ("Now press Play and watch to the end."),
-which the question card already shows. Using it would pull that catalog into the main chunk. A new string
-(for example "Press Play to see the graph.") costs **+0.028 KB** on the pendulum (203.661 to 203.689 by the method
-below; measured and reverted). The projectile is not affected. Say if you want it.
+**Item 3.** No existing pendulum string fit: `prediction.locked` says to make a prediction first (wrong after
+committing) and `prediction.watch` lives in the lazy prediction chunk. The owner approved one new string, which cost
++0.028 KB. The Data tab on a phone is still empty between committing and Play; only the graph area was asked for.
 
 ## Bytes (gzip level 9, 1 KB = 1000 B)
 
@@ -34,10 +32,10 @@ visit; the differences are valid. Main is `6e8167b`.
 | | main | 5E | growth |
 |---|---|---|---|
 | Projectile lab, JS | 206.837 | 206.849 | +0.012 |
-| Pendulum lab, JS | 203.661 | 203.661 | 0.000 |
-| Embeds, JS | 206.768 / 203.590 | 206.779 / 203.591 | +0.011 / +0.001 |
-| Teacher page, JS | 198.490 | 198.490 | 0 |
-| Precache | 449.0 | 449.1 | +0.1 (CSS, the 404 sentence) |
+| Pendulum lab, JS | 203.661 | 203.689 | +0.028 (the new string) |
+| Embeds, JS | 206.768 / 203.590 | 206.779 / 203.621 | +0.011 / +0.031 |
+| Teacher page, JS | 198.490 | 198.504 | +0.014 |
+| Precache | 449.0 | 449.2 | +0.2 (CSS, the 404 sentence, the new string) |
 
 Both labs stay under the 190 KB normal-visit rule (the budget specs pass). No new dependency, font or image.
 
@@ -66,9 +64,9 @@ for the new layout.
 
 ## Tests
 
-Lint, typecheck, 207 engine and 495 site unit tests, desktop, phone-360 and offline projects (325 passed,
+Lint, typecheck, 207 engine and 495 site unit tests, desktop, phone-360 and offline projects (327 passed,
 48 skipped) and pseudo-RTL (20 passed). Axe runs in the existing specs in light and dark.
 
 New: `test/explanation-text.test.ts` (every question's explanation and evidence are real text, no
 placeholder left), `e2e/explanation-visible.spec.ts` (every question in both labs shows its explanation
-after Play). **No existing spec was edited.**
+after Play). `e2e/pendulum-placeholder.spec.ts` (the placeholder shows before Play and goes after). **No existing spec was edited.**
