@@ -24,6 +24,9 @@
 /teacher/*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
+/about/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
 /offline/*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
@@ -62,6 +65,8 @@
 /embed/*
   Cache-Control: no-cache
 /teacher/*
+  Cache-Control: no-cache
+/about/*
   Cache-Control: no-cache
 /index.txt
   Cache-Control: no-cache

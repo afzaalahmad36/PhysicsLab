@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/katex-assets.ts && next dev",
     "typecheck": "next typegen && tsc",
-    "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts && node scripts/precache.ts",
+    "build": "node scripts/katex-assets.ts && next build && node scripts/site-files.ts && node scripts/precache.ts && node scripts/check-placeholders.ts",
     "test": "vitest run",
     "build:test": "node scripts/build-test.ts",
     "review-packet": "node scripts/review-packet.ts",

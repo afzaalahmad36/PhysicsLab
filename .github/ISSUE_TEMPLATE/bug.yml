@@ -1,0 +1,27 @@
+name: Bug
+description: Something does not work, looks broken, or is hard to use.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or link
+      description: The address, including the settings in it.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: For example, an Android phone model and its browser, or a laptop and its browser.
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Offline
+      options:
+        - label: It happens when the device is offline

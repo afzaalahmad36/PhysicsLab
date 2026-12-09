@@ -27,6 +27,8 @@ const FILES: Record<string, string> = {
   "index.txt": "rsc",
   "__next._tree.txt": "rsc",
   "lab/pendulum/__next._full.txt": "rsc",
+  "__next.!KGVuKQ/lab/pendulum/__PAGE__.txt": "rsc",
+  "lab/pendulum/__next.!KGVuKQ/lab/pendulum/__PAGE__.txt": "rsc",
   "404.html": "nf",
   "404/index.html": "nf",
   "_not-found/index.html": "nf",

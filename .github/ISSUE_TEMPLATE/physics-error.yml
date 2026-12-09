@@ -1,0 +1,27 @@
+name: Physics error
+description: A formula, number, explanation or worked example on the site looks wrong.
+labels: ["physics"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Nothing on the site has had an outside physics review yet, so reports like this matter most.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The page address, or the lab and the settings (copy the link from the address bar).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What the site says or shows, and what you think it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A textbook, syllabus or calculation that supports your view. Leave out text you cannot share under a free licence.

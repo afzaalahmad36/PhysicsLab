@@ -6,6 +6,7 @@ import { forLocale } from "../lib/i18n/server";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
 import { gated } from "./gated";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { pageMetadata, pageTitle, siteTFor } from "./shared";
 
@@ -29,6 +30,7 @@ export function PendulumLabView({ locale }: { locale: Locale }) {
       </p>
       {gated(locale, <PendulumLab />)}
       </main>
+      <SiteFooter locale={locale} />
     </>
   );
 }

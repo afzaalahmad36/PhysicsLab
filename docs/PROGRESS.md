@@ -139,6 +139,13 @@
 
 - [x] Explanation open by default, with tests; dark screen and edge; time slider fill; 404 sentence; Measure tables; CONTRIBUTING.md; [PHASE_5E_SUMMARY.md](PHASE_5E_SUMMARY.md)
 - [x] Pendulum placeholder before Play (approved: `graph.press`, +0.028 KB)
+- [x] CI green; merged by the owner (PR #10)
+
+## Phase 5F: launch readiness (no features, no lab changes)
+
+- [x] Footer on every page except projector and embed; About page with the privacy note; README; community files; issue and PR templates
+- [x] docs/LAUNCH.md (SITE_URL steps, checklist); build fails on `TODO-owner`/`TODO-verify` once SITE_URL is real
+- [x] Precache route-data exclusion fixed (owner approved): 424 KB; [PHASE_5F_SUMMARY.md](PHASE_5F_SUMMARY.md)
 - [ ] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch

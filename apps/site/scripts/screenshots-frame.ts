@@ -2,6 +2,7 @@
 // `node scripts/screenshots-frame.ts <label> [light|dark] [full|view]` (after `pnpm build`).
 // Writes docs/design/<label>/<view>-<width>x<height>[-dark].png and prints how far each page scrolls.
 // "full" shows the whole page (the "before"); "view" shows only what a student sees without scrolling.
+// A sixth argument limits the views: a comma list of names such as about,home.
 // Not part of the site, not precached, not run in CI. Set CHANNEL=chrome to use the installed Chrome.
 import { chromium, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
@@ -12,6 +13,7 @@ const label = process.argv[2] ?? "before-5d";
 const scheme = process.argv[3] === "dark" ? "dark" : "light";
 const fullPage = process.argv[4] !== "view";
 const only = process.argv[5]; // optional: a comma list of sizes such as 1280x720,360x740
+const names = process.argv[6]?.split(","); // optional: a comma list of view names
 const OUT = resolve(import.meta.dirname, "../out");
 const TARGET = resolve(import.meta.dirname, "../../../docs/design", label);
 const SIZES = [
@@ -79,6 +81,7 @@ const VIEWS: View[] = [
   { name: "projectile-measure-fitted", path: "/lab/projectile/?mode=measure&seed=4242&noise=1&mystery=0&task=g", steps: readings },
   { name: "pendulum-explained", path: "/lab/pendulum/", steps: explained },
   { name: "home", path: "/" },
+  { name: "about", path: "/about/" },
   { name: "notfound", path: "/404.html" },
   { name: "projectile-projector", path: "/lab/projectile/?mode=free&view=projector" },
   { name: "embed-pendulum", path: "/embed/pendulum/?mode=guided" },
@@ -99,6 +102,7 @@ try {
     });
     const page = await context.newPage();
     for (const view of VIEWS) {
+      if (names && !names.includes(view.name)) continue;
       await page.goto(server.origin + view.path);
       await page.locator("main").waitFor();
       if (view.path.includes("/lab/")) await page.locator("main [data-testid], main button").first().waitFor();
