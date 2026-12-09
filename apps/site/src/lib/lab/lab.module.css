@@ -170,9 +170,10 @@
   box-shadow: var(--shadow);
 }
 
+/* Normal weight: on a phone the bar's first row is nearly full, and a bolder label wraps it on systems
+   with wider fonts (Linux CI), which pushes the sticky scene past a third of the height. */
 .playback label {
   color: var(--text-2);
-  font-weight: 550;
 }
 
 .timeline {

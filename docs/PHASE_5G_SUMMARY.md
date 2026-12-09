@@ -57,7 +57,11 @@ footer's warning mark is drawn by CSS, which brought it to 431.7 KB. What remain
   tokens); a theory test for the section list and its ids.
 - Changed: `e2e/dark-theme.spec.ts` checks the new dark page colour.
 - Unit tests, typecheck, lint, build and the full browser suite (axe in both themes, the 1280×720 frame, phone
-  layout, pseudo right-to-left locale, budgets, offline) pass; see the PR for CI.
+  layout, pseudo right-to-left locale, budgets, offline) pass locally.
+- **What differed on Linux CI:** three phone specs failed there (the sticky scene measured 358 to 382 px against
+  310 and 370). The playback label had been made semi-bold; Linux's fallback fonts draw that as full bold, which
+  is wider, and the bar's first row wrapped. The label is back to normal weight: the row is now 276 px against
+  main's 282 px (every part no wider than in 5F), out of 328.
 
 ## Not checked
 
