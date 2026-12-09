@@ -53,7 +53,7 @@ async function explained(page: Page) {
 async function readings(page: Page) {
   const tab = page.getByRole("tab", { name: "Instrument" });
   if (await tab.count()) await tab.click();
-  for (const height of ["1", "5", "10", "20"]) {
+  for (const height of ["20", "30", "45"]) {
     await page.getByRole("spinbutton", { name: "Launch height h (m)" }).fill(height);
     await page.getByRole("button", { name: "Take reading" }).click();
   }
@@ -76,10 +76,10 @@ const VIEWS: View[] = [
   { name: "projectile-free", path: "/lab/projectile/?mode=free" },
   { name: "projectile-challenge", path: "/lab/projectile/?mode=guided&challenge=target-40" },
   { name: "projectile-measure", path: "/lab/projectile/?mode=measure&seed=4242" },
-  { name: "projectile-measure-fitted", path: "/lab/projectile/?mode=measure&seed=4242", steps: readings },
+  { name: "projectile-measure-fitted", path: "/lab/projectile/?mode=measure&seed=4242&noise=1&mystery=0&task=g", steps: readings },
   { name: "pendulum-explained", path: "/lab/pendulum/", steps: explained },
   { name: "home", path: "/" },
-  { name: "notfound", path: "/no-such-page/" },
+  { name: "notfound", path: "/404.html" },
   { name: "projectile-projector", path: "/lab/projectile/?mode=free&view=projector" },
   { name: "embed-pendulum", path: "/embed/pendulum/?mode=guided" },
   { name: "embed-projectile", path: "/embed/projectile/?mode=guided" },
