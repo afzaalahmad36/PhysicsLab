@@ -20,7 +20,7 @@ import {
 import { fillPlaceholders, renderMarkdown } from "../src/lib/content/render";
 
 const source = readFileSync("src/content/en/theory/projectile.md", "utf8").replace(/\r\n/g, "\n");
-const { frontmatter, html } = await renderMarkdown(source, workedExampleValues());
+const { frontmatter, html, toc } = await renderMarkdown(source, workedExampleValues());
 const derivation = source.slice(source.indexOf("## Derivation"), source.indexOf("## Worked example"));
 const example = source.slice(
   source.indexOf("## Worked example"),
@@ -224,6 +224,17 @@ describe("page template", () => {
     ]);
     expect(frontmatter.syllabus.length).toBeGreaterThan(0);
     expect(frontmatter.references.length).toBeGreaterThan(0);
+  });
+
+  it("lists its sections for the page's contents, each a link target that does not depend on the language", () => {
+    expect(toc).toEqual([
+      { id: "s1", title: "The question" },
+      { id: "s2", title: "Assumptions" },
+      { id: "s3", title: "Derivation" },
+      { id: "s4", title: "Worked example" },
+      { id: "s5", title: "Common misconceptions" },
+    ]);
+    for (const { id } of toc) expect(html).toMatch(new RegExp(`<section[^>]* id="${id}"`));
   });
 
   it("records authorship and says it is a draft", () => {

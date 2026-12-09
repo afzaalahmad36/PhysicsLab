@@ -20,4 +20,9 @@ export const theoryT = createT({
   "theory.table.force": "Force overstated by",
   "theory.table.period": "Period longer by",
   "theory.pendulumLink": "Pendulum theory",
+  "theory.breadcrumb": "You are here",
+  "theory.crumb": "Theory",
+  "theory.onThisPage": "On this page",
+  "theory.tryIt": "Try it yourself",
+  "theory.tryItBody": "Change the values in the lab, then check the results against this page.",
 });

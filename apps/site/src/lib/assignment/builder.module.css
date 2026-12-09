@@ -6,11 +6,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .builder legend {
   padding-inline: var(--s2);
-  font-weight: 650;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .builder h2 {
@@ -61,14 +63,14 @@
 .copy input,
 .copy textarea {
   padding: var(--s2) var(--s3);
-  border: 2px solid var(--control);
+  border: 1px dashed var(--control);
   border-radius: var(--radius-control);
   background: var(--bg-2);
   color: var(--text);
   inline-size: 100%;
   box-sizing: border-box;
   font: inherit;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.875rem;
 }
 
@@ -80,8 +82,8 @@
 .preview {
   inline-size: 100%;
   block-size: 46rem;
-  border: 2px solid var(--control);
-  border-radius: var(--radius-control);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-card);
   background: var(--bg);
 }
 

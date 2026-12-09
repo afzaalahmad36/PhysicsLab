@@ -5,10 +5,11 @@ import { loadTheory } from "../lib/content/load";
 import { TheoryPage } from "../lib/content/TheoryPage";
 import { formatNumber } from "../lib/format";
 import { forLocale } from "../lib/i18n/server";
+import { pendulumT } from "../lib/i18n/pendulum";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
-import { pageMetadata, pageTitle, siteTFor } from "./shared";
+import { pageMetadata, pageTitle, siteTFor, tFor } from "./shared";
 
 const loadProjectile = (locale: Locale) =>
   loadTheory(locale, "projectile", workedExampleValues());
@@ -20,16 +21,18 @@ export async function projectileTheoryMetadata(locale: Locale) {
 }
 
 export async function ProjectileTheoryView({ locale }: { locale: Locale }) {
-  const { frontmatter, html } = await loadProjectile(locale);
+  const { frontmatter, html, toc } = await loadProjectile(locale);
   return (
     <>
       <LanguagePicker locale={locale} path="/theory/projectile/" label={siteTFor(locale)("site.language")} />
       <TheoryPage
         locale={locale}
         frontmatter={frontmatter}
+        toc={toc}
         lab={{
           href: localePath(locale, "/lab/projectile/"),
           label: forLocale(theoryT, locale)("theory.toLab"),
+          title: tFor(locale)("projectile.title"),
         }}
       >
         <article dangerouslySetInnerHTML={{ __html: html }} />
@@ -82,7 +85,7 @@ export async function pendulumTheoryMetadata(locale: Locale) {
 }
 
 export async function PendulumTheoryView({ locale }: { locale: Locale }) {
-  const { frontmatter, html } = await loadPendulum(locale);
+  const { frontmatter, html, toc } = await loadPendulum(locale);
   const [before, after, ...more] = html.split(TABLE_MARK);
   if (before === undefined || after === undefined || more.length > 0) {
     throw new Error("The pendulum theory text needs exactly one table mark");
@@ -93,9 +96,11 @@ export async function PendulumTheoryView({ locale }: { locale: Locale }) {
       <TheoryPage
         locale={locale}
         frontmatter={frontmatter}
+        toc={toc}
         lab={{
           href: localePath(locale, "/lab/pendulum/"),
           label: forLocale(theoryT, locale)("theory.toPendulumLab"),
+          title: forLocale(pendulumT, locale)("pendulum.title"),
         }}
       >
         <article>

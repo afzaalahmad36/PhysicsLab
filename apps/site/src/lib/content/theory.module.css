@@ -1,39 +1,152 @@
-/* Logical properties only. */
-.page {
-  max-inline-size: 65ch;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+/* Logical properties only. A reading column; on a wide screen the "On this page" list sits beside it. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
 }
 
+.toc {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 13rem minmax(0, 44rem);
+    justify-content: center;
+  }
+
+  .toc {
+    position: sticky;
+    inset-block-start: var(--s5);
+    display: block;
+    align-self: start;
+    max-block-size: calc(100dvh - 2 * var(--s5));
+    overflow-y: auto;
+    padding-block-start: var(--s7);
+    font-size: var(--fs-14);
+  }
+}
+
+.toc p {
+  margin-block-end: var(--s2);
+  color: var(--muted);
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+:lang(en) .toc p {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  border-inline-start: 1px solid var(--border);
+  list-style: none;
+}
+
+/* Each link has its own start edge over the list's hairline, drawn on hover. */
+.toc a {
+  display: flex;
+  align-items: center;
+  min-block-size: 36px;
+  margin-inline-start: -1px;
+  padding-inline: var(--s3);
+  border-inline-start: 2px solid transparent;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  border-inline-start-color: var(--control);
+  color: var(--text);
+}
+
+.page {
+  min-inline-size: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.page h1 {
+  margin-block-end: var(--s4);
+  font-size: clamp(2rem, 3vw + 1rem, 2.75rem);
+  letter-spacing: -0.03em;
+}
+
+/* A section heading starts after a hairline. The id'd sections and headings are link targets: they
+   stop below the top of the window, not under it. */
 .page h2 {
   margin-block: var(--s7) var(--s3);
-  padding-block-start: var(--s4);
+  padding-block-start: var(--s5);
   border-block-start: 1px solid var(--border);
+  font-size: 1.5rem;
 }
 
-/* Assumptions and misconceptions are callouts: a tinted card with a coloured edge. */
+.page :is(section[id], h2[id]) {
+  scroll-margin-block-start: var(--s4);
+}
+
+.page h3 {
+  margin-block: var(--s5) var(--s2);
+  font-size: var(--fs-18);
+}
+
+.page ul {
+  padding-inline-start: 1.25rem;
+}
+
+.page li {
+  margin-block-end: var(--s1);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s2);
+  margin: 0 0 var(--s2);
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline-end: var(--s2);
+  color: var(--control);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  color: var(--muted);
+}
+
+/* Assumptions and misconceptions are callouts: a tinted card with a coloured edge. Assumptions are
+   theory (violet); misconceptions are a warning. */
 .page section[data-kind] {
   margin-block: var(--s6);
   padding-block: 0 var(--s3);
-  padding-inline: var(--s4);
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--secondary);
+  padding-inline: var(--s5);
+  border: 1px solid transparent;
+  border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-control);
-  background: var(--bg-2);
+  background: var(--accent-tint);
 }
 
 .page section[data-kind="misconceptions"] {
-  border-inline-start-color: var(--accent);
+  border-inline-start-color: var(--warning);
+  background: var(--warning-tint);
 }
 
 .page section[data-kind] h2 {
   margin-block-start: var(--s4);
   padding-block-start: 0;
   border-block-start: 0;
-}
-
-.page h3 {
-  margin-block: var(--s5) var(--s2);
+  font-size: var(--fs-18);
 }
 
 .page a {
@@ -41,22 +154,45 @@
   padding-block: 0.5rem;
 }
 
-.banner {
-  padding-block: var(--s3);
-  padding-inline: var(--s4);
-  border-inline-start: 6px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: var(--primary-tint);
-  font-weight: 700;
+.page :is(.crumbs, .next) a {
+  padding-block: 0;
 }
 
-/* Wide formulas scroll inside their own box instead of widening the page. */
+/* The draft status: a warning note with a mark, not a shout. */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  inline-size: fit-content;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-control);
+  background: var(--warning-tint);
+  color: var(--warning);
+  font-size: var(--fs-14);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.banner::before {
+  content: "";
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--warn-icon) center / contain no-repeat;
+  mask: var(--warn-icon) center / contain no-repeat;
+  --warn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20zM12 10v4M12 17v.5'/%3E%3C/svg%3E");
+}
+
+/* Wide formulas scroll inside their own box instead of widening the page. The violet edge marks them as
+   the theory's own statements. */
 .page :global(.katex-display) {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: var(--s3);
-  padding-inline: var(--s3);
+  padding-inline: var(--s4);
   border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-control);
   background: var(--surface);
 }
@@ -65,12 +201,43 @@
   white-space: nowrap;
 }
 
-.meta {
-  margin-block-start: var(--s6);
-  padding: var(--s3) var(--s4);
+/* The way back into the lab, at the end of the text. */
+.next {
+  display: grid;
+  gap: var(--s3);
+  margin-block-start: var(--s7);
+  padding: var(--s5);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.next p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.next .nextTitle {
+  margin-block-end: var(--s1);
+  color: var(--text);
+  font-size: var(--fs-18);
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .next {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.meta {
+  margin-block-start: var(--s5);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
   color: var(--muted);
   font-size: 0.9rem;
 }

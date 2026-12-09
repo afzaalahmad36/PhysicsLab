@@ -148,11 +148,20 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* A column: on a short page the main part takes the spare height, so the footer stays at the bottom. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
   margin: 0;
   font: 400 var(--fs-16) / 1.55 var(--font-sans);
   color: var(--text);
   background: var(--bg);
+}
+
+body > main {
+  flex: 1 0 auto;
+  inline-size: 100%;
 }
 
 h1,
@@ -971,10 +980,16 @@ body:has([data-testid="projector"]) .siteFooter {
   display: none;
 }
 
-/* The About page: text that is read. */
+/* The About page: text that is read. Its first paragraph leads. */
 .prose {
   font-size: 1.0625rem;
   line-height: 1.7;
+}
+
+.prose h1 + p {
+  color: var(--text-2);
+  font-size: 1.1875rem;
+  line-height: 1.55;
 }
 
 .prose h2 {
