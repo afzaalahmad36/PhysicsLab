@@ -7,19 +7,28 @@
   flex: 1;
   min-block-size: 44px;
   border: 0;
-  border-block-end: 3px solid transparent;
+  border-block-end: 2px solid transparent;
   border-radius: 0;
   background: none;
   color: var(--muted);
   font: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
 }
 
+.tab:hover:not([aria-selected="true"]) {
+  border-block-end-color: var(--control);
+  background: none;
+  color: var(--text);
+}
+
 /* The selected tab has the underline and bold text as well as the colour. */
-.tab[aria-selected="true"] {
+.tab[aria-selected="true"],
+.tab[aria-selected="true"]:hover {
+  background: none;
   border-block-end-color: var(--primary);
-  color: var(--primary);
+  color: var(--text);
   font-weight: 700;
 }
 
