@@ -1,0 +1,446 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhysicsLab design proposal: B. Observatory</title><style>:root{--bg:#f3f5fa;--bg-2:#e8ecf4;--surface:#ffffff;--surface-2:#f7f9fc;--line:#dde2ee;--control:#7480a0;--text:#0b1530;--text-2:#36415f;--muted:#525d7a;--primary:#0e7490;--primary-hover:#155e75;--on-primary:#ffffff;--tint:#e1f3f8;--accent:#6d28d9;--accent-tint:#f0eafd;--success:#166534;--success-tint:#e6f4ea;--warning:#8f5200;--warning-tint:#fdf3e1;--error:#b42318;--error-tint:#fde8e6;--focus:#4f46e5;--plot-a:#0e7490;--plot-b:#a15c07;--plot-cursor:#6d28d9;--screen:#0a1328;--screen-2:#132246;--screen-grid:#1a2747;--screen-label:#c7d2e6;--trace-a:#22d3ee;--trace-b:#fbbf24;--bob:#fb923c;--ground:#8090b0;color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1020;--bg-2:#070c18;--surface:#101a2e;--surface-2:#142038;--line:#1f2b45;--control:#66779c;--text:#e6ebf5;--text-2:#bac4d9;--muted:#94a1bd;--primary:#22d3ee;--primary-hover:#67e8f9;--on-primary:#052430;--tint:#0e2f3e;--accent:#b9a3ff;--accent-tint:#241c45;--success:#4ade80;--success-tint:#0f2a1c;--warning:#fbbf24;--warning-tint:#2e2410;--error:#ff8a80;--error-tint:#3a1a1d;--focus:#a5b4fc;--plot-a:#22d3ee;--plot-b:#fbbf24;--plot-cursor:#b9a3ff;--screen:#050a16;--screen-2:#0d1a38;--screen-grid:#17223d;--screen-label:#c7d2e6;--trace-a:#22d3ee;--trace-b:#fbbf24;--bob:#fb923c;--ground:#8090b0;color-scheme:dark}}:root[data-theme=dark]{--bg:#0a1020;--bg-2:#070c18;--surface:#101a2e;--surface-2:#142038;--line:#1f2b45;--control:#66779c;--text:#e6ebf5;--text-2:#bac4d9;--muted:#94a1bd;--primary:#22d3ee;--primary-hover:#67e8f9;--on-primary:#052430;--tint:#0e2f3e;--accent:#b9a3ff;--accent-tint:#241c45;--success:#4ade80;--success-tint:#0f2a1c;--warning:#fbbf24;--warning-tint:#2e2410;--error:#ff8a80;--error-tint:#3a1a1d;--focus:#a5b4fc;--plot-a:#22d3ee;--plot-b:#fbbf24;--plot-cursor:#b9a3ff;--screen:#050a16;--screen-2:#0d1a38;--screen-grid:#17223d;--screen-label:#c7d2e6;--trace-a:#22d3ee;--trace-b:#fbbf24;--bob:#fb923c;--ground:#8090b0;color-scheme:dark}:root[data-theme=light]{--bg:#f3f5fa;--bg-2:#e8ecf4;--surface:#ffffff;--surface-2:#f7f9fc;--line:#dde2ee;--control:#7480a0;--text:#0b1530;--text-2:#36415f;--muted:#525d7a;--primary:#0e7490;--primary-hover:#155e75;--on-primary:#ffffff;--tint:#e1f3f8;--accent:#6d28d9;--accent-tint:#f0eafd;--success:#166534;--success-tint:#e6f4ea;--warning:#8f5200;--warning-tint:#fdf3e1;--error:#b42318;--error-tint:#fde8e6;--focus:#4f46e5;--plot-a:#0e7490;--plot-b:#a15c07;--plot-cursor:#6d28d9;--screen:#0a1328;--screen-2:#132246;--screen-grid:#1a2747;--screen-label:#c7d2e6;--trace-a:#22d3ee;--trace-b:#fbbf24;--bob:#fb923c;--ground:#8090b0;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{--sans:system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+--math:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;
+--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4.5rem;--thumb:24px;--bar:6px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.55 var(--sans)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.75rem,2.4vw + 1rem,2.5rem)}
+h2{font-size:1.375rem;letter-spacing:-.015em}
+h3{font-size:1rem;font-weight:650;letter-spacing:-.005em}
+p{margin:0 0 var(--s3)}
+a{color:var(--primary);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mono,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-inline-size:76rem;margin-inline:auto;padding-inline:var(--s4)}
+@media(min-width:48rem){.wrap{padding-inline:var(--s5)}}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{display:block;margin-block-end:var(--s2);color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.section{padding-block:var(--s7) 0}
+.section-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s2) var(--s4);margin-block-end:var(--s4)}
+.section-h p{margin:var(--s1) 0 0;color:var(--text-2);max-inline-size:40rem}
+.divider{margin-block:var(--s8) var(--s5);padding-block-start:var(--s5);border-block-start:1px dashed var(--control)}
+.divider span{font:600 .75rem var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+/* ------------------------------------------------ header */
+.top{border-block-end:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s5);min-block-size:60px}
+.brand{display:inline-flex;align-items:center;gap:.625rem;min-block-size:44px;color:var(--text);font-size:1.125rem;font-weight:750;letter-spacing:-.025em;text-decoration:none}
+.brand svg{inline-size:28px;block-size:28px;flex:none}
+.nav{display:flex;gap:2px;margin-inline-end:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:var(--s3);border-radius:var(--r);color:var(--text-2);font-size:.9375rem;font-weight:550;text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--bg-2);color:var(--text)}
+.nav a[aria-current=page]{color:var(--text);box-shadow:inset 0 -2px 0 var(--primary);border-radius:0}
+.theme{display:flex;gap:var(--s1);font-size:.75rem}
+.theme a{display:inline-flex;align-items:center;min-block-size:32px;padding-inline:var(--s2);border:1px dashed var(--control);border-radius:6px;color:var(--muted);text-decoration:none}
+@media(max-width:47.99rem){.top .wrap{padding-block-start:var(--s1)}.nav{order:3;flex-basis:calc(100% + 2rem);margin-inline:calc(var(--s4) * -1);padding-inline:var(--s2);border-block-start:1px solid var(--line)}}
+.note{margin-block:var(--s4) 0;padding:var(--s3) var(--s4);border:1px dashed var(--control);border-radius:var(--r);color:var(--text-2);font-size:.875rem}
+/* ------------------------------------------------ buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:44px;min-inline-size:44px;padding-inline:var(--s4);border:1px solid var(--control);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-size:.9375rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--text-2);background:var(--surface-2)}
+.btn.primary{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{border-color:var(--primary-hover);background:var(--primary-hover)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--primary)}
+.btn.quiet:hover{background:var(--tint)}
+.btn[disabled]{border-style:dashed;background:transparent;color:var(--muted);cursor:not-allowed}
+.btn.lg{min-block-size:48px;padding-inline:var(--s5);font-size:1rem}
+.btn svg{inline-size:1rem;block-size:1rem;flex:none}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+/* ------------------------------------------------ segmented, tabs, chips */
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:calc(var(--r) + 3px);background:var(--bg-2)}
+.seg label{position:relative;display:flex}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;gap:.375rem;min-block-size:38px;padding-inline:.875rem;border-radius:var(--r);color:var(--text-2);font-size:.9375rem;font-weight:550}
+.seg input:checked+span{font-weight:650}
+.seg input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.seg .adv{inline-size:.5rem;block-size:.5rem;border-radius:2px;background:var(--accent)}
+.tabs{display:flex;border-block-end:1px solid var(--line)}
+.tab{flex:1;min-block-size:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;box-shadow:inset 0 -2px 0 transparent}
+.tab[aria-selected=true]{color:var(--text);box-shadow:inset 0 -2px 0 var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.375rem;min-block-size:26px;padding-inline:.625rem;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text-2);font-size:.8125rem;font-weight:550;white-space:nowrap}
+.chip i{inline-size:6px;block-size:6px;border-radius:50%;background:var(--primary)}
+.chip.accent i{background:var(--accent)}
+/* ------------------------------------------------ fields and sliders */
+.field{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:var(--s2) var(--s3);align-items:center;margin-block-end:var(--s4)}
+.field label{font-size:.9375rem;font-weight:550}
+.field label .u{color:var(--muted);font-weight:450}
+.field input[type=range]{grid-column:1/-1}
+.field .lock{grid-column:1/-1;display:flex;align-items:center;gap:.375rem;margin:-.25rem 0 0;color:var(--muted);font-size:.8125rem}
+.field .lock svg{inline-size:.875rem;block-size:.875rem}
+.input,input[type=number]{inline-size:100%;min-block-size:44px;padding-inline:var(--s3);border:1px solid var(--control);border-radius:var(--r);background:var(--surface);color:var(--text);font:500 1rem var(--mono);font-variant-numeric:tabular-nums}
+input[readonly]{background:var(--bg-2);border-style:dashed}
+select{min-block-size:44px;padding-inline:var(--s3) var(--s2);border:1px solid var(--control);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-size:.9375rem}
+input[type=range]{-webkit-appearance:none;appearance:none;inline-size:100%;block-size:var(--thumb);margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{block-size:var(--bar);border-radius:99px;background:linear-gradient(to right,var(--primary) var(--p),var(--control) var(--p))}
+input[type=range]::-moz-range-track{block-size:var(--bar);border-radius:99px;background:var(--control)}
+input[type=range]::-moz-range-progress{block-size:var(--bar);border-radius:99px;background:var(--primary)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;inline-size:var(--thumb);block-size:var(--thumb);margin-block-start:calc((var(--bar) - var(--thumb)) / 2);border:2px solid var(--primary);border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgb(0 0 0 / .25)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;inline-size:var(--thumb);block-size:var(--thumb);border:2px solid var(--primary);border-radius:50%;background:var(--surface)}
+input[type=range]:disabled{cursor:not-allowed;opacity:.55}
+.check{display:flex;align-items:center;gap:var(--s3);min-block-size:44px;font-size:.9375rem}
+.check input{inline-size:1.25rem;block-size:1.25rem;accent-color:var(--primary)}
+/* ------------------------------------------------ panels and the instrument screen */
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--lift)}
+.panel-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);min-block-size:52px;padding:var(--s2) var(--s4);border-block-end:1px solid var(--line)}
+.panel-h h2,.panel-h h3{font-size:.9375rem;font-weight:650;letter-spacing:0}
+.panel-b{padding:var(--s4)}
+.screen{position:relative;overflow:hidden;background:var(--screen);border-radius:var(--r)}
+.screen svg{display:block;inline-size:100%;block-size:auto}
+.hud{position:absolute;inset-block-start:var(--s2);color:var(--screen-label);font:500 .75rem var(--mono);font-variant-numeric:tabular-nums}
+.hud.s{inset-inline-start:var(--s3)}.hud.e{inset-inline-end:var(--s3)}
+.scene .screen{border-radius:calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0}
+.playbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s3) var(--s4)}
+.playbar .time{display:flex;flex:1 1 14rem;align-items:center;gap:var(--s3)}
+.playbar .time input{--p:31%}
+.readout{color:var(--text-2);font:500 .8125rem var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ------------------------------------------------ results */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--line)}
+.stat{padding:var(--s3);background:var(--surface-2)}
+.stat span{display:block;color:var(--muted);font-size:.75rem;font-weight:600}
+.stat b{display:block;margin-block-start:.125rem;color:var(--text);font:650 clamp(1.125rem,1.2vw + .6rem,1.5rem)/1.2 var(--mono);letter-spacing:-.03em}
+.stat b small{margin-inline-start:.125rem;color:var(--muted);font-size:.65em;font-weight:500;letter-spacing:0}
+.sentence{margin:var(--s3) 0 var(--s2);color:var(--text-2);font-size:.9375rem}
+/* ------------------------------------------------ callouts */
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);margin-block:var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.callout svg{inline-size:1.25rem;block-size:1.25rem;margin-block-start:.125rem;color:var(--primary)}
+.callout b.t{display:block;margin-block-end:.125rem;font-weight:650}
+.callout p{margin:0}
+.callout.info{background:var(--tint);border-color:transparent}
+.callout.success{background:var(--success-tint);border-color:transparent}.callout.success svg{color:var(--success)}
+.callout.warning{background:var(--warning-tint);border-color:transparent}.callout.warning svg,.callout.warning b.t{color:var(--warning)}
+.callout.error{background:var(--error-tint);border-color:transparent}.callout.error svg,.callout.error b.t{color:var(--error)}
+.callout.theory svg{color:var(--accent)}
+/* ------------------------------------------------ home */
+.hero{display:grid;gap:var(--s6);align-items:center;padding-block:var(--s7) var(--s4)}
+.hero h1{font-size:clamp(2.25rem,3.6vw + .5rem,3.5rem);letter-spacing:-.035em;line-height:1.06}
+.hero .lead{max-inline-size:34rem;margin-block:var(--s4) var(--s5);color:var(--text-2);font-size:1.125rem}
+.hero .facts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:var(--s5) 0 0;padding:0;list-style:none;color:var(--muted);font-size:.875rem}
+.hero .facts li{display:inline-flex;align-items:center;gap:.375rem}
+.hero .facts svg{inline-size:1rem;block-size:1rem;color:var(--primary)}
+.hero .screen{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--lift)}
+@media(min-width:56rem){.hero{grid-template-columns:1.05fr 1fr}}
+.steps{display:grid;gap:1px;margin:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--line);list-style:none}
+.step{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);padding:var(--s4);background:var(--surface)}
+.step b{grid-row:span 2;font:650 .8125rem var(--mono);padding-block-start:.2rem}
+.step strong{font-size:1rem;font-weight:650}
+.step span{color:var(--text-2);font-size:.875rem}
+@media(min-width:40rem){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:64rem){.steps{grid-template-columns:repeat(4,1fr)}}
+.labs{display:grid;gap:var(--s4);margin:0;padding:0;list-style:none}
+@media(min-width:48rem){.labs{grid-template-columns:1fr 1fr}}
+.labcard{position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--lift)}
+.labcard .screen{border-radius:0}
+.labcard .body{display:grid;gap:var(--s2);align-content:start;padding:var(--s4) var(--s5) var(--s5)}
+.labcard h3{font-size:1.375rem;letter-spacing:-.02em}
+.labcard h3 a{color:var(--text);text-decoration:none}
+.labcard h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.labcard p{margin:0;color:var(--text-2)}
+.labcard .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);margin-block-start:var(--s2)}
+.labcard .foot a.theory{position:relative;z-index:2;display:inline-flex;align-items:center;min-block-size:44px;font-size:.9375rem;font-weight:600}
+.labcard .go{display:inline-flex;align-items:center;gap:.375rem;color:var(--primary);font-weight:650;white-space:nowrap}
+.labcard:hover{border-color:var(--control)}
+.labcard:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.labcard h3 a:focus-visible{outline:none}
+.teach{display:grid;gap:var(--s4);align-items:center;padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-2)}
+.teach p{margin:0;color:var(--text-2)}
+.teach ul{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:var(--s3) 0 0;padding:0;list-style:none;font-size:.9375rem}
+.teach li{display:inline-flex;align-items:center;gap:.375rem}
+.teach li svg{inline-size:1rem;block-size:1rem;color:var(--primary)}
+@media(min-width:48rem){.teach{grid-template-columns:1fr auto}}
+/* ------------------------------------------------ lab workspace */
+.crumbs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s1);padding:0;list-style:none;color:var(--muted);font-size:.8125rem}
+.crumbs li+li::before{content:"/";margin-inline-end:var(--s2);color:var(--control)}
+.crumbs a{color:var(--muted)}
+.labbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);padding-block:var(--s4)}
+.labbar .title{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);margin-inline-end:auto}
+.labbar h1{font-size:1.625rem}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+p.readout{white-space:normal}
+.labgrid>div{display:grid;gap:var(--s4);align-content:start;min-inline-size:0}
+@media(min-width:60rem){.labgrid{grid-template-columns:minmax(0,1.6fr) minmax(20rem,1fr)}}
+.phone-tabs{display:block}
+@media(min-width:60rem){.phone-tabs{display:none}}
+/* On a phone the real lab shows scene, results, then tabs; the graph is behind its tab. */
+@media(max-width:59.99rem){.labgrid>div{display:contents}.labgrid .scene{order:1}.labgrid .res{order:2}.labgrid .phone-tabs{order:3}.labgrid .ctl{order:4}.labgrid .plot{order:5}}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin:var(--s2) 0 0;color:var(--text-2);font-size:.8125rem}
+.legend span{display:inline-flex;align-items:center;gap:.375rem}
+.legend svg{inline-size:1.5rem;block-size:.5rem}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0;color:var(--muted);font-size:.875rem}
+.plot .panel-b>svg{display:block;inline-size:100%;block-size:auto}
+.wide-scene{max-inline-size:52rem}
+/* ------------------------------------------------ prediction, challenge, measure */
+.grid2{display:grid;gap:var(--s4)}
+@media(min-width:48rem){.grid2{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:var(--s2);margin:var(--s3) 0;padding:0;list-style:none}
+.opt{display:flex;align-items:center;gap:var(--s3);min-block-size:48px;padding:var(--s2) var(--s3);border:1px solid var(--control);border-radius:var(--r);background:var(--surface);cursor:pointer}
+.opt input{inline-size:1.125rem;block-size:1.125rem;margin:0;accent-color:var(--primary)}
+.opt.sel{border-color:var(--primary);background:var(--tint);box-shadow:inset 0 0 0 1px var(--primary);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{inline-size:100%;min-inline-size:26rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:var(--s2) var(--s3);border-block-end:1px solid var(--line);text-align:end}
+th{background:var(--surface-2);color:var(--muted);font-size:.75rem;font-weight:650;letter-spacing:.02em}
+td{font:400 .9375rem var(--mono)}
+th:first-child,td:first-child{text-align:start}
+tbody tr:last-child td{border-block-end:0}
+/* ------------------------------------------------ theory */
+.doc{display:grid;gap:var(--s6)}
+@media(min-width:64rem){.doc{grid-template-columns:13rem minmax(0,42rem);justify-content:center}}
+.toc{align-self:start;font-size:.875rem}
+.toc ol{margin:var(--s2) 0 0;padding:0;list-style:none;border-inline-start:1px solid var(--line)}
+.toc a{display:flex;align-items:center;min-block-size:36px;padding-inline:var(--s3);color:var(--text-2);text-decoration:none}
+.toc a[aria-current=true]{color:var(--text);font-weight:600;box-shadow:inset 2px 0 0 var(--primary)}
+@media(max-width:63.99rem){.toc{display:none}}
+.article{font-size:1.0625rem;line-height:1.7}
+.article h1{font-size:clamp(2rem,3vw + 1rem,2.75rem);letter-spacing:-.03em;margin-block-end:var(--s3)}
+.article .lead{color:var(--text-2);font-size:1.1875rem;line-height:1.55}
+.article h2{margin-block:var(--s7) var(--s3);padding-block-start:var(--s5);border-block-start:1px solid var(--line);font-size:1.5rem}
+.article h3{margin-block:var(--s5) var(--s2);font-size:1.125rem}
+.article ul{padding-inline-start:1.25rem}
+.article li{margin-block-end:var(--s1)}
+.article .byline{display:flex;flex-wrap:wrap;gap:var(--s2);margin-block:var(--s4) var(--s5)}
+.v{font-family:var(--math);font-style:italic;font-size:1.08em}
+.formula{position:relative;overflow-x:auto;margin-block:var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font:400 1.5rem/1.3 var(--math);text-align:center;direction:ltr}
+.formula .n{position:absolute;inset-inline-end:var(--s4);inset-block-start:50%;transform:translateY(-50%);color:var(--muted);font:400 .875rem var(--mono)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.15}
+.frac>span+span{border-block-start:1px solid currentColor}
+.sqrt{border-block-start:1px solid currentColor;padding-inline:.15em}
+.next{display:grid;gap:var(--s3);margin-block-start:var(--s7);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+@media(min-width:40rem){.next{grid-template-columns:1fr auto;align-items:center}}
+.next p{margin:0}
+/* ------------------------------------------------ teacher */
+.builder{display:grid;gap:var(--s4)}
+@media(min-width:60rem){.builder{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.copy{display:grid;gap:var(--s2)}
+@media(min-width:40rem){.copy{grid-template-columns:1fr auto}}
+.preview{display:grid;place-items:center;min-block-size:10rem;border:1px dashed var(--control);border-radius:var(--r);color:var(--muted)}
+/* ------------------------------------------------ projector */
+.proj{padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);font-size:clamp(1.125rem,1.8vw + .5rem,1.75rem)}
+.proj .big{margin-block:var(--s4);font-weight:650;letter-spacing:-.01em}
+.proj .keys{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0;color:var(--text-2);font-size:.6em}
+kbd{padding:0 .4em;border:1px solid var(--control);border-block-end-width:2px;border-radius:6px;background:var(--surface);color:var(--text);font-size:.9em;font-weight:600}
+/* ------------------------------------------------ footer */
+.foot-site{margin-block-start:var(--s8);border-block-start:1px solid var(--line);background:var(--bg-2)}
+.foot-site .wrap{display:grid;gap:var(--s4);padding-block:var(--s5)}
+@media(min-width:48rem){.foot-site .wrap{grid-template-columns:1fr auto;align-items:start}}
+.foot-site p{margin:0;color:var(--text-2);font-size:.875rem}
+.foot-site ul{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin:0;padding:0;list-style:none;font-size:.875rem}
+.foot-site a{display:inline-flex;align-items:center;min-block-size:36px}
+.foot-site .draft{display:inline-flex;align-items:center;gap:.375rem;margin-block-start:var(--s2);color:var(--warning);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.btn,.nav a,.tab,.opt,.labcard,.seg span{transition:border-color .15s,box-shadow .15s}}
+
+:root{--r:10px;--r-lg:16px;--lift:0 1px 2px rgb(11 21 48 / .05),0 6px 20px -8px rgb(11 21 48 / .10)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--lift:inset 0 1px 0 rgb(255 255 255 / .04)}}
+:root[data-theme=dark]{--lift:inset 0 1px 0 rgb(255 255 255 / .04)}
+.seg input:checked+span{background:var(--surface);color:var(--primary);box-shadow:0 0 0 1px var(--primary),var(--lift)}
+.screen{background:radial-gradient(130% 100% at 20% 0%,var(--screen-2) 0%,var(--screen) 62%)}
+.step b{color:var(--primary)}
+.stat:first-child b{color:var(--primary)}
+.formula{border-inline-start:3px solid var(--accent)}
+.toc a[aria-current=true]{box-shadow:inset 2px 0 0 var(--accent)}
+</style></head><body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--primary)"/><path d="M5.5 21Q12 2 21.5 21" fill="none" stroke="var(--on-primary)" stroke-width="2.2" stroke-linecap="round"/><circle cx="16.6" cy="10.4" r="2.6" fill="var(--on-primary)"/></svg>PhysicsLab</a>
+ <nav class="nav" aria-label="Main"><a href="#home" aria-current="page">Home</a><a href="#lab">Projectile lab</a><a href="#lab">Pendulum lab</a><a href="#theory">Theory</a><a href="#teacher">For teachers</a><a href="#about">About</a></nav>
+ <div class="theme" aria-label="Proposal only: force a theme"><a href="?theme=light">Light</a><a href="?theme=dark">Dark</a><a href="?">Device</a></div>
+</div></header>
+
+<main class="wrap">
+<p class="note"><b>B. Observatory</b>: Cool off-white and deep navy, cyan for everything you can touch, violet only for theory and Advanced. A midnight instrument screen in both themes. This is a design proposal, not the site. The dashed controls in the header (Light, Dark, Device) exist only here.</p>
+
+<section id="home" class="hero" aria-labelledby="h-home">
+ <div>
+  <span class="eyebrow">Free · open source · works offline</span>
+  <h1 id="h-home">Run it. Measure it.<br>Explain it.</h1>
+  <p class="lead">A virtual physics lab for secondary school students: projectile motion and the simple pendulum, with predictions, measurement tasks and the theory behind them.</p>
+  <div class="row"><a class="btn primary lg" href="#lab">Open projectile lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn lg" href="#lab">Open pendulum lab</a></div>
+  <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Made for low-cost phones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Works without a connection</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>No account, no cookies</li></ul>
+ </div>
+ <div class="screen"><svg viewBox="0 0 480 280" role="img" aria-label="A ball flying in an arc beside a swinging pendulum"><path d="M0 0V280M40 0V280M80 0V280M120 0V280M160 0V280M200 0V280M240 0V280M280 0V280M320 0V280M360 0V280M400 0V280M440 0V280M480 0V280M0 0H480M0 40H480M0 80H480M0 120H480M0 160H480M0 200H480M0 240H480M0 280H480" stroke="var(--screen-grid)" stroke-width="1"/><path d="M24 230H456" stroke="var(--ground)" stroke-width="3" stroke-linecap="round"/><path d="M40 230Q180 -10 320 230" fill="none" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/><path d="M40 230Q110 110 138 121" fill="none" stroke="var(--trace-a)" stroke-opacity=".12" stroke-width="13.5" stroke-linecap="round"/><path d="M40 230Q110 110 138 121" fill="none" stroke="var(--trace-a)" stroke-opacity=".28" stroke-width="6.6000000000000005" stroke-linecap="round"/><path d="M40 230Q110 110 138 121" fill="none" stroke="var(--trace-a)" stroke-width="3" stroke-linecap="round"/><path d="M138 121L172 103" stroke="var(--trace-b)" stroke-width="3" stroke-linecap="round"/><path d="M164 98L173 103L167 111" fill="none" stroke="var(--trace-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="121" r="9" fill="var(--bob)"/><circle cx="138" cy="121" r="14" fill="none" stroke="var(--trace-a)" stroke-width="2"/><path d="M400 40V214" stroke="var(--screen-label)" stroke-width="1.5" stroke-dasharray="2 5" opacity=".6"/><path d="M343.8 179A150 150 0 0 0 456.2 179" fill="none" stroke="var(--trace-a)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".55"/><path d="M400 40L353.6 182.7" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/><circle cx="353.6" cy="182.7" r="12" fill="none" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="3 3"/><path d="M400 40L343.8 179" stroke="var(--trace-a)" stroke-width="3" stroke-linecap="round"/><path d="M400 90A50 50 0 0 1 381.3 86.4" fill="none" stroke="var(--screen-label)" stroke-width="1.5"/><text x="385" y="110" fill="var(--screen-label)" font-size="13" font-family="Georgia,serif" font-style="italic">θ</text><circle cx="400" cy="40" r="5" fill="var(--screen-label)"/><circle cx="343.8" cy="179" r="13" fill="var(--bob)"/></svg><span class="hud s">t = 1.24 s</span></div>
+</section>
+
+<section class="section" aria-labelledby="h-steps">
+ <div class="section-h"><div><span class="eyebrow">How a lesson goes</span><h2 id="h-steps">Four steps, every experiment</h2></div></div>
+ <ol class="steps">
+  <li class="step"><b>01</b><strong>Predict</strong><span>Commit to an answer first.</span></li>
+  <li class="step"><b>02</b><strong>Run</strong><span>Change a value and watch.</span></li>
+  <li class="step"><b>03</b><strong>Measure</strong><span>Read it off, with noise.</span></li>
+  <li class="step"><b>04</b><strong>Explain</strong><span>Match it to the theory.</span></li>
+ </ol>
+</section>
+
+<section class="section" aria-labelledby="h-labs">
+ <div class="section-h"><div><span class="eyebrow">Labs</span><h2 id="h-labs">Choose an experiment</h2><p>Each lab has guided, free and measure modes, and a theory page you can read offline.</p></div></div>
+ <ul class="labs">
+  <li class="labcard"><div class="screen"><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 0V150M32 0V150M64 0V150M96 0V150M128 0V150M160 0V150M192 0V150M224 0V150M256 0V150M288 0V150M320 0V150M0 0H320M0 32H320M0 64H320M0 96H320M0 128H320" stroke="var(--screen-grid)" stroke-width="1"/><path d="M16 128H304" stroke="var(--ground)" stroke-width="3" stroke-linecap="round"/><path d="M36 128Q150 -40 264 128" fill="none" stroke="var(--trace-a)" stroke-opacity=".12" stroke-width="13.5" stroke-linecap="round"/><path d="M36 128Q150 -40 264 128" fill="none" stroke="var(--trace-a)" stroke-opacity=".28" stroke-width="6.6000000000000005" stroke-linecap="round"/><path d="M36 128Q150 -40 264 128" fill="none" stroke="var(--trace-a)" stroke-width="3" stroke-linecap="round"/><circle cx="207" cy="64" r="8" fill="var(--bob)"/></svg></div><div class="body">
+   <span class="eyebrow">Mechanics · motion in two dimensions</span>
+   <h3><a href="#lab">Projectile motion</a></h3>
+   <p>Launch from any height and find the range, the peak and the time of flight.</p>
+   <ul class="chips"><li class="chip"><i></i>Guided</li><li class="chip"><i></i>Free</li><li class="chip"><i></i>Measure</li><li class="chip"><i></i>Challenges</li></ul>
+   <div class="foot"><span class="go">Open lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a class="theory" href="#theory">Theory</a></div>
+  </div></li>
+  <li class="labcard"><div class="screen"><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 0V150M32 0V150M64 0V150M96 0V150M128 0V150M160 0V150M192 0V150M224 0V150M256 0V150M288 0V150M320 0V150M0 0H320M0 32H320M0 64H320M0 96H320M0 128H320" stroke="var(--screen-grid)" stroke-width="1"/><path d="M160 14V140" stroke="var(--screen-label)" stroke-width="1.2" stroke-dasharray="2 5" opacity=".6"/><path d="M160 14L196 116" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="196" cy="116" r="10" fill="none" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="3 3"/><path d="M160 14L118 113" stroke="var(--trace-a)" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="14" r="4" fill="var(--screen-label)"/><circle cx="118" cy="113" r="11" fill="var(--bob)"/></svg></div><div class="body">
+   <span class="eyebrow">Mechanics · oscillations</span>
+   <h3><a href="#lab">Simple pendulum</a></h3>
+   <p>Time the swings, then test how the period depends on length and amplitude.</p>
+   <ul class="chips"><li class="chip"><i></i>Guided</li><li class="chip"><i></i>Free</li><li class="chip accent"><i></i>Advanced</li><li class="chip"><i></i>Measure</li></ul>
+   <div class="foot"><span class="go">Open lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><a class="theory" href="#theory">Theory</a></div>
+  </div></li>
+ </ul>
+</section>
+
+<section class="section"><div class="teach">
+ <div><span class="eyebrow">For teachers</span><h2>Set up a lesson in a minute</h2>
+ <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Assignment links with locked values</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Projector view with keyboard control</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Embed a lab in your own page</li></ul></div>
+ <a class="btn" href="#teacher">Make an assignment link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+
+<div class="divider" id="lab"><span>Lab page · pendulum, guided mode</span></div>
+
+<div class="labbar">
+ <div class="title"><div><ol class="crumbs"><li><a href="#home">Labs</a></li><li>Simple pendulum</li></ol><h1>Simple pendulum</h1></div></div>
+ <div class="seg" role="radiogroup" aria-label="Mode"><label><input type="radio" name="modeob" checked><span>Guided</span></label><label><input type="radio" name="modeob"><span>Free</span></label><label><input type="radio" name="modeob"><span><i class="adv" aria-hidden="true"></i>Advanced</span></label><label><input type="radio" name="modeob"><span>Measure</span></label></div>
+ <div class="row"><a class="btn quiet" href="#theory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Theory</a><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Projector</button></div>
+</div>
+<div class="labgrid">
+ <div>
+  <section class="panel scene" aria-label="Scene">
+   <div class="screen"><svg viewBox="0 0 640 250" role="img" aria-label="Pendulum, length 1 metre, at minus 29.5 degrees"><path d="M0 10V250M40 10V250M80 10V250M120 10V250M160 10V250M200 10V250M240 10V250M280 10V250M320 10V250M360 10V250M400 10V250M440 10V250M480 10V250M520 10V250M560 10V250M600 10V250M640 10V250M0 10H640M0 50H640M0 90H640M0 130H640M0 170H640M0 210H640M0 250H640" stroke="var(--screen-grid)" stroke-width="1"/><path d="M320 24V232" stroke="var(--screen-label)" stroke-width="1.2" stroke-dasharray="2 5" opacity=".6"/><path d="M220 197.2A200 200 0 0 0 420 197.2" fill="none" stroke="var(--trace-a)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".55"/><path d="M320 24L225.5 200.3" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="225.5" cy="200.3" r="15" fill="none" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="3 3"/><path d="M320 24L221.5 198.1" stroke="var(--trace-a)" stroke-width="3.5" stroke-linecap="round"/><path d="M320 64A40 40 0 0 1 300.3 58.8" fill="none" stroke="var(--screen-label)" stroke-width="1.5"/><text x="296" y="84" fill="var(--screen-label)" font-size="14" font-family="Georgia,serif" font-style="italic">θ</text><circle cx="320" cy="24" r="5" fill="var(--screen-label)"/><circle cx="221.5" cy="198.1" r="13" fill="var(--bob)"/></svg><span class="hud s">L = 1.00 m</span><span class="hud e">t = 3.12 s</span></div>
+   <div class="playbar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></svg>Pause</button><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset</button>
+    <span class="row"><label class="readout" for="spob">Speed</label><select id="spob"><option>1×</option></select></span>
+    <div class="time"><input type="range" value="31" aria-label="Time" style="--p:31%"><span class="readout">3.12 / 10.20 s</span></div></div>
+  </section>
+  <section class="panel plot" aria-labelledby="gob">
+   <div class="panel-h"><h2 id="gob">Angle against time</h2><button class="btn quiet" type="button">View as table</button></div>
+   <div class="panel-b"><svg viewBox="0 0 640 214" role="img" aria-label="Angle against time for 10 seconds: exact solid, small angle dashed, slowly drifting apart"><path d="M52.0 20V180M165.6 20V180M279.2 20V180M392.8 20V180M506.4 20V180M620.0 20V180M52 25H620M52 62.5H620M52 100H620M52 137.5H620M52 175H620" stroke="var(--line)" stroke-width="1"/><path d="M52 100H620" stroke="var(--control)" stroke-width="1"/><g fill="var(--muted)" font-size="11" font-family="ui-monospace,Consolas,monospace"><text x="44" y="29" text-anchor="end">30</text><text x="44" y="104" text-anchor="end">0</text><text x="44" y="179" text-anchor="end">−30</text><text x="52.0" y="198" text-anchor="middle">0</text><text x="165.6" y="198" text-anchor="middle">2</text><text x="279.2" y="198" text-anchor="middle">4</text><text x="392.8" y="198" text-anchor="middle">6</text><text x="506.4" y="198" text-anchor="middle">8</text><text x="620.0" y="198" text-anchor="middle">10</text><text x="620" y="212" text-anchor="end">t (s)</text><text x="8" y="14">θ (°)</text></g><path d="M52.0 25.0L54.0 25.5L56.0 26.8L58.0 29.1L60.0 32.2L62.0 36.1L64.0 40.8L66.0 46.3L68.0 52.3L70.0 59.0L72.0 66.2L74.0 73.7L76.0 81.6L78.0 89.8L80.0 98.0L82.0 106.3L84.0 114.4L86.0 122.5L88.0 130.2L90.0 137.6L92.0 144.5L94.0 150.9L96.0 156.6L98.0 161.7L100.0 166.0L102.0 169.5L104.0 172.2L106.0 174.0L108.0 174.9L110.0 174.9L112.0 174.0L114.0 172.1L116.0 169.4L118.0 165.9L120.0 161.6L122.0 156.5L124.0 150.7L126.0 144.3L128.0 137.4L130.0 130.0L132.0 122.2L134.0 114.2L136.0 106.0L138.0 97.7L140.0 89.5L142.0 81.4L144.0 73.5L146.0 66.0L148.0 58.8L150.0 52.2L152.0 46.1L154.0 40.7L156.0 36.0L158.0 32.1L160.0 29.0L162.0 26.8L164.0 25.4L166.0 25.0L168.0 25.5L170.0 26.9L172.0 29.1L174.0 32.3L176.0 36.2L178.0 41.0L180.0 46.4L182.0 52.5L184.0 59.2L186.0 66.4L188.0 74.0L190.0 81.9L192.0 90.0L194.0 98.2L196.0 106.5L198.0 114.7L200.0 122.7L202.0 130.4L204.0 137.8L206.0 144.7L208.0 151.0L210.0 156.8L212.0 161.8L214.0 166.1L216.0 169.6L218.0 172.3L220.0 174.0L222.0 174.9L224.0 174.9L226.0 173.9L228.0 172.1L230.0 169.3L232.0 165.8L234.0 161.4L236.0 156.3L238.0 150.5L240.0 144.1L242.0 137.1L244.0 129.7L246.0 122.0L248.0 114.0L250.0 105.8L252.0 97.5L254.0 89.3L256.0 81.2L258.0 73.3L260.0 65.7L262.0 58.6L264.0 52.0L266.0 45.9L268.0 40.5L270.0 35.9L272.0 32.0L274.0 28.9L276.0 26.7L278.0 25.4L280.0 25.0L282.0 25.5L284.0 26.9L286.0 29.2L288.0 32.4L290.0 36.4L292.0 41.1L294.0 46.6L296.0 52.7L298.0 59.4L300.0 66.6L302.0 74.2L304.0 82.1L306.0 90.2L308.0 98.5L310.0 106.7L312.0 114.9L314.0 122.9L316.0 130.6L318.0 138.0L320.0 144.9L322.0 151.2L324.0 156.9L326.0 162.0L328.0 166.2L330.0 169.7L332.0 172.3L334.0 174.1L336.0 174.9L338.0 174.8L340.0 173.9L342.0 172.0L344.0 169.2L346.0 165.7L348.0 161.3L350.0 156.1L352.0 150.3L354.0 143.9L356.0 136.9L358.0 129.5L360.0 121.8L362.0 113.7L364.0 105.5L366.0 97.3L368.0 89.0L370.0 80.9L372.0 73.1L374.0 65.5L376.0 58.4L378.0 51.8L380.0 45.8L382.0 40.4L384.0 35.7L386.0 31.9L388.0 28.8L390.0 26.7L392.0 25.4L394.0 25.0L396.0 25.5L398.0 27.0L400.0 29.3L402.0 32.5L404.0 36.5L406.0 41.3L408.0 46.8L410.0 52.9L412.0 59.6L414.0 66.8L416.0 74.4L418.0 82.4L420.0 90.5L422.0 98.7L424.0 107.0L426.0 115.2L428.0 123.2L430.0 130.9L432.0 138.2L434.0 145.1L436.0 151.4L438.0 157.1L440.0 162.1L442.0 166.4L444.0 169.8L446.0 172.4L448.0 174.1L450.0 174.9L452.0 174.8L454.0 173.8L456.0 171.9L458.0 169.2L460.0 165.5L462.0 161.1L464.0 156.0L466.0 150.1L468.0 143.7L470.0 136.7L472.0 129.3L474.0 121.5L476.0 113.5L478.0 105.3L480.0 97.0L482.0 88.8L484.0 80.7L486.0 72.8L488.0 65.3L490.0 58.2L492.0 51.6L494.0 45.6L496.0 40.2L498.0 35.6L500.0 31.8L502.0 28.8L504.0 26.6L506.0 25.4L508.0 25.0L510.0 25.6L512.0 27.0L514.0 29.4L516.0 32.6L518.0 36.6L520.0 41.4L522.0 47.0L524.0 53.1L526.0 59.8L528.0 67.1L530.0 74.7L532.0 82.6L534.0 90.7L536.0 99.0L538.0 107.2L540.0 115.4L542.0 123.4L544.0 131.1L546.0 138.4L548.0 145.3L550.0 151.6L552.0 157.3L554.0 162.2L556.0 166.5L558.0 169.9L560.0 172.5L562.0 174.1L564.0 174.9L566.0 174.8L568.0 173.8L570.0 171.9L572.0 169.1L574.0 165.4L576.0 161.0L578.0 155.8L580.0 150.0L582.0 143.5L584.0 136.5L586.0 129.1L588.0 121.3L590.0 113.2L592.0 105.0L594.0 96.8L596.0 88.5L598.0 80.5L600.0 72.6L602.0 65.1L604.0 58.0L606.0 51.4L608.0 45.4L610.0 40.1L612.0 35.5L614.0 31.7L616.0 28.7L618.0 26.6L620.0 25.3" fill="none" stroke="var(--plot-b)" stroke-width="2" stroke-dasharray="7 5"/><path d="M52.0 25.0L54.0 25.4L56.0 26.8L58.0 28.9L60.0 31.9L62.0 35.7L64.0 40.3L66.0 45.6L68.0 51.5L70.0 57.9L72.0 64.9L74.0 72.3L76.0 80.0L78.0 87.9L80.0 96.0L82.0 104.1L84.0 112.2L86.0 120.1L88.0 127.8L90.0 135.2L92.0 142.2L94.0 148.6L96.0 154.5L98.0 159.8L100.0 164.3L102.0 168.1L104.0 171.1L106.0 173.3L108.0 174.6L110.0 175.0L112.0 174.5L114.0 173.2L116.0 171.0L118.0 168.0L120.0 164.2L122.0 159.6L124.0 154.3L126.0 148.4L128.0 141.9L130.0 135.0L132.0 127.6L134.0 119.9L136.0 111.9L138.0 103.8L140.0 95.7L142.0 87.6L144.0 79.7L146.0 72.0L148.0 64.7L150.0 57.7L152.0 51.3L154.0 45.4L156.0 40.1L158.0 35.6L160.0 31.8L162.0 28.8L164.0 26.7L166.0 25.4L168.0 25.0L170.0 25.5L172.0 26.8L174.0 29.0L176.0 32.1L178.0 35.9L180.0 40.5L182.0 45.8L184.0 51.7L186.0 58.2L188.0 65.2L190.0 72.6L192.0 80.3L194.0 88.2L196.0 96.3L198.0 104.4L200.0 112.5L202.0 120.4L204.0 128.1L206.0 135.5L208.0 142.4L210.0 148.9L212.0 154.7L214.0 160.0L216.0 164.5L218.0 168.2L220.0 171.2L222.0 173.3L224.0 174.6L226.0 175.0L228.0 174.5L230.0 173.1L232.0 170.9L234.0 167.9L236.0 164.0L238.0 159.4L240.0 154.1L242.0 148.2L244.0 141.7L246.0 134.7L248.0 127.3L250.0 119.6L252.0 111.6L254.0 103.6L256.0 95.4L258.0 87.4L260.0 79.4L262.0 71.8L264.0 64.4L266.0 57.5L268.0 51.0L270.0 45.2L272.0 40.0L274.0 35.5L276.0 31.7L278.0 28.7L280.0 26.6L282.0 25.4L284.0 25.0L286.0 25.5L288.0 26.9L290.0 29.1L292.0 32.2L294.0 36.0L296.0 40.7L298.0 46.0L300.0 51.9L302.0 58.4L304.0 65.4L306.0 72.8L308.0 80.6L310.0 88.5L312.0 96.6L314.0 104.7L316.0 112.8L318.0 120.7L320.0 128.4L322.0 135.7L324.0 142.6L326.0 149.1L328.0 154.9L330.0 160.1L332.0 164.6L334.0 168.4L336.0 171.3L338.0 173.4L340.0 174.6L342.0 175.0L344.0 174.5L346.0 173.1L348.0 170.8L350.0 167.8L352.0 163.9L354.0 159.2L356.0 153.9L358.0 148.0L360.0 141.5L362.0 134.4L364.0 127.0L366.0 119.3L368.0 111.4L370.0 103.3L372.0 95.1L374.0 87.1L376.0 79.2L378.0 71.5L380.0 64.1L382.0 57.2L384.0 50.8L386.0 45.0L388.0 39.8L390.0 35.3L392.0 31.6L394.0 28.7L396.0 26.6L398.0 25.4L400.0 25.0L402.0 25.5L404.0 26.9L406.0 29.2L408.0 32.3L410.0 36.2L412.0 40.8L414.0 46.2L416.0 52.1L418.0 58.7L420.0 65.7L422.0 73.1L424.0 80.8L426.0 88.8L428.0 96.9L430.0 105.0L432.0 113.1L434.0 121.0L436.0 128.6L438.0 136.0L440.0 142.9L442.0 149.3L444.0 155.1L446.0 160.3L448.0 164.8L450.0 168.5L452.0 171.4L454.0 173.5L456.0 174.7L458.0 175.0L460.0 174.4L462.0 173.0L464.0 170.7L466.0 167.6L468.0 163.7L470.0 159.1L472.0 153.7L474.0 147.7L476.0 141.2L478.0 134.2L480.0 126.8L482.0 119.0L484.0 111.1L486.0 103.0L488.0 94.9L490.0 86.8L492.0 78.9L494.0 71.2L496.0 63.9L498.0 57.0L500.0 50.6L502.0 44.8L504.0 39.6L506.0 35.2L508.0 31.5L510.0 28.6L512.0 26.5L514.0 25.3L516.0 25.0L518.0 25.6L520.0 27.0L522.0 29.3L524.0 32.4L526.0 36.4L528.0 41.0L530.0 46.4L532.0 52.4L534.0 58.9L536.0 65.9L538.0 73.4L540.0 81.1L542.0 89.1L544.0 97.2L546.0 105.3L548.0 113.4L550.0 121.3L552.0 128.9L554.0 136.2L556.0 143.1L558.0 149.5L560.0 155.3L562.0 160.5L564.0 164.9L566.0 168.6L568.0 171.5L570.0 173.5L572.0 174.7L574.0 175.0L576.0 174.4L578.0 173.0L580.0 170.6L582.0 167.5L584.0 163.6L586.0 158.9L588.0 153.5L590.0 147.5L592.0 141.0L594.0 133.9L596.0 126.5L598.0 118.7L600.0 110.8L602.0 102.7L604.0 94.6L606.0 86.5L608.0 78.6L610.0 71.0L612.0 63.6L614.0 56.8L616.0 50.4L618.0 44.6L620.0 39.4" fill="none" stroke="var(--plot-a)" stroke-width="2.5" stroke-linejoin="round"/><path d="M229.2 20V180" stroke="var(--plot-cursor)" stroke-width="1.5"/></svg><p class="legend"><span><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4H24" stroke="var(--plot-a)" stroke-width="2.5"/></svg>Exact, RK4 (solid)</span><span><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4H24" stroke="var(--plot-b)" stroke-width="2" stroke-dasharray="6 4"/></svg>Small angle (dashed)</span></p></div>
+  </section>
+ </div>
+ <div>
+  <section class="panel res" aria-labelledby="rob">
+   <div class="panel-h"><h2 id="rob">Results</h2><span class="readout">ratio 1.0174</span></div>
+   <div class="panel-b">
+    <div class="stats"><div class="stat"><span>Exact period</span><b>2.041<small>s</small></b></div><div class="stat"><span>Small-angle period</span><b>2.006<small>s</small></b></div><div class="stat"><span>Difference</span><b>1.74<small>%</small></b></div></div>
+    <p class="sentence">The exact period is 1.74% longer than the small-angle formula gives.</p>
+    <p class="readout" style="margin:0">t = 3.12 s · solid θ = −29.5° · dashed θ = −28.2°</p>
+   </div>
+  </section>
+  <div class="phone-tabs"><div class="tabs" role="tablist" aria-label="Phone tabs"><button class="tab" role="tab" aria-selected="true">Controls</button><button class="tab" role="tab" aria-selected="false">Graph</button><button class="tab" role="tab" aria-selected="false">Data</button></div></div>
+  <section class="panel ctl" aria-labelledby="cob">
+   <div class="panel-h"><h2 id="cob">Controls</h2><span class="chip">Guided</span></div>
+   <div class="panel-b">
+    <div class="field"><label for="lob">Length <span class="u">(m)</span></label><input id="lob" type="number" value="1"><input type="range" value="30" aria-label="Length" style="--p:30%"></div>
+    <div class="field"><label for="aob">Amplitude <span class="u">(degrees)</span></label><input id="aob" type="number" value="30"><input type="range" value="33" aria-label="Amplitude" style="--p:33%"></div>
+    <p class="meta"><span>Gravity 9.81 m/s²</span><span>No damping</span><span>5 periods</span></p>
+   </div>
+   <div class="panel-h" style="border-block:1px solid var(--line);border-block-end:0"><span class="small muted">Guess first, then run it.</span><button class="btn primary" type="button">Start a prediction</button></div>
+  </section>
+ </div>
+</div>
+
+<div class="divider"><span>Projectile scene · its own colours stay; trajectory, peak and velocity lead</span></div>
+<div class="wide-scene"><section class="panel scene" aria-label="Projectile scene">
+ <div class="screen"><svg viewBox="0 0 640 250" role="img" aria-label="Projectile at 54 metres of 63.7, still in the air"><path d="M56 40V210M126 40V210M196 40V210M266 40V210M336 40V210M406 40V210M476 40V210M546 40V210M56 175H606M56 140H606M56 105H606M56 70H606" stroke="var(--screen-grid)" stroke-width="1"/><g fill="var(--screen-label)" font-size="11" font-family="ui-monospace,Consolas,monospace" opacity=".85"><text x="56" y="228" text-anchor="middle">0</text><text x="126" y="228" text-anchor="middle">10</text><text x="196" y="228" text-anchor="middle">20</text><text x="266" y="228" text-anchor="middle">30</text><text x="336" y="228" text-anchor="middle">40</text><text x="406" y="228" text-anchor="middle">50</text><text x="476" y="228" text-anchor="middle">60</text><text x="546" y="228" text-anchor="middle">70</text><text x="46" y="179" text-anchor="end">5</text><text x="46" y="144" text-anchor="end">10</text><text x="46" y="109" text-anchor="end">15</text><text x="46" y="74" text-anchor="end">20</text><text x="606" y="242" text-anchor="end">x (m)</text></g><path d="M56 210H606" stroke="var(--ground)" stroke-width="3" stroke-linecap="round"/><path d="M435.1 153.4Q470 177 502 210" fill="none" stroke="var(--trace-a)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".55"/><path d="M56 210Q245.6 21.3 435.1 153.4" fill="none" stroke="var(--trace-a)" stroke-opacity=".12" stroke-width="13.5" stroke-linecap="round"/><path d="M56 210Q245.6 21.3 435.1 153.4" fill="none" stroke="var(--trace-a)" stroke-opacity=".28" stroke-width="6.6000000000000005" stroke-linecap="round"/><path d="M56 210Q245.6 21.3 435.1 153.4" fill="none" stroke="var(--trace-a)" stroke-width="3" stroke-linecap="round"/><path d="M279 99V210" stroke="var(--screen-label)" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/><text x="285" y="94" fill="var(--screen-label)" font-size="11" font-family="ui-monospace,Consolas,monospace">15.9 m</text><path d="M435.1 153.4L471 178.6" stroke="var(--trace-b)" stroke-width="3" stroke-linecap="round"/><path d="M461.5 180L471.5 179L468 169.5" fill="none" stroke="var(--trace-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="435.1" cy="153.4" r="9" fill="var(--bob)"/><circle cx="435.1" cy="153.4" r="14" fill="none" stroke="var(--trace-a)" stroke-width="2"/></svg><span class="hud s">y (m)</span><span class="hud e">v = 21.8 m/s</span></div>
+ <div class="playbar"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Launch</button><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset</button><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>Challenges</button>
+  <div class="time"><input type="range" value="85" aria-label="Time" style="--p:85%"><span class="readout">3.06 / 3.60 s</span></div></div>
+</section>
+<div class="stats" style="margin-block-start:var(--s4)"><div class="stat"><span>Range</span><b>63.7<small>m</small></b></div><div class="stat"><span>Flight time</span><b>3.60<small>s</small></b></div><div class="stat"><span>Max height</span><b>15.9<small>m</small></b></div></div></div>
+
+<div class="divider" id="parts"><span>Parts</span></div>
+<div class="grid2">
+ <section class="panel"><div class="panel-h"><h2>Buttons and switches</h2></div><div class="panel-b">
+  <div class="row"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play</button><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset</button><button class="btn quiet" type="button">View as table</button><button class="btn" type="button" disabled>Disabled</button></div>
+  <h3 style="margin-block:var(--s5) var(--s2)">Mode switch</h3>
+  <div class="seg" role="radiogroup" aria-label="Mode"><label><input type="radio" name="m2ob"><span>Guided</span></label><label><input type="radio" name="m2ob"><span>Free</span></label><label><input type="radio" name="m2ob" checked><span><i class="adv" aria-hidden="true"></i>Advanced</span></label><label><input type="radio" name="m2ob"><span>Measure</span></label></div>
+  <h3 style="margin-block:var(--s5) var(--s2)">Tabs (phone)</h3>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false">Controls</button><button class="tab" role="tab" aria-selected="true">Graph</button><button class="tab" role="tab" aria-selected="false">Data</button></div>
+ </div></section>
+ <section class="panel"><div class="panel-h"><h2>Inputs</h2></div><div class="panel-b">
+  <div class="field"><label for="sob">Launch speed <span class="u">(m/s)</span></label><input id="sob" type="number" value="25"><input type="range" value="45" aria-label="Launch speed" style="--p:45%"></div>
+  <div class="field"><label for="kob">Angle <span class="u">(degrees)</span></label><input id="kob" type="number" value="45" readonly><input type="range" value="50" aria-label="Angle" style="--p:50%" disabled><p class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Set by your teacher</p></div>
+  <label class="check"><input type="checkbox" checked>Show the small-angle line (dashed)</label>
+ </div></section>
+</div>
+<div class="grid2" style="margin-block-start:var(--s4)">
+ <div>
+  <div class="callout info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><b class="t">Note</b><p>Locks are a convenience for setting up a class, not a test: a student can change the link.</p></div></div>
+  <div class="callout success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b class="t">Right</b><p>On level ground the range is largest at 45°.</p></div></div>
+  <div class="callout warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><div><b class="t">Not yet</b><p>Your ball landed 36.4 m away. The target is 40 m.</p></div></div>
+  <div class="callout error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><div><b class="t">Could not copy</b><p>Select the link and copy it yourself.</p></div></div>
+ </div>
+ <section class="panel"><div class="panel-h"><h2>Prediction</h2><span class="chip">Question 2 of 4</span></div><div class="panel-b">
+  <h3>Which launch angle gives the longest range?</h3>
+  <p class="small muted">Launched from level ground at 25 m/s. Choose before you watch.</p>
+  <ul class="opts"><li><label class="opt"><input type="radio" name="qob">30°</label></li><li><label class="opt sel"><input type="radio" name="qob" checked>45°</label></li><li><label class="opt"><input type="radio" name="qob">60°</label></li></ul>
+  <button class="btn primary" type="button">Lock in my answer</button>
+ </div></section>
+</div>
+<section class="panel" style="margin-block-start:var(--s4)"><div class="panel-h"><h2>Measure: your readings</h2><div class="row"><button class="btn" type="button">Add reading</button><button class="btn primary" type="button">Fit a line</button></div></div><div class="panel-b">
+ <div class="tablewrap"><table><thead><tr><th>#</th><th>L (m)</th><th>t, 10 swings (s)</th><th>T (s)</th><th>T² (s²)</th></tr></thead><tbody>
+  <tr><td>1</td><td>0.300</td><td>11.04</td><td>1.104</td><td>1.219</td></tr>
+  <tr><td>2</td><td>0.600</td><td>15.51</td><td>1.551</td><td>2.406</td></tr>
+  <tr><td>3</td><td>1.000</td><td>20.09</td><td>2.009</td><td>4.036</td></tr>
+  <tr><td>4</td><td>1.500</td><td>24.55</td><td>2.455</td><td>6.027</td></tr></tbody></table></div>
+ <div class="callout info" style="margin-block-end:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><b class="t">Your fit</b><p class="mono">slope 4.02 s²/m · g = 4π² / slope = 9.82 m/s²</p></div></div>
+</div></section>
+
+<div class="divider" id="theory"><span>Theory page</span></div>
+<div class="doc">
+ <nav class="toc" aria-label="On this page"><span class="eyebrow" style="color:var(--muted)">On this page</span><ol>
+  <li><a href="#theory">The question</a></li><li><a href="#theory">Assumptions</a></li><li><a href="#theory" aria-current="true">Derivation</a></li><li><a href="#theory">Worked example</a></li><li><a href="#theory">Common misconceptions</a></li><li><a href="#theory">Try it in the lab</a></li></ol></nav>
+ <article class="article">
+  <ol class="crumbs"><li><a href="#home">Labs</a></li><li><a href="#lab">Simple pendulum</a></li><li>Theory</li></ol>
+  <span class="eyebrow">Theory</span>
+  <h1>Simple pendulum: the theory</h1>
+  <p class="lead">A weight swings on the end of a rod. How long does one swing take? What can change that time, and what cannot?</p>
+  <div class="byline"><span class="chip"><i style="background:var(--warning)"></i>Draft, not independently reviewed</span></div>
+  <div class="callout theory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><b class="t">Assumptions</b><p>The bob is a point and the rod has no mass. It swings in one plane, is released from rest, and there is no friction and no air resistance.</p></div></div>
+  <h2>Derivation</h2>
+  <h3>4. The small-angle approximation</h3>
+  <p>The equation above has no simple solution, because of the sine. For a small angle in radians, sin <span class="v">θ</span> is nearly equal to <span class="v">θ</span>:</p>
+  <div class="formula" role="math" aria-label="theta double dot equals minus g over L times theta"><span class="v">θ̈</span> = −<span class="frac"><span class="v">g</span><span class="v">L</span></span> <span class="v">θ</span><span class="n">(4)</span></div>
+  <h3>5. The period</h3>
+  <p>One full swing, there and back, ends when the cosine has turned through a full circle. So the period of a small swing is:</p>
+  <div class="formula" role="math" aria-label="T zero equals 2 pi root L over g"><span class="v">T</span>₀ = 2π √<span class="sqrt"><span class="frac"><span class="v">L</span><span class="v">g</span></span></span><span class="n">(5)</span></div>
+  <p>A longer pendulum is slower. Four times the length gives twice the period.</p>
+  <div class="callout warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><div><b class="t">Common misconception</b><p>A heavier bob does not swing faster. The mass cancels out of the equation of motion.</p></div></div>
+  <div class="next"><div><span class="eyebrow">Try it in the lab</span><p>Set the amplitude to 60° and compare the two periods.</p></div><a class="btn primary" href="#lab">Open pendulum lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ </article>
+</div>
+
+<div class="divider" id="teacher"><span>Teacher page</span></div>
+<div class="labbar" style="padding-block-start:0"><div class="title"><div><span class="eyebrow">For teachers</span><h1>Assignment links</h1></div></div></div>
+<p class="muted" style="max-inline-size:44rem">Choose a lab and a starting setup, then copy a link or a piece of HTML for your students. Nothing is stored.</p>
+<div class="builder">
+ <section class="panel"><div class="panel-h"><h2>1. Set up</h2></div><div class="panel-b">
+  <div class="seg" role="radiogroup" aria-label="Lab" style="margin-block-end:var(--s4)"><label><input type="radio" name="tob" checked><span>Projectile motion</span></label><label><input type="radio" name="tob"><span>Simple pendulum</span></label></div>
+  <div class="field"><label for="tvob">Launch speed <span class="u">(m/s)</span></label><input id="tvob" type="number" value="25"></div>
+  <label class="check"><input type="checkbox" checked>Lock this value</label>
+  <div class="callout info" style="margin-block-end:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div><p>Locks are for convenience, not assessment.</p></div></div>
+ </div></section>
+ <section class="panel"><div class="panel-h"><h2>2. Share</h2></div><div class="panel-b">
+  <label class="small muted" for="lkob">Link for students</label>
+  <div class="copy" style="margin-block:var(--s1) var(--s4)"><input id="lkob" class="input" readonly value="/lab/projectile/?mode=free&amp;speedMps=25&amp;lock=speedMps"><button class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</button></div>
+  <div class="preview">Preview of the lab</div>
+ </div></section>
+</div>
+
+<div class="divider"><span>Projector view</span></div>
+<div class="proj">
+ <div class="row" style="justify-content:space-between"><b>Simple pendulum</b><button class="btn" type="button">Exit projector view</button></div>
+ <div class="screen" style="margin-block-start:var(--s4)"><svg viewBox="0 0 640 250" role="img" aria-label="Pendulum, length 1 metre, at minus 29.5 degrees"><path d="M0 10V250M40 10V250M80 10V250M120 10V250M160 10V250M200 10V250M240 10V250M280 10V250M320 10V250M360 10V250M400 10V250M440 10V250M480 10V250M520 10V250M560 10V250M600 10V250M640 10V250M0 10H640M0 50H640M0 90H640M0 130H640M0 170H640M0 210H640M0 250H640" stroke="var(--screen-grid)" stroke-width="1"/><path d="M320 24V232" stroke="var(--screen-label)" stroke-width="1.2" stroke-dasharray="2 5" opacity=".6"/><path d="M220 197.2A200 200 0 0 0 420 197.2" fill="none" stroke="var(--trace-a)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".55"/><path d="M320 24L225.5 200.3" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="6 5"/><circle cx="225.5" cy="200.3" r="15" fill="none" stroke="var(--trace-b)" stroke-width="2" stroke-dasharray="3 3"/><path d="M320 24L221.5 198.1" stroke="var(--trace-a)" stroke-width="3.5" stroke-linecap="round"/><path d="M320 64A40 40 0 0 1 300.3 58.8" fill="none" stroke="var(--screen-label)" stroke-width="1.5"/><text x="296" y="84" fill="var(--screen-label)" font-size="14" font-family="Georgia,serif" font-style="italic">θ</text><circle cx="320" cy="24" r="5" fill="var(--screen-label)"/><circle cx="221.5" cy="198.1" r="13" fill="var(--bob)"/></svg></div>
+ <p class="big">Exact period 2.041 s, small-angle period 2.006 s: the exact period is 1.74% longer.</p>
+ <p class="keys"><span><kbd>Space</kbd> Play or pause</span><span><kbd>R</kbd> Reset</span><span><kbd>←</kbd> <kbd>→</kbd> Change</span><span><kbd>↑</kbd> <kbd>↓</kbd> Choose</span><span><kbd>Esc</kbd> Exit</span></p>
+</div>
+</main>
+
+<footer class="foot-site" id="about"><div class="wrap">
+ <div><a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--primary)"/><path d="M5.5 21Q12 2 21.5 21" fill="none" stroke="var(--on-primary)" stroke-width="2.2" stroke-linecap="round"/><circle cx="16.6" cy="10.4" r="2.6" fill="var(--on-primary)"/></svg>PhysicsLab</a>
+ <p>Code: MIT licence. Original content: CC BY 4.0. Third-party material keeps its own licence.</p>
+ <p class="draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span>Draft: the physics content has not yet had an outside review.</span></p></div>
+ <ul><li><a href="#about">About</a></li><li><a href="#teacher">For teachers</a></li><li><a href="#about">Repository</a></li></ul>
+</div></footer>
+<script>/* proposal only: ?theme=light or ?theme=dark forces a theme */(function(){var m=location.search.match(/theme=(light|dark)/);if(m)document.documentElement.setAttribute("data-theme",m[1])})()</script>
+</body></html>
