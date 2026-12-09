@@ -1,66 +1,69 @@
-/* Design tokens and base styles (Phase 5C, "Lab Notebook"): a warm paper interface with a dark
-   instrument screen for the experiment. Light first; the dark theme follows the device setting
-   (no toggle, no script). System fonts only. Logical properties only. No gradients, glows or blur:
-   depth comes from hairline borders and one very small shadow. Every text pair and control edge is
-   listed, with its contrast ratio, in docs/PHASE_5C_SUMMARY.md. */
+/* Design tokens and base styles (Phase 5G, "Observatory"): a cool, light-first interface with a midnight
+   instrument screen for the experiment. Cyan-teal marks everything you can touch; violet is kept for theory,
+   the Advanced mode and the graph cursor. The dark theme follows the device setting (no toggle, no script).
+   System fonts only. Logical properties only. Every text pair, control edge and graph colour is checked
+   for contrast in both themes by test/design-tokens.test.ts; the values are listed in docs/design/TOKENS.md. */
 :root {
   color-scheme: light dark;
   accent-color: var(--primary);
 
-  /* Paper */
-  --bg: #f6f4ee;
-  --bg-2: #eeebe2;
+  /* Surfaces */
+  --bg: #f3f5fa;
+  --bg-2: #e8ecf4;
   --surface: #ffffff;
-  --surface-raised: #fbfaf6;
-  --border: #ddd8cb;
-  --divider: #e8e4d9;
+  --surface-raised: #f7f9fc;
+  --border: #dde2ee;
+  --divider: #e8ecf4;
   /* The edge of a control (button, input, option) needs 3:1 against the page: --border does not. */
-  --control: #7e796b;
-  --track: #cfc9b8;
-  --text: #16191c;
-  --text-2: #4a5159;
-  --muted: #5c636a;
+  --control: #7480a0;
+  --track: #d3d9e6;
+  --text: #0b1530;
+  --text-2: #36415f;
+  --muted: #525d7a;
 
-  /* One brand colour, one signal colour */
-  --primary: #0b5d52;
-  --primary-hover: #084a41;
-  --primary-active: #063a33;
+  /* Interaction: cyan-teal. Theory and the advanced level: violet. */
+  --primary: #0e7490;
+  --primary-hover: #155e75;
+  --primary-active: #164e63;
   --on-primary: #ffffff;
-  --primary-tint: #dcebe7;
-  --secondary: #2f4858;
-  --accent: #e4572e;
-  --accent-text: #b93a16;
+  --primary-tint: #e1f3f8;
+  --secondary: #36415f;
+  --accent: #6d28d9;
+  --accent-text: #6d28d9;
+  --accent-tint: #f0eafd;
 
   /* Status: text, and the tint of its banner */
-  --success: #1e7b4a;
-  --success-tint: #e3f2ea;
-  --warning: #9a5b00;
-  --warning-tint: #fbf0dc;
-  --error: #b3261e;
-  --error-tint: #fbe6e4;
-  --focus: #2b6cde;
+  --success: #166534;
+  --success-tint: #e6f4ea;
+  --warning: #8f5200;
+  --warning-tint: #fdf3e1;
+  --error: #b42318;
+  --error-tint: #fde8e6;
+  --focus: #4f46e5;
 
-  /* Graph lines on paper. The same three roles as the instrument screen below: exact (solid), small
-     angle (dashed), a third (dotted). Darker than the screen's, so they pass 3:1 on a white card. */
-  --series-1: #9a5b00;
-  --series-2: #0f7a68;
-  --series-3: #b93a16;
+  /* Graph lines on a card: exact or main (solid), small angle or second (dashed), a third (dotted). */
+  --series-1: #0e7490;
+  --series-2: #a15c07;
+  --series-3: #6d28d9;
 
-  /* The instrument screen: the same in both themes. The drawing code reads these as constants. */
-  --screen: #0c1512;
+  /* The instrument screen: midnight navy in both themes. The canvas scenes use the same values as
+     constants (experiments/*\/Scene.tsx); a test keeps the two in step. */
+  --screen: #0a1328;
+  --screen-glow: #132246;
   --screen-edge: var(--border);
-  --screen-grid: #1f2e28;
-  --screen-ground: #8fa39a;
-  --screen-label: #c9d6cf;
-  --screen-amber: #ffb347;
-  --screen-mint: #7fe3cb;
-  --screen-ghost: #6f8f84;
-  --screen-bob: #ff7a4d;
+  --screen-grid: #1a2747;
+  --screen-ground: #8090b0;
+  --screen-label: #c7d2e6;
+  --screen-trace: #22d3ee;
+  --screen-alt: #fbbf24;
+  --screen-ghost: #7083ab;
+  --screen-bob: #fb923c;
+  --screen-target: #4ade80;
 
-  --shadow: 0 1px 2px rgb(22 25 28 / 0.07);
+  --shadow: 0 1px 2px rgb(11 21 48 / 0.05), 0 6px 20px -8px rgb(11 21 48 / 0.1);
 
-  --radius-card: 12px;
-  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-control: 10px;
   --radius-pill: 999px;
 
   --s1: 0.25rem;
@@ -81,56 +84,59 @@
   --fs-28: 1.75rem;
   --fs-40: 2.5rem;
   --fs-56: 3.5rem;
-  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
-    sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --thumb: 28px;
-  --bar: 8px;
+  --page: 76rem;
+  --thumb: 24px;
+  --bar: 6px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1412;
-    --bg-2: #131b18;
-    --surface: #18221e;
-    --surface-raised: #1e2a25;
-    --border: #2c3a34;
-    --divider: #222e29;
-    --control: #6f8179;
-    --track: #34453f;
-    --text: #edf1ee;
-    --text-2: #b4c0b9;
-    --muted: #8c9993;
+    --bg: #0a1020;
+    --bg-2: #070c18;
+    --surface: #101a2e;
+    --surface-raised: #142038;
+    --border: #1f2b45;
+    --divider: #18233a;
+    --control: #66779c;
+    --track: #2a3756;
+    --text: #e6ebf5;
+    --text-2: #bac4d9;
+    --muted: #94a1bd;
 
-    /* The screen is darker than the page and has a clear edge (3.4:1 against the page): on a dark page
-       a dark screen with a faint border read as a hole. */
-    --screen: #050a08;
-    --screen-edge: #5b6d65;
+    --primary: #22d3ee;
+    --primary-hover: #67e8f9;
+    --primary-active: #06b6d4;
+    --on-primary: #052430;
+    --primary-tint: #0e2f3e;
+    --secondary: #bac4d9;
+    --accent: #b9a3ff;
+    --accent-text: #b9a3ff;
+    --accent-tint: #241c45;
 
-    --primary: #4fd1b0;
-    --primary-hover: #7be0c6;
-    --primary-active: #3ab596;
-    --on-primary: #06231d;
-    --primary-tint: #1b3b34;
-    --secondary: #8fb3c7;
-    --accent: #ff7a4d;
-    --accent-text: #ff9a75;
+    --success: #4ade80;
+    --success-tint: #0f2a1c;
+    --warning: #fbbf24;
+    --warning-tint: #2e2410;
+    --error: #ff8a80;
+    --error-tint: #3a1a1d;
+    --focus: #a5b4fc;
 
-    --success: #4cc38a;
-    --success-tint: #16301f;
-    --warning: #f2b24a;
-    --warning-tint: #33270f;
-    --error: #ff6b63;
-    --error-tint: #3a1a18;
-    --focus: #7fb0ff;
+    --series-1: #22d3ee;
+    --series-2: #fbbf24;
+    --series-3: #b9a3ff;
 
-    --series-1: #ffb347;
-    --series-2: #7fe3cb;
-    --series-3: #ff7a4d;
+    /* Darker than the page, with a clear edge: on a dark page a dark screen with a faint border reads
+       as a hole. */
+    --screen: #050a16;
+    --screen-glow: #0d1a38;
+    --screen-edge: #56688f;
 
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
   }
 }
 
@@ -144,33 +150,36 @@ html {
 
 body {
   margin: 0;
-  font: 400 var(--fs-16) / 1.5 var(--font-sans);
+  font: 400 var(--fs-16) / 1.55 var(--font-sans);
   color: var(--text);
   background: var(--bg);
 }
 
 h1,
-h2 {
-  margin-block: 0 var(--s3);
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
+h2,
 h3 {
-  margin-block: 0 var(--s2);
-  font-size: var(--fs-18);
-  font-weight: 650;
-  line-height: 1.25;
+  margin-block: 0 var(--s3);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(var(--fs-28), 4.5vw + 0.5rem, var(--fs-40));
+  font-size: clamp(var(--fs-28), 2.4vw + 1rem, var(--fs-40));
 }
 
 h2 {
   font-size: var(--fs-22);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin-block-end: var(--s2);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
 }
 
 p {
@@ -179,19 +188,30 @@ p {
 
 a {
   color: var(--primary);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
 main {
-  max-inline-size: 72rem;
+  max-inline-size: var(--page);
   margin-inline: auto;
   padding-inline: var(--s4);
   padding-block: var(--s5) var(--s8);
 }
 
+@media (min-width: 48rem) {
+  main {
+    padding-inline: var(--s5);
+  }
+}
+
 /* Pages that are read or filled in, not worked in. */
 main.narrow {
-  max-inline-size: 48rem;
+  max-inline-size: 50rem;
 }
 
 :focus-visible {
@@ -208,35 +228,97 @@ samp,
   font-variant-numeric: tabular-nums;
 }
 
-/* Site header: the wordmark is text. A real logo is the owner's decision. */
+/* A small label over a heading. Letter-spacing and capitals only where the script has them. */
+.eyebrow {
+  display: block;
+  margin-block-end: var(--s2);
+  color: var(--accent-text);
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+:lang(en) .eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ----- Site header: mark, wordmark and the main links. A real logo is the owner's decision. ----- */
 .siteHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s5);
+  padding-inline: max(var(--s4), calc((100% - var(--page)) / 2 + var(--s5)));
   border-block-end: 1px solid var(--border);
   background: var(--bg);
 }
 
-.siteHeader a {
+.brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.625rem;
   min-block-size: 48px;
-  margin-inline: var(--s4);
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: var(--fs-22);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-18);
+  font-weight: 750;
+  letter-spacing: -0.025em;
   text-decoration: none;
 }
 
-/* The page you are on: an accent underline, not colour alone. */
-.siteHeader a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.25em;
+.brand svg {
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
 }
 
-/* Buttons. A native button keeps its keyboard and screen reader behaviour; only its look changes.
-   Plain: outlined slate (secondary). .primary: solid teal. .quiet: text only. */
+.siteNav {
+  display: flex;
+  gap: 2px;
+  margin-inline-end: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.siteNav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  padding-inline: var(--s3);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.siteNav a:hover {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--control);
+}
+
+/* The page you are on: an underline and heavier text, not colour alone. */
+.siteNav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 650;
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+/* A phone: the links are a second row that scrolls sideways, edge to edge. */
+@media (max-width: 47.99rem) {
+  .siteNav {
+    flex-basis: calc(100% + 2 * var(--s4));
+    margin-inline: calc(-1 * var(--s4));
+    padding-inline: var(--s1);
+    border-block-start: 1px solid var(--border);
+  }
+
+  .siteNav a {
+    min-block-size: 44px;
+  }
+}
+
+/* ----- Buttons. A native button keeps its keyboard and screen reader behaviour; only its look changes.
+   Plain: outlined on the card colour. .primary: solid cyan-teal. .quiet: text only. ----- */
 button,
 .button {
   display: inline-flex;
@@ -246,24 +328,26 @@ button,
   min-block-size: 44px;
   min-inline-size: 44px;
   padding-inline: var(--s4);
-  border: 2px solid var(--secondary);
+  border: 1px solid var(--control);
   border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--secondary);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-weight: 650;
+  font-size: 0.9375rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
 button:hover:not(:disabled),
 .button:hover {
-  background: var(--bg-2);
+  border-color: var(--text-2);
+  background: var(--surface-raised);
 }
 
 button:active:not(:disabled),
 .button:active {
-  background: var(--divider);
+  background: var(--bg-2);
 }
 
 button:disabled {
@@ -300,15 +384,23 @@ button.primary:active:not(:disabled),
 
 .quiet {
   border-color: transparent;
+  background: transparent;
   color: var(--primary);
 }
 
 button.quiet:hover:not(:disabled),
 .quiet.button:hover {
+  border-color: transparent;
   background: var(--primary-tint);
 }
 
-/* Fields: the edge is 3:1 against the page in both themes. */
+.button svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* ----- Fields: the edge is 3:1 against the page in both themes. ----- */
 input[type="number"],
 input[type="text"],
 input:not([type]),
@@ -316,7 +408,7 @@ select,
 textarea {
   min-block-size: 44px;
   padding-inline: var(--s3);
-  border: 2px solid var(--control);
+  border: 1px solid var(--control);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
@@ -325,15 +417,17 @@ textarea {
 
 input[type="number"] {
   font-family: var(--font-mono);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 input[readonly] {
+  border-style: dashed;
   background: var(--bg-2);
 }
 
 /* A drawn radio: the browser's dark-theme radio is a grey disc even when unchosen. A chosen one is a
-   teal disc inside a ring. */
+   filled disc inside a ring. */
 input[type="radio"] {
   appearance: none;
   flex: none;
@@ -355,9 +449,9 @@ input[type="radio"]:disabled {
   opacity: 0.5;
 }
 
-/* Sliders: a filled teal track and a large ring thumb. The filled part needs the custom property
-   --p (the value as 0 to 1), which the slider component sets. Unset, the default of -1 puts the fill
-   outside the track, so there is none. */
+/* Sliders: a filled track and a ring thumb. The filled part needs the custom property --p (the value as
+   0 to 1), which the slider component sets. Unset, the default of -1 puts the fill outside the track, so
+   there is none. */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -395,17 +489,17 @@ input[type="range"]::-webkit-slider-thumb {
   inline-size: var(--thumb);
   block-size: var(--thumb);
   margin-block-start: calc((var(--bar) - var(--thumb)) / 2);
-  border: 4px solid var(--primary);
+  border: 3px solid var(--primary);
   border-radius: 50%;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
 input[type="range"]::-moz-range-thumb {
   box-sizing: border-box;
   inline-size: var(--thumb);
   block-size: var(--thumb);
-  border: 4px solid var(--primary);
+  border: 3px solid var(--primary);
   border-radius: 50%;
   background: var(--surface);
 }
@@ -422,10 +516,14 @@ table {
 @media (prefers-reduced-motion: no-preference) {
   button,
   .button,
+  .siteNav a,
+  .labCard,
   [role="tab"],
   label {
     /* Edges only: a text or background colour caught mid-transition would fail a contrast check. */
-    transition: border-color 0.15s;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
   }
 }
 
@@ -434,7 +532,7 @@ table {
   margin-block: var(--s3);
   padding: var(--s3) var(--s4);
   border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--secondary);
+  border-inline-start: 3px solid var(--secondary);
   border-radius: var(--radius-control);
   background: var(--surface-raised);
   color: var(--text);
@@ -455,7 +553,7 @@ table {
   background: var(--error-tint);
 }
 
-/* Pills: tags and counters. */
+/* Chips: the modes of a lab, small facts. A dot in front, so they read as a list, not as buttons. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -466,80 +564,154 @@ table {
 }
 
 .tags li {
-  padding: 2px var(--s3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 26px;
+  padding-inline: 0.625rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--bg-2);
+  background: var(--surface-raised);
   color: var(--text-2);
-  font-size: var(--fs-14);
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  white-space: nowrap;
 }
 
-/* Home page */
+.tags li::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.tags li.advanced::before {
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* ----- Home page ----- */
 .hero {
   display: grid;
   gap: var(--s6);
   align-items: center;
-  padding-block: var(--s6) var(--s7);
+  padding-block: var(--s6) var(--s4);
 }
 
+/* Greedy wrapping, not balanced: a balanced tagline breaks in the middle of a sentence. */
 .hero h1 {
-  font-size: clamp(var(--fs-40), 9vw, var(--fs-56));
-  line-height: 1.05;
+  margin-block-end: var(--s4);
+  font-size: clamp(1.875rem, 3.6vw + 0.6rem, var(--fs-56));
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: wrap;
 }
 
-.hero p {
+.hero .lead {
   max-inline-size: 34rem;
+  margin-block-end: var(--s5);
   color: var(--text-2);
   font-size: var(--fs-18);
-}
-
-.hero .tagline {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: var(--fs-22);
-  font-weight: 600;
-}
-
-.heroArt {
-  inline-size: 100%;
-  block-size: auto;
-  border: 1px solid var(--screen-edge);
-  border-radius: var(--radius-card);
-  background: var(--screen);
-  box-shadow: var(--shadow);
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s3);
-  margin-block-start: var(--s5);
+}
+
+.heroActions .button {
+  min-block-size: 48px;
+  padding-inline: var(--s5);
+  font-size: var(--fs-16);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin: var(--s5) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.facts svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--primary);
+}
+
+/* The instrument screen as a picture: midnight navy with a soft glow, painted once. */
+.heroArt,
+.labCard > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background: radial-gradient(130% 100% at 20% 0%, var(--screen-glow) 0%, var(--screen) 62%);
+}
+
+.heroArt {
+  border: 1px solid var(--screen-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.section {
+  padding-block-start: var(--s7);
+}
+
+.section > h2 {
+  margin-block-end: var(--s2);
+}
+
+.section > p {
+  max-inline-size: 40rem;
+  margin-block-end: var(--s4);
+  color: var(--text-2);
 }
 
 .steps {
   display: grid;
-  gap: var(--s3);
-  margin: 0 0 var(--s7);
+  gap: 1px;
+  margin: var(--s4) 0 0;
   padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--border);
   list-style: none;
   counter-reset: step;
 }
 
 .steps li {
   display: grid;
-  gap: var(--s1);
-  padding-block: var(--s3);
-  padding-inline: var(--s4);
-  border-inline-start: 3px solid var(--accent);
-  background: var(--bg-2);
-  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  grid-template-columns: auto 1fr;
+  gap: var(--s1) var(--s3);
+  padding: var(--s4);
+  background: var(--surface);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2;
+  padding-block-start: 0.2rem;
+  color: var(--primary);
+  font: 650 0.8125rem var(--font-mono);
 }
 
 .steps b {
-  font-family: var(--font-display);
-  font-size: var(--fs-22);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .steps span {
@@ -550,33 +722,52 @@ table {
 .labCards {
   display: grid;
   gap: var(--s4);
+  margin: 0;
   padding: 0;
-  margin-block: var(--s5);
   list-style: none;
 }
 
+/* The whole card is one tap target: the title link's box stretches over the card. */
 .labCard {
   position: relative;
   display: grid;
-  gap: var(--s3);
-  align-content: start;
-  padding: var(--s5);
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
-.labCard svg {
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: var(--radius-control);
-  background: var(--screen);
+/* The card's foot sits at the bottom, so the two cards' "Open lab" rows line up. */
+.labCard > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--s2);
+  padding: var(--s4) var(--s5) var(--s5);
 }
 
-.labCard h2 {
+.labCard .eyebrow {
   margin: 0;
-  font-size: var(--fs-28);
+}
+
+.labCard h3 {
+  margin: 0;
+  font-size: var(--fs-22);
+  letter-spacing: -0.02em;
+}
+
+.labCard h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.labCard h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .labCard p {
@@ -584,17 +775,39 @@ table {
   color: var(--text-2);
 }
 
-/* The whole card is one tap target: the title link's box stretches over the card. */
-.labCard h2 a {
-  color: var(--text);
-  text-decoration: none;
+.labFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-self: stretch;
+  margin-block-start: auto;
+  padding-block-start: var(--s2);
 }
 
-.labCard h2 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-card);
+.labFoot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--primary);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.labFoot svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* The theory link sits above the card's own link, so both can be reached. */
+.labFoot a {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
 }
 
 .labCard:hover {
@@ -606,14 +819,58 @@ table {
   outline-offset: 2px;
 }
 
-.labCard h2 a:focus-visible {
+.labCard h3 a:focus-visible {
   outline: none;
 }
 
-.labCard .button {
+/* While the theory link has the focus, the ring is on it, not on the card. */
+.labCard:has(.labFoot a:focus-visible) {
+  outline: none;
+}
+
+.teach {
+  display: grid;
+  gap: var(--s4);
+  align-items: center;
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-2);
+}
+
+.teach h2 {
+  margin-block-end: var(--s3);
+}
+
+.teach ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.teach li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.teach li svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--primary);
+}
+
+.teach .button {
   justify-self: start;
 }
 
+/* Links in a row: the offline page. */
 .more {
   display: flex;
   flex-wrap: wrap;
@@ -629,30 +886,46 @@ table {
   font-weight: 600;
 }
 
-@media (min-width: 48rem) {
-  .hero {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 40rem) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
+@media (min-width: 48rem) {
   .labCards {
     grid-template-columns: 1fr 1fr;
   }
 
+  .teach {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: 1.2fr 1fr;
+    padding-block-start: var(--s7);
+  }
+}
+
+@media (min-width: 64rem) {
   .steps {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* Site footer (Phase 5F): licences, draft status, About and repository. On a wide, tall window the lab
-   frame shares the page with it (lab.module.css), so it stays short. */
+/* ----- Site footer (Phase 5F): licences, draft status, About and repository. On a wide, tall window the
+   lab frame shares the page with it (lab.module.css), so it stays short. ----- */
 .siteFooter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s1) var(--s5);
-  padding-block: var(--s2);
-  padding-inline: max(var(--s4), calc((100% - 72rem) / 2 + var(--s4)));
+  padding-block: var(--s3);
+  padding-inline: max(var(--s4), calc((100% - var(--page)) / 2 + var(--s5)));
   border-block-start: 1px solid var(--border);
+  background: var(--bg-2);
   color: var(--text-2);
   font-size: var(--fs-14);
   line-height: 1.4;
@@ -661,6 +934,21 @@ table {
 .siteFooter p,
 .siteFooter ul {
   margin: 0;
+}
+
+/* The draft status: in the warning colour, with a mark, so it is not missed. */
+.siteFooter .draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.siteFooter .draft svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 .siteFooter ul {
@@ -684,8 +972,15 @@ body:has([data-testid="projector"]) .siteFooter {
 }
 
 /* The About page: text that is read. */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
 .prose h2 {
-  margin-block: var(--s6) var(--s2);
+  margin-block: var(--s7) var(--s3);
+  padding-block-start: var(--s5);
+  border-block-start: 1px solid var(--border);
 }
 
 .prose ul {

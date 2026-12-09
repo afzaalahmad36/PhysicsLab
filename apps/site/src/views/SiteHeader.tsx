@@ -1,13 +1,34 @@
-// The wordmark: the text "PhysicsLab" linking home. A real logo is the owner's decision.
+// The site header: the placeholder mark and the wordmark linking home, then the main links. Server-rendered,
+// so it adds nothing to a lab's JavaScript. A real logo is the owner's decision.
 import { localePath, type Locale } from "../lib/locale";
-import { tFor } from "./shared";
+import { BrandMark } from "./icons";
+import { siteTFor, tFor } from "./shared";
 
-export function SiteHeader({ locale, current = false }: { locale: Locale; current?: boolean }) {
+export type SitePage = "home" | "projectile" | "pendulum" | "teacher" | "about";
+
+export function SiteHeader({ locale, current }: { locale: Locale; current?: SitePage }) {
+  const t = siteTFor(locale);
+  const links = [
+    ["projectile", localePath(locale, "/lab/projectile/"), t("nav.projectile")],
+    ["pendulum", localePath(locale, "/lab/pendulum/"), t("nav.pendulum")],
+    // English only for now: the teacher page has no other locale yet.
+    ["teacher", "/teacher/", t("nav.teacher")],
+    ["about", localePath(locale, "/about/"), t("nav.about")],
+  ] as const;
+  const here = (page: SitePage) => (current === page ? "page" : undefined);
   return (
     <header className="siteHeader">
-      <a href={localePath(locale, "/")} aria-current={current ? "page" : undefined}>
+      <a className="brand" href={localePath(locale, "/")} aria-current={here("home")}>
+        <BrandMark />
         {tFor(locale)("app.title")}
       </a>
+      <nav className="siteNav" aria-label={t("nav.label")}>
+        {links.map(([page, href, label]) => (
+          <a key={page} href={href} aria-current={here(page)}>
+            {label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }

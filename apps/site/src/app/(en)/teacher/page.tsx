@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(
 export default function Page() {
   return (
     <>
-      <SiteHeader locale="en" />
+      <SiteHeader locale="en" current="teacher" />
       <main className="narrow">
         <h1>{teacherT("teacher.title")}</h1>
         <AssignmentBuilder />

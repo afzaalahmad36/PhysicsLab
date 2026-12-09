@@ -5,7 +5,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./helpers";
 
 /** --bg of the dark theme (globals.css). */
-const DARK_PAGE = "rgb(14, 20, 18)";
+const DARK_PAGE = "rgb(10, 16, 32)";
 
 test.use({ colorScheme: "dark", viewport: { width: 360, height: 740 } });
 // eslint-disable-next-line no-empty-pattern

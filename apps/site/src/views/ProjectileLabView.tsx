@@ -15,7 +15,7 @@ export function ProjectileLabView({ locale }: { locale: Locale }) {
   const t = tFor(locale);
   return (
     <>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} current="projectile" />
       <main className={styles.frame}>
       <LanguagePicker locale={locale} path="/lab/projectile/" label={siteTFor(locale)("site.language")} />
       <h1>{t("projectile.title")}</h1>

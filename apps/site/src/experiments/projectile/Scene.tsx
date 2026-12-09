@@ -15,14 +15,14 @@ import type { ProjectileRun } from "./run";
 const BALL_RADIUS_PX = 7;
 
 // The scene is the dark instrument screen in both themes (--screen-* in globals.css), so these are fixed.
-const AXIS = "#c9d6cf";
-const GRID = "#1f2e28";
-const GROUND = "#8fa39a";
-const BALL = "#ff7a4d";
-const VECTOR = "#7fe3cb";
-const PATH = "#ffb347";
-const GHOST = "#6f8f84";
-const TARGET = "#4cc38a";
+const AXIS = "#c7d2e6";
+const GRID = "#1a2747";
+const GROUND = "#8090b0";
+const BALL = "#fb923c";
+const VECTOR = "#fbbf24";
+const PATH = "#22d3ee";
+const GHOST = "#7083ab";
+const TARGET = "#4ade80";
 
 interface Props {
   /** Enlarges the scene and its labels (the projector view). */

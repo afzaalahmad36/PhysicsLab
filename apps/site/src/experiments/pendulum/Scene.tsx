@@ -15,10 +15,10 @@ import { SERIES, seriesLabels } from "./series";
 
 const BOB_RADIUS_PX = 8;
 const RING_RADIUS_PX = 13;
-// The scene is a dark panel in both themes (see --scene in globals.css), so these are fixed.
-const INK = "#c9d6cf";
-const FULL = "#ffb347";
-const SMALL = "#7fe3cb";
+// The scene is a dark panel in both themes (--screen-* in globals.css), so these are fixed.
+const INK = "#c7d2e6";
+const FULL = "#22d3ee";
+const SMALL = "#fbbf24";
 
 /** `scale` enlarges the scene and its labels (the projector view). */
 export function Scene({ run, timeS, scale = 1 }: { run: PendulumRun; timeS: number; scale?: number }) {
