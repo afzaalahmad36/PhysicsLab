@@ -89,7 +89,12 @@
   margin-block: 0.5rem;
 }
 
+/* A table of up to four columns is as wide as its columns, at the start of its card; a table of five or more
+   (the trials) keeps the full width. Numbers and headers are right-aligned in mono, so each header sits over
+   its digits. The header row sticks at the top and the last row at the bottom. */
 .scroll {
+  inline-size: fit-content;
+  max-inline-size: 100%;
   max-block-size: 22rem;
   isolation: isolate;
   overflow: auto;
@@ -97,16 +102,26 @@
   border-radius: var(--radius-control);
 }
 
+.scroll:has(th:nth-child(5)) {
+  inline-size: auto;
+}
+
 .scroll table {
   inline-size: 100%;
   border-collapse: collapse;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.scroll td button {
+  font-family: var(--font-sans);
 }
 
 .scroll th,
 .scroll td {
+  min-inline-size: 4.5rem;
   padding-block: 0.25rem;
-  padding-inline: 0.4rem;
+  padding-inline: 0.5rem;
   border-block-end: 1px solid var(--border);
   text-align: end;
 }

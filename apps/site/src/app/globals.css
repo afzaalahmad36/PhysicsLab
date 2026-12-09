@@ -5,6 +5,7 @@
    listed, with its contrast ratio, in docs/PHASE_5C_SUMMARY.md. */
 :root {
   color-scheme: light dark;
+  accent-color: var(--primary);
 
   /* Paper */
   --bg: #f6f4ee;
@@ -47,6 +48,7 @@
 
   /* The instrument screen: the same in both themes. The drawing code reads these as constants. */
   --screen: #0c1512;
+  --screen-edge: var(--border);
   --screen-grid: #1f2e28;
   --screen-ground: #8fa39a;
   --screen-label: #c9d6cf;
@@ -101,6 +103,11 @@
     --text: #edf1ee;
     --text-2: #b4c0b9;
     --muted: #8c9993;
+
+    /* The screen is darker than the page and has a clear edge (3.4:1 against the page): on a dark page
+       a dark screen with a faint border read as a hole. */
+    --screen: #050a08;
+    --screen-edge: #5b6d65;
 
     --primary: #4fd1b0;
     --primary-hover: #7be0c6;
@@ -325,10 +332,6 @@ input[readonly] {
   background: var(--bg-2);
 }
 
-input[type="checkbox"] {
-  accent-color: var(--primary);
-}
-
 /* A drawn radio: the browser's dark-theme radio is a grey disc even when unchosen. A chosen one is a
    teal disc inside a ring. */
 input[type="radio"] {
@@ -501,7 +504,7 @@ table {
 .heroArt {
   inline-size: 100%;
   block-size: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--screen-edge);
   border-radius: var(--radius-card);
   background: var(--screen);
   box-shadow: var(--shadow);

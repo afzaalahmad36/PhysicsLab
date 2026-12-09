@@ -102,8 +102,8 @@ export function PredictionPanel({ question, onCommit, onNext, onClose }: Props) 
             <p className={card.verdict}>
               {predictionT(isCorrect(prompt, answer) ? "prediction.correct" : "prediction.wrong")}
             </p>
-            {/* Closed at first, so that the controls stay in view. */}
-            <details>
+            {/* Open at first, so that the heading always has its text under it; a student may fold it away. */}
+            <details open>
               <summary>{predictionT("prediction.why")}</summary>
               <ul>
                 {prompt.evidence().map((item, i) => (

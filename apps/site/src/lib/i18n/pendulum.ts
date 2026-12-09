@@ -25,6 +25,7 @@ export const pendulum = {
   "series.formulaChosen": "Chosen formula (solid)",
   "series.small": "Small angle (dashed)",
   "prediction.start": "Start a prediction",
+  "graph.press": "Press Play to see the graph.",
   "prediction.locked": "Make your prediction first. The results are hidden until then.",
   "scene.label": "Pendulum of length {lengthM} m, released at {amplitudeDeg} degrees.",
   "scene.length": "L = {lengthM} m",
