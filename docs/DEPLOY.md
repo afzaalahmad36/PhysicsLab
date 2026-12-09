@@ -36,7 +36,7 @@ owner's. Anything about Cloudflare's behaviour that I have not been able to conf
 The site address is a placeholder, `SITE_URL` in `apps/site/src/lib/site.ts`
 (`https://physicslab-domain-not-decided.invalid`). It feeds the canonical links on every page, the
 sitemap and `robots.txt`. Until it is changed, those point at an address that cannot resolve.
-Change it in one place, rebuild, and redeploy. Nothing else contains the address.
+Change it in one place, rebuild, and redeploy. Nothing else contains the address. The exact steps and the launch checklist are in [LAUNCH.md](LAUNCH.md).
 
 ## 3. Headers
 
