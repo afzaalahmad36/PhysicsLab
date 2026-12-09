@@ -274,7 +274,7 @@ samp,
   text-decoration: none;
 }
 
-.brand svg {
+.brand img {
   flex: none;
   inline-size: 28px;
   block-size: 28px;
@@ -954,10 +954,16 @@ table {
   font-weight: 600;
 }
 
-.siteFooter .draft svg {
+/* Drawn by CSS, once for every page, not as markup repeated in each. */
+.siteFooter .draft::before {
+  content: "";
   flex: none;
   inline-size: 1rem;
   block-size: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--warn-icon) center / contain no-repeat;
+  mask: var(--warn-icon) center / contain no-repeat;
+  --warn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20zM12 10v4M12 17v.5'/%3E%3C/svg%3E");
 }
 
 .siteFooter ul {

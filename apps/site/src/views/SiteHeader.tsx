@@ -1,7 +1,6 @@
 // The site header: the placeholder mark and the wordmark linking home, then the main links. Server-rendered,
 // so it adds nothing to a lab's JavaScript. A real logo is the owner's decision.
 import { localePath, type Locale } from "../lib/locale";
-import { BrandMark } from "./icons";
 import { siteTFor, tFor } from "./shared";
 
 export type SitePage = "home" | "projectile" | "pendulum" | "teacher" | "about";
@@ -19,7 +18,8 @@ export function SiteHeader({ locale, current }: { locale: Locale; current?: Site
   return (
     <header className="siteHeader">
       <a className="brand" href={localePath(locale, "/")} aria-current={here("home")}>
-        <BrandMark />
+        {/* The app icon, a file every page shares (and the worker keeps), not markup repeated in each page. */}
+        <img src="/icon.svg" alt="" width="28" height="28" />
         {tFor(locale)("app.title")}
       </a>
       <nav className="siteNav" aria-label={t("nav.label")}>

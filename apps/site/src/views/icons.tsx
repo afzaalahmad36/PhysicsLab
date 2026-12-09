@@ -19,15 +19,6 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-/** The placeholder mark beside the wordmark: a path and a ball. A real logo is the owner's decision. */
-export const BrandMark = () => (
-  <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-    <rect width="28" height="28" rx="7" fill="var(--primary)" />
-    <path d="M5.5 21Q12 2 21.5 21" fill="none" stroke="var(--on-primary)" strokeWidth="2.2" strokeLinecap="round" />
-    <circle cx="16.6" cy="10.4" r="2.6" fill="var(--on-primary)" />
-  </svg>
-);
-
 export const ArrowIcon = () => (
   <Icon>
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -65,11 +56,5 @@ export const ProjectorIcon = () => (
 export const EmbedIcon = () => (
   <Icon>
     <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />
-  </Icon>
-);
-export const WarningIcon = () => (
-  <Icon>
-    <path d="M12 3 2 20h20z" />
-    <path d="M12 10v4M12 17v.5" />
   </Icon>
 );

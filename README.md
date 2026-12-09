@@ -11,7 +11,7 @@ this and a launch, [docs/LAUNCH.md](docs/LAUNCH.md).
 
 | Home | Projectile lab | Pendulum lab (phone) |
 |---|---|---|
-| ![Home page](docs/design/after-5e/home-1280x720.png) | ![Projectile lab, guided mode](docs/design/after-5e/projectile-guided-1280x720.png) | ![Pendulum lab on a 360 px phone](docs/design/after-5e/pendulum-guided-360x740.png) |
+| ![Home page](docs/design/after-5g/home-1280x720.png) | ![Projectile lab, guided mode](docs/design/after-5g/projectile-guided-1280x720.png) | ![Pendulum lab on a 360 px phone](docs/design/after-5g/pendulum-guided-360x740.png) |
 
 ## Set up
 
