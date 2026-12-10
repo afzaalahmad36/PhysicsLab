@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CSV > is the same for the same seed, and never holds k or the spring mass 1`] = `
+"# PhysicsLab measurement data
+# Spring and mass: find k from T squared against m
+# Random seed: 2024
+# Stopwatch: timing error sigma 0.2 s; rounded to 0.01 s
+# Balance: rounded to 0.001 kg
+# Spring has mass: yes
+trial,mass (kg),amplitude (m),oscillations,total time (s),period (s),period squared (s^2)
+1,0.200,0.10,10,5.12,0.5120,0.2621
+2,0.900,0.10,10,11.02,1.1020,1.2144
+3,2.700,0.10,10,18.78,1.8780,3.5269
+"
+`;
