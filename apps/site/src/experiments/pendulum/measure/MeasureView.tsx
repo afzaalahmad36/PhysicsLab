@@ -2,11 +2,12 @@
 
 // Pendulum Measure mode: find g from T² against L. It renders no swinging pendulum, period readout
 // or graph of the motion, so the true values cannot leak. Loaded on demand (ADR-008).
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { downloadCsv } from "../../../lib/download";
 import { measureT } from "../../../lib/i18n/pendulum-measure";
 import styles from "../../../lib/lab/measure.module.css";
-import { INSTRUMENTS, roundTo } from "../../../lib/measurement/instruments";
+import { MeasureField } from "../../../lib/lab/MeasureField";
+import { INSTRUMENTS } from "../../../lib/measurement/instruments";
 import { toCsv } from "../../../lib/measurement/pendulum-csv";
 import {
   addTrial,
@@ -26,47 +27,6 @@ import { TrialTable } from "./TrialTable";
 
 const TAB_IDS = ["instrument", "data", "graph"] as const;
 type TabId = (typeof TAB_IDS)[number];
-
-interface FieldProps {
-  label: string;
-  sliderLabel: string;
-  scale: Scale;
-  sliderStep: number;
-  value: string;
-  disabled?: boolean;
-  onChange(value: string): void;
-}
-
-/** A number input with its slider. */
-function Field({ label, sliderLabel, scale, sliderStep, value, disabled, onChange }: FieldProps) {
-  const id = useId();
-  return (
-    <>
-      <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        type="number"
-        inputMode="decimal"
-        min={scale.min}
-        max={scale.max}
-        step="any"
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-      />
-      <input
-        type="range"
-        aria-label={sliderLabel}
-        min={scale.min}
-        max={scale.max}
-        step={sliderStep}
-        value={parseOnScale(value, scale) ?? scale.min}
-        disabled={disabled}
-        onChange={(event) => onChange(String(roundTo(Number(event.target.value), scale.resolution)))}
-      />
-    </>
-  );
-}
 
 export default function MeasureView({ tabbed }: { tabbed: boolean }) {
   // Only ever rendered in the browser, so the URL can be read straight away.
@@ -117,7 +77,7 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
           take();
         }}
       >
-        <Field
+        <MeasureField
           label={measureT("instrument.length")}
           sliderLabel={measureT("instrument.lengthSlider")}
           scale={LENGTH_SCALE}
@@ -125,7 +85,7 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
           value={length}
           onChange={setLength}
         />
-        <Field
+        <MeasureField
           label={measureT("instrument.amplitude")}
           sliderLabel={measureT("instrument.amplitudeSlider")}
           scale={AMPLITUDE_SCALE}
@@ -138,7 +98,7 @@ export default function MeasureView({ tabbed }: { tabbed: boolean }) {
           }}
         />
         {locked && <p>{measureT("instrument.amplitudeFixed")}</p>}
-        <Field
+        <MeasureField
           label={measureT("instrument.oscillations")}
           sliderLabel={measureT("instrument.oscillationsSlider")}
           scale={OSCILLATION_SCALE}

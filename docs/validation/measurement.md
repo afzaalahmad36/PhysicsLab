@@ -72,6 +72,19 @@ Plot t² against h: slope m = 2/g, so **g = 2/m**. First-order error propagation
 
 Hand example: m = 0.2041, Δm = 0.0063 gives g = 9.799, Δg = 0.302.
 
+### What the intercept says about the spring
+
+Turning the intercept round, with the **fitted** k:
+
+**m_s = 3 k c / (4π²)** (equivalently 3 c / s)
+
+The reveal shows it next to the true m_s. It inherits the scatter of c, which is large here: the term is only
+0.016 to 0.066 s², comparable with the intercept's standard error for 8 noisy timings. So it can come out far
+from 0.05 kg, or negative. No uncertainty is stated for it (c and s are correlated and none is derived here);
+when |c| is no more than twice its standard error the page calls the figure very rough.
+
+Hand example: k = 20 N/m, c = 0.0329 s² gives m_s = 0.050 kg.
+
 ### What the noise does
 
 With t_read = t + e, E[t_read²] = t² + σ². So:

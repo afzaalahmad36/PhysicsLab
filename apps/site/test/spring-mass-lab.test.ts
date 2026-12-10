@@ -39,7 +39,7 @@ describe("parameters and URL", () => {
   });
 
   it("reports a link made for another version, and defaults unknown modes and solvers", () => {
-    const parsed = parseUrlState("?v=2&mode=measure&solver=magic");
+    const parsed = parseUrlState("?v=2&mode=magic&solver=magic");
     expect(parsed.versionMismatch).toBe(true);
     expect(parsed.mode).toBe("guided");
     expect(parsed.solver).toBe("rk4");

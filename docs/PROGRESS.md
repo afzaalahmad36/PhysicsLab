@@ -178,7 +178,9 @@ No measurement mode and no theory page (6B).
 - [x] Stage 0: embeds not precached (452.1 KB), header links wrap, spring lab in smoke and pseudo-RTL specs
 - [x] Owner decision: precache ceiling 500 KB, final for the spring lab (ADR-010); stop above 490
 - [x] Stage A: measurement code (figures in validation/measurement.md)
-- [ ] Stage B: Measure mode and prediction
+- [x] Stage B: Measure mode and four predictions, both lazy. Normal visits: spring 186.0, pendulum 189.4,
+      projectile 188.8 KB; precache 463.3 KB. A question starts from a button, not on a bare visit (that
+      would add the 2.8 KB chunk to the normal visit, about 188.8 KB)
 - [ ] Stage C: theory page
 - [ ] Stage D: tests, summary
 

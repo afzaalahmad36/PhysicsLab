@@ -322,6 +322,11 @@ Source: `apps/site/src/lib/i18n/spring-mass.ts`. Controls, results, damping regi
 |---|---|
 | `springMass.title` | Mass on a spring |
 | `mode.advanced` | Advanced |
+| `mode.measure` | Measure |
+| `prediction.start` | Start a prediction |
+| `prediction.locked` | Make your prediction first. The results are hidden until then. |
+| `graph.press` | Press Play to see the graph. |
+| `controls.fixedDamped` | Stiffness {stiffnessNPerM} N/m, damping {dampingKgPerS} kg/s, {periods} periods. |
 | `param.massKg` | Mass (kg) |
 | `param.stiffnessNPerM` | Spring stiffness (N/m) |
 | `param.amplitudeM` | Starting displacement (m) |
@@ -560,10 +565,74 @@ Source: `apps/site/src/lib/i18n/pendulum-measure.ts`. Stopwatch task, fit, revea
 
 ### Spring-mass lab: Measure mode
 
-Source: `apps/site/src/lib/i18n/spring-mass-measure.ts`. Stopwatch and balance task, CSV.
+Source: `apps/site/src/lib/i18n/spring-mass-measure.ts`. Stopwatch and balance task, fit, reveal, CSV.
 
 | Key | Text |
 |---|---|
+| `tabs.label` | Measure panels |
+| `tabs.instrument` | Instrument |
+| `tabs.data` | Data |
+| `tabs.graph` | Graph |
+| `instrument.title` | Find k |
+| `instrument.intro` | Choose a mass and a starting displacement, then time several oscillations together with the stopwatch. |
+| `instrument.mass` | Mass m (kg) |
+| `instrument.massSlider` | Mass slider |
+| `instrument.amplitude` | Starting displacement (m) |
+| `instrument.amplitudeSlider` | Displacement slider |
+| `instrument.oscillations` | Oscillations to time (N) |
+| `instrument.oscillationsSlider` | Oscillations slider |
+| `instrument.limits` | Mass {minM} to {maxM} kg on a 1 g balance. Displacement {minA} to {maxA} m. N {minN} to {maxN}. |
+| `instrument.take` | Time {n} oscillations |
+| `instrument.last` | Reading {trial}: m = {mass} kg, {n} oscillations took {total} s. |
+| `task.stepsTitle` | What to do |
+| `task.spread` | Time at least 8 masses spread from about {minM} to {maxM} kg. |
+| `task.fit` | Fit a line to T² against m. Its slope is 4π²/k, so k = 4π² / slope. |
+| `task.originSpring` | This spring has a mass of its own, so the fitted line need not pass through the origin. Do not force it to. |
+| `task.originNone` | This spring has no mass, so the line should pass through the origin, apart from timing error. |
+| `task.compare` | Reveal the true values and compare them with your k and with the intercept. |
+| `why.title` | Which values are shown and why |
+| `why.shown` | You see the mass (balance, to 1 g) and the total time (stopwatch, with a reaction error of about {sigma} s on the whole timing). You choose the displacement and N. |
+| `why.hidden` | k, the true period and the spring’s own mass are hidden until you reveal them: finding k is the task. The block is not shown moving, because watching it would let you time it without error. |
+| `settings.title` | Settings |
+| `settings.noise` | Timing error (reaction time) |
+| `settings.springMass` | Spring has mass |
+| `settings.seed` | Reading set: {seed} |
+| `settings.newSet` | New reading set |
+| `settings.clears` | Changing these settings clears all readings. |
+| `table.title` | Readings |
+| `table.empty` | No readings yet. |
+| `table.periodSquared` | period squared (s²) |
+| `table.delete` | Delete |
+| `table.deleteTrial` | Delete reading {trial} |
+| `table.clear` | Clear all |
+| `table.download` | Download CSV |
+| `fit.title` | Graph and fit |
+| `fit.graph` | T² against m |
+| `fit.run` | Fit a line |
+| `fit.tableToggle` | View graph as table |
+| `fit.axis.m` | m (kg) |
+| `fit.axis.T2` | T² (s²) |
+| `fit.column.line` | Line (s²) |
+| `fit.column.residual` | Residual (s²) |
+| `fit.result` | Slope {slope} ± {slopeSe} s²/kg, so k = 4π² / slope = {value} ± {uncertainty} N/m. |
+| `fit.rest` | Intercept {intercept} ± {interceptSe} s². R² = {r2}, from {n} readings. |
+| `fit.problem.mismatched` | The two columns have different lengths. |
+| `fit.problem.notFinite` | A reading is not a number. |
+| `fit.problem.tooFewX` | Take readings at 3 or more different masses to fit a line. |
+| `fit.problem.noYVariation` | All the periods are the same, so no line can be judged. |
+| `fit.problem.slope` | The fitted slope is not positive, so k cannot be worked out. |
+| `reveal.button` | Reveal true values |
+| `reveal.needsFit` | Fit a line first. |
+| `reveal.title` | True values |
+| `reveal.k` | True stiffness: k = {value} N/m. |
+| `reveal.springMass` | True mass of the spring: mₛ = {value} kg. |
+| `reveal.yours` | Your k = {value} ± {uncertainty} N/m is {percent}% {side} the true value. |
+| `reveal.above` | above |
+| `reveal.below` | below |
+| `reveal.intercept` | Your intercept is {intercept} ± {interceptSe} s². With your k it implies a spring mass mₛ = 3k × intercept / 4π² = {mass} kg. |
+| `reveal.rough` | The intercept is not clearly different from zero with these readings, so treat that mass as very rough. More readings, small masses and a larger N pin the intercept down better. |
+| `reveal.why` | Why the line misses the origin: the coils move too, and for a light spring this acts like about a third of the spring’s mass added to the block, so T² would not reach zero at m = 0. |
+| `reveal.whyNone` | With a massless spring T² is proportional to m, so an intercept away from zero comes from timing error. |
 | `csv.title` | PhysicsLab measurement data |
 | `csv.task` | Spring and mass: find k from T squared against m |
 | `csv.seed` | Random seed: {seed} |
@@ -668,6 +737,49 @@ Source: `apps/site/src/lib/i18n/pendulum-prediction.ts`. Questions, options, exp
 | `percent.question` | Roughly how much longer is the period when released from 60° than from 5°? Give your answer in percent. |
 | `percent.evidence` | Period from 5°: {small} s. Period from 60°: {large} s. |
 | `percent.explanation` | A few percent: small enough to miss by eye in one swing, large enough to make g come out about 13% low if you use the small-angle formula at 60°. |
+
+### Spring-mass lab: prediction text
+
+Source: `apps/site/src/lib/i18n/spring-mass-prediction.ts`. Questions, options, explanations, feedback.
+
+| Key | Text |
+|---|---|
+| `prediction.title` | Predict first |
+| `prediction.why` | Explanation |
+| `prediction.commit` | Lock in my answer |
+| `prediction.close` | Close the question |
+| `prediction.next` | Next question |
+| `prediction.watch` | Now press Play and watch to the end. |
+| `prediction.yours` | Your prediction: {answer} |
+| `prediction.actual` | Result: {answer} |
+| `prediction.correct` | You were right. |
+| `prediction.wrong` | Not this time. |
+| `mass.question` | A {before} kg mass oscillates on a spring with no damping. You replace it with a {after} kg mass, 4 times as much. What happens to the period? |
+| `mass.half` | It halves |
+| `mass.same` | It stays the same |
+| `mass.double` | It doubles |
+| `mass.four` | It becomes 4 times as long |
+| `mass.evidence` | Period with {before} kg: {periodBefore} s. With {after} kg: {periodAfter} s. |
+| `mass.explanation` | The period is 2π√(m/k). It grows with the square root of the mass, so 4 times the mass gives twice the period. |
+| `stretch.question` | You release the same mass after stretching the spring {after} m instead of {before} m. What happens to the period? |
+| `stretch.longer` | It is longer |
+| `stretch.same` | It is the same |
+| `stretch.shorter` | It is shorter |
+| `stretch.evidence` | Timed in the simulation: released from {before} m, {periodBefore} s. From {after} m, {periodAfter} s. |
+| `stretch.explanation` | A bigger stretch gives a bigger pull, so the mass moves faster by just enough to cover the longer distance in the same time. This holds for a spring that obeys Hooke’s law. A pendulum is different: its period grows a little with a bigger swing. |
+| `stiffness.question` | You replace a spring of stiffness {before} N/m with a stiffer one of {after} N/m and keep the same mass. What happens to the period? |
+| `stiffness.longer` | It is longer |
+| `stiffness.same` | It is the same |
+| `stiffness.shorter` | It is shorter |
+| `stiffness.evidence` | Period at {before} N/m: {periodBefore} s. At {after} N/m: {periodAfter} s. |
+| `stiffness.explanation` | A stiffer spring pulls harder at the same stretch, so the mass is turned round sooner. The period is 2π√(m/k), with the stiffness underneath. |
+| `damping.question` | A little damping ({damping} kg/s) is added, so that the oscillation slowly dies away. What happens to the period? |
+| `damping.shorter` | It is shorter |
+| `damping.same` | It is the same |
+| `damping.slightly` | It is slightly longer |
+| `damping.twice` | It is about twice as long |
+| `damping.evidence` | Period without damping: {periodBefore} s. With damping: {periodAfter} s, which is {percent}% longer. |
+| `damping.explanation` | The damping force opposes the motion, so each swing takes a little longer. For light damping the effect on the period is small, even though the swing visibly shrinks. With heavy damping the mass does not oscillate at all. |
 
 ### Projectile lab: challenges
 
