@@ -1,4 +1,5 @@
 import { pendulumT } from "../lib/i18n/pendulum";
+import { springMassT } from "../lib/i18n/spring-mass";
 import { forLocale } from "../lib/i18n/server";
 import { localePath, type Locale } from "../lib/locale";
 import { SiteFooter } from "./SiteFooter";
@@ -29,6 +30,11 @@ export function OfflineView({ locale }: { locale: Locale }) {
         </li>
         <li>
           <a href={localePath(locale, "/lab/pendulum/")}>{forLocale(pendulumT, locale)("pendulum.title")}</a>
+        </li>
+        <li>
+          <a href={localePath(locale, "/lab/spring-mass/")}>
+            {forLocale(springMassT, locale)("springMass.title")}
+          </a>
         </li>
       </ul>
       </main>

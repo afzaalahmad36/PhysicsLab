@@ -7,11 +7,12 @@ import {
   simulate,
   type PendulumParams,
 } from "@physicslab/physics-engine";
+import { stepS } from "../../lib/lab/step";
 import { DEFAULT_PARAMS, type Mode, type Params, type Solver } from "./definition";
 
-/** A long run takes longer steps rather than more of them, so that sliders stay responsive. */
-export const MAX_STEPS = 20_000;
 const RAD_PER_DEG = Math.PI / 180;
+
+export { MAX_STEPS, stepS } from "../../lib/lab/step";
 
 export interface Settings extends Params {
   solver: Solver;
@@ -26,11 +27,6 @@ export function effectiveSettings(mode: Mode, params: Params, solver: Solver): S
     dtMs: DEFAULT_PARAMS.dtMs,
     solver: "rk4",
   };
-}
-
-/** The step used: the chosen one, or run length / 20,000 if that is longer. */
-export function stepS(durationS: number, chosenS: number): number {
-  return Math.max(chosenS, durationS / MAX_STEPS);
 }
 
 export interface PendulumRun {

@@ -17,6 +17,16 @@ export {
   type ProjectileParams,
   type ProjectileState,
 } from "./models/projectile";
+export {
+  springMassCriticalDampingKgPerS,
+  springMassDampedPeriodS,
+  springMassDampingRegime,
+  springMassModel,
+  springMassPeriodS,
+  type DampingRegime,
+  type SpringMassParams,
+  type SpringMassState,
+} from "./models/spring-mass";
 export { simulate } from "./simulate";
 export { steppers, type NumericalSolverId, type Stepper } from "./solvers";
 export type {

@@ -188,7 +188,7 @@ Numeric answer. Correct value (computed from the engine): **7.27**, accepted wit
 
 Keys are the names the program uses. `{name}` marks a number or word the program fills in.
 
-### Both labs: shared text
+### All labs: shared text
 
 Source: `apps/site/src/lib/i18n/common.ts`. Mode names, playback, tabs, projector, locks.
 
@@ -313,6 +313,66 @@ Source: `apps/site/src/lib/i18n/pendulum.ts`. Controls, results, graphs, data ta
 | `graph.energyNote` | The small-angle formula does not conserve this energy, so it is not drawn. |
 | `graph.energyNone` | The small-angle formula does not conserve this energy, so there is no energy graph. Choose a numerical solver. |
 | `debug.timing` | Compute: {total} ms (simulation and series, not drawing). {steps} steps for each pendulum, step {dtMs} ms. |
+
+### Spring-mass lab
+
+Source: `apps/site/src/lib/i18n/spring-mass.ts`. Controls, results, damping regimes, graphs, data tables.
+
+| Key | Text |
+|---|---|
+| `springMass.title` | Mass on a spring |
+| `mode.advanced` | Advanced |
+| `param.massKg` | Mass (kg) |
+| `param.stiffnessNPerM` | Spring stiffness (N/m) |
+| `param.amplitudeM` | Starting displacement (m) |
+| `param.dampingKgPerS` | Damping (kg/s) |
+| `param.periods` | Run length (undamped periods) |
+| `param.dtMs` | Time step (ms) |
+| `controls.fixed` | Stiffness {stiffnessNPerM} N/m, no damping, {periods} periods. |
+| `controls.solver` | Solver |
+| `controls.velocity` | Show velocity arrow |
+| `controls.stepRaised` | Step used: {used} ms, raised from {chosen} ms to keep long runs fast. |
+| `solver.rk4` | RK4 |
+| `solver.semiImplicitEuler` | Semi-implicit Euler |
+| `solver.euler` | Explicit Euler |
+| `solver.analytical` | Exact formula |
+| `scene.label` | A {massKg} kg block on a spring of stiffness {stiffnessNPerM} N/m, released {amplitudeM} m from equilibrium. |
+| `scene.spring` | m = {massKg} kg, k = {stiffnessNPerM} N/m |
+| `scene.x` | x = {xM} m |
+| `playback.state` | t = {timeS} s. x = {xM} m, v = {vMps} m/s. |
+| `results.period` | Period |
+| `results.frequency` | Frequency |
+| `results.damping` | Damping |
+| `results.noOscillation` | No oscillation |
+| `results.longer` | Longer than this run |
+| `unit.hertz` | {value} Hz |
+| `results.sentence` | Period {period}, frequency {frequency}. |
+| `results.sentenceNone` | No oscillation, so there is no period. |
+| `results.sentenceLonger` | The period is longer than this run. |
+| `regime.undamped` | None |
+| `regime.underdamped` | Underdamped |
+| `regime.critical` | Critical |
+| `regime.overdamped` | Overdamped |
+| `explain.undamped` | No damping: the size of the oscillation does not change. |
+| `explain.underdamped` | Underdamped: the mass oscillates and the oscillation shrinks. |
+| `explain.critical` | Critically damped: the mass returns to equilibrium without oscillating. |
+| `explain.overdamped` | Overdamped: the mass returns to equilibrium without oscillating, more slowly than at critical damping. |
+| `results.energy` | Energy with {solver}: {end} at the end of the run, largest change {largest}, compared with the start. |
+| `results.energyDamped` | Damping removes energy, so a fall is expected. |
+| `results.tiny` | less than 0.0001% |
+| `graph.x` | Displacement against time |
+| `graph.v` | Velocity against time |
+| `graph.energy` | Energy against time |
+| `graph.axis.x` | x (m) |
+| `graph.axis.v` | v (m/s) |
+| `graph.axis.energy` | energy (J) |
+| `series.total` | Total (solid) |
+| `series.kinetic` | Kinetic (long dashes) |
+| `series.potential` | Potential (short dashes) |
+| `graph.column.kinetic` | kinetic (J) |
+| `graph.column.potential` | potential (J) |
+| `graph.column.total` | total (J) |
+| `debug.timing` | Compute: {total} ms (simulation and series, not drawing). {steps} steps, step {dtMs} ms. |
 
 ### Projectile lab: Measure mode
 
@@ -670,12 +730,13 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 
 | Key | Text |
 |---|---|
-| `site.description` | A free, open-source virtual physics lab for secondary school students: projectile motion and the simple pendulum, with measurement tasks and theory. |
+| `site.description` | A free, open-source virtual physics lab for secondary school students: projectile motion, the simple pendulum and a mass on a spring. |
 | `site.title` | {page} \| {app} |
 | `site.language` | Language |
 | `nav.label` | Main |
 | `nav.projectile` | Projectile lab |
 | `nav.pendulum` | Pendulum lab |
+| `nav.springMass` | Spring lab |
 | `nav.teacher` | For teachers |
 | `nav.about` | About |
 | `embed.open` | Open in PhysicsLab |
@@ -710,11 +771,12 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 | `home.step4Body` | Match it to the theory. |
 | `home.labsEyebrow` | Labs |
 | `home.labsTitle` | Choose an experiment |
-| `home.labsBody` | Each lab has guided, free and measure modes, and a theory page that explains the physics. |
+| `home.labsBody` | Each lab has guided and free modes. Some also have a measure mode and a theory page. |
 | `home.projectileSubject` | Mechanics: motion in two dimensions |
 | `home.pendulumSubject` | Mechanics: oscillations |
 | `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
 | `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
+| `home.springBlurb` | Set a block on a spring moving, and see what mass, stiffness and damping change. |
 | `home.modes` | Modes |
 | `home.open` | Open lab |
 | `home.teachTitle` | For teachers |

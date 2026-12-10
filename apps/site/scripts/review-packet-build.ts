@@ -22,9 +22,10 @@ import { predictionT as projectilePredictionT } from "../src/lib/i18n/prediction
 const REPO = resolve(import.meta.dirname, "../../..");
 /** Every message catalog, with what part of the product it is. Order is the order of the packet. */
 const CATALOGS: readonly { file: string; title: string; note: string }[] = [
-  { file: "src/lib/i18n/common.ts", title: "Both labs: shared text", note: "Mode names, playback, tabs, projector, locks." },
+  { file: "src/lib/i18n/common.ts", title: "All labs: shared text", note: "Mode names, playback, tabs, projector, locks." },
   { file: "src/lib/i18n/en.ts", title: "Projectile lab", note: "Controls, results, graphs, data tables." },
   { file: "src/lib/i18n/pendulum.ts", title: "Pendulum lab", note: "Controls, results, graphs, data tables." },
+  { file: "src/lib/i18n/spring-mass.ts", title: "Spring-mass lab", note: "Controls, results, damping regimes, graphs, data tables." },
   { file: "src/lib/i18n/measure.ts", title: "Projectile lab: Measure mode", note: "Instruments, tasks, fit, reveal." },
   { file: "src/lib/i18n/pendulum-measure.ts", title: "Pendulum lab: Measure mode", note: "Stopwatch task, fit, reveal." },
   { file: "src/lib/i18n/prediction.ts", title: "Projectile lab: prediction text", note: "Questions, options, explanations, feedback." },

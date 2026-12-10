@@ -1,12 +1,13 @@
 import { challengeT } from "../lib/i18n/challenges";
 import { homeT } from "../lib/i18n/home";
 import { pendulumT } from "../lib/i18n/pendulum";
+import { springMassT } from "../lib/i18n/spring-mass";
 import { forLocale } from "../lib/i18n/server";
 import { teacherT } from "../lib/i18n/teacher";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
-import { HeroArt, PendulumIcon, ProjectileIcon } from "./art";
+import { HeroArt, PendulumIcon, ProjectileIcon, SpringIcon } from "./art";
 import { ArrowIcon, EmbedIcon, LinkIcon, OfflineIcon, PhoneIcon, PrivateIcon, ProjectorIcon } from "./icons";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -19,6 +20,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const t = tFor(locale);
   const hT = forLocale(homeT, locale);
   const pT = forLocale(pendulumT, locale);
+  const sT = forLocale(springMassT, locale);
   const cT = forLocale(challengeT, locale);
   const thT = forLocale(theoryT, locale);
   const teachT = forLocale(teacherT, locale);
@@ -44,6 +46,16 @@ export function HomeView({ locale }: { locale: Locale }) {
       modes: [t("mode.guided"), t("mode.free"), pT("mode.advanced"), pT("mode.measure")],
       theory: { path: "/theory/pendulum/", label: thT("theory.pendulumLink") },
       Art: PendulumIcon,
+    },
+    {
+      path: "/lab/spring-mass/",
+      title: sT("springMass.title"),
+      subject: hT("home.pendulumSubject"),
+      blurb: hT("home.springBlurb"),
+      modes: [t("mode.guided"), t("mode.free"), sT("mode.advanced")],
+      // No theory page yet (Phase 6B).
+      theory: null,
+      Art: SpringIcon,
     },
   ];
   const advanced = pT("mode.advanced");
@@ -128,7 +140,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                       {hT("home.open")}
                       <ArrowIcon />
                     </span>
-                    <a href={href(theory.path)}>{theory.label}</a>
+                    {theory && <a href={href(theory.path)}>{theory.label}</a>}
                   </div>
                 </div>
               </li>

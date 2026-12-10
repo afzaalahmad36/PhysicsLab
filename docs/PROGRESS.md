@@ -155,7 +155,23 @@
 - [x] Stage A: tokens, base styles, header navigation, footer, home; contrast test for every token pair
 - [x] Stage B: labs, scenes and graphs, Measure, prediction, challenges, projector, embed (CSS only, lab JS unchanged)
 - [x] Stage C: theory, teacher, About, offline, 404; screenshots; [PHASE_5G_SUMMARY.md](PHASE_5G_SUMMARY.md) (precache 431.7 KB)
-- [ ] CI green; merged by the owner
+- [x] CI green; merged by the owner (PR #12)
+
+## Phase 6A: spring-mass engine and lab ([ADR-013](adr/ADR-013-phase-6-split-and-budgets.md))
+
+No measurement mode and no theory page (6B).
+
+- [x] Stage 0: ADR-013, bundle baseline on main (38ea08b)
+- [x] Stage A: [validation note](validation/spring-mass.md), spring-mass model, tests (no UI); existing bundles unchanged
+- [x] Stage A verified on GitHub CI (Linux, commit fd0c0c0)
+- [x] Stage B: step cap, drift text, table rows and graph cursor moved to `lib/lab/`; spring lab at
+      `/lab/spring-mass/`, home card and header link. Normal visits: spring 185.0, pendulum 189.4,
+      projectile 188.8 KB; precache 457.6 of 460 KB
+- [x] Stage B verified on GitHub CI (Linux, commit 7360a45)
+- [x] Stage C: browser and budget specs, [PHASE_6A_SUMMARY.md](PHASE_6A_SUMMARY.md)
+- [x] Stage C verified on GitHub CI (Linux, commit b3fd87e)
+- [ ] Merged by the owner
+- [ ] Spring-mass formulas reviewed by a physics teacher
 
 ## Phase 5: Pilot and launch
 

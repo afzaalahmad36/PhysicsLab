@@ -3,13 +3,14 @@
 import { localePath, type Locale } from "../lib/locale";
 import { siteTFor, tFor } from "./shared";
 
-export type SitePage = "home" | "projectile" | "pendulum" | "teacher" | "about";
+export type SitePage = "home" | "projectile" | "pendulum" | "springMass" | "teacher" | "about";
 
 export function SiteHeader({ locale, current }: { locale: Locale; current?: SitePage }) {
   const t = siteTFor(locale);
   const links = [
     ["projectile", localePath(locale, "/lab/projectile/"), t("nav.projectile")],
     ["pendulum", localePath(locale, "/lab/pendulum/"), t("nav.pendulum")],
+    ["springMass", localePath(locale, "/lab/spring-mass/"), t("nav.springMass")],
     // English only for now: the teacher page has no other locale yet.
     ["teacher", "/teacher/", t("nav.teacher")],
     ["about", localePath(locale, "/about/"), t("nav.about")],
