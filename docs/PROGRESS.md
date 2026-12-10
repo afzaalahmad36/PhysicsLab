@@ -169,7 +169,7 @@ No measurement mode and no theory page (6B).
       projectile 188.8 KB; precache 457.6 of 460 KB
 - [x] Stage B verified on GitHub CI (Linux, commit 7360a45)
 - [x] Stage C: browser and budget specs, [PHASE_6A_SUMMARY.md](PHASE_6A_SUMMARY.md)
-- [ ] Stage C verified on GitHub CI
+- [x] Stage C verified on GitHub CI (Linux, commit b3fd87e)
 - [ ] Merged by the owner
 - [ ] Spring-mass formulas reviewed by a physics teacher
 
