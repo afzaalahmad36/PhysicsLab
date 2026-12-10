@@ -76,21 +76,39 @@ const session = [0.1, 0.5, 1, 2, 3, 5].reduce(
 
 describe("spring-mass reveal", () => {
   it("recovers the spring's mass from the intercept without noise", () => {
-    const { fit, estimate } = fitSet(session.trials);
+    const { x, fit, estimate } = fitSet(session.trials);
     if (!fit.ok || !estimate) throw new Error("no fit");
+    const implied = impliedSpringMass(fit, x);
     // The stopwatch still rounds to 0.01 s, which moves the intercept a little.
-    expect(impliedSpringMass(fit, estimate).massKg).toBeCloseTo(SPRING_MASS_KG, 2);
+    expect(implied.massKg).toBeCloseTo(SPRING_MASS_KG, 2);
+    expect(implied.massKg).toBeCloseTo((3 * estimate.value * fit.intercept) / (4 * Math.PI ** 2), 12);
+    expect(implied.determined).toBe(true);
     expect(estimate.value / hiddenTruth(setup).stiffnessNPerM).toBeCloseTo(1, 2);
   });
 
-  it("calls the mass rough when the intercept is within twice its uncertainty", () => {
-    const { fit, estimate } = fitSet(session.trials);
-    if (!fit.ok || !estimate) throw new Error("no fit");
-    const half = { ...fit, interceptSe: Math.abs(fit.intercept) / 2 };
-    expect(impliedSpringMass(half, estimate).rough).toBe(true);
-    expect(impliedSpringMass({ ...half, interceptSe: half.interceptSe / 2 }, estimate).rough).toBe(
-      false,
-    );
+  it("propagates the uncertainty with the slope and intercept correlated", () => {
+    const { x, fit } = fitSet(session.trials);
+    if (!fit.ok) throw new Error("no fit");
+    // The same by the covariance matrix of the least-squares line, built from the masses.
+    const meanX = x.reduce((a, b) => a + b, 0) / x.length;
+    const sxx = x.reduce((sum, value) => sum + (value - meanX) ** 2, 0);
+    const variance = fit.slopeSe ** 2 * sxx;
+    const dBySlope = (-3 * fit.intercept) / fit.slope ** 2;
+    const dByIntercept = 3 / fit.slope;
+    const expected =
+      dBySlope ** 2 * (variance / sxx) +
+      dByIntercept ** 2 * variance * (1 / x.length + meanX ** 2 / sxx) +
+      2 * dBySlope * dByIntercept * ((-meanX * variance) / sxx);
+    expect(impliedSpringMass(fit, x).uncertaintyKg / Math.sqrt(expected)).toBeCloseTo(1, 10);
+  });
+
+  it("gives no figure when the uncertainty is larger than the mass, or the mass is negative", () => {
+    const { x, fit } = fitSet(session.trials);
+    if (!fit.ok) throw new Error("no fit");
+    const noisy = { ...fit, interceptSe: 2 * Math.abs(fit.intercept) };
+    expect(impliedSpringMass(noisy, x).determined).toBe(false);
+    const negative = { ...fit, intercept: -fit.intercept, interceptSe: 0, slopeSe: 0 };
+    expect(impliedSpringMass(negative, x).determined).toBe(false);
   });
 
   it("keeps a session for the same link, and starts afresh for another", () => {

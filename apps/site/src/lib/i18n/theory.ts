@@ -20,6 +20,8 @@ export const theoryT = createT({
   "theory.table.force": "Force overstated by",
   "theory.table.period": "Period longer by",
   "theory.pendulumLink": "Pendulum theory",
+  "theory.springLink": "Spring theory",
+  "theory.toSpringLab": "Try it in the spring lab",
   "theory.breadcrumb": "You are here",
   "theory.crumb": "Theory",
   "theory.onThisPage": "On this page",

@@ -1,6 +1,7 @@
 // What noise does to the fitted k. The figures are measured and printed; nothing is tuned. See
 // docs/validation/measurement.md.
 import { describe, expect, it } from "vitest";
+import { impliedSpringMass } from "../src/experiments/spring-mass/measure/analysis";
 import { fitLine, type LineFit } from "../src/lib/measurement/fit";
 import { INSTRUMENTS, type Instruments } from "../src/lib/measurement/instruments";
 import { pointsFor, stiffnessFromFit } from "../src/lib/measurement/spring-mass-points";
@@ -54,6 +55,9 @@ describe.each([
   it("measures slope coverage and k coverage", () => {
     let slopeCovered = 0;
     let kCovered = 0;
+    let massCovered = 0;
+    let determined = 0;
+    const masses = MASSES.flatMap((mass) => Array<number>(repeats).fill(mass));
     const relative: number[] = [];
     for (let seed = 1; seed <= SEEDS; seed++) {
       const s = setup(seed, springMass);
@@ -63,17 +67,26 @@ describe.each([
       if (Math.abs(fit.slope - trueSlope(s)) <= fit.slopeSe) slopeCovered++;
       if (Math.abs(estimate.value - hiddenTruth(s).stiffnessNPerM) <= estimate.uncertainty) kCovered++;
       relative.push(estimate.uncertainty / estimate.value);
+      const implied = impliedSpringMass(fit, masses);
+      if (Math.abs(implied.massKg - hiddenTruth(s).springMassKg) <= implied.uncertaintyKg) {
+        massCovered++;
+      }
+      if (implied.determined) determined++;
     }
     const expected = withinOneT(MASSES.length * repeats - 2);
     relative.sort((a, b) => a - b);
     console.log(
       `coverage, spring mass ${springMass}, ${repeats} per mass: slope ${percent(slopeCovered / SEEDS)} ` +
         `(t predicts ${percent(expected)}), k ${percent(kCovered / SEEDS)}, ` +
-        `median Δk/k ${(100 * (relative[SEEDS / 2] ?? Number.NaN)).toFixed(2)}%`,
+        `median Δk/k ${(100 * (relative[SEEDS / 2] ?? Number.NaN)).toFixed(2)}%, ` +
+        `m_s within Δm_s ${percent(massCovered / SEEDS)}, printed ${percent(determined / SEEDS)}`,
     );
     // About four standard errors of the simulation itself (0.0075 each).
     expect(Math.abs(slopeCovered / SEEDS - expected)).toBeLessThan(0.03);
     expect(Math.abs(kCovered / SEEDS - expected)).toBeLessThan(0.03);
+    // m_s is not: the noise grows with mass, the intercept rests on the light masses, and so least squares
+    // overstates its uncertainty. The reveal errs towards saying "cannot be determined".
+    expect(massCovered / SEEDS).toBeGreaterThan(expected + 0.1);
   }, 60_000);
 });
 

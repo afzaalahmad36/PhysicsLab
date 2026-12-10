@@ -75,10 +75,11 @@ export const springMassMeasure = {
   "reveal.yours": "Your k = {value} ± {uncertainty} N/m is {percent}% {side} the true value.",
   "reveal.above": "above",
   "reveal.below": "below",
-  "reveal.intercept":
-    "Your intercept is {intercept} ± {interceptSe} s². With your k it implies a spring mass mₛ = 3k × intercept / 4π² = {mass} kg.",
-  "reveal.rough":
-    "The intercept is not clearly different from zero with these readings, so treat that mass as very rough. More readings, small masses and a larger N pin the intercept down better.",
+  "reveal.intercept": "Your intercept is {intercept} ± {interceptSe} s².",
+  "reveal.mass":
+    "With your k it implies a spring mass mₛ = 3k × intercept / 4π² = {mass} ± {massSe} kg.",
+  "reveal.massUnknown":
+    "The spring’s mass cannot be determined from this data: the uncertainty of 3k × intercept / 4π² is larger than its value. More readings, small masses and a larger N pin the intercept down better.",
   "reveal.why":
     "Why the line misses the origin: the coils move too, and for a light spring this acts like about a third of the spring’s mass added to the block, so T² would not reach zero at m = 0.",
   "reveal.whyNone":

@@ -181,8 +181,9 @@ No measurement mode and no theory page (6B).
 - [x] Stage B: Measure mode and four predictions, both lazy. Normal visits: spring 186.0, pendulum 189.4,
       projectile 188.8 KB; precache 463.3 KB. A question starts from a button, not on a bare visit (that
       would add the 2.8 KB chunk to the normal visit, about 188.8 KB)
-- [ ] Stage C: theory page
-- [ ] Stage D: tests, summary
+- [x] Stage C: `/theory/spring-mass/`; the reveal prints the spring mass only when its uncertainty is not
+      larger than it. Precache 485.6 KB (stop above 490)
+- [ ] Stage D: tests, summary (must note the button-started question, ADR-014)
 
 ## Phase 5: Pilot and launch
 

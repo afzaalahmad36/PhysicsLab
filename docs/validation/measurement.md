@@ -78,12 +78,17 @@ Turning the intercept round, with the **fitted** k:
 
 **m_s = 3 k c / (4π²)** (equivalently 3 c / s)
 
-The reveal shows it next to the true m_s. It inherits the scatter of c, which is large here: the term is only
-0.016 to 0.066 s², comparable with the intercept's standard error for 8 noisy timings. So it can come out far
-from 0.05 kg, or negative. No uncertainty is stated for it (c and s are correlated and none is derived here);
-when |c| is no more than twice its standard error the page calls the figure very rough.
+Its uncertainty is propagated to first order. Slope and intercept of a least-squares line are correlated,
+cov(s, c) = −x̄ Δs², with x̄ the mean of the masses. With r = c/s and m_s = 3r:
 
-Hand example: k = 20 N/m, c = 0.0329 s² gives m_s = 0.050 kg.
+**Δm_s = (3 / s) · √(Δc² + r (r + 2 x̄) Δs²)**
+
+**When Δm_s is larger than m_s the reveal prints no figure** and says that m_s cannot be determined from this
+data. A negative result always falls in this case. The term is only 0.016 to 0.066 s², comparable with the
+intercept's standard error for 8 noisy timings, so this happens often.
+
+Hand example: k = 20 N/m, c = 0.0329 s² gives m_s = 0.050 kg. With s = 1.974, Δs = 0.011, Δc = 0.029 and
+x̄ = 2.04 kg, Δm_s = 0.044 kg.
 
 ### What the noise does
 
@@ -295,3 +300,16 @@ Bias, 4000 seeds, 3 timings per mass, spring mass on:
 
 The ± values are one standard error of the simulated mean. Both σ agree with σ²/N² within 1.3 of
 them, and the slope shows no bias.
+
+**The implied spring mass** (same 4000 seeds):
+
+| Spring mass | Timings per mass | True m_s within Δm_s (t predicts) | A figure is printed |
+|---|---|---|---|
+| 0.05 kg | 1 | 82.0% (64.4%) | 29.8% |
+| 0.05 kg | 5 | 86.7% (67.6%) | 60.5% |
+| none | 1 | 82.0% (64.4%) | 9.8% |
+| none | 5 | 86.8% (67.6%) | 7.1% |
+
+Δm_s is **too large**, not too small. The noise in T² grows with the mass, the intercept rests mostly on the
+light masses, and the equal-error formulas of least squares therefore overstate its standard error. Nothing is
+tuned: the page errs towards "cannot be determined".

@@ -13,11 +13,14 @@ import { smallAngleTable, theoryValues } from "../src/experiments/pendulum/theor
 import { CHALLENGES } from "../src/experiments/projectile/challenges/definitions";
 import { PROMPTS as PROJECTILE_PROMPTS } from "../src/experiments/projectile/prediction/prompts";
 import { workedExampleValues } from "../src/experiments/projectile/worked-example";
+import { PROMPTS as SPRING_PROMPTS } from "../src/experiments/spring-mass/prediction/prompts";
+import { springTheoryValues } from "../src/experiments/spring-mass/theory-values";
 import { fillPlaceholders } from "../src/lib/content/render";
 import { formatNumber } from "../src/lib/format";
 import { challengeT } from "../src/lib/i18n/challenges";
 import { predictionT as pendulumPredictionT } from "../src/lib/i18n/pendulum-prediction";
 import { predictionT as projectilePredictionT } from "../src/lib/i18n/prediction";
+import { predictionT as springPredictionT } from "../src/lib/i18n/spring-mass-prediction";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 /** Every message catalog, with what part of the product it is. Order is the order of the packet. */
@@ -44,6 +47,7 @@ const CATALOGS: readonly { file: string; title: string; note: string }[] = [
 const THEORY: readonly { file: string; title: string; values: () => Record<string, string> }[] = [
   { file: "src/content/en/theory/projectile.md", title: "Projectile motion", values: workedExampleValues },
   { file: "src/content/en/theory/pendulum.md", title: "Simple pendulum", values: theoryValues },
+  { file: "src/content/en/theory/spring-mass.md", title: "Mass on a spring", values: springTheoryValues },
 ];
 
 /** The text of a string literal, or of literals joined with `+`; undefined for anything else. */
@@ -78,12 +82,14 @@ export const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\s*\n\
 const SOURCES = {
   projectile: { file: "apps/site/src/experiments/projectile/prediction/prompts.ts", t: projectilePredictionT },
   pendulum: { file: "apps/site/src/experiments/pendulum/prediction/prompts.ts", t: pendulumPredictionT },
+  spring: { file: "apps/site/src/experiments/spring-mass/prediction/prompts.ts", t: springPredictionT },
 } as const;
 
 interface AnyPrompt {
   id: string;
   type: "choice" | "number";
   questionKey: never;
+  questionValues?: Record<string, string>;
   explanationKey: never;
   setup: Record<string, number>;
   compare?: Record<string, number>[];
@@ -96,7 +102,7 @@ interface AnyPrompt {
   tolerance?: number;
 }
 
-function predictions(lab: "projectile" | "pendulum", prompts: readonly unknown[]): string[] {
+function predictions(lab: keyof typeof SOURCES, prompts: readonly unknown[]): string[] {
   const { file, t } = SOURCES[lab];
   const text = t as unknown as (key: string, values?: Record<string, string>) => string;
   const lines: string[] = [];
@@ -109,7 +115,7 @@ function predictions(lab: "projectile" | "pendulum", prompts: readonly unknown[]
         `Drawn for comparison (dashed): ${prompt.compare.map((c) => Object.entries(c).map(([n, v]) => `${n} = ${v}`).join(", ")).join("; ")}.`,
       );
     }
-    lines.push("", `**Question:** ${text(prompt.questionKey)}`, "");
+    lines.push("", `**Question:** ${text(prompt.questionKey, prompt.questionValues)}`, "");
     if (prompt.type === "choice") {
       const correct = prompt.correctOption?.();
       for (const option of prompt.options ?? []) {
@@ -182,10 +188,10 @@ export function buildPacket(): string {
     "",
     "## Contents",
     "",
-    "1. Prediction questions, with answers and explanations (both labs)",
+    "1. Prediction questions, with answers and explanations (all three labs)",
     "2. Challenges (projectile lab)",
     "3. Every message of the labs and pages, by source file",
-    "4. Theory pages (both)",
+    "4. Theory pages (all three)",
     "",
     "## 1. Prediction questions",
     "",
@@ -195,6 +201,13 @@ export function buildPacket(): string {
     "### Pendulum lab",
     "",
     ...predictions("pendulum", PENDULUM_PROMPTS),
+    "### Spring-mass lab",
+    "",
+    // The same shape as the others: all four are choices with one evidence line.
+    ...predictions(
+      "spring",
+      SPRING_PROMPTS.map((p) => ({ ...p, type: "choice", evidence: () => [p.evidence()] })),
+    ),
     "## 2. Challenges (projectile lab)",
     "",
     ...challenges(),

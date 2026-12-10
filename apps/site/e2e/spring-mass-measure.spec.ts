@@ -108,8 +108,9 @@ test("no true value is in the page until a fit exists and the student reveals", 
   const truth = page.getByTestId("truth");
   await expect(truth).toContainText(`k = ${TRUE_K} N/m`);
   await expect(truth).toContainText("mₛ = 0.050 kg");
+  await expect(truth).toContainText(/Your intercept is -?[\d.]+ ± [\d.]+ s²/);
   await expect(page.getByTestId("implied")).toContainText(
-    /intercept is -?[\d.]+ ± [\d.]+ s².*= -?\d+\.\d{3} kg/,
+    /(= [\d.]+ ± [\d.]+ kg|cannot be determined from this data)/,
   );
   await expect(truth).toContainText("a third of the spring’s mass");
 });
@@ -124,6 +125,16 @@ test("without a spring mass the task and the reveal say the line goes through th
   await page.getByRole("button", { name: "Reveal true values" }).click();
   await expect(page.getByTestId("truth")).toContainText("mₛ = 0.000 kg");
   await expect(page.getByTestId("truth")).toContainText("comes from timing error");
+});
+
+test("a spring mass smaller than its uncertainty is not printed", async ({ page }) => {
+  await open(page);
+  // Three heavy masses close together leave the intercept badly pinned down.
+  await takeReadings(page, [4, 4.5, 5]);
+  await fit(page);
+  await page.getByRole("button", { name: "Reveal true values" }).click();
+  await expect(page.getByTestId("implied")).toContainText("cannot be determined from this data");
+  await expect(page.getByTestId("implied")).not.toContainText("kg");
 });
 
 test("the CSV has the readings and no true value, and a link repeats them", async ({ page }) => {

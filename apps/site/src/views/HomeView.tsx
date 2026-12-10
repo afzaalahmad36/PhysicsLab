@@ -52,9 +52,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       title: sT("springMass.title"),
       subject: hT("home.pendulumSubject"),
       blurb: hT("home.springBlurb"),
-      modes: [t("mode.guided"), t("mode.free"), sT("mode.advanced")],
-      // No theory page yet (Phase 6B).
-      theory: null,
+      modes: [t("mode.guided"), t("mode.free"), sT("mode.advanced"), sT("mode.measure")],
+      theory: { path: "/theory/spring-mass/", label: thT("theory.springLink") },
       Art: SpringIcon,
     },
   ];

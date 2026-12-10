@@ -8,10 +8,10 @@ This packet lets a physics reader review everything a student reads, without run
 
 ## Contents
 
-1. Prediction questions, with answers and explanations (both labs)
+1. Prediction questions, with answers and explanations (all three labs)
 2. Challenges (projectile lab)
 3. Every message of the labs and pages, by source file
-4. Theory pages (both)
+4. Theory pages (all three)
 
 ## 1. Prediction questions
 
@@ -163,6 +163,82 @@ Numeric answer. Correct value (computed from the engine): **7.27**, accepted wit
 - Period from 5°: 2.007 s. Period from 60°: 2.153 s.
 
 **Explanation:** A few percent: small enough to miss by eye in one swing, large enough to make g come out about 13% low if you use the small-angle formula at 60°.
+
+### Spring-mass lab
+
+#### Question 1 (`four-times-mass`)
+
+Source: `apps/site/src/experiments/spring-mass/prediction/prompts.ts`. Starting setup the student watches: massKg = 2, stiffnessNPerM = 20, amplitudeM = 0.2, dampingKgPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** A 0.5 kg mass oscillates on a spring with no damping. You replace it with a 2 kg mass, 4 times as much. What happens to the period?
+
+- It halves (`half`)
+- It stays the same (`same`)
+- **Correct:** It doubles (`double`)
+- It becomes 4 times as long (`four`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Period with 0.5 kg: 0.993 s. With 2 kg: 1.987 s.
+
+**Explanation:** The period is 2π√(m/k). It grows with the square root of the mass, so 4 times the mass gives twice the period.
+
+#### Question 2 (`bigger-stretch`)
+
+Source: `apps/site/src/experiments/spring-mass/prediction/prompts.ts`. Starting setup the student watches: massKg = 0.5, stiffnessNPerM = 20, amplitudeM = 0.4, dampingKgPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** You release the same mass after stretching the spring 0.4 m instead of 0.1 m. What happens to the period?
+
+- It is longer (`longer`)
+- **Correct:** It is the same (`same`)
+- It is shorter (`shorter`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Timed in the simulation: released from 0.1 m, 0.993 s. From 0.4 m, 0.993 s.
+
+**Explanation:** A bigger stretch gives a bigger pull, so the mass moves faster by just enough to cover the longer distance in the same time. This holds for a spring that obeys Hooke’s law. A pendulum is different: its period grows a little with a bigger swing.
+
+#### Question 3 (`stiffer-spring`)
+
+Source: `apps/site/src/experiments/spring-mass/prediction/prompts.ts`. Starting setup the student watches: massKg = 0.5, stiffnessNPerM = 80, amplitudeM = 0.2, dampingKgPerS = 0, periods = 2, dtMs = 1.
+
+**Question:** You replace a spring of stiffness 20 N/m with a stiffer one of 80 N/m and keep the same mass. What happens to the period?
+
+- It is longer (`longer`)
+- It is the same (`same`)
+- **Correct:** It is shorter (`shorter`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Period at 20 N/m: 0.993 s. At 80 N/m: 0.497 s.
+
+**Explanation:** A stiffer spring pulls harder at the same stretch, so the mass is turned round sooner. The period is 2π√(m/k), with the stiffness underneath.
+
+#### Question 4 (`damping`)
+
+Source: `apps/site/src/experiments/spring-mass/prediction/prompts.ts`. Starting setup the student watches: massKg = 0.5, stiffnessNPerM = 20, amplitudeM = 0.2, dampingKgPerS = 1, periods = 2, dtMs = 1.
+
+**Question:** A little damping (1 kg/s) is added, so that the oscillation slowly dies away. What happens to the period?
+
+- It is shorter (`shorter`)
+- It is the same (`same`)
+- **Correct:** It is slightly longer (`slightly`)
+- It is about twice as long (`twice`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Period without damping: 0.993 s. With damping: 1.006 s, which is 1.3% longer.
+
+**Explanation:** The damping force opposes the motion, so each swing takes a little longer. For light damping the effect on the period is small, even though the swing visibly shrinks. With heavy damping the mass does not oscillate at all.
 
 ## 2. Challenges (projectile lab)
 
@@ -629,8 +705,9 @@ Source: `apps/site/src/lib/i18n/spring-mass-measure.ts`. Stopwatch and balance t
 | `reveal.yours` | Your k = {value} ± {uncertainty} N/m is {percent}% {side} the true value. |
 | `reveal.above` | above |
 | `reveal.below` | below |
-| `reveal.intercept` | Your intercept is {intercept} ± {interceptSe} s². With your k it implies a spring mass mₛ = 3k × intercept / 4π² = {mass} kg. |
-| `reveal.rough` | The intercept is not clearly different from zero with these readings, so treat that mass as very rough. More readings, small masses and a larger N pin the intercept down better. |
+| `reveal.intercept` | Your intercept is {intercept} ± {interceptSe} s². |
+| `reveal.mass` | With your k it implies a spring mass mₛ = 3k × intercept / 4π² = {mass} ± {massSe} kg. |
+| `reveal.massUnknown` | The spring’s mass cannot be determined from this data: the uncertainty of 3k × intercept / 4π² is larger than its value. More readings, small masses and a larger N pin the intercept down better. |
 | `reveal.why` | Why the line misses the origin: the coils move too, and for a light spring this acts like about a third of the spring’s mass added to the block, so T² would not reach zero at m = 0. |
 | `reveal.whyNone` | With a massless spring T² is proportional to m, so an intercept away from zero comes from timing error. |
 | `csv.title` | PhysicsLab measurement data |
@@ -852,6 +929,8 @@ Source: `apps/site/src/lib/i18n/theory.ts`. Banner, table headings, labels.
 | `theory.table.force` | Force overstated by |
 | `theory.table.period` | Period longer by |
 | `theory.pendulumLink` | Pendulum theory |
+| `theory.springLink` | Spring theory |
+| `theory.toSpringLab` | Try it in the spring lab |
 | `theory.breadcrumb` | You are here |
 | `theory.crumb` | Theory |
 | `theory.onThisPage` | On this page |
@@ -1480,3 +1559,290 @@ The page also contains this computed table (from `apps/site/src/experiments/pend
 | 45° | 0.7854 | 0.7071 | 11.07% | 4.00% |
 | 60° | 1.0472 | 0.8660 | 20.92% | 7.32% |
 | 90° | 1.5708 | 1.0000 | 57.08% | 18.03% |
+
+### Mass on a spring
+
+Source: `apps/site/src/content/en/theory/spring-mass.md` (Markdown; formulas are LaTeX between `$` signs; numbers are the ones the page shows, computed by the engine).
+
+````markdown
+---
+title: "Mass on a spring: the theory"
+author: "Afzaal Ahmad"
+reviewer: "Afzaal Ahmad"
+lastReviewed: "never"
+reviewStatus: "draft, not independently reviewed"
+syllabus:
+  - TODO-verify-punjab
+  - TODO-verify-federal
+  - TODO-verify-cambridge
+references:
+  - "TODO-verify: a textbook section on Hooke's law and simple harmonic motion."
+  - "TODO-verify: a textbook section on damped oscillations."
+  - "TODO-verify: a source for the effective mass of a spring."
+---
+
+## The question
+
+A block is pulled out on a spring and let go. How long does one swing take? What changes that time,
+and what does not?
+
+## Assumptions
+
+The results on this page are true only for a simple model:
+
+- The block is a point. All the mass is in it.
+- The spring has no mass, until the section on a real spring.
+- The spring obeys Hooke's law however far it is stretched or squeezed.
+- The block moves along one horizontal line, so gravity plays no part.
+- It is released from rest.
+- There is no friction and no air resistance, until the section on damping.
+
+## Derivation
+
+We call the mass of the block $m$ and the stiffness of the spring $k$, in newtons per metre. The
+displacement $x$ is measured from the place where the spring is neither stretched nor squeezed,
+called **equilibrium**. The block is released at $x = A$, the **amplitude**.
+
+### 1. Hooke's law
+
+A stretched spring pulls back and a squeezed spring pushes back. The force grows in proportion to
+the displacement, and the minus sign says that it always points towards equilibrium.
+
+<!-- formula: hooke -->
+
+$$
+F = -kx
+$$
+
+### 2. The equation of motion
+
+Newton's second law says that force is mass times acceleration. Here $\ddot x$ is the
+acceleration.
+
+<!-- formula: newton -->
+
+$$
+m\ddot x = -kx
+$$
+
+It is convenient to write one letter for the combination of $k$ and $m$:
+
+<!-- formula: omega -->
+
+$$
+\ddot x = -\omega_0^2 x \qquad \omega_0 = \sqrt{\frac{k}{m}}
+$$
+
+An acceleration that is proportional to the displacement, and opposite to it, is called **simple
+harmonic motion**.
+
+### 3. The solution
+
+For a release from rest, the displacement follows a cosine:
+
+<!-- formula: solution -->
+
+$$
+x(t) = A\cos\omega_0 t
+$$
+
+and the velocity follows a sine:
+
+<!-- formula: velocity -->
+
+$$
+v(t) = -\omega_0 A\sin\omega_0 t
+$$
+
+The block is fastest as it passes through equilibrium, where its speed is:
+
+<!-- formula: max-speed -->
+
+$$
+v_{\max} = \omega_0 A
+$$
+
+### 4. The period
+
+One full swing, there and back, ends when the cosine has turned through a full circle:
+
+<!-- formula: period -->
+
+$$
+T_0 = 2\pi\sqrt{\frac{m}{k}}
+$$
+
+The number of swings in each second is the **frequency**, $f = 1/T_0$.
+
+### 5. Why the mass matters and the amplitude does not
+
+The spring's force depends only on how far it is stretched. A larger mass is no harder pulled, but
+it is harder to move, so it takes longer. The period grows with the square root of the mass: four
+times the mass gives twice the period. A pendulum is different, because gravity pulls a heavier bob
+harder in the same proportion.
+
+The amplitude does not appear in the period. Released from twice as far, the block has twice as far
+to go, but the force is twice as large at every point, so its speed is doubled too. The two cancel
+exactly. This holds only while Hooke's law holds.
+
+### 6. Energy changes form
+
+The moving block has kinetic energy and the stretched spring has potential energy:
+
+<!-- formula: energy -->
+
+$$
+E = \tfrac12 mv^2 + \tfrac12 kx^2
+$$
+
+At the ends of the swing the block is at rest and all the energy is in the spring. At equilibrium
+the spring is relaxed and all of it is kinetic. Without damping the total never changes, and equals
+its value at release:
+
+<!-- formula: energy-total -->
+
+$$
+E = \tfrac12 kA^2
+$$
+
+### 7. A real spring has mass
+
+The coils move too: the fixed end is still, and the other end moves with the block. For a spring
+that is light compared with the block, the effect is close to that of adding a third of the spring's
+mass $m_s$ to the block:
+
+<!-- formula: heavy-spring -->
+
+$$
+T \approx 2\pi\sqrt{\frac{m + m_s/3}{k}}
+$$
+
+This is an approximation, not the exact motion of a heavy spring. It means that a graph of $T^2$
+against $m$ is still a straight line with the same slope, but it need not pass through the origin.
+
+### 8. Damping
+
+Friction and air take energy away. A simple model adds a force proportional to the velocity and
+against it, with a coefficient $c$ in kilograms per second:
+
+<!-- formula: damped -->
+
+$$
+m\ddot x = -kx - c\dot x
+$$
+
+The energy then only falls, at a rate that is largest where the block is fastest:
+
+<!-- formula: energy-rate -->
+
+$$
+\frac{dE}{dt} = -cv^2
+$$
+
+What happens depends on how large $c$ is compared with the **critical damping**:
+
+<!-- formula: critical -->
+
+$$
+c_c = 2\sqrt{mk}
+$$
+
+We write $\gamma$ for the rate at which the motion dies away:
+
+<!-- formula: gamma -->
+
+$$
+\gamma = \frac{c}{2m}
+$$
+
+**Underdamped**, $c < c_c$. The block still oscillates, inside a shrinking envelope, with a slightly
+lower angular frequency:
+
+<!-- formula: damped-frequency -->
+
+$$
+\omega_d = \sqrt{\omega_0^2 - \gamma^2}
+$$
+
+<!-- formula: damped-solution -->
+
+$$
+x(t) = Ae^{-\gamma t}\left(\cos\omega_d t + \frac{\gamma}{\omega_d}\sin\omega_d t\right)
+$$
+
+So each swing takes a little longer than without damping, and it still does not depend on the
+amplitude:
+
+<!-- formula: damped-period -->
+
+$$
+T_d = \frac{2\pi}{\omega_d}
+$$
+
+**Critically damped**, $c = c_c$. The block returns to equilibrium without oscillating:
+
+<!-- formula: critical-solution -->
+
+$$
+x(t) = Ae^{-\gamma t}(1 + \gamma t)
+$$
+
+**Overdamped**, $c > c_c$. It returns without oscillating, more slowly than at critical damping.
+With $\beta = \sqrt{\gamma^2 - \omega_0^2}$:
+
+<!-- formula: overdamped-solution -->
+
+$$
+x(t) = Ae^{-\gamma t}\left(\cosh\beta t + \frac{\gamma}{\beta}\sinh\beta t\right)
+$$
+
+## Worked example
+
+A block of mass 0.8 kg is on a spring of stiffness 30 N/m, and is released
+0.15 m from equilibrium.
+
+**Period and frequency**
+
+$$
+T_0 = 2\pi\sqrt{\frac{ 0.8 }{ 30 }} = 1.026\ \mathrm{s}
+$$
+
+The frequency is 0.975 Hz and $\omega_0$ is 6.124 radians per second.
+
+**Speed and energy.** The block passes equilibrium at 0.919 m/s, and the energy of the
+motion is 0.3375 J.
+
+**With damping.** Take $c = 0.6\ \mathrm{kg/s}$. Critical damping is 9.80 kg/s, so
+the motion is underdamped. Here $\gamma$ is 0.375 per second and $\omega_d$ is 6.112
+radians per second. The period becomes 1.028 s, which is 0.19% longer, and
+after one period the swing has 68.0% of its starting size.
+
+**With a real spring.** If the spring itself has a mass of 0.12 kg and there is no damping,
+the period is about 1.051 s, which is 2.5% longer than $T_0$.
+
+The numbers shown are rounded. The calculations use the unrounded values.
+
+## Common misconceptions
+
+**"A bigger stretch gives a longer period."** Not for a spring that obeys Hooke's law. The extra
+distance is covered at a higher speed.
+
+**"Twice the mass gives twice the period."** The period grows with the square root of the mass. It
+takes four times the mass to double it.
+
+**"The mass cancels, as it does for a pendulum."** It does not. The spring's force does not grow
+with the mass.
+
+**"A stiffer spring makes a slower swing."** A stiffer spring pulls harder, so the period is
+shorter.
+
+**"At equilibrium the block is at rest."** It is moving fastest there. The force on it is zero.
+
+**"At the end of a swing the block has no acceleration."** It is momentarily at rest there, but the
+spring's force is at its largest.
+
+**"Damping changes nothing but the size of the swing."** It also makes each swing take longer,
+though with light damping the change is small.
+
+**"The more damping, the faster the block settles."** Beyond critical damping it returns more slowly.
+````

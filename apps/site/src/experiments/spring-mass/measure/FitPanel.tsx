@@ -69,7 +69,8 @@ export function FitPanel({ state, onFit, onReveal }: Props) {
     if (!fit.ok || !estimate) return null;
     const k = withUncertainty(estimate.value, estimate.uncertainty, 1);
     const difference = estimate.value / trueK - 1;
-    const implied = impliedSpringMass(fit, estimate);
+    const implied = impliedSpringMass(fit, x);
+    const mass = withUncertainty(implied.massKg, implied.uncertaintyKg, 1);
     return (
       <>
         <p>
@@ -80,10 +81,12 @@ export function FitPanel({ state, onFit, onReveal }: Props) {
             side: t(difference > 0 ? "reveal.above" : "reveal.below"),
           })}
         </p>
+        <p>{t("reveal.intercept", interceptText(fit))}</p>
         <p data-testid="implied">
-          {t("reveal.intercept", { ...interceptText(fit), mass: implied.massKg.toFixed(3) })}
+          {implied.determined
+            ? t("reveal.mass", { mass: mass.value, massSe: mass.uncertainty })
+            : t("reveal.massUnknown")}
         </p>
-        {setup.springMass && implied.rough && <p>{t("reveal.rough")}</p>}
       </>
     );
   };
