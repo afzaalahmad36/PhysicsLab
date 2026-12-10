@@ -1,3 +1,4 @@
+import { challengeT } from "../lib/i18n/challenges";
 import { homeT } from "../lib/i18n/home";
 import { pendulumT } from "../lib/i18n/pendulum";
 import { forLocale } from "../lib/i18n/server";
@@ -6,6 +7,7 @@ import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
 import { HeroArt, PendulumIcon, ProjectileIcon } from "./art";
+import { ArrowIcon, EmbedIcon, LinkIcon, OfflineIcon, PhoneIcon, PrivateIcon, ProjectorIcon } from "./icons";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { pageMetadata, siteTFor, tFor } from "./shared";
@@ -17,77 +19,143 @@ export function HomeView({ locale }: { locale: Locale }) {
   const t = tFor(locale);
   const hT = forLocale(homeT, locale);
   const pT = forLocale(pendulumT, locale);
+  const cT = forLocale(challengeT, locale);
   const thT = forLocale(theoryT, locale);
   const teachT = forLocale(teacherT, locale);
   const href = (path: string) => localePath(locale, path);
   // Plain links, not next/link: no prefetching on slow connections, and the static export's
   // prefetch files are misnamed when built on Windows.
-  const tags = [hT("home.tag2d"), hT("home.tagMeasure"), hT("home.tagTheory")];
+  // The modes each lab really has. Advanced is the one marked in violet, as in the lab.
   const labs = [
-    { path: "/lab/projectile/", title: t("projectile.title"), blurb: hT("home.projectileBlurb"), Icon: ProjectileIcon },
-    { path: "/lab/pendulum/", title: pT("pendulum.title"), blurb: hT("home.pendulumBlurb"), Icon: PendulumIcon },
+    {
+      path: "/lab/projectile/",
+      title: t("projectile.title"),
+      subject: hT("home.projectileSubject"),
+      blurb: hT("home.projectileBlurb"),
+      modes: [t("mode.guided"), t("mode.free"), t("mode.measure"), cT("challenge.title")],
+      theory: { path: "/theory/projectile/", label: t("nav.theory") },
+      Art: ProjectileIcon,
+    },
+    {
+      path: "/lab/pendulum/",
+      title: pT("pendulum.title"),
+      subject: hT("home.pendulumSubject"),
+      blurb: hT("home.pendulumBlurb"),
+      modes: [t("mode.guided"), t("mode.free"), pT("mode.advanced"), pT("mode.measure")],
+      theory: { path: "/theory/pendulum/", label: thT("theory.pendulumLink") },
+      Art: PendulumIcon,
+    },
   ];
+  const advanced = pT("mode.advanced");
   const steps = [1, 2, 3, 4] as const;
+  const facts = [
+    [PhoneIcon, hT("home.factPhones")],
+    [OfflineIcon, hT("home.factOffline")],
+    [PrivateIcon, hT("home.factPrivate")],
+  ] as const;
+  const teach = [
+    [LinkIcon, hT("home.teachLinks")],
+    [ProjectorIcon, hT("home.teachProjector")],
+    [EmbedIcon, hT("home.teachEmbed")],
+  ] as const;
   return (
     <>
-      <SiteHeader locale={locale} current />
+      <SiteHeader locale={locale} current="home" />
       <main>
         <LanguagePicker locale={locale} path="/" label={siteTFor(locale)("site.language")} />
         <div className="hero">
           <div>
-            <h1>{t("app.title")}</h1>
-            <p>{siteTFor(locale)("site.description")}</p>
-            <p className="tagline">{hT("home.tagline")}</p>
+            <span className="eyebrow">{hT("home.eyebrow")}</span>
+            <h1>{hT("home.tagline")}</h1>
+            <p className="lead">{siteTFor(locale)("site.description")}</p>
             <div className="heroActions">
               <a className="button primary" href={href("/lab/projectile/")}>
                 {hT("home.openProjectile")}
+                <ArrowIcon />
               </a>
               <a className="button" href={href("/lab/pendulum/")}>
                 {hT("home.openPendulum")}
               </a>
             </div>
+            <ul className="facts">
+              {facts.map(([Icon, text]) => (
+                <li key={text}>
+                  <Icon />
+                  {text}
+                </li>
+              ))}
+            </ul>
           </div>
           <HeroArt />
         </div>
-        <ol className="steps" aria-label={hT("home.stepsLabel")}>
-          {steps.map((n) => (
-            <li key={n}>
-              <b>{hT(`home.step${n}`)}</b>
-              <span>{hT(`home.step${n}Body`)}</span>
-            </li>
-          ))}
-        </ol>
-        <ul className="labCards">
-          {labs.map(({ path, title, blurb, Icon }) => (
-            <li className="labCard" key={path}>
-              <Icon />
-              <h2>
-                <a href={href(path)}>{title}</a>
-              </h2>
-              <p>{blurb}</p>
-              <ul className="tags">
-                {tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
+
+        <section className="section" aria-labelledby="home-steps">
+          <span className="eyebrow">{hT("home.stepsEyebrow")}</span>
+          <h2 id="home-steps">{hT("home.stepsTitle")}</h2>
+          <ol className="steps">
+            {steps.map((n) => (
+              <li key={n}>
+                <b>{hT(`home.step${n}`)}</b>
+                <span>{hT(`home.step${n}Body`)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="section" aria-labelledby="home-labs">
+          <span className="eyebrow">{hT("home.labsEyebrow")}</span>
+          <h2 id="home-labs">{hT("home.labsTitle")}</h2>
+          <p>{hT("home.labsBody")}</p>
+          <ul className="labCards">
+            {labs.map(({ path, title, subject, blurb, modes, theory, Art }) => (
+              <li className="labCard" key={path}>
+                <Art />
+                <div>
+                  <span className="eyebrow">{subject}</span>
+                  <h3>
+                    <a href={href(path)}>{title}</a>
+                  </h3>
+                  <p>{blurb}</p>
+                  <ul className="tags" aria-label={hT("home.modes")}>
+                    {modes.map((mode) => (
+                      <li key={mode} className={mode === advanced ? "advanced" : undefined}>
+                        {mode}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="labFoot">
+                    <span aria-hidden="true">
+                      {hT("home.open")}
+                      <ArrowIcon />
+                    </span>
+                    <a href={href(theory.path)}>{theory.label}</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section" aria-labelledby="home-teach">
+          <div className="teach">
+            <div>
+              <h2 id="home-teach">{hT("home.teachTitle")}</h2>
+              <ul>
+                {teach.map(([Icon, text]) => (
+                  <li key={text}>
+                    <Icon />
+                    {text}
+                  </li>
                 ))}
               </ul>
-              <span className="button primary" aria-hidden="true">
-                {hT("home.open")}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <ul className="more">
-          <li>
-            <a href={href("/theory/projectile/")}>{t("nav.theory")}</a>
-          </li>
-          <li>
-            <a href={href("/theory/pendulum/")}>{thT("theory.pendulumLink")}</a>
-          </li>
-          <li>
+            </div>
             {/* English only for now: the page has no other locale yet. */}
-            <a href="/teacher/">{teachT("teacher.title")}</a>
-          </li>
-        </ul>
+            <a className="button" href="/teacher/">
+              {teachT("teacher.title")}
+              <ArrowIcon />
+            </a>
+          </div>
+        </section>
       </main>
       <SiteFooter locale={locale} />
     </>

@@ -13,7 +13,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <div className="siteFooter" role="contentinfo" aria-label={t("footer.label")}>
       <p>{t("footer.licence")}</p>
-      <p>{t("footer.status")}</p>
+      <p className="draft">{t("footer.status")}</p>
       <ul>
         <li>
           <a href={localePath(locale, "/about/")}>{t("footer.about")}</a>

@@ -1,60 +1,92 @@
-// Inline SVG for the home page: decorative, drawn on the dark instrument screen with its colour tokens.
+// Inline SVG for the home page: decorative, drawn on the midnight instrument screen with its colour tokens.
+// The screen's glow is the element's CSS background (globals.css), painted once.
+
+/** A trace and two fainter, wider copies under it: a glow without a blur filter. */
+function Glow({ d, width }: { d: string; width: number }) {
+  return (
+    <g fill="none" stroke="var(--screen-trace)" strokeLinecap="round">
+      <path d={d} strokeOpacity="0.12" strokeWidth={width * 4.5} />
+      <path d={d} strokeOpacity="0.28" strokeWidth={width * 2.2} />
+      <path d={d} strokeWidth={width} />
+    </g>
+  );
+}
+
+const grid = (width: number, height: number, step: number) => {
+  let d = "";
+  for (let x = 0; x <= width; x += step) d += `M${x} 0V${height}`;
+  for (let y = 0; y <= height; y += step) d += `M0 ${y}H${width}`;
+  return d;
+};
+
 export function HeroArt() {
   return (
-    <svg className="heroArt" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+    <svg className="heroArt" viewBox="0 0 480 280" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(480, 280, 40)} />
+      <path d="M24 230H456" stroke="var(--screen-ground)" strokeWidth="3" strokeLinecap="round" />
+      {/* A ball in flight: its whole path dotted, the part flown solid, and its velocity. */}
       <path
-        stroke="var(--screen-grid)"
-        d="M0 150H320M0 110H320M0 70H320M0 30H320M40 0V180M120 0V180M200 0V180M280 0V180"
-      />
-      <path d="M14 150H306" stroke="var(--screen-ground)" strokeWidth="3" strokeLinecap="round" />
-      <path
-        d="M30 150Q120 -50 210 150"
+        d="M40 230Q180 -10 320 230"
         fill="none"
-        stroke="var(--screen-ghost)"
+        stroke="var(--screen-alt)"
         strokeWidth="2"
-        strokeDasharray="2 5"
+        strokeDasharray="2 7"
         strokeLinecap="round"
+        opacity="0.7"
       />
-      <path
-        d="M30 150Q110 -10 190 150"
-        fill="none"
-        stroke="var(--screen-amber)"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <circle cx="132" cy="29" r="8" fill="var(--screen-bob)" />
-      <g fill="none" strokeLinecap="round" strokeWidth="2">
-        <path d="M254 22V120" stroke="var(--screen-label)" strokeDasharray="2 4" strokeWidth="1" />
-        <path d="M254 22L292 112" stroke="var(--screen-mint)" strokeDasharray="6 4" />
-        <path d="M254 22L222 114" stroke="var(--screen-amber)" strokeWidth="2.5" />
+      <Glow d="M40 230Q110 110 138 121" width={3} />
+      <g fill="none" stroke="var(--screen-alt)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M138 121L172 103" />
+        <path d="M164 98L173 103L167 111" />
       </g>
-      <circle cx="292" cy="112" r="9" fill="none" stroke="var(--screen-mint)" strokeWidth="2" />
-      <circle cx="222" cy="114" r="9" fill="var(--screen-bob)" />
-      <circle cx="254" cy="22" r="3.5" fill="var(--screen-label)" />
+      <circle cx="138" cy="121" r="9" fill="var(--screen-bob)" />
+      <circle cx="138" cy="121" r="14" fill="none" stroke="var(--screen-trace)" strokeWidth="2" />
+      {/* A pendulum: the vertical, its swing, the small-angle ghost (dashed) and the exact one. */}
+      <path d="M400 40V214" stroke="var(--screen-label)" strokeWidth="1.5" strokeDasharray="2 5" opacity="0.6" />
+      <path
+        d="M343.8 179A150 150 0 0 0 456.2 179"
+        fill="none"
+        stroke="var(--screen-trace)"
+        strokeWidth="2"
+        strokeDasharray="1 7"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+      <g fill="none" stroke="var(--screen-alt)" strokeWidth="2">
+        <path d="M400 40L353.6 182.7" strokeDasharray="5 5" strokeLinecap="round" />
+        <circle cx="353.6" cy="182.7" r="12" strokeDasharray="3 3" />
+      </g>
+      <path d="M400 40L343.8 179" stroke="var(--screen-trace)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M400 90A50 50 0 0 1 381.3 86.4" fill="none" stroke="var(--screen-label)" strokeWidth="1.5" />
+      <circle cx="400" cy="40" r="5" fill="var(--screen-label)" />
+      <circle cx="343.8" cy="179" r="13" fill="var(--screen-bob)" />
     </svg>
   );
 }
 
 export function ProjectileIcon() {
   return (
-    <svg viewBox="0 0 160 70" aria-hidden="true" focusable="false">
-      <path d="M0 60H160M0 40H160M0 20H160M40 0V70M80 0V70M120 0V70" stroke="var(--screen-grid)" />
-      <path d="M8 60H152" stroke="var(--screen-ground)" strokeWidth="2.5" />
-      <path d="M20 60Q70 -22 120 60" fill="none" stroke="var(--screen-amber)" strokeWidth="2.5" />
-      <circle cx="70" cy="19" r="6" fill="var(--screen-bob)" />
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <path d="M16 128H304" stroke="var(--screen-ground)" strokeWidth="3" strokeLinecap="round" />
+      <Glow d="M36 128Q150 -40 264 128" width={3} />
+      <circle cx="207" cy="64" r="8" fill="var(--screen-bob)" />
     </svg>
   );
 }
 
 export function PendulumIcon() {
   return (
-    <svg viewBox="0 0 160 70" aria-hidden="true" focusable="false">
-      <path d="M0 60H160M0 40H160M0 20H160M40 0V70M80 0V70M120 0V70" stroke="var(--screen-grid)" />
-      <path d="M80 6L108 52" stroke="var(--screen-mint)" strokeWidth="2" strokeDasharray="6 4" />
-      <path d="M80 6L56 54" stroke="var(--screen-amber)" strokeWidth="2.5" />
-      <circle cx="108" cy="52" r="7" fill="none" stroke="var(--screen-mint)" strokeWidth="2" />
-      <circle cx="56" cy="54" r="7" fill="var(--screen-bob)" />
-      <circle cx="80" cy="6" r="3" fill="var(--screen-label)" />
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <path d="M160 14V140" stroke="var(--screen-label)" strokeWidth="1.2" strokeDasharray="2 5" opacity="0.6" />
+      <g fill="none" stroke="var(--screen-alt)" strokeWidth="2">
+        <path d="M160 14L196 116" strokeDasharray="5 5" />
+        <circle cx="196" cy="116" r="10" strokeDasharray="3 3" />
+      </g>
+      <path d="M160 14L118 113" stroke="var(--screen-trace)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="160" cy="14" r="4" fill="var(--screen-label)" />
+      <circle cx="118" cy="113" r="11" fill="var(--screen-bob)" />
     </svg>
   );
 }

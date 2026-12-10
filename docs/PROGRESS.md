@@ -146,6 +146,15 @@
 - [x] Footer on every page except projector and embed; About page with the privacy note; README; community files; issue and PR templates
 - [x] docs/LAUNCH.md (SITE_URL steps, checklist); build fails on `TODO-owner`/`TODO-verify` once SITE_URL is real
 - [x] Precache route-data exclusion fixed (owner approved): 424 KB; [PHASE_5F_SUMMARY.md](PHASE_5F_SUMMARY.md)
+- [x] CI green; merged by the owner (PR #11)
+
+## Phase 5G: modern UI (restyle only: no new topics, routes or features; system fonts)
+
+- [x] Stage 0: [DESIGN_BRIEF_5G.md](design/DESIGN_BRIEF_5G.md), two proposals (Notebook refined, Observatory), contrast table, previews
+- [x] Direction chosen by the owner: B, Observatory; header links on labs, "On this page", subject lines
+- [x] Stage A: tokens, base styles, header navigation, footer, home; contrast test for every token pair
+- [x] Stage B: labs, scenes and graphs, Measure, prediction, challenges, projector, embed (CSS only, lab JS unchanged)
+- [x] Stage C: theory, teacher, About, offline, 404; screenshots; [PHASE_5G_SUMMARY.md](PHASE_5G_SUMMARY.md) (precache 431.7 KB)
 - [ ] CI green; merged by the owner
 
 ## Phase 5: Pilot and launch

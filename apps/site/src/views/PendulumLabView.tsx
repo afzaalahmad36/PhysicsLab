@@ -21,7 +21,7 @@ export function PendulumLabView({ locale }: { locale: Locale }) {
   const t = forLocale(pendulumT, locale);
   return (
     <>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} current="pendulum" />
       <main className={styles.frame}>
       <LanguagePicker locale={locale} path="/lab/pendulum/" label={siteTFor(locale)("site.language")} />
       <h1>{t("pendulum.title")}</h1>

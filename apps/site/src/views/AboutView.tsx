@@ -23,7 +23,7 @@ export function AboutView({ locale }: { locale: Locale }) {
   );
   return (
     <>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} current="about" />
       <main className="narrow prose">
         <LanguagePicker locale={locale} path="/about/" label={siteTFor(locale)("site.language")} />
         <h1>{t("about.title")}</h1>

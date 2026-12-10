@@ -12,9 +12,9 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    // The dark theme's page colour (globals.css): the app is dark-led.
-    background_color: "#0e1412",
-    theme_color: "#0e1412",
+    // The dark theme's page colour (globals.css): navy, the family of the instrument screen.
+    background_color: "#0a1020",
+    theme_color: "#0a1020",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

@@ -658,6 +658,11 @@ Source: `apps/site/src/lib/i18n/theory.ts`. Banner, table headings, labels.
 | `theory.table.force` | Force overstated by |
 | `theory.table.period` | Period longer by |
 | `theory.pendulumLink` | Pendulum theory |
+| `theory.breadcrumb` | You are here |
+| `theory.crumb` | Theory |
+| `theory.onThisPage` | On this page |
+| `theory.tryIt` | Try it yourself |
+| `theory.tryItBody` | Change the values in the lab, then check the results against this page. |
 
 ### Site pages
 
@@ -668,6 +673,11 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `site.description` | A free, open-source virtual physics lab for secondary school students: projectile motion and the simple pendulum, with measurement tasks and theory. |
 | `site.title` | {page} \| {app} |
 | `site.language` | Language |
+| `nav.label` | Main |
+| `nav.projectile` | Projectile lab |
+| `nav.pendulum` | Pendulum lab |
+| `nav.teacher` | For teachers |
+| `nav.about` | About |
 | `embed.open` | Open in PhysicsLab |
 | `notfound.title` | Page not found |
 | `notfound.body` | There is no page at this address. It may have moved, or the address may have a typo. |
@@ -681,16 +691,15 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 
 | Key | Text |
 |---|---|
+| `home.eyebrow` | Free, open source, works offline |
 | `home.tagline` | Run it. Measure it. Explain it. |
 | `home.openProjectile` | Open projectile lab |
 | `home.openPendulum` | Open pendulum lab |
-| `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
-| `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
-| `home.tag2d` | 2D |
-| `home.tagMeasure` | Measure mode |
-| `home.tagTheory` | Theory |
-| `home.open` | Open lab |
-| `home.stepsLabel` | How a lab works |
+| `home.factPhones` | Made for low-cost phones |
+| `home.factOffline` | Works without a connection |
+| `home.factPrivate` | No account, no cookies |
+| `home.stepsEyebrow` | How a lab works |
+| `home.stepsTitle` | Four steps, in every lab |
 | `home.step1` | Predict |
 | `home.step1Body` | Commit to an answer first. |
 | `home.step2` | Run |
@@ -699,6 +708,19 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 | `home.step3Body` | Read it off, with noise. |
 | `home.step4` | Explain |
 | `home.step4Body` | Match it to the theory. |
+| `home.labsEyebrow` | Labs |
+| `home.labsTitle` | Choose an experiment |
+| `home.labsBody` | Each lab has guided, free and measure modes, and a theory page that explains the physics. |
+| `home.projectileSubject` | Mechanics: motion in two dimensions |
+| `home.pendulumSubject` | Mechanics: oscillations |
+| `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
+| `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
+| `home.modes` | Modes |
+| `home.open` | Open lab |
+| `home.teachTitle` | For teachers |
+| `home.teachLinks` | Assignment links with locked values |
+| `home.teachProjector` | A projector view you can drive from the keyboard |
+| `home.teachEmbed` | Put a lab on your own page |
 
 ### Footer and About page
 

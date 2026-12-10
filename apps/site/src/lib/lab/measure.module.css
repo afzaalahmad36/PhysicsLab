@@ -12,7 +12,8 @@
 }
 
 .measure h2 {
-  font-size: 1.1rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
 }
 
 .columns {
@@ -65,8 +66,9 @@
   margin: 0 0 var(--s4);
   padding: var(--s2) var(--s3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .check {
@@ -147,12 +149,14 @@
   box-shadow: inset 0 1px 0 var(--border);
 }
 
+/* A fitted result: a tinted callout with an interaction-coloured edge, its numbers in mono. */
 .result {
   padding: var(--s3) var(--s4);
-  border-inline-start: 4px solid var(--primary);
+  border-inline-start: 3px solid var(--primary);
   border-radius: var(--radius-control);
   background: var(--primary-tint);
-  font-weight: 700;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Buttons that sit loose in a card get room around them. */

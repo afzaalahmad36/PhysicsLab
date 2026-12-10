@@ -1,4 +1,4 @@
-// Text for page metadata only (not bundled into the labs).
+// Text for page metadata and the site header (server-rendered, not bundled into the labs).
 import { createT } from "./create";
 
 export const siteT = createT({
@@ -6,6 +6,11 @@ export const siteT = createT({
     "A free, open-source virtual physics lab for secondary school students: projectile motion and the simple pendulum, with measurement tasks and theory.",
   "site.title": "{page} | {app}",
   "site.language": "Language",
+  "nav.label": "Main",
+  "nav.projectile": "Projectile lab",
+  "nav.pendulum": "Pendulum lab",
+  "nav.teacher": "For teachers",
+  "nav.about": "About",
   "embed.open": "Open in PhysicsLab",
   "notfound.title": "Page not found",
   "notfound.body": "There is no page at this address. It may have moved, or the address may have a typo.",
