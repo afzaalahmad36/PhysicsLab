@@ -192,3 +192,64 @@ Rounding the total to 0.01 s moves it by up to 0.005 s, which is a fraction 0.00
 lengths spread from 0.1 m to 3 m these errors average out. With lengths that are short or close
 together the slope rests on small differences, and rounding alone can change g by about 1%. The
 task text asks for spread lengths.
+
+## Spring and mass: find k
+
+Not yet reviewed. Periods are derived in [spring-mass.md](spring-mass.md). Undamped, released from rest,
+horizontal, so g plays no part.
+
+### What is hidden
+
+- **Stiffness k:** from the seed, 10.0 to 40.0 N/m in steps of 0.1.
+- **Spring mass m_s:** 0.05 kg, on by default and switchable off. Neither value is shown before the reveal.
+
+A real spring moves too: its fixed end is still and its other end moves with the block. For a uniform spring
+with m_s small compared with m, the motion is that of a light spring carrying
+
+m_eff = m + m_s/3
+
+so the true period is **T = 2π √((m + m_s/3) / k)**.
+
+**This is an approximation**, not the exact motion of a heavy spring. Treating the spring as a continuous
+elastic body gives x tan x = m_s/m with x = ω √(m_s/k), and m + m_s/3 is the first term of its expansion.
+With m_s = 0.05 kg the two periods differ by 0.21% at m = 0.1 kg, 0.06% at 0.2 kg and 0.01% at 0.5 kg.
+The lab takes m + m_s/3 as the truth. (verify)
+
+### Instruments
+
+- **Balance:** masses 0.1 to 5 kg, read to 1 g, no noise. The student chooses a mass on this scale, so the
+  reading is the true mass.
+- **Stopwatch, N oscillations** (default N = 10, 1 to 20): total = N T + e, with e ~ N(0, σ²), σ = 0.2 s,
+  rounded to 0.01 s. The reaction error is applied **once** to the total.
+- **Amplitude:** set by the student, 0.02 to 0.5 m (default 0.1 m). It does not enter the period.
+- Each reading is seeded from (seed, mass, amplitude, N, attempt), on streams of its own. A repeat at another
+  amplitude therefore has its own timing errors, though its true period is the same.
+
+The period shown is T = total / N.
+
+### The fit
+
+Squaring the period:
+
+T² = (4π²/k) m + 4π² m_s / (3k)
+
+Plot T² against m. With slope s and intercept c:
+
+- **k = 4π² / s**, and by first-order propagation **Δk = k · Δs / s**. It needs s > 0.
+- c = 4π² m_s / (3k), reported with its standard error. It is zero without a spring mass.
+
+The spring's mass moves the line up and **leaves the slope, and so k, unchanged**.
+
+Hand example: s = 1.9739, Δs = 0.0197 gives k = 20.000, Δk = 0.200. With m_s = 0.05 kg and k = 20 N/m the
+intercept is 4π² × 0.05 / 60 = 0.0329 s².
+
+### What the noise does
+
+With total_read = N T + e, E[(total_read / N)²] = T² + σ²/N². So **timing noise adds a small amount to the
+intercept**, σ²/N² = 0.0004 s² for N = 10, and leaves the slope unbiased. That is 0.6% of the spring-mass term
+at k = 10 N/m (0.066 s²) and 2.4% at k = 40 N/m (0.016 s²). Without a spring mass it is the whole expected
+intercept.
+
+Var((total_read/N)²) = 4 T² σ²/N² + 2 σ⁴/N⁴ grows with T², so with mass. As in the other tasks this breaks the
+equal-error assumption of least squares, and the tests measure the effect on coverage, both of the noise-free
+slope and of the true k.
