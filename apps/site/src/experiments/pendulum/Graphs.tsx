@@ -4,6 +4,7 @@
 import { memo } from "react";
 import { formatNumber } from "../../lib/format";
 import { pendulumT as t } from "../../lib/i18n/pendulum";
+import { graphCursor } from "../../lib/lab/cursor";
 import { DataTable } from "../../lib/lab/DataTable";
 import { GraphPanel } from "../../lib/lab/GraphPanel";
 import type { PendulumRun } from "./run";
@@ -44,13 +45,6 @@ interface Props {
   onSeek(timeS: number): void;
 }
 
-const cursor = ({ run, timeS, onSeek }: Props) => ({
-  x: run.t,
-  xMax: run.durationS,
-  cursorX: timeS,
-  onPickX: (x: number) => onSeek(Math.min(run.durationS, Math.max(0, x))),
-});
-
 export function AngleGraph(props: Props) {
   const { run } = props;
   const labels = seriesLabels(run.settings.solver);
@@ -65,7 +59,7 @@ export function AngleGraph(props: Props) {
         { ...SERIES.small, label: labels.small, values: run.smallDeg },
       ]}
       table={<AngleTable run={run} />}
-      {...cursor(props)}
+      {...graphCursor(run, props.timeS, props.onSeek)}
     />
   );
 }
@@ -86,7 +80,7 @@ export function EnergyGraph(props: Props) {
         { ...SERIES.full, label: seriesLabels(run.settings.solver).full, values: run.energyJPerKg },
       ]}
       table={<EnergyTable run={run} />}
-      {...cursor(props)}
+      {...graphCursor(run, props.timeS, props.onSeek)}
     />
   );
 }
