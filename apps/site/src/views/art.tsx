@@ -75,6 +75,25 @@ export function ProjectileIcon() {
   );
 }
 
+export function SpringIcon() {
+  return (
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <path d="M40 40V112H296" fill="none" stroke="var(--screen-ground)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M200 40V132" stroke="var(--screen-label)" strokeWidth="1.2" strokeDasharray="2 5" opacity="0.6" />
+      <path
+        d="M40 90H56L66 74L86 106L106 74L126 106L146 74L166 106L186 74L196 90H212"
+        fill="none"
+        stroke="var(--screen-trace)"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <rect x="212" y="68" width="44" height="44" fill="var(--screen-bob)" />
+    </svg>
+  );
+}
+
 export function PendulumIcon() {
   return (
     <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
