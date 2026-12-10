@@ -53,5 +53,4 @@ export function energyText(run: PendulumRun): string | null {
 export const spinText = (run: PendulumRun): string | null =>
   run.maxAbsDeg > 180 ? t("results.spun") : null;
 
-/** The step in milliseconds, to four figures. */
-export const formatStepMs = (stepS: number): string => String(Number((stepS * 1000).toPrecision(4)));
+export { formatStepMs } from "../../lib/lab/step";
