@@ -163,8 +163,11 @@ No measurement mode and no theory page (6B).
 
 - [x] Stage 0: ADR-013, bundle baseline on main (38ea08b)
 - [x] Stage A: [validation note](validation/spring-mass.md), spring-mass model, tests (no UI); existing bundles unchanged
-- [ ] Stage A verified on GitHub CI
-- [ ] Stage B: shared extraction and lab
+- [x] Stage A verified on GitHub CI (Linux, commit fd0c0c0)
+- [x] Stage B: step cap, drift text, table rows and graph cursor moved to `lib/lab/`; spring lab at
+      `/lab/spring-mass/`, home card and header link. Normal visits: spring 185.0, pendulum 189.4,
+      projectile 188.8 KB; precache 457.6 of 460 KB
+- [ ] Stage B verified on GitHub CI
 - [ ] Stage C: browser tests, budgets, summary
 - [ ] Spring-mass formulas reviewed by a physics teacher
 

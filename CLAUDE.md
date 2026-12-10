@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phases 4 to 5G on main; 6A (spring-mass engine and lab, ADR-013) in progress, engine done.
+Current state: Phases 4 to 5G on main; 6A (spring-mass engine and lab, ADR-013) in progress, engine and lab done.
 Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_URL` is a placeholder;
 `TODO-owner` marks owner input (build fails on it once SITE_URL is real). No physics review yet. No phase unasked.
 
@@ -32,7 +32,8 @@ Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_
 - Simulation state is authoritative; renderers only read it.
 - Events end a run unless `terminal: false`; those add no samples and do not fire on a run starting at zero.
 - SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
-- Extract a package only when a second consumer exists. Spring-mass: explicit Euler period order is 4, not 2.
+- Extract a package only when a second consumer exists. Spring lab: `experiments/spring-mass/` (explicit Euler
+  period order is 4, not 2; no locks, projector or embed). Precache 457.6 of 460 KB: ask before adding.
 
 ## Coding standards
 
@@ -40,7 +41,6 @@ Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_
 - No hard-coded UI strings: everything goes through the i18n catalog.
 - CSS logical properties only (`margin-inline`, `inline-size`) for RTL safety.
 - Traces use `Float64Array`. Keep abstractions small; no speculative features.
-
 ## Commands
 
 Node 24 via mise (prefix `mise exec --`); pnpm via Corepack, pinned in `packageManager`.
