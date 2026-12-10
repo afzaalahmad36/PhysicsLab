@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phases 4 to 5G on main; 6A (spring-mass, `docs/PHASE_6A_SUMMARY.md`) in review.
+Current state: Phases 4 to 5G on main; 6A on main; 6B (measurement, prediction, theory) in progress.
 Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_URL` is a placeholder;
 `TODO-owner` marks owner input (build fails on it once SITE_URL is real). No physics review yet. No phase unasked.
 
@@ -33,7 +33,7 @@ Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_
 - Events end a run unless `terminal: false`; those add no samples and do not fire on a run starting at zero.
 - SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
 - Extract a package only when a second consumer exists. Spring lab: `experiments/spring-mass/` (explicit Euler
-  period order is 4, not 2; no locks, projector or embed). Precache 457.6 of 460 KB: ask before adding.
+  period order is 4, not 2; no locks, projector or embed). Embeds are not precached (ADR-014); ceiling 460 KB, ask before passing it.
 
 ## Coding standards
 

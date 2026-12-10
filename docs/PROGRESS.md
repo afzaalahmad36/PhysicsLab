@@ -170,8 +170,17 @@ No measurement mode and no theory page (6B).
 - [x] Stage B verified on GitHub CI (Linux, commit 7360a45)
 - [x] Stage C: browser and budget specs, [PHASE_6A_SUMMARY.md](PHASE_6A_SUMMARY.md)
 - [x] Stage C verified on GitHub CI (Linux, commit b3fd87e)
-- [ ] Merged by the owner
+- [x] Merged by the owner (PR #13)
 - [ ] Spring-mass formulas reviewed by a physics teacher
+
+## Phase 6B: spring-mass measurement, prediction, theory ([ADR-014](adr/ADR-014-embeds-not-precached-and-header-wrap.md))
+
+- [x] Stage 0: embeds not precached (452.1 KB), header links wrap, spring lab in smoke and pseudo-RTL specs
+- [ ] Owner decision: precache with 6B content (about 483 KB estimated, ceiling 460)
+- [ ] Stage A: measurement code
+- [ ] Stage B: Measure mode and prediction
+- [ ] Stage C: theory page
+- [ ] Stage D: tests, summary
 
 ## Phase 5: Pilot and launch
 
