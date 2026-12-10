@@ -32,8 +32,7 @@ Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_
 - Simulation state is authoritative; renderers only read it.
 - Events end a run unless `terminal: false`; those add no samples and do not fire on a run starting at zero.
 - SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
-- Extract a package only when a second consumer exists.
-- Spring-mass (`models/spring-mass.ts`): explicit Euler's period error is second order (ratio 4, pendulum 2).
+- Extract a package only when a second consumer exists. Spring-mass: explicit Euler period order is 4, not 2.
 
 ## Coding standards
 
