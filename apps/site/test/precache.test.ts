@@ -32,6 +32,8 @@ const FILES: Record<string, string> = {
   "404.html": "nf",
   "404/index.html": "nf",
   "_not-found/index.html": "nf",
+  "embed/pendulum/index.html": "embed",
+  "embed/pendulum/__next._full.txt": "rsc",
 };
 
 function fakeExport(files = FILES): string {
@@ -63,7 +65,7 @@ describe("precache manifest", () => {
 
   it("leaves out the worker, server files, route data and error pages", () => {
     const listed = urls(fakeExport()).join("\n");
-    for (const left of ["sw.js", "_headers", "robots", "sitemap", "__next", "index.txt", "404", "not-found"]) {
+    for (const left of ["sw.js", "_headers", "robots", "sitemap", "__next", "index.txt", "404", "not-found", "embed"]) {
       expect(listed, left).not.toContain(left);
     }
   });

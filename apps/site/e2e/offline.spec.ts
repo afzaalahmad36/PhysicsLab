@@ -186,21 +186,17 @@ test.describe("offline after one online visit", () => {
     }
   });
 
-  test("the embed pages, the link builder and a locked link work offline", async ({ page }) => {
+  // Embeds are not precached (ADR-014): offline they show the offline page, as any unsaved page does.
+  test("the link builder and a locked link work offline; an embed page does not", async ({ page }) => {
     const { origin } = server;
-    await page.goto(`${origin}/embed/pendulum/?mode=free&lengthM=2&lock=lengthM`);
+    await page.goto(`${origin}/lab/pendulum/?mode=free&lengthM=2&lock=lengthM`);
     await expect(page.getByTestId("timeline")).toBeVisible();
     await expect(page.getByText("Set by your teacher")).toBeVisible();
     await page.goto(`${origin}/embed/projectile/`);
-    await expect(page.getByRole("button", { name: "Lock in my answer" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You are offline" })).toBeVisible();
     await page.goto(`${origin}/teacher/`);
     await page.getByRole("radio", { name: "Simple pendulum" }).check();
     expect(await page.getByTestId("student-link").inputValue()).toContain("/lab/pendulum/");
-    // Even the preview (an embed page in a frame) comes from the device.
-    await page.getByRole("button", { name: "Show the preview" }).click();
-    await expect(
-      page.frameLocator("[data-testid=preview]").getByTestId("timeline"),
-    ).toBeVisible();
   });
 
   test("the pendulum lab works: parameters, play, prediction and Measure mode", async ({ page }) => {

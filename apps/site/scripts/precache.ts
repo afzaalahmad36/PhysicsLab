@@ -28,6 +28,8 @@ const EXCLUDED = [
   /^404\.html$/,
   /^404\//,
   /^_not-found\//,
+  // Embeds are for other sites' pages, which are online (ADR-014). Their pages and route files.
+  /^embed\//,
 ];
 
 function walk(dir: string, out: string[] = []): string[] {
