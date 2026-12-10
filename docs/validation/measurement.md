@@ -253,3 +253,32 @@ intercept.
 Var((total_read/N)²) = 4 T² σ²/N² + 2 σ⁴/N⁴ grows with T², so with mass. As in the other tasks this breaks the
 equal-error assumption of least squares, and the tests measure the effect on coverage, both of the noise-free
 slope and of the true k.
+
+### Measured
+
+Noise off, 8 masses from 0.1 to 5 kg, amplitude 0.1 m, N = 10, all 301 values of k
+(`test/spring-mass-measurement.test.ts`). With unrounded readings the fitted k is exact (relative
+error below 1e-12) and the intercept is 4π²m_s/(3k). With the stopwatch's 0.01 s rounding:
+
+| Spring mass | Error in fitted k  |
+| ----------- | ------------------ |
+| off         | −0.048% to +0.049% |
+| on          | −0.042% to +0.047% |
+
+Noise on, 4000 seeds, 8 masses (`test/spring-mass-statistics.test.ts`). The same figures to within
+0.3 points with the spring mass off.
+
+| Timings per mass | Slope within 1 SE | Student t predicts | k within Δk | Median Δk/k |
+| ---------------- | ----------------- | ------------------ | ----------- | ----------- |
+| 1 (6 d.f.)       | 62.5%             | 64.4%              | 62.7%       | 0.99%       |
+| 5 (38 d.f.)      | 67.1%             | 67.6%              | 67.1%       | 0.49%       |
+
+Bias, 4000 seeds, 3 timings per mass, spring mass on:
+
+| σ     | Intercept minus 4π²m_s/(3k) | σ²/N²    | Slope / true      |
+| ----- | --------------------------- | -------- | ----------------- |
+| 0.2 s | 0.0008 ± 0.0003 s²          | 0.0004 s² | 0.99994 ± 0.00010 |
+| 2 s   | 0.044 ± 0.003 s²            | 0.04 s²   | 0.9993 ± 0.0010   |
+
+The ± values are one standard error of the simulated mean. Both σ agree with σ²/N² within 1.3 of
+them, and the slope shows no bias.

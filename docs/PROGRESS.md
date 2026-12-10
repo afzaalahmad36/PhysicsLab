@@ -177,7 +177,7 @@ No measurement mode and no theory page (6B).
 
 - [x] Stage 0: embeds not precached (452.1 KB), header links wrap, spring lab in smoke and pseudo-RTL specs
 - [x] Owner decision: precache ceiling 500 KB, final for the spring lab (ADR-010); stop above 490
-- [ ] Stage A: measurement code
+- [x] Stage A: measurement code (figures in validation/measurement.md)
 - [ ] Stage B: Measure mode and prediction
 - [ ] Stage C: theory page
 - [ ] Stage D: tests, summary
