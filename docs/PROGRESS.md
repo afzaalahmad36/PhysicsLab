@@ -176,7 +176,7 @@ No measurement mode and no theory page (6B).
 ## Phase 6B: spring-mass measurement, prediction, theory ([ADR-014](adr/ADR-014-embeds-not-precached-and-header-wrap.md))
 
 - [x] Stage 0: embeds not precached (452.1 KB), header links wrap, spring lab in smoke and pseudo-RTL specs
-- [ ] Owner decision: precache with 6B content (about 483 KB estimated, ceiling 460)
+- [x] Owner decision: precache ceiling 500 KB, final for the spring lab (ADR-010); stop above 490
 - [ ] Stage A: measurement code
 - [ ] Stage B: Measure mode and prediction
 - [ ] Stage C: theory page

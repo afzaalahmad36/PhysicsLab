@@ -83,9 +83,9 @@ test("the export lists every file, within the worker cap", async () => {
   const workerSize = gzipSync(readFileSync(join(OUT, "sw.js")), { level: 9 }).length;
   console.log(`sw.js: ${kb(workerSize)} gzip, cap 8.0 KB`);
   expect(workerSize).toBeLessThan(8000);
-  // ADR-010: the whole precache stays under 460 KB gzip (raised from 450 after the Phase 5B design
-  // pass). The final ceiling for now; a real locale needs its own decision.
-  expect(zipped).toBeLessThan(460_000);
+  // ADR-010: the whole precache stays under 500 KB gzip, raised from 460 for the spring lab and final
+  // for it. Past 490 KB the owner is to be told before more is built.
+  expect(zipped).toBeLessThan(500_000);
 });
 
 test("the production export has no pseudo-locale file, picker, sitemap entry or precache entry", () => {

@@ -1,7 +1,6 @@
 # ADR-014: Embeds are not precached; header links wrap on phones
 
-Status: accepted (product owner instruction, Phase 6B Stage 0). Amends ADR-010 on what the precache holds,
-not its 460 KB ceiling.
+Status: accepted (product owner instruction, Phase 6B Stage 0). Amends ADR-010 on what the precache holds.
 
 ## Precache
 
@@ -17,8 +16,8 @@ site's page, which is online.
 | `main` after 6A | 457.6 | 54 |
 | Without embeds | 452.1 | 52 |
 
-**The ceiling with the Phase 6B content is not settled.** The pendulum's equivalents (theory page 20.2 KB,
-Measure chunk 8.0, prediction 2.9) put 6B at about 31 KB, so about 483 KB. The owner decides before Stage A.
+With the Phase 6B content (about 31 KB, from the pendulum's equivalents) the estimate was 483 KB, over the
+460 KB ceiling. The owner raised it to 500 KB (ADR-010, amendment).
 
 ## Header
 

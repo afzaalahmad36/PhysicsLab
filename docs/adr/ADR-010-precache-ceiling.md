@@ -10,7 +10,7 @@ service worker lists (`e2e/offline.spec.ts` computes it).
 
 | What | Limit |
 |---|---|
-| Total precache | **460 KB** (was 450; raised after Phase 5B, see below) |
+| Total precache | **500 KB** (450, then 460 after Phase 5B, 500 for the spring lab; see below) |
 | Normal visits | 190 KB soft, 200 KB hard (unchanged) |
 | All chunks of a lab | under 230 KB (unchanged) |
 | Catalogs of non-English locales | lazy chunks, never part of a normal visit |
@@ -25,6 +25,13 @@ both the original 450 KB and the 470 KB that ADR-012 lent for the pass. **This i
 A real locale will need a separate decision**: it does not fit in what is left.
 
 The headroom figures under Consequences are those of the original decision.
+
+## Amendment: 500 KB, final for the spring lab (product owner decision, Phase 6B)
+
+The ceiling is **500 KB**, to hold the spring lab's measurement, prediction and theory page (ADR-014).
+**This is final for the spring lab: there are no further raises.** If the real precache passes **490 KB** at
+any stage, stop and report before building more. A later lab (waves, 6C) needs a precache strategy, such as
+caching per lab or on first visit, not another raise.
 
 ## Consequences
 

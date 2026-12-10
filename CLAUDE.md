@@ -33,7 +33,7 @@ Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_
 - Events end a run unless `terminal: false`; those add no samples and do not fire on a run starting at zero.
 - SI units and radians internally; degrees only in the UI. All experiment state is URL-serialisable.
 - Extract a package only when a second consumer exists. Spring lab: `experiments/spring-mass/` (explicit Euler
-  period order is 4, not 2; no locks, projector or embed). Embeds are not precached (ADR-014); ceiling 460 KB, ask before passing it.
+  period order is 4, not 2; no locks, projector or embed). Embeds are not precached (ADR-014); ceiling 500 KB, final: stop and report above 490.
 
 ## Coding standards
 
