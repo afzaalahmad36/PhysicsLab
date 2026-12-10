@@ -39,6 +39,25 @@ test("pendulum: loads, changes a parameter, plays, and the URL reopens the same 
   await expect(page.getByRole("spinbutton", { name: "Length (m)" })).toHaveValue("2");
 });
 
+test("spring-mass: loads, changes a parameter, plays, and the URL reopens the same state", async ({
+  page,
+}) => {
+  await page.goto("/lab/spring-mass/?mode=guided");
+  await expect(page.getByTestId("timeline")).toBeVisible();
+  const mass = page.getByRole("spinbutton", { name: "Mass (kg)" });
+  await mass.fill("2");
+  await mass.press("Enter");
+  await expect(page.getByTestId("results")).toContainText("Period 1.987 s");
+  await expect(page).toHaveURL(/massKg=2/);
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect.poll(() => timelineValue(page)).toBeGreaterThan(0.3);
+  await page.getByRole("button", { name: "Pause" }).click();
+
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByRole("spinbutton", { name: "Mass (kg)" })).toHaveValue("2");
+});
+
 test("a theory page renders its formulas", async ({ page }) => {
   await page.goto("/theory/pendulum/");
   await expect(page.locator(".katex").first()).toBeVisible();

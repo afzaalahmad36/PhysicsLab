@@ -19,6 +19,8 @@ const LABS = [
   "/xx-rtl/lab/pendulum/?mode=measure&seed=11",
   "/xx-rtl/lab/projectile/?mode=free&view=projector",
   "/xx-rtl/lab/pendulum/?mode=free&view=projector",
+  "/xx-rtl/lab/spring-mass/?mode=guided",
+  "/xx-rtl/lab/spring-mass/?mode=advanced",
 ];
 
 async function open(page: Page, path: string) {
@@ -112,7 +114,7 @@ for (const path of LABS) {
 test("the labs run in the pseudo-locale: a parameter changes the results, play moves", async ({
   page,
 }) => {
-  for (const lab of [LABS[0], LABS[1]]) {
+  for (const lab of [LABS[0], LABS[1], LABS[6]]) {
     await open(page, lab ?? "");
     const before = (await page.getByTestId("results").textContent()) ?? "";
     expect(before.length).toBeGreaterThan(0);
@@ -139,6 +141,8 @@ test("lab text comes from the catalog: no plain English words are left", async (
     [LABS[3] ?? ""]: [],
     [LABS[4] ?? ""]: [],
     [LABS[5] ?? ""]: [],
+    [LABS[6] ?? ""]: [],
+    [LABS[7] ?? ""]: [],
   });
 });
 
