@@ -183,7 +183,9 @@ No measurement mode and no theory page (6B).
       would add the 2.8 KB chunk to the normal visit, about 188.8 KB)
 - [x] Stage C: `/theory/spring-mass/`; the reveal prints the spring mass only when its uncertainty is not
       larger than it. Precache 485.6 KB (stop above 490)
-- [ ] Stage D: tests, summary (must note the button-started question, ADR-014)
+- [x] Stage D: browser, offline and budget specs, [PHASE_6B_SUMMARY.md](PHASE_6B_SUMMARY.md). Precache 485.6 KB;
+      first-visit download of the spring lab 488.6 KB
+- [ ] Merged by the owner
 
 ## Phase 5: Pilot and launch
 

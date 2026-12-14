@@ -21,7 +21,15 @@ import { serve, type RunningServer } from "./static-server";
 
 const OUT = resolve(import.meta.dirname, "../out");
 const TEMPLATE = readFileSync(resolve(import.meta.dirname, "../scripts/sw-template.js"), "utf8");
-const PAGES = ["/", "/lab/projectile/", "/lab/pendulum/", "/theory/projectile/", "/theory/pendulum/"];
+const PAGES = [
+  "/",
+  "/lab/projectile/",
+  "/lab/pendulum/",
+  "/lab/spring-mass/",
+  "/theory/projectile/",
+  "/theory/pendulum/",
+  "/theory/spring-mass/",
+];
 const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
 
 /** The file in the export that a URL path names. */
@@ -171,6 +179,43 @@ test.describe("offline after one online visit", () => {
 
     await page.goto(`${origin}/lab/projectile/?mode=measure&seed=4242`);
     await expect(page.getByTestId("measure")).toBeVisible();
+  });
+
+  test("the spring lab works: parameters, prediction, Measure mode and its theory page", async ({
+    page,
+  }) => {
+    const { origin } = server;
+    await page.goto(`${origin}/lab/spring-mass/?mode=guided&massKg=2`);
+    await expect(page.getByTestId("results")).toContainText("Period 1.987 s");
+
+    // The prediction chunk loads from the device, and an answer can be committed.
+    await page.getByRole("button", { name: "Start a prediction" }).click();
+    await page.locator('input[value="double"]').check();
+    await page.getByRole("button", { name: "Lock in my answer" }).click();
+    await expect(page.getByTestId("your-prediction")).toBeVisible();
+
+    // Measure mode: readings, a fit with its chart, and the reveal.
+    await page.goto(`${origin}/lab/spring-mass/?v=1&mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    const panel = async (name: string) => {
+      const tab = page.getByRole("tab", { name });
+      if (await tab.count()) await tab.click();
+    };
+    for (const mass of ["0.5", "1", "2"]) {
+      await panel("Instrument");
+      await page.getByRole("spinbutton", { name: "Mass m (kg)" }).fill(mass);
+      await page.getByRole("button", { name: /^Time \d+/ }).click();
+    }
+    await panel("Graph");
+    await page.getByRole("button", { name: "Fit a line" }).click();
+    await expect(page.getByTestId("fit")).toContainText("k = 4π² / slope");
+    await expect(page.locator("[data-testid=measure] canvas")).toBeVisible();
+    await page.getByRole("button", { name: "Reveal true values" }).click();
+    await expect(page.getByTestId("truth")).toContainText("True stiffness");
+
+    await page.goto(`${origin}/theory/spring-mass/`);
+    await expect(page.locator(".katex").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mass on a spring: the theory");
   });
 
   test("the projector view works offline, with its shortcuts", async ({ page }) => {
@@ -327,4 +372,36 @@ test.describe("pseudo-locale pages offline (test build)", () => {
     await page.goto(`${server.origin}/xx-rtl/never-saved/`);
     await expect(page.locator("main h1")).toBeVisible();
   });
+});
+
+test("first visit to the spring lab: what is downloaded, page and worker together", async ({
+  browser,
+}) => {
+  const server = await serve(OUT);
+  const context = await browser.newContext();
+  const bodies = new Map<string, Promise<Buffer>>();
+  let requests = 0;
+  context.on("response", (response) => {
+    requests++;
+    const body = response.body();
+    body.catch(() => {});
+    bodies.set(response.url(), body);
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.origin}/lab/spring-mass/`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    expect(await workerReady(page)).toBe("activated");
+    await page.waitForLoadState("networkidle");
+    const files = await Promise.all([...bodies.values()]);
+    const zipped = files.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
+    console.log(
+      `First visit, spring lab: ${bodies.size} files (${requests} responses), ${kb(zipped)} gzip, ` +
+        `the page's own files and the worker's precache together, each file once`,
+    );
+    expect(zipped).toBeLessThan(500_000);
+  } finally {
+    await context.close();
+    await server.stop();
+  }
 });
