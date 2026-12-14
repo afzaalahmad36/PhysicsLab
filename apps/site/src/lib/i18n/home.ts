@@ -24,8 +24,11 @@ export const homeT = createT({
   "home.labsBody": "Each lab has guided and free modes. Some also have a measure mode and a theory page.",
   "home.projectileSubject": "Mechanics: motion in two dimensions",
   "home.pendulumSubject": "Mechanics: oscillations",
+  "home.wavesSubject": "Waves: transverse waves",
   "home.projectileBlurb": "Launch from any height and find the range, the peak and the time of flight.",
   "home.pendulumBlurb": "Time the swings, then test how period depends on length and amplitude.",
+  "home.wavesBlurb":
+    "Send a wave along a string, see speed, frequency and wavelength connect, then fix both ends to make standing waves.",
   "home.springBlurb": "Set a block on a spring moving, and see what mass, stiffness and damping change.",
   "home.modes": "Modes",
   "home.open": "Open lab",

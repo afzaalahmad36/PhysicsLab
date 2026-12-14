@@ -3,11 +3,12 @@ import { homeT } from "../lib/i18n/home";
 import { pendulumT } from "../lib/i18n/pendulum";
 import { springMassT } from "../lib/i18n/spring-mass";
 import { forLocale } from "../lib/i18n/server";
+import { wavesT } from "../lib/i18n/waves";
 import { teacherT } from "../lib/i18n/teacher";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
-import { HeroArt, PendulumIcon, ProjectileIcon, SpringIcon } from "./art";
+import { HeroArt, PendulumIcon, ProjectileIcon, SpringIcon, WavesIcon } from "./art";
 import { ArrowIcon, EmbedIcon, LinkIcon, OfflineIcon, PhoneIcon, PrivateIcon, ProjectorIcon } from "./icons";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -21,6 +22,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const hT = forLocale(homeT, locale);
   const pT = forLocale(pendulumT, locale);
   const sT = forLocale(springMassT, locale);
+  const wT = forLocale(wavesT, locale);
   const cT = forLocale(challengeT, locale);
   const thT = forLocale(theoryT, locale);
   const teachT = forLocale(teacherT, locale);
@@ -55,6 +57,15 @@ export function HomeView({ locale }: { locale: Locale }) {
       modes: [t("mode.guided"), t("mode.free"), sT("mode.advanced"), sT("mode.measure")],
       theory: { path: "/theory/spring-mass/", label: thT("theory.springLink") },
       Art: SpringIcon,
+    },
+    {
+      path: "/lab/waves/",
+      title: wT("waves.title"),
+      subject: hT("home.wavesSubject"),
+      blurb: hT("home.wavesBlurb"),
+      modes: [wT("mode.travelling"), wT("mode.standing")],
+      theory: null,
+      Art: WavesIcon,
     },
   ];
   const advanced = pT("mode.advanced");

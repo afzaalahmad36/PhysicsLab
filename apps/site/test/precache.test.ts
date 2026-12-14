@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { buildPrecache, versionOf, workerSource, writeWorker } from "../scripts/precache";
+import { buildPlan, buildPrecache, versionOf, workerSource, writeWorker } from "../scripts/precache";
 import { SW_REGISTER_SCRIPT } from "../src/lib/sw-register";
 
 const template = readFileSync(resolve(import.meta.dirname, "../scripts/sw-template.js"), "utf8");
@@ -97,7 +97,7 @@ describe("precache manifest", () => {
     expect(first).not.toContain("/*FILES*/");
     writeWorker(out, template);
     expect(readFileSync(join(out, "sw.js"), "utf8")).toBe(first);
-    expect(workerSource(template, entries)).toBe(first);
+    expect(workerSource(template, entries, buildPlan(out).groups)).toBe(first);
   });
 });
 

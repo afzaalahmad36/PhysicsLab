@@ -193,7 +193,7 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 
 - [x] Stage 0: deferred labs (cached on first online visit), 150 KB cap each; core precache 485.7 of 500 KB
 - [x] Stage A: wave validation note, engine (closed form, no solver), 24 tests; no bundle changes
-- [ ] Stage B: empty route measured, then the lab, home card, header link
+- [x] Stage B: empty route (175.4 KB by a rough count, 7 files), then the lab at `/lab/waves/` (travelling and standing, one graph, no Measure/prediction/theory), home card, header link; normal visit 182.7 KB of 188; other labs unchanged (spring 186.0, pendulum 189.4, projectile 188.8); waves group 3 files
 - [ ] Stage C: browser, budget and offline specs, summary
 
 ## Phase 5: Pilot and launch
