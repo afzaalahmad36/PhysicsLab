@@ -23,6 +23,8 @@ const LABS = [
   "/xx-rtl/lab/pendulum/?mode=free&view=projector",
   "/xx-rtl/lab/spring-mass/?mode=guided",
   "/xx-rtl/lab/spring-mass/?mode=advanced",
+  "/xx-rtl/lab/waves/?mode=travelling",
+  "/xx-rtl/lab/waves/?mode=standing&components=1",
 ];
 
 async function open(page: Page, path: string) {
@@ -145,6 +147,8 @@ test("lab text comes from the catalog: no plain English words are left", async (
     [LABS[5] ?? ""]: [],
     [LABS[6] ?? ""]: [],
     [LABS[7] ?? ""]: [],
+    [LABS[8] ?? ""]: [],
+    [LABS[9] ?? ""]: [],
   });
 });
 

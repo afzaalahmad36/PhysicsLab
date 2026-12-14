@@ -416,6 +416,66 @@ test("first visit to the spring lab: what is downloaded, page and worker togethe
   }
 });
 
+// ADR-015, for real: the waves lab is deferred in the export, so its worker keeps it out of the install.
+test("the waves lab: not installed, cached on its first online visit, then works offline", async ({
+  page,
+}) => {
+  const waves = buildPlan(OUT).groups.find((group) => group.id === "waves");
+  const group = (waves?.entries ?? []).map((entry) => entry.url);
+  expect(group).toContain("/lab/waves/");
+  const server = await serve(OUT);
+  try {
+    await page.goto(server.origin + "/");
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    expect((await cachedPaths(page, name)).filter((path) => group.includes(path))).toEqual([]);
+
+    await page.goto(`${server.origin}/lab/waves/`);
+    await expect
+      .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+        timeout: 15_000,
+      })
+      .toBe(group.length);
+    await server.stop();
+
+    await page.goto(`${server.origin}/lab/waves/?mode=standing&harmonic=3`);
+    await expect(page.getByTestId("results")).toContainText("Harmonic 3: frequency 1.500 Hz");
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+  } finally {
+    await server.stop().catch(() => {});
+  }
+});
+
+test("first visit to the waves lab: what is downloaded, page and worker together", async ({
+  browser,
+}) => {
+  const server = await serve(OUT);
+  const context = await browser.newContext();
+  const bodies = new Map<string, Promise<Buffer>>();
+  context.on("response", (response) => {
+    const body = response.body();
+    body.catch(() => {});
+    bodies.set(response.url(), body);
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.origin}/lab/waves/`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    expect(await workerReady(page)).toBe("activated");
+    await page.waitForLoadState("networkidle");
+    const files = await Promise.all([...bodies.values()]);
+    const zipped = files.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
+    console.log(`First visit, waves lab: ${bodies.size} files, ${kb(zipped)} gzip, page and worker together`);
+    // The install is under 500 KB (ADR-010) and the deferred group is under 150 KB (ADR-015); a first
+    // visit to a deferred lab is both.
+    expect(zipped).toBeLessThan(500_000 + 150_000);
+  } finally {
+    await context.close();
+    await server.stop();
+  }
+});
+
 // ADR-015. The spring lab stands in for a deferred lab, in a copy of the export with a worker that
 // keeps it out of the install (the real export defers nothing yet).
 test.describe("a deferred lab", () => {

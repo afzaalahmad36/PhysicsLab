@@ -58,6 +58,25 @@ test("spring-mass: loads, changes a parameter, plays, and the URL reopens the sa
   await expect(page.getByRole("spinbutton", { name: "Mass (kg)" })).toHaveValue("2");
 });
 
+test("waves: loads, changes a parameter, plays, and the URL reopens the same state", async ({
+  page,
+}) => {
+  await page.goto("/lab/waves/?mode=travelling");
+  await expect(page.getByTestId("timeline")).toBeVisible();
+  const tension = page.getByRole("spinbutton", { name: "Tension (N)" });
+  await tension.fill("40");
+  await tension.press("Enter");
+  await expect(page.getByTestId("results")).toContainText("Wave speed 10.000 m/s");
+  await expect(page).toHaveURL(/tensionN=40/);
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect.poll(() => timelineValue(page)).toBeGreaterThan(0.3);
+  await page.getByRole("button", { name: "Pause" }).click();
+
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByRole("spinbutton", { name: "Tension (N)" })).toHaveValue("40");
+});
+
 test("a theory page renders its formulas", async ({ page }) => {
   await page.goto("/theory/pendulum/");
   await expect(page.locator(".katex").first()).toBeVisible();
