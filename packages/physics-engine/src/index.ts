@@ -27,6 +27,20 @@ export {
   type SpringMassParams,
   type SpringMassState,
 } from "./models/spring-mass";
+export {
+  fixedStringDisplacementM,
+  fixedStringQuantities,
+  fixedStringTransverseVelocityMps,
+  stringWaveSpeedMps,
+  travellingWaveDisplacementM,
+  travellingWaveQuantities,
+  travellingWaveTransverseVelocityMps,
+  type FixedStringParams,
+  type FixedStringQuantities,
+  type StringParams,
+  type TravellingWaveParams,
+  type TravellingWaveQuantities,
+} from "./models/string-waves";
 export { simulate } from "./simulate";
 export { steppers, type NumericalSolverId, type Stepper } from "./solvers";
 export type {

@@ -192,7 +192,7 @@ No measurement mode and no theory page (6B).
 Transverse waves on a string: travelling and standing waves (owner choice). Measure, prediction and theory are 6D.
 
 - [x] Stage 0: deferred labs (cached on first online visit), 150 KB cap each; core precache 485.7 of 500 KB
-- [ ] Stage A: wave validation note, engine, tests (no UI)
+- [x] Stage A: wave validation note, engine (closed form, no solver), 24 tests; no bundle changes
 - [ ] Stage B: empty route measured, then the lab, home card, header link
 - [ ] Stage C: browser, budget and offline specs, summary
 
