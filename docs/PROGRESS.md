@@ -195,6 +195,7 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 - [x] Stage A: wave validation note, engine (closed form, no solver), 24 tests; no bundle changes
 - [x] Stage B: empty route (175.4 KB by a rough count, 7 files), then the lab at `/lab/waves/` (travelling and standing, one graph, no Measure/prediction/theory), home card, header link; normal visit 182.7 KB of 188; other labs unchanged (spring 186.0, pendulum 189.4, projectile 188.8); waves group 3 files
 - [x] Stage C: browser, budget, offline, axe and pseudo-RTL specs; [summary](PHASE_6C_SUMMARY.md)
+- [x] Merged to main (PR #16)
 
 ## Phase 5: Pilot and launch
 
