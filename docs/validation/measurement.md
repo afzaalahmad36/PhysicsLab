@@ -313,3 +313,68 @@ them, and the slope shows no bias.
 Δm_s is **too large**, not too small. The noise in T² grows with the mass, the intercept rests mostly on the
 light masses, and the equal-error formulas of least squares therefore overstate its standard error. Nothing is
 tuned: the page errs towards "cannot be determined".
+
+## String and tension: find the mass per metre
+
+Not yet reviewed. The frequencies are derived in [waves.md](waves.md): a string of length L fixed at both ends,
+tension T and mass per metre μ has the resonances **f_n = (n / 2L) √(T/μ)**, n = 1, 2, 3, … The string is uniform
+and flexible and the amplitude is small (waves.md lists the assumptions).
+
+### What is hidden
+
+- **Mass per metre μ:** from the seed, 0.0100 to 0.0500 kg/m in steps of 0.0005 (a light cord or thread). Not shown
+  before the reveal.
+
+### Instruments
+
+- **Tape:** the student chooses the length L from 0.50 to 2.00 m, read to 0.01 m, no noise: the reading is the true
+  length.
+- **Force sensor:** the student sets the tension T from 2.0 to 50.0 N, read to 0.1 N, no noise: the reading is the
+  true tension.
+- **Harmonic:** the student chooses n from 1 to 4 (default 1). All readings of one fit should use the same L and n.
+- **Frequency generator:** reading = f_n + e, with e ~ N(0, σ²), σ = 0.1 Hz (how well a student can place the peak of
+  the resonance), then rounded to 0.01 Hz. With noise off, e = 0. Each reading is seeded from (seed, T, L, n,
+  attempt), on streams of its own.
+
+### The fit
+
+Squaring the resonance:
+
+f_n² = (n² / (4 L² μ)) T
+
+Plot f² against T. The line passes through the origin. With slope s and intercept c:
+
+- **μ = n² / (4 L² s)**, and by first-order propagation **Δμ = μ · Δs / s**. It needs s > 0.
+- The intercept is reported with its standard error; for an ideal string it is zero.
+
+Hand example: L = 1.00 m, n = 1, μ = 0.0200 kg/m, T = 20.0 N gives f = ½ √(20/0.02) = 15.8114 Hz. The slope is
+1 / (4 × 1 × 0.02) = 12.5 Hz²/N, so μ = 1 / (4 × 12.5) = 0.0200 kg/m. With Δs = 0.125 the result is Δμ = 0.0002 kg/m.
+
+### What the noise does
+
+With f_read = f + e, E[f_read²] = f² + σ². So **frequency noise adds σ² = 0.01 Hz² to the intercept** and leaves the
+slope unbiased. Var(f_read²) = 4 f² σ² + 2 σ⁴ grows with f², so with tension. As in the other tasks this breaks the
+equal-error assumption of least squares; the tests measure the effect on coverage.
+
+### Measured
+
+Noise off, 8 tensions from 2 to 50 N, L = 1 m, n = 1 (`test/waves-measurement.test.ts`). With unrounded readings the
+fitted μ is exact (relative error below 1e-12) for n = 1 to 4 and L = 0.5 to 2 m, and the intercept is zero. With the
+generator's 0.01 Hz rounding the worst error over 400 densities is **0.055%**.
+
+Noise on, 4000 seeds, 8 tensions (`test/waves-statistics.test.ts`):
+
+| Readings per tension | Slope within 1 SE | Student t predicts | μ within Δμ | Median Δμ/μ |
+| --- | --- | --- | --- | --- |
+| 1 (6 d.f.) | 63.5% | 64.4% | 63.4% | 0.70% |
+| 5 (38 d.f.) | 68.2% | 67.6% | 68.3% | 0.35% |
+
+Bias, 4000 seeds, 3 readings per tension:
+
+| σ | Intercept | σ² | Slope / true |
+| --- | --- | --- | --- |
+| 0.1 Hz | −0.0006 ± 0.0137 Hz² | 0.01 Hz² | 1.00006 ± 0.00007 |
+| 1 Hz | 0.879 ± 0.138 Hz² | 1 Hz² | 1.0006 ± 0.0007 |
+
+The ± values are one standard error of the simulated mean. At σ = 0.1 Hz the intercept shift is smaller than its
+uncertainty; at σ = 1 Hz it agrees with σ² within 1 of them, and the slope shows no bias.

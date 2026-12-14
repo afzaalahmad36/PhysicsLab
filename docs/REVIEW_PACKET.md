@@ -490,6 +490,25 @@ Source: `apps/site/src/lib/i18n/waves.ts`. Travelling and standing waves on a st
 | `graph.y` | Displacement at x = {probe} m against time |
 | `graph.axis.y` | y (m) |
 
+### Waves lab: Measure mode
+
+Source: `apps/site/src/lib/i18n/waves-measure.ts`. CSV text now; the task, fit and reveal follow in Stage B.
+
+| Key | Text |
+|---|---|
+| `csv.title` | PhysicsLab measurement data |
+| `csv.task` | String and tension: find the mass per metre from f squared against T |
+| `csv.seed` | Random seed: {seed} |
+| `csv.noise.on` | Frequency generator: reading error sigma {sigma} Hz; rounded to {resolution} Hz |
+| `csv.noise.off` | Frequency generator: reading error off; rounded to {resolution} Hz |
+| `csv.sensor` | Force sensor: rounded to {resolution} N |
+| `csv.column.trial` | trial |
+| `csv.column.tension` | tension (N) |
+| `csv.column.length` | length (m) |
+| `csv.column.harmonic` | harmonic |
+| `csv.column.frequency` | frequency (Hz) |
+| `csv.column.frequencySquared` | frequency squared (Hz^2) |
+
 ### Projectile lab: Measure mode
 
 Source: `apps/site/src/lib/i18n/measure.ts`. Instruments, tasks, fit, reveal.

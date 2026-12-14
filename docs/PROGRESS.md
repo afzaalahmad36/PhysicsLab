@@ -206,3 +206,12 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 
 - [ ] Talk to 3 teachers
 - [ ] Recruit a physics reviewer (before Phase 2)
+
+## Phase 6D: waves Measure, prediction and theory
+
+Task "Find the mass per metre": f² against T, μ = n²/(4L² slope) (owner choice). Waves group stays under 150 KB; install under 500 KB.
+
+- [x] Stage A: measurement formulas (validation/measurement.md), pure code in `lib/measurement/waves-*`, tests (no UI)
+- [ ] Stage B: Measure mode (lazy chunk)
+- [ ] Stage C: prediction (lazy chunk) and theory page
+- [ ] Stage D: browser, budget and offline specs, summary
