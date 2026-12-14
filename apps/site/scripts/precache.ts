@@ -32,6 +32,32 @@ const EXCLUDED = [
   /^embed\//,
 ];
 
+/**
+ * A lab kept out of the install and cached on its first online visit (ADR-015). It owns its pages and
+ * the build files that only its pages (and what they load) use. Shared files stay in the install.
+ */
+export interface DeferredLab {
+  id: string;
+  /** Exported files (under out/, "/"-separated) that are this lab's pages. */
+  pages: RegExp[];
+}
+
+/** No lab is deferred yet; waves will be (Phase 6C). */
+export const DEFERRED_LABS: readonly DeferredLab[] = [];
+
+export interface PrecacheGroup {
+  id: string;
+  /** The URLs a visit to the lab navigates to; arriving at one fills the group. */
+  pageUrls: string[];
+  entries: PrecacheEntry[];
+}
+
+export interface PrecachePlan {
+  /** Fetched when the worker installs. */
+  core: PrecacheEntry[];
+  groups: PrecacheGroup[];
+}
+
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir).sort()) {
     const path = join(dir, name);
@@ -48,44 +74,137 @@ function urlFor(rel: string): string {
   return "/" + rel;
 }
 
-export function buildPrecache(outDir: string): PrecacheEntry[] {
-  return walk(outDir)
+const listed = (outDir: string) =>
+  walk(outDir)
     .map((path) => relative(outDir, path).split(sep).join("/"))
-    .filter((rel) => !EXCLUDED.some((pattern) => pattern.test(rel)))
-    .map((rel) => ({
-      url: urlFor(rel),
-      hash: createHash("sha256").update(readFileSync(join(outDir, rel))).digest("hex").slice(0, 16),
-    }))
-    .sort((a, b) => (a.url < b.url ? -1 : 1));
+    .filter((rel) => !EXCLUDED.some((pattern) => pattern.test(rel)));
+
+const entryOf = (outDir: string, rel: string): PrecacheEntry => ({
+  url: urlFor(rel),
+  hash: createHash("sha256").update(readFileSync(join(outDir, rel))).digest("hex").slice(0, 16),
+});
+
+const byUrl = (a: PrecacheEntry, b: PrecacheEntry) => (a.url < b.url ? -1 : 1);
+
+/** A path to a build file as written inside another file ("static/chunks/a.js" or "chunks/a.js"). */
+const REFERENCE = /(?:static\/)?((?:chunks|css|media)\/[A-Za-z0-9_.~-]+\.(?:js|css|woff2?|svg))/g;
+
+/** Everything under _next/static that the roots load, directly or through other files. */
+function reachable(outDir: string, roots: readonly string[], statics: Map<string, string>): Set<string> {
+  const seen = new Set<string>();
+  const queue = [...roots];
+  while (queue.length > 0) {
+    const rel = queue.pop() as string;
+    for (const match of readFileSync(join(outDir, rel), "utf8").matchAll(REFERENCE)) {
+      const file = statics.get(match[1] as string);
+      if (file !== undefined && !seen.has(file)) {
+        seen.add(file);
+        queue.push(file);
+      }
+    }
+  }
+  return seen;
 }
 
-/** Changes whenever any listed file's content, or the list itself, changes. */
-export const versionOf = (entries: readonly PrecacheEntry[]): string =>
+/**
+ * Splits the export. A deferred lab gets its pages and the build files reachable from its pages and
+ * from no page of the install, so a file two labs use is never deferred.
+ */
+export function buildPlan(outDir: string, labs: readonly DeferredLab[] = DEFERRED_LABS): PrecachePlan {
+  const files = listed(outDir);
+  const owner = (rel: string) => labs.find((lab) => lab.pages.some((pattern) => pattern.test(rel)));
+  const statics = new Map(
+    files
+      .filter((rel) => rel.startsWith("_next/static/"))
+      .map((rel) => [rel.slice("_next/static/".length), rel] as const),
+  );
+  const pages = files.filter((rel) => rel.endsWith(".html"));
+  const reachedBy = (selected: readonly string[]) => reachable(outDir, selected, statics);
+
+  const inCore = reachedBy(pages.filter((rel) => owner(rel) === undefined));
+  const deferred = new Map<string, DeferredLab>();
+  for (const lab of labs) {
+    const own = reachedBy(pages.filter((rel) => owner(rel) === lab));
+    for (const rel of own) if (!inCore.has(rel) && !deferred.has(rel)) deferred.set(rel, lab);
+  }
+  // Reached by two deferred labs and by no core page: both need it, so it is not a lab's own.
+  for (const lab of labs) {
+    for (const rel of reachedBy(pages.filter((page) => owner(page) === lab))) {
+      const first = deferred.get(rel);
+      if (first && first !== lab) deferred.delete(rel);
+    }
+  }
+
+  const groupOf = (rel: string) => owner(rel) ?? deferred.get(rel);
+  return {
+    core: files.filter((rel) => groupOf(rel) === undefined).map((rel) => entryOf(outDir, rel)).sort(byUrl),
+    groups: labs.map((lab) => ({
+      id: lab.id,
+      pageUrls: files
+        .filter((rel) => rel.endsWith(".html") && owner(rel) === lab)
+        .map(urlFor)
+        .sort(),
+      entries: files
+        .filter((rel) => groupOf(rel) === lab)
+        .map((rel) => entryOf(outDir, rel))
+        .sort(byUrl),
+    })),
+  };
+}
+
+/** What the worker installs. */
+export const buildPrecache = (outDir: string, labs?: readonly DeferredLab[]): PrecacheEntry[] =>
+  buildPlan(outDir, labs).core;
+
+/** Changes whenever any listed file's content, or the list itself, changes. A lab's files count too. */
+export const versionOf = (entries: readonly PrecacheEntry[], groups: readonly PrecacheGroup[] = []): string =>
   createHash("sha256")
-    .update(entries.map((entry) => `${entry.url} ${entry.hash}`).join("\n"))
+    .update(
+      [...entries, ...groups.flatMap((group) => group.entries)]
+        .map((entry) => `${entry.url} ${entry.hash}`)
+        .join("\n"),
+    )
     .digest("hex")
     .slice(0, 12);
 
-/** The worker source with its version and file list filled in. */
-export function workerSource(template: string, entries: readonly PrecacheEntry[]): string {
+const filesOf = (entries: readonly PrecacheEntry[]) =>
+  Object.fromEntries(entries.map((entry) => [entry.url, entry.hash]));
+
+/** The worker source with its version and file lists filled in. */
+export function workerSource(
+  template: string,
+  entries: readonly PrecacheEntry[],
+  groups: readonly PrecacheGroup[] = [],
+): string {
   return template
-    .replace("__VERSION__", versionOf(entries))
+    .replace("__VERSION__", versionOf(entries, groups))
+    .replace("/*FILES*/ {}", JSON.stringify(filesOf(entries)))
     .replace(
-      "/*FILES*/ {}",
-      JSON.stringify(Object.fromEntries(entries.map((entry) => [entry.url, entry.hash]))),
+      "/*GROUPS*/ []",
+      JSON.stringify(
+        groups.map(({ id, pageUrls, entries: own }) => ({ id, pages: pageUrls, files: filesOf(own) })),
+      ),
     );
 }
 
-/** Writes sw.js into an export folder; returns what it listed. */
-export function writeWorker(outDir: string, template: string): PrecacheEntry[] {
-  const entries = buildPrecache(outDir);
-  writeFileSync(join(outDir, "sw.js"), workerSource(template, entries));
-  return entries;
+/** Writes sw.js into an export folder; returns what it installs. */
+export function writeWorker(
+  outDir: string,
+  template: string,
+  labs?: readonly DeferredLab[],
+): PrecacheEntry[] {
+  const { core, groups } = buildPlan(outDir, labs);
+  writeFileSync(join(outDir, "sw.js"), workerSource(template, core, groups));
+  return core;
 }
 
 if (import.meta.main) {
   const out = outDir();
   const template = readFileSync(join(import.meta.dirname, "sw-template.js"), "utf8");
   const entries = writeWorker(out, template);
-  console.log(`precache: ${entries.length} files, version ${versionOf(entries)}`);
+  const { groups } = buildPlan(out);
+  console.log(
+    `precache: ${entries.length} files, version ${versionOf(entries, groups)}` +
+      groups.map((group) => `; ${group.id}: ${group.entries.length} files on first visit`).join(""),
+  );
 }

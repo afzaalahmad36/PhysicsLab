@@ -31,7 +31,7 @@ The headroom figures under Consequences are those of the original decision.
 The ceiling is **500 KB**, to hold the spring lab's measurement, prediction and theory page (ADR-014).
 **This is final for the spring lab: there are no further raises.** If the real precache passes **490 KB** at
 any stage, stop and report before building more. A later lab (waves, 6C) needs a precache strategy, such as
-caching per lab or on first visit, not another raise.
+caching per lab or on first visit, not another raise: see [ADR-015](ADR-015-deferred-labs.md).
 
 ## Consequences
 

@@ -187,6 +187,15 @@ No measurement mode and no theory page (6B).
       first-visit download of the spring lab 488.6 KB
 - [x] Merged by the owner (PR #14)
 
+## Phase 6C: waves ([ADR-015](adr/ADR-015-deferred-labs.md))
+
+Transverse waves on a string: travelling and standing waves (owner choice). Measure, prediction and theory are 6D.
+
+- [x] Stage 0: deferred labs (cached on first online visit), 150 KB cap each; core precache 485.7 of 500 KB
+- [ ] Stage A: wave validation note, engine, tests (no UI)
+- [ ] Stage B: empty route measured, then the lab, home card, header link
+- [ ] Stage C: browser, budget and offline specs, summary
+
 ## Phase 5: Pilot and launch
 
 - [ ] Classroom pilot, fixes, docs, public launch
