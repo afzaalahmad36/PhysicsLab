@@ -144,7 +144,10 @@ export function WavesLab() {
   );
   const graphs = (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
-      <DisplacementGraph run={run} timeS={playback.timeS} onSeek={playback.seek} />
+      {/* The single frame sizes a graph through this wrapper (lab.module.css), as in the other labs. */}
+      <div data-inactive={false}>
+        <DisplacementGraph run={run} timeS={playback.timeS} onSeek={playback.seek} />
+      </div>
     </section>
   );
 

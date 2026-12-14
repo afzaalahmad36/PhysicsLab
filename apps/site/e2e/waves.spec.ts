@@ -124,3 +124,14 @@ test("a steep string's warning passes axe too", async ({ page }) => {
   await openWaves(page, "?amplitudeM=0.3&frequencyHz=3&tensionN=1&linearDensityKgPerM=2");
   await check(page, "steep");
 });
+
+test("the table stays inside the page: the footer is not pushed up and nothing overflows", async ({ page }) => {
+  test.skip(isPhone(page), "the single frame is for wide screens");
+  await openWaves(page);
+  await page.getByRole("button", { name: /^View as table/ }).click();
+  const footer = await page.locator(".siteFooter").boundingBox();
+  const table = await page.getByRole("region", { name: /Displacement at x/ }).boundingBox();
+  const frame = page.viewportSize()?.height ?? 0;
+  expect((table?.y ?? 0) + (table?.height ?? 0)).toBeLessThanOrEqual((footer?.y ?? 0) + 1);
+  expect((footer?.y ?? 0) + (footer?.height ?? 0)).toBeLessThanOrEqual(frame + 1);
+});
