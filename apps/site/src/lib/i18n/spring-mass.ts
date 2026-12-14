@@ -6,6 +6,12 @@ export const springMass = {
   ...common,
   "springMass.title": "Mass on a spring",
   "mode.advanced": "Advanced",
+  "mode.measure": "Measure",
+  "prediction.start": "Start a prediction",
+  "prediction.locked": "Make your prediction first. The results are hidden until then.",
+  "graph.press": "Press Play to see the graph.",
+  "controls.fixedDamped":
+    "Stiffness {stiffnessNPerM} N/m, damping {dampingKgPerS} kg/s, {periods} periods.",
   "param.massKg": "Mass (kg)",
   "param.stiffnessNPerM": "Spring stiffness (N/m)",
   "param.amplitudeM": "Starting displacement (m)",

@@ -72,6 +72,24 @@ Plot t² against h: slope m = 2/g, so **g = 2/m**. First-order error propagation
 
 Hand example: m = 0.2041, Δm = 0.0063 gives g = 9.799, Δg = 0.302.
 
+### What the intercept says about the spring
+
+Turning the intercept round, with the **fitted** k:
+
+**m_s = 3 k c / (4π²)** (equivalently 3 c / s)
+
+Its uncertainty is propagated to first order. Slope and intercept of a least-squares line are correlated,
+cov(s, c) = −x̄ Δs², with x̄ the mean of the masses. With r = c/s and m_s = 3r:
+
+**Δm_s = (3 / s) · √(Δc² + r (r + 2 x̄) Δs²)**
+
+**When Δm_s is larger than m_s the reveal prints no figure** and says that m_s cannot be determined from this
+data. A negative result always falls in this case. The term is only 0.016 to 0.066 s², comparable with the
+intercept's standard error for 8 noisy timings, so this happens often.
+
+Hand example: k = 20 N/m, c = 0.0329 s² gives m_s = 0.050 kg. With s = 1.974, Δs = 0.011, Δc = 0.029 and
+x̄ = 2.04 kg, Δm_s = 0.044 kg.
+
 ### What the noise does
 
 With t_read = t + e, E[t_read²] = t² + σ². So:
@@ -192,3 +210,106 @@ Rounding the total to 0.01 s moves it by up to 0.005 s, which is a fraction 0.00
 lengths spread from 0.1 m to 3 m these errors average out. With lengths that are short or close
 together the slope rests on small differences, and rounding alone can change g by about 1%. The
 task text asks for spread lengths.
+
+## Spring and mass: find k
+
+Not yet reviewed. Periods are derived in [spring-mass.md](spring-mass.md). Undamped, released from rest,
+horizontal, so g plays no part.
+
+### What is hidden
+
+- **Stiffness k:** from the seed, 10.0 to 40.0 N/m in steps of 0.1.
+- **Spring mass m_s:** 0.05 kg, on by default and switchable off. Neither value is shown before the reveal.
+
+A real spring moves too: its fixed end is still and its other end moves with the block. For a uniform spring
+with m_s small compared with m, the motion is that of a light spring carrying
+
+m_eff = m + m_s/3
+
+so the true period is **T = 2π √((m + m_s/3) / k)**.
+
+**This is an approximation**, not the exact motion of a heavy spring. Treating the spring as a continuous
+elastic body gives x tan x = m_s/m with x = ω √(m_s/k), and m + m_s/3 is the first term of its expansion.
+With m_s = 0.05 kg the two periods differ by 0.21% at m = 0.1 kg, 0.06% at 0.2 kg and 0.01% at 0.5 kg.
+The lab takes m + m_s/3 as the truth. (verify)
+
+### Instruments
+
+- **Balance:** masses 0.1 to 5 kg, read to 1 g, no noise. The student chooses a mass on this scale, so the
+  reading is the true mass.
+- **Stopwatch, N oscillations** (default N = 10, 1 to 20): total = N T + e, with e ~ N(0, σ²), σ = 0.2 s,
+  rounded to 0.01 s. The reaction error is applied **once** to the total.
+- **Amplitude:** set by the student, 0.02 to 0.5 m (default 0.1 m). It does not enter the period.
+- Each reading is seeded from (seed, mass, amplitude, N, attempt), on streams of its own. A repeat at another
+  amplitude therefore has its own timing errors, though its true period is the same.
+
+The period shown is T = total / N.
+
+### The fit
+
+Squaring the period:
+
+T² = (4π²/k) m + 4π² m_s / (3k)
+
+Plot T² against m. With slope s and intercept c:
+
+- **k = 4π² / s**, and by first-order propagation **Δk = k · Δs / s**. It needs s > 0.
+- c = 4π² m_s / (3k), reported with its standard error. It is zero without a spring mass.
+
+The spring's mass moves the line up and **leaves the slope, and so k, unchanged**.
+
+Hand example: s = 1.9739, Δs = 0.0197 gives k = 20.000, Δk = 0.200. With m_s = 0.05 kg and k = 20 N/m the
+intercept is 4π² × 0.05 / 60 = 0.0329 s².
+
+### What the noise does
+
+With total_read = N T + e, E[(total_read / N)²] = T² + σ²/N². So **timing noise adds a small amount to the
+intercept**, σ²/N² = 0.0004 s² for N = 10, and leaves the slope unbiased. That is 0.6% of the spring-mass term
+at k = 10 N/m (0.066 s²) and 2.4% at k = 40 N/m (0.016 s²). Without a spring mass it is the whole expected
+intercept.
+
+Var((total_read/N)²) = 4 T² σ²/N² + 2 σ⁴/N⁴ grows with T², so with mass. As in the other tasks this breaks the
+equal-error assumption of least squares, and the tests measure the effect on coverage, both of the noise-free
+slope and of the true k.
+
+### Measured
+
+Noise off, 8 masses from 0.1 to 5 kg, amplitude 0.1 m, N = 10, all 301 values of k
+(`test/spring-mass-measurement.test.ts`). With unrounded readings the fitted k is exact (relative
+error below 1e-12) and the intercept is 4π²m_s/(3k). With the stopwatch's 0.01 s rounding:
+
+| Spring mass | Error in fitted k  |
+| ----------- | ------------------ |
+| off         | −0.048% to +0.049% |
+| on          | −0.042% to +0.047% |
+
+Noise on, 4000 seeds, 8 masses (`test/spring-mass-statistics.test.ts`). The same figures to within
+0.3 points with the spring mass off.
+
+| Timings per mass | Slope within 1 SE | Student t predicts | k within Δk | Median Δk/k |
+| ---------------- | ----------------- | ------------------ | ----------- | ----------- |
+| 1 (6 d.f.)       | 62.5%             | 64.4%              | 62.7%       | 0.99%       |
+| 5 (38 d.f.)      | 67.1%             | 67.6%              | 67.1%       | 0.49%       |
+
+Bias, 4000 seeds, 3 timings per mass, spring mass on:
+
+| σ     | Intercept minus 4π²m_s/(3k) | σ²/N²    | Slope / true      |
+| ----- | --------------------------- | -------- | ----------------- |
+| 0.2 s | 0.0008 ± 0.0003 s²          | 0.0004 s² | 0.99994 ± 0.00010 |
+| 2 s   | 0.044 ± 0.003 s²            | 0.04 s²   | 0.9993 ± 0.0010   |
+
+The ± values are one standard error of the simulated mean. Both σ agree with σ²/N² within 1.3 of
+them, and the slope shows no bias.
+
+**The implied spring mass** (same 4000 seeds):
+
+| Spring mass | Timings per mass | True m_s within Δm_s (t predicts) | A figure is printed |
+|---|---|---|---|
+| 0.05 kg | 1 | 82.0% (64.4%) | 29.8% |
+| 0.05 kg | 5 | 86.7% (67.6%) | 60.5% |
+| none | 1 | 82.0% (64.4%) | 9.8% |
+| none | 5 | 86.8% (67.6%) | 7.1% |
+
+Δm_s is **too large**, not too small. The noise in T² grows with the mass, the intercept rests mostly on the
+light masses, and the equal-error formulas of least squares therefore overstate its standard error. Nothing is
+tuned: the page errs towards "cannot be determined".

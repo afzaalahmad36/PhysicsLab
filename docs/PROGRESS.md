@@ -170,8 +170,22 @@ No measurement mode and no theory page (6B).
 - [x] Stage B verified on GitHub CI (Linux, commit 7360a45)
 - [x] Stage C: browser and budget specs, [PHASE_6A_SUMMARY.md](PHASE_6A_SUMMARY.md)
 - [x] Stage C verified on GitHub CI (Linux, commit b3fd87e)
-- [ ] Merged by the owner
+- [x] Merged by the owner (PR #13)
 - [ ] Spring-mass formulas reviewed by a physics teacher
+
+## Phase 6B: spring-mass measurement, prediction, theory ([ADR-014](adr/ADR-014-embeds-not-precached-and-header-wrap.md))
+
+- [x] Stage 0: embeds not precached (452.1 KB), header links wrap, spring lab in smoke and pseudo-RTL specs
+- [x] Owner decision: precache ceiling 500 KB, final for the spring lab (ADR-010); stop above 490
+- [x] Stage A: measurement code (figures in validation/measurement.md)
+- [x] Stage B: Measure mode and four predictions, both lazy. Normal visits: spring 186.0, pendulum 189.4,
+      projectile 188.8 KB; precache 463.3 KB. A question starts from a button, not on a bare visit (that
+      would add the 2.8 KB chunk to the normal visit, about 188.8 KB)
+- [x] Stage C: `/theory/spring-mass/`; the reveal prints the spring mass only when its uncertainty is not
+      larger than it. Precache 485.6 KB (stop above 490)
+- [x] Stage D: browser, offline and budget specs, [PHASE_6B_SUMMARY.md](PHASE_6B_SUMMARY.md). Precache 485.6 KB;
+      first-visit download of the spring lab 488.6 KB
+- [ ] Merged by the owner
 
 ## Phase 5: Pilot and launch
 

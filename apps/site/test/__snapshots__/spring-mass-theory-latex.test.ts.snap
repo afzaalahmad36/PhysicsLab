@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`spring-mass theory page LaTeX > is unchanged since it was last proofread 1`] = `
+{
+  "critical": "c_c = 2\\sqrt{mk}",
+  "critical-solution": "x(t) = Ae^{-\\gamma t}(1 + \\gamma t)",
+  "damped": "m\\ddot x = -kx - c\\dot x",
+  "damped-frequency": "\\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2}",
+  "damped-period": "T_d = \\frac{2\\pi}{\\omega_d}",
+  "damped-solution": "x(t) = Ae^{-\\gamma t}\\left(\\cos\\omega_d t + \\frac{\\gamma}{\\omega_d}\\sin\\omega_d t\\right)",
+  "energy": "E = \\tfrac12 mv^2 + \\tfrac12 kx^2",
+  "energy-rate": "\\frac{dE}{dt} = -cv^2",
+  "energy-total": "E = \\tfrac12 kA^2",
+  "gamma": "\\gamma = \\frac{c}{2m}",
+  "heavy-spring": "T \\approx 2\\pi\\sqrt{\\frac{m + m_s/3}{k}}",
+  "hooke": "F = -kx",
+  "max-speed": "v_{\\max} = \\omega_0 A",
+  "newton": "m\\ddot x = -kx",
+  "omega": "\\ddot x = -\\omega_0^2 x \\qquad \\omega_0 = \\sqrt{\\frac{k}{m}}",
+  "overdamped-solution": "x(t) = Ae^{-\\gamma t}\\left(\\cosh\\beta t + \\frac{\\gamma}{\\beta}\\sinh\\beta t\\right)",
+  "period": "T_0 = 2\\pi\\sqrt{\\frac{m}{k}}",
+  "solution": "x(t) = A\\cos\\omega_0 t",
+  "velocity": "v(t) = -\\omega_0 A\\sin\\omega_0 t",
+}
+`;

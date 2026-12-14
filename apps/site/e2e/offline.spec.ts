@@ -21,7 +21,15 @@ import { serve, type RunningServer } from "./static-server";
 
 const OUT = resolve(import.meta.dirname, "../out");
 const TEMPLATE = readFileSync(resolve(import.meta.dirname, "../scripts/sw-template.js"), "utf8");
-const PAGES = ["/", "/lab/projectile/", "/lab/pendulum/", "/theory/projectile/", "/theory/pendulum/"];
+const PAGES = [
+  "/",
+  "/lab/projectile/",
+  "/lab/pendulum/",
+  "/lab/spring-mass/",
+  "/theory/projectile/",
+  "/theory/pendulum/",
+  "/theory/spring-mass/",
+];
 const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
 
 /** The file in the export that a URL path names. */
@@ -83,9 +91,9 @@ test("the export lists every file, within the worker cap", async () => {
   const workerSize = gzipSync(readFileSync(join(OUT, "sw.js")), { level: 9 }).length;
   console.log(`sw.js: ${kb(workerSize)} gzip, cap 8.0 KB`);
   expect(workerSize).toBeLessThan(8000);
-  // ADR-010: the whole precache stays under 460 KB gzip (raised from 450 after the Phase 5B design
-  // pass). The final ceiling for now; a real locale needs its own decision.
-  expect(zipped).toBeLessThan(460_000);
+  // ADR-010: the whole precache stays under 500 KB gzip, raised from 460 for the spring lab and final
+  // for it. Past 490 KB the owner is to be told before more is built.
+  expect(zipped).toBeLessThan(500_000);
 });
 
 test("the production export has no pseudo-locale file, picker, sitemap entry or precache entry", () => {
@@ -173,6 +181,43 @@ test.describe("offline after one online visit", () => {
     await expect(page.getByTestId("measure")).toBeVisible();
   });
 
+  test("the spring lab works: parameters, prediction, Measure mode and its theory page", async ({
+    page,
+  }) => {
+    const { origin } = server;
+    await page.goto(`${origin}/lab/spring-mass/?mode=guided&massKg=2`);
+    await expect(page.getByTestId("results")).toContainText("Period 1.987 s");
+
+    // The prediction chunk loads from the device, and an answer can be committed.
+    await page.getByRole("button", { name: "Start a prediction" }).click();
+    await page.locator('input[value="double"]').check();
+    await page.getByRole("button", { name: "Lock in my answer" }).click();
+    await expect(page.getByTestId("your-prediction")).toBeVisible();
+
+    // Measure mode: readings, a fit with its chart, and the reveal.
+    await page.goto(`${origin}/lab/spring-mass/?v=1&mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    const panel = async (name: string) => {
+      const tab = page.getByRole("tab", { name });
+      if (await tab.count()) await tab.click();
+    };
+    for (const mass of ["0.5", "1", "2"]) {
+      await panel("Instrument");
+      await page.getByRole("spinbutton", { name: "Mass m (kg)" }).fill(mass);
+      await page.getByRole("button", { name: /^Time \d+/ }).click();
+    }
+    await panel("Graph");
+    await page.getByRole("button", { name: "Fit a line" }).click();
+    await expect(page.getByTestId("fit")).toContainText("k = 4π² / slope");
+    await expect(page.locator("[data-testid=measure] canvas")).toBeVisible();
+    await page.getByRole("button", { name: "Reveal true values" }).click();
+    await expect(page.getByTestId("truth")).toContainText("True stiffness");
+
+    await page.goto(`${origin}/theory/spring-mass/`);
+    await expect(page.locator(".katex").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mass on a spring: the theory");
+  });
+
   test("the projector view works offline, with its shortcuts", async ({ page }) => {
     for (const path of ["/lab/projectile/", "/lab/pendulum/"]) {
       await page.goto(`${server.origin}${path}?mode=free&view=projector`);
@@ -186,21 +231,17 @@ test.describe("offline after one online visit", () => {
     }
   });
 
-  test("the embed pages, the link builder and a locked link work offline", async ({ page }) => {
+  // Embeds are not precached (ADR-014): offline they show the offline page, as any unsaved page does.
+  test("the link builder and a locked link work offline; an embed page does not", async ({ page }) => {
     const { origin } = server;
-    await page.goto(`${origin}/embed/pendulum/?mode=free&lengthM=2&lock=lengthM`);
+    await page.goto(`${origin}/lab/pendulum/?mode=free&lengthM=2&lock=lengthM`);
     await expect(page.getByTestId("timeline")).toBeVisible();
     await expect(page.getByText("Set by your teacher")).toBeVisible();
     await page.goto(`${origin}/embed/projectile/`);
-    await expect(page.getByRole("button", { name: "Lock in my answer" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You are offline" })).toBeVisible();
     await page.goto(`${origin}/teacher/`);
     await page.getByRole("radio", { name: "Simple pendulum" }).check();
     expect(await page.getByTestId("student-link").inputValue()).toContain("/lab/pendulum/");
-    // Even the preview (an embed page in a frame) comes from the device.
-    await page.getByRole("button", { name: "Show the preview" }).click();
-    await expect(
-      page.frameLocator("[data-testid=preview]").getByTestId("timeline"),
-    ).toBeVisible();
   });
 
   test("the pendulum lab works: parameters, play, prediction and Measure mode", async ({ page }) => {
@@ -331,4 +372,36 @@ test.describe("pseudo-locale pages offline (test build)", () => {
     await page.goto(`${server.origin}/xx-rtl/never-saved/`);
     await expect(page.locator("main h1")).toBeVisible();
   });
+});
+
+test("first visit to the spring lab: what is downloaded, page and worker together", async ({
+  browser,
+}) => {
+  const server = await serve(OUT);
+  const context = await browser.newContext();
+  const bodies = new Map<string, Promise<Buffer>>();
+  let requests = 0;
+  context.on("response", (response) => {
+    requests++;
+    const body = response.body();
+    body.catch(() => {});
+    bodies.set(response.url(), body);
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.origin}/lab/spring-mass/`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    expect(await workerReady(page)).toBe("activated");
+    await page.waitForLoadState("networkidle");
+    const files = await Promise.all([...bodies.values()]);
+    const zipped = files.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
+    console.log(
+      `First visit, spring lab: ${bodies.size} files (${requests} responses), ${kb(zipped)} gzip, ` +
+        `the page's own files and the worker's precache together, each file once`,
+    );
+    expect(zipped).toBeLessThan(500_000);
+  } finally {
+    await context.close();
+    await server.stop();
+  }
 });

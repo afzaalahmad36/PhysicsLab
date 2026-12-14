@@ -312,17 +312,20 @@ samp,
   box-shadow: inset 0 -2px 0 var(--primary);
 }
 
-/* A phone: the links are a second row that scrolls sideways, edge to edge. */
+/* A phone: the links go below the wordmark and wrap, so all are on screen without scrolling. */
 @media (max-width: 47.99rem) {
   .siteNav {
     flex-basis: calc(100% + 2 * var(--s4));
     margin-inline: calc(-1 * var(--s4));
     padding-inline: var(--s1);
+    flex-wrap: wrap;
+    overflow: visible;
     border-block-start: 1px solid var(--border);
   }
 
   .siteNav a {
     min-block-size: 44px;
+    padding-inline: var(--s2);
   }
 }
 
