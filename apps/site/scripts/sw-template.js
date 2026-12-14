@@ -7,6 +7,12 @@ const VERSION = "__VERSION__";
 // url -> content hash. The hashes make VERSION change whenever any file does.
 const MANIFEST = /*FILES*/ {};
 const FILES = Object.keys(MANIFEST);
+// Labs kept out of the install (ADR-015): [{ id, pages: [urls], files: { url: hash } }]. Their files are
+// fetched in the background on the first online visit to one of their pages, then served from the cache.
+const GROUPS = /*GROUPS*/ [];
+const deferred = new Set();
+GROUPS.forEach((group) => Object.keys(group.files).forEach((path) => deferred.add(path)));
+const filling = new Map();
 const OFFLINE = "/offline/";
 const PREFIX = "physicslab-";
 const CACHE = PREFIX + VERSION;
@@ -45,6 +51,36 @@ self.addEventListener("activate", (event) => {
       ),
   );
 });
+
+/** Fetches what the group still lacks. A failure is ignored: the next visit tries the rest again. */
+function fillGroup(group) {
+  if (!filling.has(group.id)) {
+    const fetchMissing = (cache) =>
+      Promise.all(
+        Object.keys(group.files).map((path) =>
+          cache.match(path).then(
+            (hit) =>
+              hit ||
+              fetch(path, { cache: "reload" }).then((response) => {
+                if (!response.ok) throw new Error(path + " " + response.status);
+                return cache.put(path, response);
+              }),
+          ),
+        ),
+      );
+    filling.set(
+      group.id,
+      caches
+        .open(CACHE)
+        .then(fetchMissing)
+        .catch(() => {})
+        .then(() => {
+          filling.delete(group.id);
+        }),
+    );
+  }
+  return filling.get(group.id);
+}
 
 const fromCache = (request) => caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true }));
 
@@ -85,7 +121,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     event.respondWith(page(request));
-  } else if (paths.has(url.pathname)) {
+    const group = GROUPS.find((g) => g.pages.indexOf(url.pathname) >= 0);
+    if (group) event.waitUntil(fillGroup(group));
+  } else if (paths.has(url.pathname) || deferred.has(url.pathname)) {
     // Files of this version, hashed or fixed: cache-first, the network if somehow missing.
     event.respondWith(fromCache(request).then((hit) => hit || fetch(request)));
   }

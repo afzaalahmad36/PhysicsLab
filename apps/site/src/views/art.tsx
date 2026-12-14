@@ -94,6 +94,24 @@ export function SpringIcon() {
   );
 }
 
+export function WavesIcon() {
+  return (
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <path d="M24 75H296" stroke="var(--screen-label)" strokeWidth="1.2" strokeDasharray="2 5" opacity="0.6" />
+      <path
+        d="M24 75C56 15 88 15 120 75S184 135 216 75S264 15 296 75"
+        fill="none"
+        stroke="var(--screen-trace)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cx="120" cy="75" r="6" fill="var(--screen-bob)" />
+      <circle cx="216" cy="75" r="6" fill="var(--screen-bob)" />
+    </svg>
+  );
+}
+
 export function PendulumIcon() {
   return (
     <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">

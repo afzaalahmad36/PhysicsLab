@@ -455,6 +455,41 @@ Source: `apps/site/src/lib/i18n/spring-mass.ts`. Controls, results, damping regi
 | `graph.column.total` | total (J) |
 | `debug.timing` | Compute: {total} ms (simulation and series, not drawing). {steps} steps, step {dtMs} ms. |
 
+### Waves lab
+
+Source: `apps/site/src/lib/i18n/waves.ts`. Travelling and standing waves on a string: controls, results, graph, data table.
+
+| Key | Text |
+|---|---|
+| `waves.title` | Waves on a string |
+| `mode.travelling` | Travelling wave |
+| `mode.standing` | Standing wave |
+| `param.tensionN` | Tension (N) |
+| `param.linearDensityKgPerM` | Mass per metre (kg/m) |
+| `param.amplitudeM` | Amplitude (m) |
+| `param.frequencyHz` | Frequency (Hz) |
+| `param.lengthM` | String length (m) |
+| `param.harmonic` | Harmonic number n |
+| `param.probeM` | Graph position (m) |
+| `controls.components` | Show the two travelling waves |
+| `controls.fixedTravelling` | The wave moves to the right along a string {spanM} m long. |
+| `controls.fixedStanding` | Both ends of the string are fixed. |
+| `scene.labelTravelling` | A wave of amplitude {amplitudeM} m and wavelength {wavelengthM} m travelling to the right along a string. |
+| `scene.labelStanding` | Harmonic {n} of a string {lengthM} m long, fixed at both ends, with amplitude {amplitudeM} m. |
+| `scene.amplitude` | ± {amplitudeM} m |
+| `scene.span` | {spanM} m of string |
+| `playback.state` | t = {timeS} s. y = {yM} m at x = {probeM} m. |
+| `unit.hertz` | {value} Hz |
+| `unit.metresPerSecond` | {value} m/s |
+| `results.speed` | Wave speed |
+| `results.wavelength` | Wavelength |
+| `results.frequency` | Frequency |
+| `results.travelling` | Wave speed {speed}, wavelength {wavelength}, frequency {frequency}. The speed is the frequency times the wavelength. |
+| `results.standing` | Harmonic {n}: frequency {frequency}, which is {n} times the fundamental {fundamental}. Wavelength {wavelength}, wave speed {speed}. {antinodes} antinodes and {nodes} nodes, the two ends included. |
+| `results.steep` | The steepest slope of the string is {slope}. The formulas assume a string that is nearly flat (slope under 0.3), so treat these values with care. |
+| `graph.y` | Displacement at x = {probe} m against time |
+| `graph.axis.y` | y (m) |
+
 ### Projectile lab: Measure mode
 
 Source: `apps/site/src/lib/i18n/measure.ts`. Instruments, tasks, fit, reveal.
@@ -950,6 +985,7 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `nav.projectile` | Projectile lab |
 | `nav.pendulum` | Pendulum lab |
 | `nav.springMass` | Spring lab |
+| `nav.waves` | Waves lab |
 | `nav.teacher` | For teachers |
 | `nav.about` | About |
 | `embed.open` | Open in PhysicsLab |
@@ -987,8 +1023,10 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 | `home.labsBody` | Each lab has guided and free modes. Some also have a measure mode and a theory page. |
 | `home.projectileSubject` | Mechanics: motion in two dimensions |
 | `home.pendulumSubject` | Mechanics: oscillations |
+| `home.wavesSubject` | Waves: transverse waves |
 | `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
 | `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
+| `home.wavesBlurb` | Send a wave along a string, see speed, frequency and wavelength connect, then fix both ends to make standing waves. |
 | `home.springBlurb` | Set a block on a spring moving, and see what mass, stiffness and damping change. |
 | `home.modes` | Modes |
 | `home.open` | Open lab |

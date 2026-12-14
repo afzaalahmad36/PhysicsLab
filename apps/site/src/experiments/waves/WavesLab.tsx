@@ -1,0 +1,210 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Announcer } from "../../lib/Announcer";
+import { formatNumber } from "../../lib/format";
+import { wavesT as t } from "../../lib/i18n/waves";
+import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
+import styles from "../../lib/lab/lab.module.css";
+import { ModePicker, ResultTiles } from "../../lib/lab/ModePicker";
+import { ParamControl } from "../../lib/lab/ParamControl";
+import { PlaybackBar } from "../../lib/lab/PlaybackBar";
+import { sampleAt } from "../../lib/playback/sample";
+import { usePlayback } from "../../lib/playback/usePlayback";
+import { Tabs } from "../../lib/Tabs";
+import { useMediaQuery } from "../../lib/useMediaQuery";
+import {
+  CONTROLS,
+  MODES,
+  PARAM_SPECS,
+  parseParams,
+  SLIDER_STEPS,
+  WINDOW_M,
+  type Mode,
+  type ParamName,
+} from "./definition";
+import { DisplacementGraph, DisplacementTable } from "./Graphs";
+import { resultText, resultTiles, slopeText } from "./results";
+import { runWaves } from "./run";
+import { Scene } from "./Scene";
+import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
+
+const TAB_IDS = ["controls", "graph", "data"] as const;
+type TabId = (typeof TAB_IDS)[number];
+type State = ParsedUrl & {
+  /** The URL is left as it arrived until the user changes something. */
+  edited: boolean;
+};
+
+export function WavesLab() {
+  // null until the URL has been read, which can only happen in the browser.
+  const [state, setState] = useState<State | null>(null);
+  const [tab, setTab] = useState<TabId>("controls");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const tabbed = useMediaQuery(TABBED_QUERY);
+
+  useEffect(() => {
+    // The static page cannot know the query string, so state is set once after mounting.
+    setState({ ...parseUrlState(window.location.search), edited: false });
+  }, []);
+  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+
+  const { mode, params, components } = state ?? DEFAULT_STATE;
+  // Recomputed only when something that runs has changed.
+  const key = JSON.stringify([mode, params]);
+  const run = useMemo(() => runWaves(mode, params), [key]);
+  const playback = usePlayback(run.durationS);
+
+  if (!state) return <p>{t("lab.loading")}</p>;
+
+  const change = (next: Partial<State>) => {
+    const updated: State = { ...state, ...next, versionMismatch: false, edited: true };
+    if (JSON.stringify([updated.mode, updated.params]) !== key) playback.reset();
+    setState(updated);
+  };
+  const setParam = (name: ParamName, input: string) => {
+    const next = parseParams({ ...params, [name]: input });
+    if (next[name] !== params[name]) change({ params: next });
+  };
+  const standing = mode === "standing";
+  const spanM = run.spanM;
+
+  const text = resultText(run);
+  const slope = slopeText(run);
+  const now = (values: Float64Array) => formatNumber(sampleAt(run.t, values, playback.timeS), 3);
+
+  const modePicker = (
+    <ModePicker
+      modes={MODES}
+      selected={mode}
+      label={(id) => t(`mode.${id}`)}
+      onSelect={(next: Mode) => change({ mode: next })}
+    />
+  );
+
+  const controls = (
+    <fieldset className={styles.plain}>
+      {CONTROLS[mode].map((name) => (
+        <ParamControl
+          key={name}
+          name={name}
+          label={t(`param.${name}`)}
+          value={params[name]}
+          min={PARAM_SPECS[name].min}
+          // The graph can watch only a point that is on the string.
+          max={name === "probeM" ? spanM : PARAM_SPECS[name].max}
+          step={SLIDER_STEPS[name]}
+          onChange={setParam}
+        />
+      ))}
+      {standing && (
+        <p>
+          <label className={styles.check}>
+            <input
+              type="checkbox"
+              checked={components}
+              onChange={(event) => change({ components: event.target.checked })}
+            />
+            {t("controls.components")}
+          </label>
+        </p>
+      )}
+      <p data-testid="fixed-values">
+        {standing ? t("controls.fixedStanding") : t("controls.fixedTravelling", { spanM: WINDOW_M })}
+      </p>
+    </fieldset>
+  );
+
+  const sceneView = <Scene run={run} timeS={playback.timeS} components={components && standing} />;
+  const playbackBar = (
+    <PlaybackBar
+      playback={playback}
+      durationS={run.durationS}
+      onPlay={playback.play}
+      reducedMotion={reducedMotion}
+    />
+  );
+  const position = (
+    <p data-testid="state">
+      {t("playback.state", {
+        timeS: formatNumber(playback.timeS, 2),
+        yM: now(run.yM),
+        probeM: formatNumber(run.probeM, 2),
+      })}
+    </p>
+  );
+  const results = (
+    <div className={styles.resultCard}>
+      <ResultTiles items={resultTiles(run)} />
+      <p className={styles.results} data-testid="results">
+        {text}
+      </p>
+      {slope && <p data-testid="steep">{slope}</p>}
+    </div>
+  );
+  const graphs = (
+    <section className={styles.graphs} aria-label={t("section.graphs")}>
+      {/* The single frame sizes a graph through this wrapper (lab.module.css), as in the other labs. */}
+      <div data-inactive={false}>
+        <DisplacementGraph run={run} timeS={playback.timeS} onSeek={playback.seek} />
+      </div>
+    </section>
+  );
+
+  return (
+    <div className={`${styles.lab} ${styles.standard}`}>
+      {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+      <Announcer message={slope ? `${text} ${slope}` : text} />
+
+      {tabbed ? (
+        <>
+          <section className={styles.sticky} aria-label={t("section.scene")}>
+            {sceneView}
+            {playbackBar}
+          </section>
+          {results}
+          <Tabs<TabId>
+            label={t("tabs.label")}
+            tabs={TAB_IDS.map((id) => ({ id, title: t(`tabs.${id}`) }))}
+            selected={tab}
+            onSelect={setTab}
+          >
+            {tab === "controls" && (
+              <div className={styles.tabbedControls}>
+                {modePicker}
+                {controls}
+              </div>
+            )}
+            {tab === "graph" && graphs}
+            {tab === "data" && (
+              <>
+                {position}
+                <section>
+                  <DisplacementTable run={run} />
+                </section>
+              </>
+            )}
+          </Tabs>
+        </>
+      ) : (
+        <>
+          {modePicker}
+          <div className={styles.columns}>
+            <div>
+              <section className={styles.sceneColumn} aria-label={t("section.scene")}>
+                {sceneView}
+              </section>
+              {graphs}
+              {playbackBar}
+            </div>
+            <section aria-label={t("section.controls")}>
+              {results}
+              {position}
+              {controls}
+            </section>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

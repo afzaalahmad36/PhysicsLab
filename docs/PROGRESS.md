@@ -187,6 +187,15 @@ No measurement mode and no theory page (6B).
       first-visit download of the spring lab 488.6 KB
 - [x] Merged by the owner (PR #14)
 
+## Phase 6C: waves ([ADR-015](adr/ADR-015-deferred-labs.md))
+
+Transverse waves on a string: travelling and standing waves (owner choice). Measure, prediction and theory are 6D.
+
+- [x] Stage 0: deferred labs (cached on first online visit), 150 KB cap each; core precache 485.7 of 500 KB
+- [x] Stage A: wave validation note, engine (closed form, no solver), 24 tests; no bundle changes
+- [x] Stage B: empty route (175.4 KB by a rough count, 7 files), then the lab at `/lab/waves/` (travelling and standing, one graph, no Measure/prediction/theory), home card, header link; normal visit 182.7 KB of 188; other labs unchanged (spring 186.0, pendulum 189.4, projectile 188.8); waves group 3 files
+- [x] Stage C: browser, budget, offline, axe and pseudo-RTL specs; [summary](PHASE_6C_SUMMARY.md)
+
 ## Phase 5: Pilot and launch
 
 - [ ] Classroom pilot, fixes, docs, public launch

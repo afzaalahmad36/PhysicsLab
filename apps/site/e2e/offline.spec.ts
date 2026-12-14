@@ -15,7 +15,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { buildPrecache, writeWorker } from "../scripts/precache";
+import { buildPlan, buildPrecache, writeWorker, type DeferredLab } from "../scripts/precache";
 import { expect, test } from "./helpers";
 import { serve, type RunningServer } from "./static-server";
 
@@ -70,11 +70,21 @@ async function visitAll(page: Page, origin: string) {
 }
 
 test("the export lists every file, within the worker cap", async () => {
-  const entries = buildPrecache(OUT);
-  const listed = new Set(entries.map((entry) => entry.url));
+  const { core: entries, groups } = buildPlan(OUT);
+  const listed = new Set([...entries, ...groups.flatMap((group) => group.entries)].map((entry) => entry.url));
   const worker = readFileSync(join(OUT, "sw.js"), "utf8");
 
-  // Every file of the build output, lazy chunks included, is precached.
+  // ADR-015: a deferred lab's group stays under 150 KB gzip. A group is fetched on a first visit.
+  for (const group of groups) {
+    const size = group.entries.reduce(
+      (sum, entry) => sum + gzipSync(readFileSync(join(OUT, fileOf(entry.url))), { level: 9 }).length,
+      0,
+    );
+    console.log(`Deferred lab ${group.id}: ${group.entries.length} files, ${kb(size)} gzip, cap 150.0 KB`);
+    expect(size).toBeLessThan(150_000);
+  }
+
+  // Every file of the build output, lazy chunks included, is precached or in a deferred group.
   const built = walk(join(OUT, "_next/static")).map(
     (file) => "/" + relative(OUT, file).split("\\").join("/"),
   );
@@ -404,4 +414,164 @@ test("first visit to the spring lab: what is downloaded, page and worker togethe
     await context.close();
     await server.stop();
   }
+});
+
+// ADR-015, for real: the waves lab is deferred in the export, so its worker keeps it out of the install.
+test("the waves lab: not installed, cached on its first online visit, then works offline", async ({
+  page,
+}) => {
+  const waves = buildPlan(OUT).groups.find((group) => group.id === "waves");
+  const group = (waves?.entries ?? []).map((entry) => entry.url);
+  expect(group).toContain("/lab/waves/");
+  const server = await serve(OUT);
+  try {
+    await page.goto(server.origin + "/");
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    expect((await cachedPaths(page, name)).filter((path) => group.includes(path))).toEqual([]);
+
+    await page.goto(`${server.origin}/lab/waves/`);
+    await expect
+      .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+        timeout: 15_000,
+      })
+      .toBe(group.length);
+    await server.stop();
+
+    await page.goto(`${server.origin}/lab/waves/?mode=standing&harmonic=3`);
+    await expect(page.getByTestId("results")).toContainText("Harmonic 3: frequency 1.500 Hz");
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+  } finally {
+    await server.stop().catch(() => {});
+  }
+});
+
+test("first visit to the waves lab: what is downloaded, page and worker together", async ({
+  browser,
+}) => {
+  const server = await serve(OUT);
+  const context = await browser.newContext();
+  const bodies = new Map<string, Promise<Buffer>>();
+  context.on("response", (response) => {
+    const body = response.body();
+    body.catch(() => {});
+    bodies.set(response.url(), body);
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.origin}/lab/waves/`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    expect(await workerReady(page)).toBe("activated");
+    await page.waitForLoadState("networkidle");
+    const files = await Promise.all([...bodies.values()]);
+    const zipped = files.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
+    console.log(`First visit, waves lab: ${bodies.size} files, ${kb(zipped)} gzip, page and worker together`);
+    // The install is under 500 KB (ADR-010) and the deferred group is under 150 KB (ADR-015); a first
+    // visit to a deferred lab is both.
+    expect(zipped).toBeLessThan(500_000 + 150_000);
+  } finally {
+    await context.close();
+    await server.stop();
+  }
+});
+
+// ADR-015. The spring lab stands in for a deferred lab, in a copy of the export with a worker that
+// keeps it out of the install (the real export defers nothing yet).
+test.describe("a deferred lab", () => {
+  const STAND_IN: DeferredLab[] = [
+    { id: "spring", pages: [/^lab\/spring-mass\//, /^theory\/spring-mass\//] },
+  ];
+  let dir: string;
+  let group: string[];
+
+  test.beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), "physicslab-deferred-"));
+    cpSync(OUT, dir, { recursive: true });
+    writeWorker(dir, TEMPLATE, STAND_IN);
+    group = (buildPlan(dir, STAND_IN).groups[0]?.entries ?? []).map((entry) => entry.url);
+  });
+  test.afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  test("is not installed, is cached on its first online visit, and then works offline", async ({
+    page,
+  }) => {
+    // The lab's own build files are among the group, and the shared ones are not.
+    expect(group).toEqual(expect.arrayContaining(["/lab/spring-mass/", "/theory/spring-mass/"]));
+    expect(group.filter((url) => url.startsWith("/_next/static/chunks/")).length).toBeGreaterThan(2);
+    expect(group).not.toContain("/lab/pendulum/");
+    const server = await serve(dir);
+    try {
+      await page.goto(server.origin + "/");
+      expect(await workerReady(page)).toBe("activated");
+      const [name = ""] = await cacheNames(page);
+      const installed = await cachedPaths(page, name);
+      expect(installed).toContain("/lab/pendulum/");
+      expect(installed.filter((path) => group.includes(path))).toEqual([]);
+
+      // A visit to the theory page fills the whole lab, the lab page and its lazy chunks too.
+      await page.goto(`${server.origin}/theory/spring-mass/`);
+      await expect
+        .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+          timeout: 15_000,
+        })
+        .toBe(group.length);
+      await server.stop();
+
+      await page.goto(`${server.origin}/lab/spring-mass/?mode=guided&massKg=2`);
+      await expect(page.getByTestId("results")).toContainText("Period 1.987 s");
+      await page.getByRole("button", { name: "Start a prediction" }).click();
+      await expect(page.getByTestId("prediction")).toBeVisible();
+      await page.goto(`${server.origin}/lab/spring-mass/?v=1&mode=measure&seed=4242`);
+      await expect(page.getByTestId("measure")).toBeVisible();
+      await page.goto(`${server.origin}/theory/spring-mass/`);
+      await expect(page.locator(".katex").first()).toBeVisible();
+    } finally {
+      await server.stop().catch(() => {});
+    }
+  });
+
+  test("a lab that was never visited shows the offline page", async ({ page }) => {
+    const server = await serve(dir);
+    try {
+      await page.goto(server.origin + "/");
+      expect(await workerReady(page)).toBe("activated");
+      await server.stop();
+      await page.goto(`${server.origin}/lab/spring-mass/`);
+      await expect(page.getByRole("heading", { name: "You are offline" })).toBeVisible();
+      await page.goto(`${server.origin}/lab/pendulum/?mode=free`);
+      await expect(page.getByTestId("timeline")).toBeVisible();
+    } finally {
+      await server.stop().catch(() => {});
+    }
+  });
+
+  test("a failed file leaves the rest to the next visit", async ({ page }) => {
+    const missing = group.find((url) => url.startsWith("/_next/static/chunks/")) ?? "";
+    const server = await serve(dir);
+    try {
+      await page.goto(server.origin + "/");
+      expect(await workerReady(page)).toBe("activated");
+      const [name = ""] = await cacheNames(page);
+      // One of the lab's files goes missing from the host for a moment.
+      const hidden = join(dir, missing);
+      const body = readFileSync(hidden);
+      rmSync(hidden);
+      await page.goto(`${server.origin}/lab/spring-mass/`);
+      await expect
+        .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+          timeout: 15_000,
+        })
+        .toBe(group.length - 1);
+      writeFileSync(hidden, body);
+      await page.goto(`${server.origin}/lab/spring-mass/`);
+      await expect
+        .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+          timeout: 15_000,
+        })
+        .toBe(group.length);
+    } finally {
+      await server.stop().catch(() => {});
+    }
+  });
 });
