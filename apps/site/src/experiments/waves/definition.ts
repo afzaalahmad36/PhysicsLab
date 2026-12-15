@@ -44,7 +44,7 @@ export function parseParams(input: Partial<Record<ParamName, unknown>>): Params 
 
 export const DEFAULT_PARAMS: Params = parseParams({});
 
-export const MODES = ["travelling", "standing"] as const;
+export const MODES = ["travelling", "standing", "measure"] as const;
 export type Mode = (typeof MODES)[number];
 export const modeSchema = z.catch(z.enum(MODES), "travelling");
 
@@ -52,6 +52,7 @@ export const modeSchema = z.catch(z.enum(MODES), "travelling");
 export const CONTROLS: Record<Mode, readonly ParamName[]> = {
   travelling: ["tensionN", "linearDensityKgPerM", "amplitudeM", "frequencyHz", "probeM"],
   standing: ["tensionN", "linearDensityKgPerM", "amplitudeM", "lengthM", "harmonic", "probeM"],
+  measure: [],
 };
 
 /** The run lasts this many periods. */

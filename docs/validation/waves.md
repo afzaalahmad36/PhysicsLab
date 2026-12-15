@@ -139,3 +139,18 @@ Checked by `packages/physics-engine/test/waves.test.ts` (24 tests, no tolerance 
 
 - Any first-year physics text on waves on a string and the wave equation. (verify)
 - The same for standing waves and the harmonics of a string. (verify)
+
+## Prediction questions (Phase 6D)
+
+Every answer is computed from the engine functions above; none needs a formula of its own. Defaults are T = 10 N,
+μ = 0.4 kg/m, f = 1 Hz, L = 5 m.
+
+| Question | Change | Answer from the engine |
+|---|---|---|
+| Speed when the tension doubles | T 10 → 20 N | v rises by √2 (7.07 from 5.00 m/s) |
+| Speed when the mass per metre is 4 times as great | μ 0.4 → 1.6 kg/m | v halves (2.50 from 5.00 m/s) |
+| Speed when the frequency doubles | f 1 → 2 Hz | v is the same; λ halves (5.00 → 2.50 m) |
+| Lowest frequency when the string is twice as long | L 2.5 → 5 m, n = 1 | f₁ halves (1.00 → 0.50 Hz) |
+
+While a question is unanswered the string is drawn at rest: at f = 1 Hz the wavelength is numerically the speed, so a
+moving or even a still wave would give the first two answers away.

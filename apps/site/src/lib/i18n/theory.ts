@@ -22,6 +22,8 @@ export const theoryT = createT({
   "theory.pendulumLink": "Pendulum theory",
   "theory.springLink": "Spring theory",
   "theory.toSpringLab": "Try it in the spring lab",
+  "theory.wavesLink": "Waves theory",
+  "theory.toWavesLab": "Try it in the waves lab",
   "theory.breadcrumb": "You are here",
   "theory.crumb": "Theory",
   "theory.onThisPage": "On this page",

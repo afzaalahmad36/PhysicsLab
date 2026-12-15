@@ -430,18 +430,28 @@ test("the waves lab: not installed, cached on its first online visit, then works
     const [name = ""] = await cacheNames(page);
     expect((await cachedPaths(page, name)).filter((path) => group.includes(path))).toEqual([]);
 
-    await page.goto(`${server.origin}/lab/waves/`);
+    // The theory page fills the group too, as the lab page does.
+    await page.goto(`${server.origin}/theory/waves/`);
     await expect
       .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
         timeout: 15_000,
       })
       .toBe(group.length);
+    expect(group).toEqual(expect.arrayContaining(["/lab/waves/", "/theory/waves/"]));
     await server.stop();
 
     await page.goto(`${server.origin}/lab/waves/?mode=standing&harmonic=3`);
     await expect(page.getByTestId("results")).toContainText("Harmonic 3: frequency 1.500 Hz");
     await page.getByRole("button", { name: "Play" }).click();
     await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+    // The prediction and Measure chunks and the theory page come from the device too.
+    await page.getByTestId("ask").click();
+    await expect(page.getByTestId("prediction")).toBeVisible();
+    await page.goto(`${server.origin}/lab/waves/?v=1&mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    await page.goto(`${server.origin}/theory/waves/`);
+    await expect(page.locator(".katex").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Waves on a string: the theory");
   } finally {
     await server.stop().catch(() => {});
   }

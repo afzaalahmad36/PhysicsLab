@@ -2,12 +2,14 @@
 import { smallAngleTable, theoryValues } from "../experiments/pendulum/theory-values";
 import { workedExampleValues } from "../experiments/projectile/worked-example";
 import { springTheoryValues } from "../experiments/spring-mass/theory-values";
+import { wavesTheoryValues } from "../experiments/waves/theory-values";
 import { loadTheory } from "../lib/content/load";
 import { TheoryPage } from "../lib/content/TheoryPage";
 import { formatNumber } from "../lib/format";
 import { forLocale } from "../lib/i18n/server";
 import { pendulumT } from "../lib/i18n/pendulum";
 import { springMassT } from "../lib/i18n/spring-mass";
+import { wavesT } from "../lib/i18n/waves";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
@@ -136,6 +138,34 @@ export async function SpringMassTheoryView({ locale }: { locale: Locale }) {
           href: localePath(locale, "/lab/spring-mass/"),
           label: forLocale(theoryT, locale)("theory.toSpringLab"),
           title: forLocale(springMassT, locale)("springMass.title"),
+        }}
+      >
+        <article dangerouslySetInnerHTML={{ __html: html }} />
+      </TheoryPage>
+    </>
+  );
+}
+
+const loadWaves = (locale: Locale) => loadTheory(locale, "waves", wavesTheoryValues());
+
+export async function wavesTheoryMetadata(locale: Locale) {
+  const { frontmatter } = await loadWaves(locale);
+  return pageMetadata(locale, pageTitle(locale, frontmatter.title), "/theory/waves/");
+}
+
+export async function WavesTheoryView({ locale }: { locale: Locale }) {
+  const { frontmatter, html, toc } = await loadWaves(locale);
+  return (
+    <>
+      <LanguagePicker locale={locale} path="/theory/waves/" label={siteTFor(locale)("site.language")} />
+      <TheoryPage
+        locale={locale}
+        frontmatter={frontmatter}
+        toc={toc}
+        lab={{
+          href: localePath(locale, "/lab/waves/"),
+          label: forLocale(theoryT, locale)("theory.toWavesLab"),
+          title: forLocale(wavesT, locale)("waves.title"),
         }}
       >
         <article dangerouslySetInnerHTML={{ __html: html }} />

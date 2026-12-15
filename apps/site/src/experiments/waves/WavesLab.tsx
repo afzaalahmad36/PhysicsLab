@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { wavesT as t } from "../../lib/i18n/waves";
@@ -9,6 +9,7 @@ import styles from "../../lib/lab/lab.module.css";
 import { ModePicker, ResultTiles } from "../../lib/lab/ModePicker";
 import { ParamControl } from "../../lib/lab/ParamControl";
 import { PlaybackBar } from "../../lib/lab/PlaybackBar";
+import { commitAnswer, newQuestion, observed } from "../../lib/lab/question";
 import { sampleAt } from "../../lib/playback/sample";
 import { usePlayback } from "../../lib/playback/usePlayback";
 import { Tabs } from "../../lib/Tabs";
@@ -27,7 +28,12 @@ import { DisplacementGraph, DisplacementTable } from "./Graphs";
 import { resultText, resultTiles, slopeText } from "./results";
 import { runWaves } from "./run";
 import { Scene } from "./Scene";
+import type { Snapshot } from "./snapshot";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
+import { usePrediction } from "./usePrediction";
+
+// Measure mode is its own chunk, downloaded only when the student enters it.
+const MeasureView = lazy(() => import("./measure/MeasureView"));
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
@@ -43,24 +49,69 @@ export function WavesLab() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const tabbed = useMediaQuery(TABBED_QUERY);
 
+  // Memory only (no storage): a reload forgets predictions.
+  const { question, setQuestion, module } = usePrediction();
+
   useEffect(() => {
     // The static page cannot know the query string, so state is set once after mounting.
     setState({ ...parseUrlState(window.location.search), edited: false });
   }, []);
-  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
   const { mode, params, components } = state ?? DEFAULT_STATE;
   // Recomputed only when something that runs has changed.
   const key = JSON.stringify([mode, params]);
-  const run = useMemo(() => runWaves(mode, params), [key]);
+  // Measure mode shows no run; the travelling run behind it is never rendered.
+  const run = useMemo(() => runWaves(mode === "measure" ? "travelling" : mode, params), [key]);
   const playback = usePlayback(run.durationS);
+  const { seek } = playback;
+  const loaded = state !== null;
+
+  /** Everything that would reveal the answer is hidden while this is true. */
+  const locked = question?.phase === "predict";
+
+  // A question's setup arrives with its code. It does not count as an edit, so no URL is written.
+  const questionIndex = question?.index;
+  useEffect(() => {
+    if (!module || questionIndex === undefined || !loaded) return;
+    const { mode: promptMode, setup } = module.promptAt(questionIndex);
+    setState((s) => s && { ...s, mode: promptMode, params: setup });
+  }, [module, questionIndex, loaded]);
+
+  // The committed run has been watched to its end.
+  const finished = run.durationS > 0 && playback.timeS >= run.durationS;
+  useEffect(() => {
+    if (finished) setQuestion((current) => current && observed(current));
+  }, [finished, question?.phase, setQuestion]);
+
+  // Reduced motion: there is no Play, so a committed answer goes straight to the end.
+  const watching = question?.phase === "observe";
+  // A committed answer's result stays hidden until its run is played: the numbers and the whole curve
+  // would give the answer away.
+  const veiled = locked || (watching && !playback.playing && playback.timeS === 0);
+  useEffect(() => {
+    if (reducedMotion && watching) seek(run.durationS);
+  }, [reducedMotion, watching, run.durationS, seek]);
 
   if (!state) return <p>{t("lab.loading")}</p>;
 
   const change = (next: Partial<State>) => {
     const updated: State = { ...state, ...next, versionMismatch: false, edited: true };
     if (JSON.stringify([updated.mode, updated.params]) !== key) playback.reset();
+    // Changing the setup or the mode ends a question.
+    setQuestion(null);
     setState(updated);
+  };
+  const ask = (index: number, returnTo: Snapshot = { mode, params }) => {
+    playback.reset();
+    setQuestion(newQuestion(index, returnTo));
+  };
+  const closeQuestion = () => {
+    if (!question) return;
+    playback.reset();
+    setQuestion(null);
+    setState({ ...state, ...question.returnTo });
   };
   const setParam = (name: ParamName, input: string) => {
     const next = parseParams({ ...params, [name]: input });
@@ -78,12 +129,47 @@ export function WavesLab() {
       modes={MODES}
       selected={mode}
       label={(id) => t(`mode.${id}`)}
-      onSelect={(next: Mode) => change({ mode: next })}
+      // An unanswered question hands back the setup it replaced.
+      onSelect={(next: Mode) =>
+        change({ mode: next, params: locked && question ? question.returnTo.params : params })
+      }
     />
   );
 
-  const controls = (
-    <fieldset className={styles.plain}>
+  // Nothing of the lab below is rendered while measuring, so no true value can show through.
+  if (mode === "measure") {
+    return (
+      <div className={`${styles.lab} ${styles.standard}`}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
+
+  const questionCard = question ? (
+    module ? (
+      <module.PredictionPanel
+        key={question.index}
+        question={question}
+        onCommit={(answer) => setQuestion(commitAnswer(question, answer))}
+        onNext={() => ask(question.index + 1, question.returnTo)}
+        onClose={closeQuestion}
+      />
+    ) : (
+      <p>{t("lab.loading")}</p>
+    )
+  ) : (
+    <button type="button" data-testid="ask" onClick={() => ask(0)}>
+      {t("prediction.start")}
+    </button>
+  );
+
+  // No controls while a question is unanswered (they could show its answer); fixed while watching.
+  const controls = locked ? null : (
+    <fieldset className={styles.plain} disabled={watching}>
       {CONTROLS[mode].map((name) => (
         <ParamControl
           key={name}
@@ -115,16 +201,25 @@ export function WavesLab() {
     </fieldset>
   );
 
-  const sceneView = <Scene run={run} timeS={playback.timeS} components={components && standing} />;
+  const lockedNote = <p data-testid="locked">{t("prediction.locked")}</p>;
+  const sceneView = (
+    <Scene
+      run={run}
+      timeS={locked ? 0 : playback.timeS}
+      components={components && standing}
+      locked={locked}
+    />
+  );
   const playbackBar = (
     <PlaybackBar
       playback={playback}
       durationS={run.durationS}
       onPlay={playback.play}
       reducedMotion={reducedMotion}
+      locked={locked}
     />
   );
-  const position = (
+  const position = veiled ? null : (
     <p data-testid="state">
       {t("playback.state", {
         timeS: formatNumber(playback.timeS, 2),
@@ -133,7 +228,7 @@ export function WavesLab() {
       })}
     </p>
   );
-  const results = (
+  const results = veiled ? null : (
     <div className={styles.resultCard}>
       <ResultTiles items={resultTiles(run)} />
       <p className={styles.results} data-testid="results">
@@ -142,7 +237,9 @@ export function WavesLab() {
       {slope && <p data-testid="steep">{slope}</p>}
     </div>
   );
-  const graphs = (
+  const graphs = veiled ? (
+    locked ? lockedNote : <p>{t("graph.press")}</p>
+  ) : (
     <section className={styles.graphs} aria-label={t("section.graphs")}>
       {/* The single frame sizes a graph through this wrapper (lab.module.css), as in the other labs. */}
       <div data-inactive={false}>
@@ -154,14 +251,22 @@ export function WavesLab() {
   return (
     <div className={`${styles.lab} ${styles.standard}`}>
       {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
-      <Announcer message={slope ? `${text} ${slope}` : text} />
+      <Announcer message={veiled ? "" : slope ? `${text} ${slope}` : text} />
 
       {tabbed ? (
         <>
-          <section className={styles.sticky} aria-label={t("section.scene")}>
+          {/* An unanswered question comes first, and the scene does not stick: otherwise it would
+              push the answers off a small screen. Keys keep the typed answer on reorder. */}
+          {locked && <Fragment key="ask">{questionCard}</Fragment>}
+          <section
+            key="scene"
+            className={locked ? undefined : styles.sticky}
+            aria-label={t("section.scene")}
+          >
             {sceneView}
             {playbackBar}
           </section>
+          {!locked && <Fragment key="ask">{questionCard}</Fragment>}
           {results}
           <Tabs<TabId>
             label={t("tabs.label")}
@@ -176,7 +281,8 @@ export function WavesLab() {
               </div>
             )}
             {tab === "graph" && graphs}
-            {tab === "data" && (
+            {tab === "data" && locked && lockedNote}
+            {tab === "data" && !veiled && (
               <>
                 {position}
                 <section>
@@ -198,9 +304,12 @@ export function WavesLab() {
               {playbackBar}
             </div>
             <section aria-label={t("section.controls")}>
+              {/* An open question comes first, so that its outcome is not below the fold. */}
+              {question && questionCard}
               {results}
               {position}
               {controls}
+              {!question && questionCard}
             </section>
           </div>
         </>

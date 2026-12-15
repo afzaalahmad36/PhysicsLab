@@ -29,6 +29,8 @@ for (const [lab, name, query, control] of [
   ["pendulum", "advanced", "?mode=advanced", "Length (m)"],
   ["projectile", "guided", "?mode=guided", "Speed (m/s)"],
   ["projectile", "free", "?mode=free", "Speed (m/s)"],
+  ["waves", "travelling", "?mode=travelling", "Tension (N)"],
+  ["waves", "standing", "?mode=standing", "Tension (N)"],
 ] as const) {
   test(`${lab}, ${name}: everything is in one frame at 1280 x 720`, async ({ page }) => {
     await page.goto(`/lab/${lab}/${query}`);
@@ -41,6 +43,7 @@ for (const [lab, name, query, control] of [
 for (const [lab, query] of [
   ["pendulum", "?mode=measure&seed=11"],
   ["projectile", "?mode=measure&seed=4242"],
+  ["waves", "?mode=measure&seed=4242"],
   ["pendulum", "?mode=free&view=projector"],
   ["projectile", "?mode=free&view=projector"],
 ] as const) {
@@ -83,6 +86,8 @@ for (const scheme of ["light", "dark"] as const) {
       "pendulum/?mode=advanced",
       "projectile/?mode=guided",
       "projectile/?mode=free",
+      "waves/?mode=travelling",
+      "waves/?mode=standing&components=1",
     ]) {
       await page.goto(`/lab/${url}`);
       await expect(page.getByTestId("timeline")).toBeVisible();

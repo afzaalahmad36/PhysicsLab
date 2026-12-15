@@ -28,9 +28,11 @@ interface Props {
   run: WavesRun;
   timeS: number;
   components: boolean;
+  /** A prediction is pending: the wavelength would give the speed away, so only a still string is drawn. */
+  locked?: boolean;
 }
 
-export function Scene({ run, timeS, components }: Props) {
+export function Scene({ run, timeS, components, locked = false }: Props) {
   const [containerRef, width, height] = useElementSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const standing = run.mode === "standing";
@@ -73,6 +75,13 @@ export function Scene({ run, timeS, components }: Props) {
       context.stroke();
     }
     context.setLineDash([]);
+
+    if (locked) {
+      context.lineWidth = 3;
+      context.strokeStyle = STRING;
+      curve(() => 0);
+      return;
+    }
 
     if (standing && components) {
       const half = { ...run.travelling, amplitudeM: amplitudeM / 2 };
@@ -138,14 +147,14 @@ export function Scene({ run, timeS, components }: Props) {
       width - MARGIN_PX,
       height - LABEL_PX / 2 + 4,
     );
-  }, [width, height, run, timeS, components, standing, amplitudeM]);
+  }, [width, height, run, timeS, components, standing, amplitudeM, locked]);
 
   return (
     <div ref={containerRef} className={`${styles.scene} ${styles.pendulumScene}`}>
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label={t(standing ? "scene.labelStanding" : "scene.labelTravelling", {
+        aria-label={t(locked ? "scene.labelLocked" : standing ? "scene.labelStanding" : "scene.labelTravelling", {
           n: run.params.harmonic,
           lengthM: formatNumber(run.spanM, 2),
           amplitudeM: formatNumber(amplitudeM, 2),

@@ -7,6 +7,10 @@ export const waves = {
   "waves.title": "Waves on a string",
   "mode.travelling": "Travelling wave",
   "mode.standing": "Standing wave",
+  "mode.measure": "Measure",
+  "prediction.start": "Start a prediction",
+  "prediction.locked": "Make your prediction first. The results are hidden until then.",
+  "graph.press": "Press Play to see the graph.",
   "param.tensionN": "Tension (N)",
   "param.linearDensityKgPerM": "Mass per metre (kg/m)",
   "param.amplitudeM": "Amplitude (m)",
@@ -21,6 +25,7 @@ export const waves = {
     "A wave of amplitude {amplitudeM} m and wavelength {wavelengthM} m travelling to the right along a string.",
   "scene.labelStanding":
     "Harmonic {n} of a string {lengthM} m long, fixed at both ends, with amplitude {amplitudeM} m.",
+  "scene.labelLocked": "A string at rest. Make your prediction to see the wave.",
   "scene.amplitude": "± {amplitudeM} m",
   "scene.span": "{spanM} m of string",
   "playback.state": "t = {timeS} s. y = {yM} m at x = {probeM} m.",
