@@ -63,7 +63,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       title: wT("waves.title"),
       subject: hT("home.wavesSubject"),
       blurb: hT("home.wavesBlurb"),
-      modes: [wT("mode.travelling"), wT("mode.standing")],
+      modes: [wT("mode.travelling"), wT("mode.standing"), wT("mode.measure")],
       theory: null,
       Art: WavesIcon,
     },

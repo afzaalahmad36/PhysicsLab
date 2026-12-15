@@ -212,6 +212,6 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 Task "Find the mass per metre": f² against T, μ = n²/(4L² slope) (owner choice). Waves group stays under 150 KB; install under 500 KB.
 
 - [x] Stage A: measurement formulas (validation/measurement.md), pure code in `lib/measurement/waves-*`, tests (no UI)
-- [ ] Stage B: Measure mode (lazy chunk)
+- [x] Stage B: Measure mode at `?mode=measure` (lazy chunk 7.2 KB; waves normal visit 182.9 KB of 188; core precache 486.2; waves group 20.4 of 150 KB)
 - [ ] Stage C: prediction (lazy chunk) and theory page
 - [ ] Stage D: browser, budget and offline specs, summary

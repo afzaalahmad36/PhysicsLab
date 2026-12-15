@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { wavesT as t } from "../../lib/i18n/waves";
@@ -29,6 +29,9 @@ import { runWaves } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
 
+// Measure mode is its own chunk, downloaded only when the student enters it.
+const MeasureView = lazy(() => import("./measure/MeasureView"));
+
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
 type State = ParsedUrl & {
@@ -47,12 +50,14 @@ export function WavesLab() {
     // The static page cannot know the query string, so state is set once after mounting.
     setState({ ...parseUrlState(window.location.search), edited: false });
   }, []);
-  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
   const { mode, params, components } = state ?? DEFAULT_STATE;
   // Recomputed only when something that runs has changed.
   const key = JSON.stringify([mode, params]);
-  const run = useMemo(() => runWaves(mode, params), [key]);
+  // Measure mode shows no run; the travelling run behind it is never rendered.
+  const run = useMemo(() => runWaves(mode === "measure" ? "travelling" : mode, params), [key]);
   const playback = usePlayback(run.durationS);
 
   if (!state) return <p>{t("lab.loading")}</p>;
@@ -81,6 +86,19 @@ export function WavesLab() {
       onSelect={(next: Mode) => change({ mode: next })}
     />
   );
+
+  // Nothing of the lab below is rendered while measuring, so no true value can show through.
+  if (mode === "measure") {
+    return (
+      <div className={`${styles.lab} ${styles.standard}`}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
 
   const controls = (
     <fieldset className={styles.plain}>

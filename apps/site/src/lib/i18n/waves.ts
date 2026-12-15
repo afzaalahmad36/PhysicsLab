@@ -7,6 +7,7 @@ export const waves = {
   "waves.title": "Waves on a string",
   "mode.travelling": "Travelling wave",
   "mode.standing": "Standing wave",
+  "mode.measure": "Measure",
   "param.tensionN": "Tension (N)",
   "param.linearDensityKgPerM": "Mass per metre (kg/m)",
   "param.amplitudeM": "Amplitude (m)",
