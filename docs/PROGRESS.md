@@ -215,3 +215,4 @@ Task "Find the mass per metre": f² against T, μ = n²/(4L² slope) (owner choi
 - [x] Stage B: Measure mode at `?mode=measure` (lazy chunk 7.2 KB; waves normal visit 182.9 KB of 188; core precache 486.2; waves group 20.4 of 150 KB)
 - [x] Stage C: prediction (4 questions, lazy chunk 2.7 KB) and theory page `/theory/waves/` (JS 134.9 KB, 16 checked formulas); waves normal visit 183.7 KB of 188; core precache 486.2; waves group 46.3 of 150 KB
 - [x] Stage D: single-frame/axe specs, final checks (533 browser, 653 site, 298 engine tests), [PHASE_6D_SUMMARY.md](PHASE_6D_SUMMARY.md)
+- [x] Merged to main (PR #18)
