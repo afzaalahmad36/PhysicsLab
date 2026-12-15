@@ -13,6 +13,8 @@ const PAGES = [
   "/xx-rtl/theory/pendulum/",
   "/xx-rtl/theory/spring-mass/",
   "/xx-rtl/lab/spring-mass/?mode=measure",
+  "/xx-rtl/theory/waves/",
+  "/xx-rtl/lab/waves/?mode=measure",
 ];
 const LABS = [
   "/xx-rtl/lab/projectile/?mode=guided",
@@ -173,6 +175,14 @@ for (const path of QUESTIONS) {
     expect(await untouchedText(page)).toEqual([]);
   });
 }
+
+test("the waves prediction card in the pseudo-locale: layout and no plain English", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/waves/");
+  await page.getByTestId("ask").click();
+  await expect(page.locator("input[type=radio][value]").first()).toBeVisible();
+  await checkLayout(page, "waves question");
+  expect(await untouchedText(page)).toEqual([]);
+});
 
 test("a locked value is labelled in the pseudo-locale", async ({ page }) => {
   await open(page, "/xx-rtl/lab/projectile/?mode=free&lock=speedMps");

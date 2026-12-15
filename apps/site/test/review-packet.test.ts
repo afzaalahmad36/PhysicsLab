@@ -42,11 +42,12 @@ describe("docs/REVIEW_PACKET.md", () => {
   });
 
   it("has every prediction question with its correct answer, and every theory page", () => {
-    expect(packet.match(/^#### Question \d+ /gm)).toHaveLength(12);
+    expect(packet.match(/^#### Question \d+ /gm)).toHaveLength(16);
     expect(packet).toContain("**Correct:**");
     expect(packet).toContain("apps/site/src/content/en/theory/projectile.md");
     expect(packet).toContain("apps/site/src/content/en/theory/pendulum.md");
     expect(packet).toContain("apps/site/src/content/en/theory/spring-mass.md");
+    expect(packet).toContain("apps/site/src/content/en/theory/waves.md");
     // Filled in: no placeholder is left in the theory text.
     expect(packet).not.toMatch(/\{\{[A-Za-z]+\}\}/);
   });

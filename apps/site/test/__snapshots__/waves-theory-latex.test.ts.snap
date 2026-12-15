@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`waves theory page LaTeX > is unchanged since it was last proofread 1`] = `
+{
+  "antinodes": "x = (2j + 1)\\,\\frac{\\lambda}{4} \\qquad j = 0, 1, 2, \\dots",
+  "f-squared": "f_n^2 = \\frac{n^2}{4L^2\\mu}\\,T",
+  "fixed-frequency": "f_n = \\frac{nv}{2L} = \\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}",
+  "fixed-shape": "y_n(x, t) = B\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\cos(2\\pi f_n t)",
+  "fixed-wavenumber": "k_n = \\frac{n\\pi}{L} \\qquad n = 1, 2, 3, \\dots",
+  "nodes": "x = j\\,\\frac{\\lambda}{2} \\qquad j = 0, 1, 2, \\dots",
+  "omega-k": "v = \\frac{\\omega}{k} = f\\lambda",
+  "speed": "v = \\sqrt{\\frac{T}{\\mu}}",
+  "string-equation": "\\mu\\,\\frac{\\partial^2 y}{\\partial t^2} = T\\,\\frac{\\partial^2 y}{\\partial x^2}",
+  "superposition": "A\\sin(kx - \\omega t) + A\\sin(kx + \\omega t) = 2A\\sin(kx)\\cos(\\omega t)",
+  "transverse-speed": "v_{\\text{point}} = A\\omega",
+  "transverse-velocity": "\\frac{\\partial y}{\\partial t} = -A\\omega\\cos(kx - \\omega t)",
+  "travelling": "y(x, t) = A\\sin(kx - \\omega t)",
+  "wave-equation": "\\frac{\\partial^2 y}{\\partial t^2} = v^2\\,\\frac{\\partial^2 y}{\\partial x^2}",
+  "wavelength": "\\lambda = \\frac{v}{f}",
+  "wavenumber": "k = \\frac{2\\pi}{\\lambda} \\qquad \\omega = 2\\pi f",
+}
+`;

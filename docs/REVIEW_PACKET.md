@@ -8,10 +8,10 @@ This packet lets a physics reader review everything a student reads, without run
 
 ## Contents
 
-1. Prediction questions, with answers and explanations (all three labs)
+1. Prediction questions, with answers and explanations (all four labs)
 2. Challenges (projectile lab)
 3. Every message of the labs and pages, by source file
-4. Theory pages (all three)
+4. Theory pages (all four)
 
 ## 1. Prediction questions
 
@@ -240,6 +240,82 @@ Answer: computed from the engine.
 
 **Explanation:** The damping force opposes the motion, so each swing takes a little longer. For light damping the effect on the period is small, even though the swing visibly shrinks. With heavy damping the mass does not oscillate at all.
 
+### Waves lab
+
+#### Question 1 (`double-tension`)
+
+Source: `apps/site/src/experiments/waves/prediction/prompts.ts`. Starting setup the student watches: tensionN = 20, linearDensityKgPerM = 0.4, amplitudeM = 0.1, frequencyHz = 1, lengthM = 5, harmonic = 2, probeM = 1.
+
+**Question:** A wave travels along a string under a tension of 10 N. The tension is doubled, to 20 N, and nothing else changes. What happens to the speed of the wave?
+
+- It stays the same (`same`)
+- **Correct:** It rises by a factor of about 1.4 (`root`)
+- It doubles (`double`)
+- It becomes 4 times as great (`four`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Speed at 10 N: 5.00 m/s. At 20 N: 7.07 m/s.
+
+**Explanation:** The wave speed is √(T/μ). It grows with the square root of the tension, so doubling the tension multiplies the speed by √2, about 1.4. It takes four times the tension to double the speed.
+
+#### Question 2 (`heavier-string`)
+
+Source: `apps/site/src/experiments/waves/prediction/prompts.ts`. Starting setup the student watches: tensionN = 10, linearDensityKgPerM = 1.6, amplitudeM = 0.1, frequencyHz = 1, lengthM = 5, harmonic = 2, probeM = 1.
+
+**Question:** A wave travels along a string of mass 0.4 kg per metre. It is replaced by a string of mass 1.6 kg per metre, 4 times as heavy, under the same tension. What happens to the speed?
+
+- **Correct:** It halves (`half`)
+- It falls to a quarter (`quarter`)
+- It stays the same (`same`)
+- It doubles (`double`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Speed with 0.4 kg/m: 5.00 m/s. With 1.6 kg/m: 2.50 m/s.
+
+**Explanation:** The wave speed is √(T/μ), with the mass per metre underneath. Four times the mass per metre divides the speed by √4, which is 2.
+
+#### Question 3 (`faster-shaking`)
+
+Source: `apps/site/src/experiments/waves/prediction/prompts.ts`. Starting setup the student watches: tensionN = 10, linearDensityKgPerM = 0.4, amplitudeM = 0.1, frequencyHz = 2, lengthM = 5, harmonic = 2, probeM = 1.
+
+**Question:** The end of a string is shaken 1 time per second. It is then shaken 2 times per second, with the same string and tension. What happens to the speed of the wave?
+
+- **Correct:** It stays the same (`same`)
+- It doubles (`double`)
+- It halves (`half`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- At 1 Hz: speed 5.00 m/s, wavelength 5.00 m. At 2 Hz: speed 5.00 m/s, wavelength 2.50 m.
+
+**Explanation:** The speed depends on the string only: √(T/μ). Shaking faster does not make the wave travel faster. It packs more waves into the same length, so the wavelength v/f becomes half as long.
+
+#### Question 4 (`longer-string`)
+
+Source: `apps/site/src/experiments/waves/prediction/prompts.ts`. Starting setup the student watches: tensionN = 10, linearDensityKgPerM = 0.4, amplitudeM = 0.1, frequencyHz = 1, lengthM = 5, harmonic = 1, probeM = 1.
+
+**Question:** A string 2.5 m long is fixed at both ends and rings at its lowest frequency. It is replaced by one 5 m long, with the same tension and mass per metre. What happens to the lowest frequency?
+
+- **Correct:** It halves (`half`)
+- It stays the same (`same`)
+- It doubles (`double`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- Lowest frequency with 2.5 m: 1.00 Hz. With 5 m: 0.50 Hz.
+
+**Explanation:** In the lowest mode one half wavelength fits on the string, so the wavelength is 2L and the frequency is v/2L. Twice the length gives half the frequency.
+
 ## 2. Challenges (projectile lab)
 
 #### Hit the target (`target-40`)
@@ -465,6 +541,9 @@ Source: `apps/site/src/lib/i18n/waves.ts`. Travelling and standing waves on a st
 | `mode.travelling` | Travelling wave |
 | `mode.standing` | Standing wave |
 | `mode.measure` | Measure |
+| `prediction.start` | Start a prediction |
+| `prediction.locked` | Make your prediction first. The results are hidden until then. |
+| `graph.press` | Press Play to see the graph. |
 | `param.tensionN` | Tension (N) |
 | `param.linearDensityKgPerM` | Mass per metre (kg/m) |
 | `param.amplitudeM` | Amplitude (m) |
@@ -477,6 +556,7 @@ Source: `apps/site/src/lib/i18n/waves.ts`. Travelling and standing waves on a st
 | `controls.fixedStanding` | Both ends of the string are fixed. |
 | `scene.labelTravelling` | A wave of amplitude {amplitudeM} m and wavelength {wavelengthM} m travelling to the right along a string. |
 | `scene.labelStanding` | Harmonic {n} of a string {lengthM} m long, fixed at both ends, with amplitude {amplitudeM} m. |
+| `scene.labelLocked` | A string at rest. Make your prediction to see the wave. |
 | `scene.amplitude` | ± {amplitudeM} m |
 | `scene.span` | {spanM} m of string |
 | `playback.state` | t = {timeS} s. y = {yM} m at x = {probeM} m. |
@@ -842,6 +922,49 @@ Source: `apps/site/src/lib/i18n/spring-mass-measure.ts`. Stopwatch and balance t
 | `csv.column.period` | period (s) |
 | `csv.column.periodSquared` | period squared (s^2) |
 
+### Waves lab: prediction text
+
+Source: `apps/site/src/lib/i18n/waves-prediction.ts`. Questions, options, explanations, feedback.
+
+| Key | Text |
+|---|---|
+| `prediction.title` | Predict first |
+| `prediction.why` | Explanation |
+| `prediction.commit` | Lock in my answer |
+| `prediction.close` | Close the question |
+| `prediction.next` | Next question |
+| `prediction.watch` | Now press Play and watch to the end. |
+| `prediction.yours` | Your prediction: {answer} |
+| `prediction.actual` | Result: {answer} |
+| `prediction.correct` | You were right. |
+| `prediction.wrong` | Not this time. |
+| `tension.question` | A wave travels along a string under a tension of {before} N. The tension is doubled, to {after} N, and nothing else changes. What happens to the speed of the wave? |
+| `tension.same` | It stays the same |
+| `tension.root` | It rises by a factor of about 1.4 |
+| `tension.double` | It doubles |
+| `tension.four` | It becomes 4 times as great |
+| `tension.evidence` | Speed at {before} N: {speedBefore} m/s. At {after} N: {speedAfter} m/s. |
+| `tension.explanation` | The wave speed is √(T/μ). It grows with the square root of the tension, so doubling the tension multiplies the speed by √2, about 1.4. It takes four times the tension to double the speed. |
+| `density.question` | A wave travels along a string of mass {before} kg per metre. It is replaced by a string of mass {after} kg per metre, 4 times as heavy, under the same tension. What happens to the speed? |
+| `density.half` | It halves |
+| `density.quarter` | It falls to a quarter |
+| `density.same` | It stays the same |
+| `density.double` | It doubles |
+| `density.evidence` | Speed with {before} kg/m: {speedBefore} m/s. With {after} kg/m: {speedAfter} m/s. |
+| `density.explanation` | The wave speed is √(T/μ), with the mass per metre underneath. Four times the mass per metre divides the speed by √4, which is 2. |
+| `frequency.question` | The end of a string is shaken {before} time per second. It is then shaken {after} times per second, with the same string and tension. What happens to the speed of the wave? |
+| `frequency.same` | It stays the same |
+| `frequency.double` | It doubles |
+| `frequency.half` | It halves |
+| `frequency.evidence` | At {before} Hz: speed {speedBefore} m/s, wavelength {wavelengthBefore} m. At {after} Hz: speed {speedAfter} m/s, wavelength {wavelengthAfter} m. |
+| `frequency.explanation` | The speed depends on the string only: √(T/μ). Shaking faster does not make the wave travel faster. It packs more waves into the same length, so the wavelength v/f becomes half as long. |
+| `length.question` | A string {before} m long is fixed at both ends and rings at its lowest frequency. It is replaced by one {after} m long, with the same tension and mass per metre. What happens to the lowest frequency? |
+| `length.half` | It halves |
+| `length.same` | It stays the same |
+| `length.double` | It doubles |
+| `length.evidence` | Lowest frequency with {before} m: {frequencyBefore} Hz. With {after} m: {frequencyAfter} Hz. |
+| `length.explanation` | In the lowest mode one half wavelength fits on the string, so the wavelength is 2L and the frequency is v/2L. Twice the length gives half the frequency. |
+
 ### Projectile lab: prediction text
 
 Source: `apps/site/src/lib/i18n/prediction.ts`. Questions, options, explanations, feedback.
@@ -1047,6 +1170,8 @@ Source: `apps/site/src/lib/i18n/theory.ts`. Banner, table headings, labels.
 | `theory.pendulumLink` | Pendulum theory |
 | `theory.springLink` | Spring theory |
 | `theory.toSpringLab` | Try it in the spring lab |
+| `theory.wavesLink` | Waves theory |
+| `theory.toWavesLab` | Try it in the waves lab |
 | `theory.breadcrumb` | You are here |
 | `theory.crumb` | Theory |
 | `theory.onThisPage` | On this page |
@@ -1964,4 +2089,253 @@ spring's force is at its largest.
 though with light damping the change is small.
 
 **"The more damping, the faster the block settles."** Beyond critical damping it returns more slowly.
+````
+
+### Waves on a string
+
+Source: `apps/site/src/content/en/theory/waves.md` (Markdown; formulas are LaTeX between `$` signs; numbers are the ones the page shows, computed by the engine).
+
+````markdown
+---
+title: "Waves on a string: the theory"
+author: "Afzaal Ahmad"
+reviewer: "Afzaal Ahmad"
+lastReviewed: "never"
+reviewStatus: "draft, not independently reviewed"
+syllabus:
+  - TODO-verify-punjab
+  - TODO-verify-federal
+  - TODO-verify-cambridge
+references:
+  - "TODO-verify: a textbook section on transverse waves and the wave equation on a string."
+  - "TODO-verify: a textbook section on superposition and standing waves."
+  - "TODO-verify: a source for the resonances of a string fixed at both ends."
+---
+
+## The question
+
+Pluck a stretched string. A bump runs along it, reaches the end and comes back. How fast does it go? What
+does that speed depend on, and what does it not depend on? And why can a string fixed at both ends ring
+only at certain frequencies?
+
+## Assumptions
+
+The results on this page are true only for a simple model:
+
+- The string is uniform and perfectly flexible. A length of 1 m has the same mass, $\mu$ kilograms per
+  metre, everywhere.
+- The tension $T$, in newtons, is the same everywhere and does not change as the string moves.
+- Every displacement is small. The string is nearly flat, with a slope much smaller than 1, and each point
+  moves only up and down.
+- Gravity does not bend the string, and nothing damps the waves.
+- A fixed end does not move at all.
+
+## Derivation
+
+Write $x$ for the position along the string, $y(x, t)$ for how far the string is displaced sideways at
+that place and time, and $\mu$ and $T$ as above.
+
+### 1. The equation of motion of the string
+
+Take a short piece of string of length $\mathrm{d}x$. The tension pulls on its two ends at slightly
+different angles. For a nearly flat string, the sideways parts of the two pulls add up to $T$ times
+how fast the slope changes, times $\mathrm{d}x$. The piece has mass $\mu\,\mathrm{d}x$, so Newton's second
+law gives:
+
+<!-- formula: string-equation -->
+
+$$
+\mu\,\frac{\partial^2 y}{\partial t^2} = T\,\frac{\partial^2 y}{\partial x^2}
+$$
+
+### 2. The wave equation and the wave speed
+
+Dividing by $\mu$ and writing $v$ for the combination $\sqrt{T/\mu}$ gives the **wave equation**:
+
+<!-- formula: wave-equation -->
+
+$$
+\frac{\partial^2 y}{\partial t^2} = v^2\,\frac{\partial^2 y}{\partial x^2}
+$$
+
+<!-- formula: speed -->
+
+$$
+v = \sqrt{\frac{T}{\mu}}
+$$
+
+The speed depends on the string only. A larger tension pulls the string back faster, so the wave goes
+faster. A heavier string is harder to move, so the wave goes slower. The amplitude and the frequency do
+not appear.
+
+### 3. A travelling wave
+
+A wave that keeps its shape and moves towards $+x$ is:
+
+<!-- formula: travelling -->
+
+$$
+y(x, t) = A\sin(kx - \omega t)
+$$
+
+Here $A$ is the amplitude. The wave number $k$ and the angular frequency $\omega$ are tied to the
+wavelength $\lambda$ and the frequency $f$:
+
+<!-- formula: wavenumber -->
+
+$$
+k = \frac{2\pi}{\lambda} \qquad \omega = 2\pi f
+$$
+
+Differentiating twice, $\partial^2 y/\partial t^2 = -\omega^2 y$ and $\partial^2 y/\partial x^2 = -k^2 y$. The
+wave equation is satisfied at every place and time exactly when $\omega = vk$, that is:
+
+<!-- formula: omega-k -->
+
+$$
+v = \frac{\omega}{k} = f\lambda
+$$
+
+So at a fixed tension, doubling the frequency halves the wavelength and leaves the speed unchanged:
+
+<!-- formula: wavelength -->
+
+$$
+\lambda = \frac{v}{f}
+$$
+
+### 4. The wave moves, the string does not
+
+Each point of the string moves only up and down. Its sideways velocity is:
+
+<!-- formula: transverse-velocity -->
+
+$$
+\frac{\partial y}{\partial t} = -A\omega\cos(kx - \omega t)
+$$
+
+so the greatest speed of a point of the string is:
+
+<!-- formula: transverse-speed -->
+
+$$
+v_{\text{point}} = A\omega
+$$
+
+This depends on the amplitude and the frequency. It is not the wave speed $v$. With the small
+displacements assumed here, $A\omega$ is much smaller than $v$.
+
+### 5. Two waves make a standing wave
+
+Add two waves of the same amplitude and frequency, one going each way:
+
+<!-- formula: superposition -->
+
+$$
+A\sin(kx - \omega t) + A\sin(kx + \omega t) = 2A\sin(kx)\cos(\omega t)
+$$
+
+The result does not travel. Every point oscillates as $\cos\omega t$, with its own amplitude
+$2A\,|\sin kx|$. The places where the string never moves are the **nodes**, and they are half a wavelength
+apart:
+
+<!-- formula: nodes -->
+
+$$
+x = j\,\frac{\lambda}{2} \qquad j = 0, 1, 2, \dots
+$$
+
+Halfway between them are the **antinodes**, where the motion is largest:
+
+<!-- formula: antinodes -->
+
+$$
+x = (2j + 1)\,\frac{\lambda}{4} \qquad j = 0, 1, 2, \dots
+$$
+
+### 6. A string fixed at both ends
+
+Fix the string at $x = 0$ and $x = L$, so that $y$ is zero there at all times. The shape $\sin kx$ is zero
+at $x = 0$. It is zero at $x = L$ only if $\sin kL = 0$:
+
+<!-- formula: fixed-wavenumber -->
+
+$$
+k_n = \frac{n\pi}{L} \qquad n = 1, 2, 3, \dots
+$$
+
+So $n$ half wavelengths fit exactly on the string. Using $f = v/\lambda$ with $\lambda_n = 2L/n$, only these
+frequencies are possible, the **harmonics**:
+
+<!-- formula: fixed-frequency -->
+
+$$
+f_n = \frac{nv}{2L} = \frac{n}{2L}\sqrt{\frac{T}{\mu}}
+$$
+
+The string then moves as:
+
+<!-- formula: fixed-shape -->
+
+$$
+y_n(x, t) = B\sin\!\left(\frac{n\pi x}{L}\right)\cos(2\pi f_n t)
+$$
+
+where $B$ is the amplitude of the antinodes. Harmonic $n$ has $n$ antinodes and $n + 1$ nodes, the two ends
+included. The frequencies are whole-number multiples of the lowest one, $f_1$.
+
+### 7. How to measure the mass per metre
+
+Squaring the frequency of one harmonic gives a straight line against the tension:
+
+<!-- formula: f-squared -->
+
+$$
+f_n^2 = \frac{n^2}{4L^2\mu}\,T
+$$
+
+Measuring $f_n$ for several tensions and plotting $f_n^2$ against $T$ gives a line through the origin. Its
+slope is $n^2/(4L^2\mu)$, so the mass per metre is $\mu = n^2/(4L^2\,\text{slope})$.
+
+## Worked example
+
+A string of mass 0.0073 kg per metre is under a tension of 40 N.
+
+**Wave speed.** $v = \sqrt{ 40 / 0.0073 } = 74.02\ \mathrm{m/s}$.
+
+**A travelling wave** of frequency 50 Hz has a wavelength of 1.480 m, a wave number
+of 4.244 radians per metre and an angular frequency of 314.16 radians per second. With an
+amplitude of 0.005 m the greatest speed of a point of the string is 1.571 m/s, far
+less than the wave speed, and the steepest slope is 0.021, which is small, as assumed.
+
+**The same string, fixed at both ends** a distance of 1.2 m apart. The lowest frequency is
+30.84 Hz, and the wavelength is 2.40 m. The third harmonic is
+92.53 Hz, with a wavelength of 0.80 m. It has three antinodes and four nodes.
+
+The numbers shown are rounded. The calculations use the unrounded values.
+
+## Common misconceptions
+
+**"A higher frequency makes the wave faster."** At a fixed tension the speed does not change. The
+wavelength gets shorter.
+
+**"Twice the tension gives twice the speed."** The speed grows with the square root of the tension. It takes
+four times the tension to double it.
+
+**"The wave speed is how fast the string moves."** The string moves up and down, at a speed that depends on
+the amplitude and the frequency. The wave moves along the string, at a speed that depends on the string.
+
+**"The string travels along with the wave."** The pattern travels. Each piece of string only moves
+sideways and returns.
+
+**"A standing wave is not a wave."** It is two travelling waves going opposite ways. The nodes stay still
+because the two waves always cancel there.
+
+**"A string can vibrate at any frequency it is driven at."** It can be driven at any frequency, but it
+resonates strongly only at the harmonics, where whole numbers of half wavelengths fit.
+
+**"A heavier string rings at a higher note."** A heavier string gives a lower speed and so a lower
+frequency.
+
+**"Doubling the length doubles the frequency."** It halves it: $f_1 = v/2L$.
 ````
