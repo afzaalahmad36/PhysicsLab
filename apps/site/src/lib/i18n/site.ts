@@ -11,6 +11,7 @@ export const siteT = createT({
   "nav.pendulum": "Pendulum lab",
   "nav.springMass": "Spring lab",
   "nav.waves": "Waves lab",
+  "nav.ripple": "Ripple tank",
   "nav.teacher": "For teachers",
   "nav.about": "About",
   "embed.open": "Open in PhysicsLab",

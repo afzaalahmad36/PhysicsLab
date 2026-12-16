@@ -457,7 +457,7 @@ test("the waves lab: not installed, cached on its first online visit, then works
   }
 });
 
-test("first visit to the waves lab: what is downloaded, page and worker together", async ({
+for (const lab of ["waves", "ripple"]) test(`first visit to the ${lab} lab: what is downloaded, page and worker together`, async ({
   browser,
 }) => {
   const server = await serve(OUT);
@@ -470,19 +470,49 @@ test("first visit to the waves lab: what is downloaded, page and worker together
   });
   try {
     const page = await context.newPage();
-    await page.goto(`${server.origin}/lab/waves/`);
+    await page.goto(`${server.origin}/lab/${lab}/`);
     await expect(page.getByTestId("timeline")).toBeVisible();
     expect(await workerReady(page)).toBe("activated");
     await page.waitForLoadState("networkidle");
     const files = await Promise.all([...bodies.values()]);
     const zipped = files.reduce((sum, body) => sum + gzipSync(body, { level: 9 }).length, 0);
-    console.log(`First visit, waves lab: ${bodies.size} files, ${kb(zipped)} gzip, page and worker together`);
+    console.log(`First visit, ${lab} lab: ${bodies.size} files, ${kb(zipped)} gzip, page and worker together`);
     // The install is under 500 KB (ADR-010) and the deferred group is under 150 KB (ADR-015); a first
     // visit to a deferred lab is both.
     expect(zipped).toBeLessThan(500_000 + 150_000);
   } finally {
     await context.close();
     await server.stop();
+  }
+});
+
+test("the ripple tank: not installed, cached on its first online visit, then works offline", async ({
+  page,
+}) => {
+  const ripple = buildPlan(OUT).groups.find((group) => group.id === "ripple");
+  const group = (ripple?.entries ?? []).map((entry) => entry.url);
+  expect(group).toContain("/lab/ripple/");
+  const server = await serve(OUT);
+  try {
+    await page.goto(server.origin + "/");
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    expect((await cachedPaths(page, name)).filter((path) => group.includes(path))).toEqual([]);
+
+    await page.goto(`${server.origin}/lab/ripple/`);
+    await expect
+      .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+        timeout: 15_000,
+      })
+      .toBe(group.length);
+    await server.stop();
+
+    await page.goto(`${server.origin}/lab/ripple/?mode=pattern&wavelengthCm=4`);
+    await expect(page.getByTestId("results")).toContainText("Nodal lines in the tank: 4");
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+  } finally {
+    await server.stop().catch(() => {});
   }
 });
 

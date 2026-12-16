@@ -571,6 +571,38 @@ Source: `apps/site/src/lib/i18n/waves.ts`. Travelling and standing waves on a st
 | `graph.y` | Displacement at x = {probe} m against time |
 | `graph.axis.y` | y (m) |
 
+### Ripple tank
+
+Source: `apps/site/src/lib/i18n/ripple.ts`. Two sources: controls, results, graph, data table.
+
+| Key | Text |
+|---|---|
+| `ripple.title` | Ripple tank |
+| `mode.ripples` | Moving water |
+| `mode.pattern` | Still pattern |
+| `param.separationCm` | Distance between sources (cm) |
+| `param.wavelengthCm` | Wavelength (cm) |
+| `param.frequencyHz` | Frequency (Hz) |
+| `param.phaseDeg` | Source 2 ahead by (degrees) |
+| `param.probeXCm` | Probe, sideways x (cm) |
+| `param.probeYCm` | Probe, forward y (cm) |
+| `controls.probeHelp` | Tap the water, or drag the ring, to move the probe. |
+| `scene.labelRipples` | Water seen from above: circular waves from two sources {separationCm} cm apart, wavelength {wavelengthCm} cm. |
+| `scene.labelPattern` | Time-averaged pattern of two sources {separationCm} cm apart, wavelength {wavelengthCm} cm, with {lines} nodal lines dashed. |
+| `playback.state` | t = {timeS} s. Height {yMm} mm at x = {xCm} cm, y = {yCm} cm. |
+| `unit.centimetres` | {value} cm |
+| `unit.centimetresPerSecond` | {value} cm/s |
+| `results.pathDifference` | Path difference |
+| `results.inWavelengths` | In wavelengths |
+| `results.nodalLines` | Nodal lines |
+| `results.maximum` | At the probe the path difference is {difference}, which is {wavelengths} wavelengths. The two waves arrive in step, so the water moves most here (antinodal). Nodal lines in the tank: {lines}. Wave speed {speed}. |
+| `results.minimum` | At the probe the path difference is {difference}, which is {wavelengths} wavelengths. The two waves arrive opposite, so the water moves least here (nodal). Nodal lines in the tank: {lines}. Wave speed {speed}. |
+| `results.between` | At the probe the path difference is {difference}, which is {wavelengths} wavelengths. The two waves are partly in step, between a nodal and an antinodal line. Nodal lines in the tank: {lines}. Wave speed {speed}. |
+| `results.patternNote` | Bright water moves a lot, dark water little. A nodal line is not perfectly still: the nearer source's wave is a little higher than the other. |
+| `graph.y` | Water height at the probe against time |
+| `graph.axis.y` | y (mm) |
+| `debug.times` | Field {fieldMs} ms, frame {frameMs} ms. |
+
 ### Waves lab: Measure mode
 
 Source: `apps/site/src/lib/i18n/waves-measure.ts`. Resonance task, fit, reveal, CSV.
@@ -1192,6 +1224,7 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `nav.pendulum` | Pendulum lab |
 | `nav.springMass` | Spring lab |
 | `nav.waves` | Waves lab |
+| `nav.ripple` | Ripple tank |
 | `nav.teacher` | For teachers |
 | `nav.about` | About |
 | `embed.open` | Open in PhysicsLab |
@@ -1230,10 +1263,12 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 | `home.projectileSubject` | Mechanics: motion in two dimensions |
 | `home.pendulumSubject` | Mechanics: oscillations |
 | `home.wavesSubject` | Waves: transverse waves |
+| `home.rippleSubject` | Waves: interference |
 | `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
 | `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
 | `home.wavesBlurb` | Send a wave along a string, see speed, frequency and wavelength connect, then fix both ends to make standing waves. |
 | `home.springBlurb` | Set a block on a spring moving, and see what mass, stiffness and damping change. |
+| `home.rippleBlurb` | Two sources in shallow water: see where their waves add up and where they cancel. |
 | `home.modes` | Modes |
 | `home.open` | Open lab |
 | `home.teachTitle` | For teachers |

@@ -216,3 +216,11 @@ Task "Find the mass per metre": f² against T, μ = n²/(4L² slope) (owner choi
 - [x] Stage C: prediction (4 questions, lazy chunk 2.7 KB) and theory page `/theory/waves/` (JS 134.9 KB, 16 checked formulas); waves normal visit 183.7 KB of 188; core precache 486.2; waves group 46.3 of 150 KB
 - [x] Stage D: single-frame/axe specs, final checks (533 browser, 653 site, 298 engine tests), [PHASE_6D_SUMMARY.md](PHASE_6D_SUMMARY.md)
 - [x] Merged to main (PR #18)
+
+## Phase 6E: ripple tank, two-source interference
+
+Closed form only, no grid solver, barriers or refraction (owner choice). Measure, prediction and theory would be 6F.
+
+- [x] Stage A: validation note, engine and tests (no site changes)
+- [x] Stage B: lab at `/lab/ripple/` (moving water and still pattern, probe), ADR-016; JS about 183 KB; ripple group 13.6 of 150 KB; core precache 487.4 (report above 490)
+- [x] Stage C: browser, budget, offline, axe, one-frame, pseudo-RTL and cross-browser specs; [summary](PHASE_6E_SUMMARY.md)
