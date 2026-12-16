@@ -94,6 +94,24 @@ export function SpringIcon() {
   );
 }
 
+export function RippleIcon() {
+  return (
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <g fill="none" strokeWidth="1.5">
+        {[20, 40, 60, 80].map((r) => (
+          <g key={r}>
+            <circle cx="125" cy="75" r={r} stroke="var(--screen-trace)" opacity={1 - r / 110} />
+            <circle cx="195" cy="75" r={r} stroke="var(--screen-alt)" opacity={1 - r / 110} />
+          </g>
+        ))}
+      </g>
+      <circle cx="125" cy="75" r="6" fill="var(--screen-bob)" />
+      <circle cx="195" cy="75" r="6" fill="var(--screen-bob)" />
+    </svg>
+  );
+}
+
 export function WavesIcon() {
   return (
     <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">

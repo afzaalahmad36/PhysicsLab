@@ -25,11 +25,13 @@ export const homeT = createT({
   "home.projectileSubject": "Mechanics: motion in two dimensions",
   "home.pendulumSubject": "Mechanics: oscillations",
   "home.wavesSubject": "Waves: transverse waves",
+  "home.rippleSubject": "Waves: interference",
   "home.projectileBlurb": "Launch from any height and find the range, the peak and the time of flight.",
   "home.pendulumBlurb": "Time the swings, then test how period depends on length and amplitude.",
   "home.wavesBlurb":
     "Send a wave along a string, see speed, frequency and wavelength connect, then fix both ends to make standing waves.",
   "home.springBlurb": "Set a block on a spring moving, and see what mass, stiffness and damping change.",
+  "home.rippleBlurb": "Two sources in shallow water: see where their waves add up and where they cancel.",
   "home.modes": "Modes",
   "home.open": "Open lab",
   "home.teachTitle": "For teachers",

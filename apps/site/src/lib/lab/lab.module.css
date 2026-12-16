@@ -135,6 +135,20 @@
   max-block-size: 380px;
 }
 
+.tankScene {
+  aspect-ratio: 4 / 3;
+}
+
+.probeHandle {
+  position: absolute;
+  inline-size: 44px;
+  block-size: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
 .scene canvas {
   position: absolute;
   inset: 0;

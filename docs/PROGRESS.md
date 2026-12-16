@@ -221,6 +221,6 @@ Task "Find the mass per metre": f² against T, μ = n²/(4L² slope) (owner choi
 
 Closed form only, no grid solver, barriers or refraction (owner choice). Measure, prediction and theory would be 6F.
 
-- [ ] Stage A: validation note, engine and tests (no site changes)
-- [ ] Stage B: lab at `/lab/ripple/` (deferred, ADR-015), ADR-016 for field rendering
+- [x] Stage A: validation note, engine and tests (no site changes)
+- [x] Stage B: lab at `/lab/ripple/` (moving water and still pattern, probe), ADR-016; JS about 183 KB; ripple group 13.6 of 150 KB; core precache 487.4 (report above 490)
 - [ ] Stage C: browser, budget, offline, axe and pseudo-RTL specs, summary

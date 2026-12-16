@@ -4,11 +4,12 @@ import { pendulumT } from "../lib/i18n/pendulum";
 import { springMassT } from "../lib/i18n/spring-mass";
 import { forLocale } from "../lib/i18n/server";
 import { wavesT } from "../lib/i18n/waves";
+import { rippleT } from "../lib/i18n/ripple";
 import { teacherT } from "../lib/i18n/teacher";
 import { theoryT } from "../lib/i18n/theory";
 import { LanguagePicker } from "../lib/LanguagePicker";
 import { localePath, type Locale } from "../lib/locale";
-import { HeroArt, PendulumIcon, ProjectileIcon, SpringIcon, WavesIcon } from "./art";
+import { HeroArt, PendulumIcon, ProjectileIcon, SpringIcon, RippleIcon, WavesIcon } from "./art";
 import { ArrowIcon, EmbedIcon, LinkIcon, OfflineIcon, PhoneIcon, PrivateIcon, ProjectorIcon } from "./icons";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -23,6 +24,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const pT = forLocale(pendulumT, locale);
   const sT = forLocale(springMassT, locale);
   const wT = forLocale(wavesT, locale);
+  const rT = forLocale(rippleT, locale);
   const cT = forLocale(challengeT, locale);
   const thT = forLocale(theoryT, locale);
   const teachT = forLocale(teacherT, locale);
@@ -66,6 +68,14 @@ export function HomeView({ locale }: { locale: Locale }) {
       modes: [wT("mode.travelling"), wT("mode.standing"), wT("mode.measure")],
       theory: { path: "/theory/waves/", label: thT("theory.wavesLink") },
       Art: WavesIcon,
+    },
+    {
+      path: "/lab/ripple/",
+      title: rT("ripple.title"),
+      subject: hT("home.rippleSubject"),
+      blurb: hT("home.rippleBlurb"),
+      modes: [rT("mode.ripples"), rT("mode.pattern")],
+      Art: RippleIcon,
     },
   ];
   const advanced = pT("mode.advanced");
