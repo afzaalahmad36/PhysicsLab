@@ -378,3 +378,66 @@ Bias, 4000 seeds, 3 readings per tension:
 
 The ± values are one standard error of the simulated mean. At σ = 0.1 Hz the intercept shift is smaller than its
 uncertainty; at σ = 1 Hz it agrees with σ² within 1 of them, and the slope shows no bias.
+
+## Ripple tank: find the wavelength
+
+Not yet reviewed. The wave field is derived in [ripple.md](ripple.md): two sources d apart at (∓d/2, 0), in step.
+
+### The reading
+
+On an antinodal line the two waves arrive in step: **r₁ − r₂ = mλ**, m a whole number, with r₁ and r₂ the distances
+from source 1 and source 2. m is positive on source 2's side (+x). A measuring line runs at y = L. The line of order
+m crosses it at
+
+**x = a √(1 + L² / b²)**, with a = mλ/2 and b² = (d/2)² − a².
+
+It exists only for |m|λ < d, and the measuring line reaches 0.40 m each way. The student reads x, and Δ is worked out
+exactly from it:
+
+**Δ = √((x + d/2)² + L²) − √((x − d/2)² + L²)**
+
+No small-angle step is taken (the school formula x = mλL/d would be several percent low here, see ripple.md).
+
+**The reading is the line, not the brightest point.** The wave height also falls with distance from each source, so
+the largest ⟨y²⟩ along y = L is a little to one side of the line. For d = 6 to 20 cm, L = 10 to 25 cm and λ = 1, 2
+and 3 cm the path difference there is up to **6.0% of λ** from mλ, and fitting brightest points instead would give λ
+up to **1.49% off** (`test/ripple-measurement.test.ts`). The task defines the reading as the line.
+
+### What is hidden
+
+- **Wavelength λ:** from the seed, 1.00 to 3.00 cm in steps of 0.05. Not shown before the reveal.
+
+### Instruments
+
+- **d and L:** chosen by the student (d 6.0 to 20.0 cm in steps of 0.5; L 10 to 25 cm in steps of 1), no noise. All
+  readings of one fit use the same d and L. Defaults 10 cm and 20 cm.
+- **Tape along the measuring line:** reading = x + e, with e ~ N(0, σ²), σ = 2 mm (how well the middle of a line can
+  be placed), then rounded to 1 mm. With noise off, e = 0. Each reading is seeded from (seed, m, d, L, attempt), on
+  streams of its own.
+
+### The fit
+
+Plot Δ against m. The line passes through the origin and **its slope is λ**, with Δλ the standard error of the slope.
+The intercept is reported with its standard error; for sources in step it is zero.
+
+Hand example: d = 10 cm, L = 20 cm, λ = 2 cm. The lines m = 0, 1, 2 cross at x = 0, 4.2032 and 8.9549 cm. At m = 1,
+r₁ = 22.016 cm and r₂ = 20.016 cm, so Δ = 2.000 cm.
+
+### What the noise does
+
+A position error moves Δ by (dΔ/dx) e, and dΔ/dx differs between lines: in the example it is 0.49 at m = 0 and 0.38
+at m = 2. So the errors in y are **not all the same size**, as least squares assumes. They are smallest on the outer
+lines, which have the most weight, and the quoted Δλ comes out a little cautious.
+
+### Measured
+
+Noise off, unrounded readings: λ is exact (relative error below 1e-10) at d = 6, 10 and 20 cm and L = 10, 20 and
+25 cm, and the intercept is zero. With the tape's 1 mm rounding the worst error over 600 seeds at the default setting
+is **0.106%**.
+
+Noise on, 4000 seeds, the lines m = −2 to 2 at the default setting (`test/ripple-statistics.test.ts`):
+
+| Readings per line | λ within Δλ | Student t predicts | Median Δλ/λ | Mean λ / true |
+| --- | --- | --- | --- | --- |
+| 1 (3 d.f.) | 66.0% | 60.9% | 1.26% | 0.99970 |
+| 5 (23 d.f.) | 71.2% | 67.2% | 0.60% | 0.99975 |

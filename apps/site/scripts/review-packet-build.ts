@@ -15,6 +15,8 @@ import { PROMPTS as PROJECTILE_PROMPTS } from "../src/experiments/projectile/pre
 import { workedExampleValues } from "../src/experiments/projectile/worked-example";
 import { PROMPTS as SPRING_PROMPTS } from "../src/experiments/spring-mass/prediction/prompts";
 import { springTheoryValues } from "../src/experiments/spring-mass/theory-values";
+import { PROMPTS as RIPPLE_PROMPTS } from "../src/experiments/ripple/prediction/prompts";
+import { rippleTheoryValues } from "../src/experiments/ripple/theory-values";
 import { PROMPTS as WAVES_PROMPTS } from "../src/experiments/waves/prediction/prompts";
 import { wavesTheoryValues } from "../src/experiments/waves/theory-values";
 import { fillPlaceholders } from "../src/lib/content/render";
@@ -23,6 +25,7 @@ import { challengeT } from "../src/lib/i18n/challenges";
 import { predictionT as pendulumPredictionT } from "../src/lib/i18n/pendulum-prediction";
 import { predictionT as projectilePredictionT } from "../src/lib/i18n/prediction";
 import { predictionT as springPredictionT } from "../src/lib/i18n/spring-mass-prediction";
+import { predictionT as ripplePredictionT } from "../src/lib/i18n/ripple-prediction";
 import { predictionT as wavesPredictionT } from "../src/lib/i18n/waves-prediction";
 
 const REPO = resolve(import.meta.dirname, "../../..");
@@ -34,6 +37,8 @@ const CATALOGS: readonly { file: string; title: string; note: string }[] = [
   { file: "src/lib/i18n/spring-mass.ts", title: "Spring-mass lab", note: "Controls, results, damping regimes, graphs, data tables." },
   { file: "src/lib/i18n/waves.ts", title: "Waves lab", note: "Travelling and standing waves on a string: controls, results, graph, data table." },
   { file: "src/lib/i18n/ripple.ts", title: "Ripple tank", note: "Two sources: controls, results, graph, data table." },
+  { file: "src/lib/i18n/ripple-measure.ts", title: "Ripple tank: Measure mode", note: "Wavelength task, fit, reveal, CSV." },
+  { file: "src/lib/i18n/ripple-prediction.ts", title: "Ripple tank: prediction text", note: "Questions, options, explanations, feedback." },
   { file: "src/lib/i18n/waves-measure.ts", title: "Waves lab: Measure mode", note: "Resonance task, fit, reveal, CSV." },
   { file: "src/lib/i18n/measure.ts", title: "Projectile lab: Measure mode", note: "Instruments, tasks, fit, reveal." },
   { file: "src/lib/i18n/pendulum-measure.ts", title: "Pendulum lab: Measure mode", note: "Stopwatch task, fit, reveal." },
@@ -56,6 +61,7 @@ const THEORY: readonly { file: string; title: string; values: () => Record<strin
   { file: "src/content/en/theory/pendulum.md", title: "Simple pendulum", values: theoryValues },
   { file: "src/content/en/theory/spring-mass.md", title: "Mass on a spring", values: springTheoryValues },
   { file: "src/content/en/theory/waves.md", title: "Waves on a string", values: wavesTheoryValues },
+  { file: "src/content/en/theory/ripple.md", title: "Ripple tank interference", values: rippleTheoryValues },
 ];
 
 /** The text of a string literal, or of literals joined with `+`; undefined for anything else. */
@@ -92,6 +98,7 @@ const SOURCES = {
   pendulum: { file: "apps/site/src/experiments/pendulum/prediction/prompts.ts", t: pendulumPredictionT },
   spring: { file: "apps/site/src/experiments/spring-mass/prediction/prompts.ts", t: springPredictionT },
   waves: { file: "apps/site/src/experiments/waves/prediction/prompts.ts", t: wavesPredictionT },
+  ripple: { file: "apps/site/src/experiments/ripple/prediction/prompts.ts", t: ripplePredictionT },
 } as const;
 
 interface AnyPrompt {
@@ -197,10 +204,10 @@ export function buildPacket(): string {
     "",
     "## Contents",
     "",
-    "1. Prediction questions, with answers and explanations (all four labs)",
+    "1. Prediction questions, with answers and explanations (all five labs)",
     "2. Challenges (projectile lab)",
     "3. Every message of the labs and pages, by source file",
-    "4. Theory pages (all four)",
+    "4. Theory pages (all five)",
     "",
     "## 1. Prediction questions",
     "",
@@ -222,6 +229,12 @@ export function buildPacket(): string {
     ...predictions(
       "waves",
       WAVES_PROMPTS.map((p) => ({ ...p, type: "choice", evidence: () => [p.evidence()] })),
+    ),
+    "### Ripple tank",
+    "",
+    ...predictions(
+      "ripple",
+      RIPPLE_PROMPTS.map((p) => ({ ...p, type: "choice", evidence: () => [p.evidence()] })),
     ),
     "## 2. Challenges (projectile lab)",
     "",

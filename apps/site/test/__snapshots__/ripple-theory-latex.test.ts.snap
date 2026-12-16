@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ripple theory page LaTeX > is unchanged since it was last proofread 1`] = `
+{
+  "angle": "d\\sin\\theta = m\\lambda",
+  "antinodal": "\\Delta = m\\lambda \\qquad m = 0, \\pm 1, \\pm 2, \\dots",
+  "hyperbola": "|x| = a\\sqrt{1 + \\frac{y^2}{b^2}} \\qquad a = \\frac{|\\Delta|}{2} \\qquad b^2 = \\left(\\frac{d}{2}\\right)^{2} - a^2",
+  "line-limit": "|\\Delta| < d",
+  "mean-square": "\\langle y^2 \\rangle = \\frac{a_1^2 + a_2^2 + 2a_1 a_2 \\cos k\\Delta}{2}",
+  "measured": "m\\lambda = \\sqrt{(x + d/2)^2 + L^2} - \\sqrt{(x - d/2)^2 + L^2}",
+  "nodal": "\\Delta = \\left(m + \\tfrac{1}{2}\\right)\\lambda",
+  "path-difference": "\\Delta = r_2 - r_1",
+  "school": "x \\approx \\frac{m\\lambda L}{d}",
+  "source": "y = A\\sqrt{\\frac{r_0}{r}}\\,\\sin(kr - \\omega t)",
+  "speed": "v = f\\lambda",
+  "superposition": "y = y_1 + y_2",
+  "wavenumber": "k = \\frac{2\\pi}{\\lambda} \\qquad \\omega = 2\\pi f",
+}
+`;

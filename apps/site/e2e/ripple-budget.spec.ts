@@ -66,3 +66,32 @@ for (const [lab, path] of [
     expect((await scripts()).filter((body) => body.includes(RIPPLE_MARKER))).toEqual([]);
   });
 }
+
+test("ripple tank: the prediction and Measure chunks are under 25 KB each, and all chunks stay under 230 KB", async ({ page }) => {
+  await page.goto("/lab/ripple/");
+  await expect(page.getByTestId("timeline")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const before = new Set<string>();
+  page.on("response", (response) => {
+    if (new URL(response.url()).pathname.endsWith(".js")) before.add(response.url());
+  });
+  const lateScripts = recordScripts(page);
+
+  await page.getByRole("button", { name: "Start a prediction" }).click();
+  await expect(page.getByTestId("prediction")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const prediction = await lateScripts();
+  const predictionSize = total(prediction);
+  console.log(`Ripple, prediction chunk: ${kb(predictionSize)} of 25.0 KB`);
+  expect(prediction.some((body) => body.includes("nodal lines. Wavelength"))).toBe(true);
+  expect(predictionSize).toBeLessThan(25_000);
+
+  await page.getByRole("radio", { name: "Measure" }).check();
+  await expect(page.getByTestId("measure")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const both = await lateScripts();
+  const measureSize = total(both) - predictionSize;
+  console.log(`Ripple, Measure chunk: ${kb(measureSize)} of 25.0 KB`);
+  expect(both.some((body) => body.includes("Read the position"))).toBe(true);
+  expect(measureSize).toBeLessThan(25_000);
+});

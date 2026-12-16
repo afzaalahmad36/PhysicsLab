@@ -225,3 +225,10 @@ Closed form only, no grid solver, barriers or refraction (owner choice). Measure
 - [x] Stage B: lab at `/lab/ripple/` (moving water and still pattern, probe), ADR-016; JS about 183 KB; ripple group 13.6 of 150 KB; core precache 487.4 (report above 490)
 - [x] Stage C: browser, budget, offline, axe, one-frame, pseudo-RTL and cross-browser specs; [summary](PHASE_6E_SUMMARY.md)
 - [x] Merged to main (PR #20)
+
+## Phase 6F: ripple tank Measure, prediction and theory
+
+- [x] Stage A: wavelength task, noise model and `lib/measurement/ripple-*` with tests (no UI); the reading is the antinodal line, not the brightest point
+- [x] Stage B: Measure mode at `?mode=measure` (lazy chunk; ripple normal visit 183.4 KB of 190; ripple group 21.1 of 150 KB; core precache 487.4)
+- [x] Stage C: prediction (4 questions) and theory page `/theory/ripple/` (13 checked formulas); ripple normal visit 184.4 KB of 190; ripple group 43.1 of 150 KB; core precache 487.4
+- [x] Stage D: one-frame specs, final checks (601 browser, 704 site, 311 engine tests), [PHASE_6F_SUMMARY.md](PHASE_6F_SUMMARY.md)

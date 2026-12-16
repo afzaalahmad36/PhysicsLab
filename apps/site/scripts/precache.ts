@@ -45,7 +45,7 @@ export interface DeferredLab {
 /** Waves is deferred (Phase 6C); its theory page (6D) will join its pages. */
 export const DEFERRED_LABS: readonly DeferredLab[] = [
   { id: "waves", pages: [/^lab\/waves\//, /^theory\/waves\//] },
-  { id: "ripple", pages: [/^lab\/ripple\//] },
+  { id: "ripple", pages: [/^lab\/ripple\//, /^theory\/ripple\//] },
 ];
 
 export interface PrecacheGroup {

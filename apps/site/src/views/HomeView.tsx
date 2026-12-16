@@ -74,7 +74,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       title: rT("ripple.title"),
       subject: hT("home.rippleSubject"),
       blurb: hT("home.rippleBlurb"),
-      modes: [rT("mode.ripples"), rT("mode.pattern")],
+      modes: [rT("mode.ripples"), rT("mode.pattern"), rT("mode.measure")],
+      theory: { path: "/theory/ripple/", label: thT("theory.rippleLink") },
       Art: RippleIcon,
     },
   ];

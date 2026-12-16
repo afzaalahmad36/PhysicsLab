@@ -7,6 +7,7 @@ export const ripple = {
   "ripple.title": "Ripple tank",
   "mode.ripples": "Moving water",
   "mode.pattern": "Still pattern",
+  "mode.measure": "Measure",
   "param.separationCm": "Distance between sources (cm)",
   "param.wavelengthCm": "Wavelength (cm)",
   "param.frequencyHz": "Frequency (Hz)",
@@ -14,6 +15,10 @@ export const ripple = {
   "param.probeXCm": "Probe, sideways x (cm)",
   "param.probeYCm": "Probe, forward y (cm)",
   "controls.probeHelp": "Tap the water, or drag the ring, to move the probe.",
+  "prediction.start": "Start a prediction",
+  "prediction.locked": "Make your prediction first. The results are hidden until then.",
+  "graph.press": "Press Play to see the graph.",
+  "scene.labelLocked": "Two sources in still water. The waves are shown after you answer.",
   "scene.labelRipples":
     "Water seen from above: circular waves from two sources {separationCm} cm apart, wavelength {wavelengthCm} cm.",
   "scene.labelPattern":
