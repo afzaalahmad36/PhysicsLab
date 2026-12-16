@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phases 4 to 5G and 6A to 6D on main; no phase started.
+Current state: Phases 4 to 5G and 6A to 6E on main; no phase started.
 Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_URL` is a placeholder;
 `TODO-owner` marks owner input (build fails on it once SITE_URL is real). No physics review yet. No phase unasked.
 
