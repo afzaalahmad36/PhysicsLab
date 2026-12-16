@@ -231,4 +231,4 @@ Closed form only, no grid solver, barriers or refraction (owner choice). Measure
 - [x] Stage A: wavelength task, noise model and `lib/measurement/ripple-*` with tests (no UI); the reading is the antinodal line, not the brightest point
 - [x] Stage B: Measure mode at `?mode=measure` (lazy chunk; ripple normal visit 183.4 KB of 190; ripple group 21.1 of 150 KB; core precache 487.4)
 - [x] Stage C: prediction (4 questions) and theory page `/theory/ripple/` (13 checked formulas); ripple normal visit 184.4 KB of 190; ripple group 43.1 of 150 KB; core precache 487.4
-- [ ] Stage D: browser specs and summary
+- [x] Stage D: one-frame specs, final checks (601 browser, 704 site, 311 engine tests), [PHASE_6F_SUMMARY.md](PHASE_6F_SUMMARY.md)
