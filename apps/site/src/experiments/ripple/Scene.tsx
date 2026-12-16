@@ -25,11 +25,15 @@ interface Props {
   mode: Mode;
   timeS: number;
   onProbe(xCm: number, yCm: number): void;
+  /** A question is unanswered: still water, the sources only. */
+  locked?: boolean;
+  /** A committed answer is being watched: the probe stays where it is, like the controls. */
+  fixed?: boolean;
   /** Gets the time taken to compute the field and to draw a frame, for ?debug=1. */
   onTiming?: ((kind: "field" | "frame", ms: number) => void) | undefined;
 }
 
-export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
+export function Scene({ run, params, mode, timeS, onProbe, onTiming, locked = false, fixed = false }: Props) {
   const [containerRef, width, height] = useElementSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bufferRef = useRef<{ canvas: HTMLCanvasElement; image: ImageData } | null>(null);
@@ -67,7 +71,10 @@ export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
     }
     const buffer = bufferRef.current;
     if (!buffer) return;
-    if (mode === "ripples") {
+    if (locked) {
+      // An infinite scale paints every height as the rest level.
+      paintRipples(buffer.image.data, field, 0, Infinity);
+    } else if (mode === "ripples") {
       const phaseRad = 2 * Math.PI * run.wave.frequencyHz * movingS;
       paintRipples(buffer.image.data, field, phaseRad, SCALE_M);
     } else {
@@ -76,7 +83,7 @@ export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
     buffer.canvas.getContext("2d")?.putImageData(buffer.image, 0, 0);
     context.drawImage(buffer.canvas, left, top, widthCm * pxPerCm, heightCm * pxPerCm);
 
-    if (mode === "pattern") {
+    if (mode === "pattern" && !locked) {
       context.strokeStyle = NODAL;
       context.lineWidth = 2;
       context.setLineDash([6, 4]);
@@ -119,13 +126,14 @@ export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
       [PAPER, 5],
       [INK, 2],
     ] as const) {
+      if (locked) break;
       context.strokeStyle = color;
       context.lineWidth = lineWidth;
       circle(px(probeXCm), py(probeYCm), 8);
       context.stroke();
     }
     onTiming?.("frame", performance.now() - start);
-  }, [width, height, run, field, mode, movingS, separationCm, probeXCm, probeYCm]);
+  }, [width, height, run, field, mode, movingS, separationCm, probeXCm, probeYCm, locked]);
 
   const place = (event: MouseEvent) => {
     const box = canvasRef.current?.getBoundingClientRect();
@@ -142,17 +150,17 @@ export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label={t(mode === "ripples" ? "scene.labelRipples" : "scene.labelPattern", {
+        aria-label={t(locked ? "scene.labelLocked" : mode === "ripples" ? "scene.labelRipples" : "scene.labelPattern", {
           separationCm: formatNumber(separationCm, 1),
           wavelengthCm: formatNumber(wavelengthCm, 2),
           lines: run.nodalPathDifferencesM.length,
         })}
         style={{ inlineSize: width, blockSize: height }}
-        onClick={place}
+        onClick={locked || fixed ? undefined : place}
       />
       {/* A finger-sized handle over the probe: only it stops the page from scrolling. The number
           inputs do the same for a keyboard. Physical left and top, as the canvas does not mirror. */}
-      <div
+      {!locked && !fixed && <div
         aria-hidden="true"
         data-testid="probe"
         className={styles.probeHandle}
@@ -161,7 +169,7 @@ export function Scene({ run, params, mode, timeS, onProbe, onTiming }: Props) {
         onPointerMove={(event) => {
           if (event.currentTarget.hasPointerCapture(event.pointerId)) place(event);
         }}
-      />
+      />}
     </div>
   );
 }

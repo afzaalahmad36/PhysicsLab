@@ -15,6 +15,8 @@ const PAGES = [
   "/xx-rtl/lab/spring-mass/?mode=measure",
   "/xx-rtl/theory/waves/",
   "/xx-rtl/lab/waves/?mode=measure",
+  "/xx-rtl/theory/ripple/",
+  "/xx-rtl/lab/ripple/?mode=measure",
 ];
 const LABS = [
   "/xx-rtl/lab/projectile/?mode=guided",

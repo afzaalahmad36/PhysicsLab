@@ -505,12 +505,20 @@ test("the ripple tank: not installed, cached on its first online visit, then wor
         timeout: 15_000,
       })
       .toBe(group.length);
+    expect(group).toEqual(expect.arrayContaining(["/lab/ripple/", "/theory/ripple/"]));
     await server.stop();
 
     await page.goto(`${server.origin}/lab/ripple/?mode=pattern&wavelengthCm=4`);
     await expect(page.getByTestId("results")).toContainText("Nodal lines in the tank: 4");
     await page.getByRole("button", { name: "Play" }).click();
     await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+    // The prediction and Measure chunks and the theory page come from the device too.
+    await page.getByTestId("ask").click();
+    await expect(page.getByTestId("prediction")).toBeVisible();
+    await page.goto(`${server.origin}/lab/ripple/?v=1&mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    await page.goto(`${server.origin}/theory/ripple/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ripple tank interference: the theory");
   } finally {
     await server.stop().catch(() => {});
   }

@@ -24,6 +24,8 @@ export const theoryT = createT({
   "theory.toSpringLab": "Try it in the spring lab",
   "theory.wavesLink": "Waves theory",
   "theory.toWavesLab": "Try it in the waves lab",
+  "theory.rippleLink": "Ripple tank theory",
+  "theory.toRippleLab": "Try it in the ripple tank",
   "theory.breadcrumb": "You are here",
   "theory.crumb": "Theory",
   "theory.onThisPage": "On this page",
