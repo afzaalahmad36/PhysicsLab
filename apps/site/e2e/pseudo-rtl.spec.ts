@@ -27,6 +27,8 @@ const LABS = [
   "/xx-rtl/lab/spring-mass/?mode=advanced",
   "/xx-rtl/lab/waves/?mode=travelling",
   "/xx-rtl/lab/waves/?mode=standing&components=1",
+  "/xx-rtl/lab/ripple/?mode=ripples",
+  "/xx-rtl/lab/ripple/?mode=pattern",
 ];
 
 async function open(page: Page, path: string) {
@@ -151,6 +153,8 @@ test("lab text comes from the catalog: no plain English words are left", async (
     [LABS[7] ?? ""]: [],
     [LABS[8] ?? ""]: [],
     [LABS[9] ?? ""]: [],
+    [LABS[10] ?? ""]: [],
+    [LABS[11] ?? ""]: [],
   });
 });
 
@@ -218,4 +222,20 @@ test("the language picker is shown in the test build and links to the same page"
     (anchors) => anchors.map((a) => a.getAttribute("href")),
   );
   expect(links).toEqual(["/lab/pendulum/", "/xx-rtl/lab/pendulum/"]);
+});
+
+// The tank is a picture of real places, so it must not mirror with the page.
+test("the ripple tank does not mirror right to left: the ring follows a tap", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/ripple/");
+  const canvas = page.locator("main canvas[role=img]");
+  const area = (await canvas.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  const tap = { x: area.width * 0.75, y: area.height * 0.4 };
+  await canvas.click({ position: tap });
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("probeXCm"))).toBeGreaterThan(5);
+  await expect
+    .poll(async () => {
+      const ring = (await page.getByTestId("probe").boundingBox()) ?? { x: 0, width: 0 };
+      return Math.abs(ring.x + ring.width / 2 - (area.x + tap.x));
+    })
+    .toBeLessThan(3);
 });

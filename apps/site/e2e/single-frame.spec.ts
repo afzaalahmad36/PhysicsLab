@@ -31,6 +31,8 @@ for (const [lab, name, query, control] of [
   ["projectile", "free", "?mode=free", "Speed (m/s)"],
   ["waves", "travelling", "?mode=travelling", "Tension (N)"],
   ["waves", "standing", "?mode=standing", "Tension (N)"],
+  ["ripple", "moving water", "?mode=ripples", "Wavelength (cm)"],
+  ["ripple", "still pattern", "?mode=pattern", "Wavelength (cm)"],
 ] as const) {
   test(`${lab}, ${name}: everything is in one frame at 1280 x 720`, async ({ page }) => {
     await page.goto(`/lab/${lab}/${query}`);
@@ -88,6 +90,8 @@ for (const scheme of ["light", "dark"] as const) {
       "projectile/?mode=free",
       "waves/?mode=travelling",
       "waves/?mode=standing&components=1",
+      "ripple/?mode=ripples",
+      "ripple/?mode=pattern",
     ]) {
       await page.goto(`/lab/${url}`);
       await expect(page.getByTestId("timeline")).toBeVisible();

@@ -77,6 +77,35 @@ test("waves: loads, changes a parameter, plays, and the URL reopens the same sta
   await expect(page.getByRole("spinbutton", { name: "Tension (N)" })).toHaveValue("40");
 });
 
+test("ripple tank: draws the water, changes a parameter, plays, and the URL reopens", async ({
+  page,
+}) => {
+  await page.goto("/lab/ripple/?mode=ripples");
+  await expect(page.getByTestId("timeline")).toBeVisible();
+  // The water is drawn from pixel data: it is not one flat colour.
+  await expect
+    .poll(() =>
+      page.locator("main canvas[role=img]").evaluate((element) => {
+        const c = element as HTMLCanvasElement;
+        const row = c.getContext("2d")?.getImageData(0, Math.round(c.height / 2), c.width, 1).data;
+        return new Set(row).size;
+      }),
+    )
+    .toBeGreaterThan(20);
+  const wavelength = page.getByRole("spinbutton", { name: "Wavelength (cm)" });
+  await wavelength.fill("4");
+  await wavelength.press("Enter");
+  await expect(page.getByTestId("results")).toContainText("Wave speed 4.00 cm/s");
+  await expect(page).toHaveURL(/wavelengthCm=4/);
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect.poll(() => timelineValue(page)).toBeGreaterThan(0.3);
+  await page.getByRole("button", { name: "Pause" }).click();
+
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByRole("spinbutton", { name: "Wavelength (cm)" })).toHaveValue("4");
+});
+
 test("a theory page renders its formulas", async ({ page }) => {
   await page.goto("/theory/pendulum/");
   await expect(page.locator(".katex").first()).toBeVisible();

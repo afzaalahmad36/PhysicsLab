@@ -223,4 +223,4 @@ Closed form only, no grid solver, barriers or refraction (owner choice). Measure
 
 - [x] Stage A: validation note, engine and tests (no site changes)
 - [x] Stage B: lab at `/lab/ripple/` (moving water and still pattern, probe), ADR-016; JS about 183 KB; ripple group 13.6 of 150 KB; core precache 487.4 (report above 490)
-- [ ] Stage C: browser, budget, offline, axe and pseudo-RTL specs, summary
+- [x] Stage C: browser, budget, offline, axe, one-frame, pseudo-RTL and cross-browser specs; [summary](PHASE_6E_SUMMARY.md)
