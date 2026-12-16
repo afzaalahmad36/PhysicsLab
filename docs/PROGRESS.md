@@ -229,6 +229,6 @@ Closed form only, no grid solver, barriers or refraction (owner choice). Measure
 ## Phase 6F: ripple tank Measure, prediction and theory
 
 - [x] Stage A: wavelength task, noise model and `lib/measurement/ripple-*` with tests (no UI); the reading is the antinodal line, not the brightest point
-- [ ] Stage B: Measure mode
+- [x] Stage B: Measure mode at `?mode=measure` (lazy chunk; ripple normal visit 183.4 KB of 190; ripple group 21.1 of 150 KB; core precache 487.4)
 - [ ] Stage C: prediction questions and theory page
 - [ ] Stage D: browser specs and summary

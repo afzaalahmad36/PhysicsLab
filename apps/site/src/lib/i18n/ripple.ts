@@ -7,6 +7,7 @@ export const ripple = {
   "ripple.title": "Ripple tank",
   "mode.ripples": "Moving water",
   "mode.pattern": "Still pattern",
+  "mode.measure": "Measure",
   "param.separationCm": "Distance between sources (cm)",
   "param.wavelengthCm": "Wavelength (cm)",
   "param.frequencyHz": "Frequency (Hz)",

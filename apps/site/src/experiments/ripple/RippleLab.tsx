@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { formatNumber } from "../../lib/format";
 import { rippleT as t } from "../../lib/i18n/ripple";
@@ -27,6 +27,9 @@ import { resultText, resultTiles } from "./results";
 import { runRipple } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
+
+// Measure mode is its own chunk, downloaded only when the student enters it.
+const MeasureView = lazy(() => import("./measure/MeasureView"));
 
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
@@ -56,7 +59,8 @@ export function RippleLab() {
     const debug = new URLSearchParams(search).get("debug") === "1";
     setState({ ...parseUrlState(search), edited: false, debug });
   }, []);
-  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && state.mode !== "measure" ? serializeUrlState(state) : null);
 
   const { mode, params } = state ?? DEFAULT_STATE;
   const run = useMemo(() => runRipple(params), [JSON.stringify(params)]);
@@ -66,7 +70,7 @@ export function RippleLab() {
 
   const change = (next: Partial<State>) => {
     const updated: State = { ...state, ...next, versionMismatch: false, edited: true };
-    if (waveKey(updated.params) !== waveKey(params)) playback.reset();
+    if (waveKey(updated.params) !== waveKey(params) || updated.mode === "measure") playback.reset();
     setState(updated);
   };
   const setParams = (input: Partial<Record<ParamName, unknown>>) => {
@@ -84,6 +88,18 @@ export function RippleLab() {
       onSelect={(next) => change({ mode: next })}
     />
   );
+  if (mode === "measure") {
+    return (
+      <div className={`${styles.lab} ${styles.standard}`}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
+
   const controls = (
     <fieldset className={styles.plain}>
       {PARAM_NAMES.map((name) => (

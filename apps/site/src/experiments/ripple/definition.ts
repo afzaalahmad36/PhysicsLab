@@ -35,8 +35,8 @@ export function parseParams(input: Partial<Record<ParamName, unknown>>): Params 
 
 export const DEFAULT_PARAMS: Params = parseParams({});
 
-/** The moving water, or the time-averaged pattern with its nodal lines. */
-export const MODES = ["ripples", "pattern"] as const;
+/** The moving water, the time-averaged pattern with its nodal lines, or the wavelength task. */
+export const MODES = ["ripples", "pattern", "measure"] as const;
 export type Mode = (typeof MODES)[number];
 export const modeSchema = z.catch(z.enum(MODES), "ripples");
 
