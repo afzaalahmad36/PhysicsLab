@@ -41,6 +41,16 @@ export {
   type TravellingWaveParams,
   type TravellingWaveQuantities,
 } from "./models/string-waves";
+export {
+  RIPPLE_CORE_RADIUS_M,
+  rippleDisplacementM,
+  rippleLineXM,
+  ripplePoint,
+  rippleQuantities,
+  type RippleParams,
+  type RipplePoint,
+  type RippleQuantities,
+} from "./models/ripple-tank";
 export { simulate } from "./simulate";
 export { steppers, type NumericalSolverId, type Stepper } from "./solvers";
 export type {
