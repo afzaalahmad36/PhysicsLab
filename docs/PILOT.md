@@ -110,7 +110,7 @@ Would assign it: yes / maybe / no   Why: ____   Offered to review physics: yes /
 ## (d) Physics review list
 
 The reviewer should be a named teacher or lecturer who did not write the text. Give them
-[REVIEW_PACKET.md](REVIEW_PACKET.md): it contains every item below, generated from the source, so it can be read
+[REVIEW_PACKET.md](REVIEW_PACKET.md) and the cover note [REVIEW_COVER_NOTE.md](REVIEW_COVER_NOTE.md) (all five labs): it contains every item below, generated from the source, so it can be read
 without running the app. Tick items here as they are reviewed; paths are from the repository root.
 The reviewer's name and date go in the `reviewer` and `lastReviewed` lines of each theory page's frontmatter
 only after they agree, and `reviewStatus` is changed only then.
