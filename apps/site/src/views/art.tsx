@@ -145,3 +145,28 @@ export function PendulumIcon() {
     </svg>
   );
 }
+
+export function CircuitIcon() {
+  return (
+    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+      <path stroke="var(--screen-grid)" d={grid(320, 150, 32)} />
+      <path
+        d="M60 112V30H120M200 30H260V112H60"
+        fill="none"
+        stroke="var(--screen-label)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M120 30H132L138 14L150 46L162 14L174 46L186 14L192 30H200"
+        fill="none"
+        stroke="var(--screen-trace)"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <path d="M44 74H76M52 88H68" stroke="var(--screen-alt)" strokeWidth="3" />
+      <path d="M92 24L104 30L92 36Z" fill="var(--screen-bob)" />
+    </svg>
+  );
+}
