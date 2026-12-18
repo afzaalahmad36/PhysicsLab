@@ -8,6 +8,8 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import ts from "typescript";
+import { PROMPTS as CIRCUIT_PROMPTS } from "../src/experiments/circuit/prediction/prompts";
+import { circuitTheoryValues } from "../src/experiments/circuit/theory-values";
 import { PROMPTS as PENDULUM_PROMPTS } from "../src/experiments/pendulum/prediction/prompts";
 import { smallAngleTable, theoryValues } from "../src/experiments/pendulum/theory-values";
 import { CHALLENGES } from "../src/experiments/projectile/challenges/definitions";
@@ -22,6 +24,7 @@ import { wavesTheoryValues } from "../src/experiments/waves/theory-values";
 import { fillPlaceholders } from "../src/lib/content/render";
 import { formatNumber } from "../src/lib/format";
 import { challengeT } from "../src/lib/i18n/challenges";
+import { predictionT as circuitPredictionT } from "../src/lib/i18n/circuit-prediction";
 import { predictionT as pendulumPredictionT } from "../src/lib/i18n/pendulum-prediction";
 import { predictionT as projectilePredictionT } from "../src/lib/i18n/prediction";
 import { predictionT as springPredictionT } from "../src/lib/i18n/spring-mass-prediction";
@@ -40,6 +43,7 @@ const CATALOGS: readonly { file: string; title: string; note: string }[] = [
   { file: "src/lib/i18n/circuit.ts", title: "Circuit lab", note: "Ohm's law, series and parallel: controls, results, diagram, graph, data tables." },
   { file: "src/lib/i18n/ripple-measure.ts", title: "Ripple tank: Measure mode", note: "Wavelength task, fit, reveal, CSV." },
   { file: "src/lib/i18n/circuit-measure.ts", title: "Circuit lab: Measure mode", note: "Resistance task, fit, reveal, CSV." },
+  { file: "src/lib/i18n/circuit-prediction.ts", title: "Circuit lab: prediction text", note: "Questions, options, explanations, feedback." },
   { file: "src/lib/i18n/ripple-prediction.ts", title: "Ripple tank: prediction text", note: "Questions, options, explanations, feedback." },
   { file: "src/lib/i18n/waves-measure.ts", title: "Waves lab: Measure mode", note: "Resonance task, fit, reveal, CSV." },
   { file: "src/lib/i18n/measure.ts", title: "Projectile lab: Measure mode", note: "Instruments, tasks, fit, reveal." },
@@ -64,6 +68,7 @@ const THEORY: readonly { file: string; title: string; values: () => Record<strin
   { file: "src/content/en/theory/spring-mass.md", title: "Mass on a spring", values: springTheoryValues },
   { file: "src/content/en/theory/waves.md", title: "Waves on a string", values: wavesTheoryValues },
   { file: "src/content/en/theory/ripple.md", title: "Ripple tank interference", values: rippleTheoryValues },
+  { file: "src/content/en/theory/circuit.md", title: "Ohm's law and simple circuits", values: circuitTheoryValues },
 ];
 
 /** The text of a string literal, or of literals joined with `+`; undefined for anything else. */
@@ -101,6 +106,7 @@ const SOURCES = {
   spring: { file: "apps/site/src/experiments/spring-mass/prediction/prompts.ts", t: springPredictionT },
   waves: { file: "apps/site/src/experiments/waves/prediction/prompts.ts", t: wavesPredictionT },
   ripple: { file: "apps/site/src/experiments/ripple/prediction/prompts.ts", t: ripplePredictionT },
+  circuit: { file: "apps/site/src/experiments/circuit/prediction/prompts.ts", t: circuitPredictionT },
 } as const;
 
 interface AnyPrompt {
@@ -237,6 +243,12 @@ export function buildPacket(): string {
     ...predictions(
       "ripple",
       RIPPLE_PROMPTS.map((p) => ({ ...p, type: "choice", evidence: () => [p.evidence()] })),
+    ),
+    "### Circuit lab",
+    "",
+    ...predictions(
+      "circuit",
+      CIRCUIT_PROMPTS.map((p) => ({ ...p, type: "choice", evidence: () => [p.evidence()] })),
     ),
     "## 2. Challenges (projectile lab)",
     "",

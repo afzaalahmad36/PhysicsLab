@@ -27,6 +27,13 @@ export const circuit = {
     "Circuit diagram: a source of {voltage} joined to two resistors in series, {r1} and {r2}. The current is {current} through both.",
   "scene.labelParallel":
     "Circuit diagram: a source of {voltage} joined to two resistors in parallel, {r1} and {r2}. The currents are {i1} and {i2}.",
+  "scene.lockedSingle": "Circuit diagram: a source of {voltage} joined to one resistor of {r1}.",
+  "scene.lockedSeries":
+    "Circuit diagram: a source of {voltage} joined to two resistors in series, {r1} and {r2}.",
+  "scene.lockedParallel":
+    "Circuit diagram: a source of {voltage} joined to two resistors in parallel, {r1} and {r2}.",
+  "prediction.start": "Start a prediction",
+  "prediction.locked": "Make your prediction first. The results are hidden until then.",
   "results.resistance": "Total resistance",
   "results.current": "Current",
   "results.power": "Power",

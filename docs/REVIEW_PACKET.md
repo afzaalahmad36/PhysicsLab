@@ -390,6 +390,80 @@ Answer: computed from the engine.
 
 **Explanation:** A path difference of a whole number of wavelengths puts the waves in step. A whole number and a half puts them opposite. It is not perfectly still, because the nearer source's wave is a little higher.
 
+### Circuit lab
+
+#### Question 1 (`doubled-voltage`)
+
+Source: `apps/site/src/experiments/circuit/prediction/prompts.ts`. Starting setup the student watches: sourceVoltageV = 12, resistor1Ohm = 20, resistor2Ohm = 30.
+
+**Question:** A 6 V source drives a current through one resistor of 20 Ω. The source is changed to 12 V. What happens to the current?
+
+- **Correct:** It doubles (`double`)
+- It becomes four times as big (`four`)
+- It stays the same (`same`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- At 6 V the current is 0.300 A. At 12 V it is 0.600 A.
+
+**Explanation:** For a resistor that obeys Ohm’s law, I = V/R. The resistance stays the same, so the current is proportional to the voltage: twice the voltage, twice the current. Four times as big would be the power, which goes as V².
+
+#### Question 2 (`second-in-series`)
+
+Source: `apps/site/src/experiments/circuit/prediction/prompts.ts`. Starting setup the student watches: sourceVoltageV = 6, resistor1Ohm = 20, resistor2Ohm = 30.
+
+**Question:** One resistor of 20 Ω is joined to a 6 V source. A second resistor of 30 Ω is added in series with it. What happens to the current from the source?
+
+- It gets larger (`larger`)
+- **Correct:** It gets smaller (`smaller`)
+- It stays the same (`same`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- One resistor: 0.300 A. Both in series, 50.0 Ω in all: 0.120 A.
+
+**Explanation:** Resistors in series add: the total resistance is R₁ + R₂, larger than before. The source’s voltage is the same, so by I = V/R the current is smaller. The extra resistor makes it harder for charge to get round the loop.
+
+#### Question 3 (`second-in-parallel`)
+
+Source: `apps/site/src/experiments/circuit/prediction/prompts.ts`. Starting setup the student watches: sourceVoltageV = 6, resistor1Ohm = 20, resistor2Ohm = 30.
+
+**Question:** One resistor of 20 Ω is joined to a 6 V source. A second resistor of 30 Ω is added beside it, in parallel. How does the total resistance of the two compare with the resistors?
+
+- **Correct:** It is less than either resistor (`less`)
+- It is between the two resistors (`between`)
+- It is the two added together (`sum`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- 20 Ω and 30 Ω in parallel have a total resistance of 12.0 Ω. Added together they would be 50.0 Ω.
+
+**Explanation:** A second path gives the charge more ways to get round, so the source can push more current: the total resistance goes down. In parallel 1/R = 1/R₁ + 1/R₂, and that is always less than the smaller resistor.
+
+#### Question 4 (`series-power`)
+
+Source: `apps/site/src/experiments/circuit/prediction/prompts.ts`. Starting setup the student watches: sourceVoltageV = 6, resistor1Ohm = 20, resistor2Ohm = 30.
+
+**Question:** Two resistors, 20 Ω and 30 Ω, are in series across a 6 V source. Which one turns more electrical energy into heat each second?
+
+- The {r1} Ω resistor (`first`)
+- **Correct:** The {r2} Ω resistor (`second`)
+- Both the same (`equal`)
+
+Answer: computed from the engine.
+
+**What the run showed (evidence lines):**
+
+- The current is 0.120 A through both. The 20 Ω resistor uses 0.288 W; the 30 Ω resistor uses 0.432 W.
+
+**Explanation:** In series the same current passes through both, and the power in a resistor is P = I²R. With the same I, the larger resistance has the larger power. In parallel it would be the other way round, because the voltage is the same and P = V²/R.
+
 ## 2. Challenges (projectile lab)
 
 #### Hit the target (`target-40`)
@@ -708,6 +782,11 @@ Source: `apps/site/src/lib/i18n/circuit.ts`. Ohm's law, series and parallel: con
 | `scene.labelSingle` | Circuit diagram: a source of {voltage} joined to one resistor of {r1}. The current is {current}. |
 | `scene.labelSeries` | Circuit diagram: a source of {voltage} joined to two resistors in series, {r1} and {r2}. The current is {current} through both. |
 | `scene.labelParallel` | Circuit diagram: a source of {voltage} joined to two resistors in parallel, {r1} and {r2}. The currents are {i1} and {i2}. |
+| `scene.lockedSingle` | Circuit diagram: a source of {voltage} joined to one resistor of {r1}. |
+| `scene.lockedSeries` | Circuit diagram: a source of {voltage} joined to two resistors in series, {r1} and {r2}. |
+| `scene.lockedParallel` | Circuit diagram: a source of {voltage} joined to two resistors in parallel, {r1} and {r2}. |
+| `prediction.start` | Start a prediction |
+| `prediction.locked` | Make your prediction first. The results are hidden until then. |
 | `results.resistance` | Total resistance |
 | `results.current` | Current |
 | `results.power` | Power |
@@ -886,6 +965,46 @@ Source: `apps/site/src/lib/i18n/circuit-measure.ts`. Resistance task, fit, revea
 | `csv.column.set` | set V (V) |
 | `csv.column.voltage` | voltmeter V (V) |
 | `csv.column.current` | ammeter I (mA) |
+
+### Circuit lab: prediction text
+
+Source: `apps/site/src/lib/i18n/circuit-prediction.ts`. Questions, options, explanations, feedback.
+
+| Key | Text |
+|---|---|
+| `prediction.title` | Predict first |
+| `prediction.why` | Explanation |
+| `prediction.commit` | Lock in my answer |
+| `prediction.close` | Close the question |
+| `prediction.next` | Next question |
+| `prediction.yours` | Your prediction: {answer} |
+| `prediction.actual` | Result: {answer} |
+| `prediction.correct` | You were right. |
+| `prediction.wrong` | Not this time. |
+| `voltage.question` | A {before} V source drives a current through one resistor of {r} Ω. The source is changed to {after} V. What happens to the current? |
+| `voltage.double` | It doubles |
+| `voltage.four` | It becomes four times as big |
+| `voltage.same` | It stays the same |
+| `voltage.evidence` | At {before} V the current is {currentBefore}. At {after} V it is {currentAfter}. |
+| `voltage.explanation` | For a resistor that obeys Ohm’s law, I = V/R. The resistance stays the same, so the current is proportional to the voltage: twice the voltage, twice the current. Four times as big would be the power, which goes as V². |
+| `series.question` | One resistor of {r1} Ω is joined to a {v} V source. A second resistor of {r2} Ω is added in series with it. What happens to the current from the source? |
+| `series.larger` | It gets larger |
+| `series.smaller` | It gets smaller |
+| `series.same` | It stays the same |
+| `series.evidence` | One resistor: {currentBefore}. Both in series, {total} in all: {currentAfter}. |
+| `series.explanation` | Resistors in series add: the total resistance is R₁ + R₂, larger than before. The source’s voltage is the same, so by I = V/R the current is smaller. The extra resistor makes it harder for charge to get round the loop. |
+| `parallel.question` | One resistor of {r1} Ω is joined to a {v} V source. A second resistor of {r2} Ω is added beside it, in parallel. How does the total resistance of the two compare with the resistors? |
+| `parallel.less` | It is less than either resistor |
+| `parallel.between` | It is between the two resistors |
+| `parallel.sum` | It is the two added together |
+| `parallel.evidence` | {r1} Ω and {r2} Ω in parallel have a total resistance of {total}. Added together they would be {sum}. |
+| `parallel.explanation` | A second path gives the charge more ways to get round, so the source can push more current: the total resistance goes down. In parallel 1/R = 1/R₁ + 1/R₂, and that is always less than the smaller resistor. |
+| `power.question` | Two resistors, {r1} Ω and {r2} Ω, are in series across a {v} V source. Which one turns more electrical energy into heat each second? |
+| `power.first` | The {r1} Ω resistor |
+| `power.second` | The {r2} Ω resistor |
+| `power.equal` | Both the same |
+| `power.evidence` | The current is {current} through both. The {r1} Ω resistor uses {power1}; the {r2} Ω resistor uses {power2}. |
+| `power.explanation` | In series the same current passes through both, and the power in a resistor is P = I²R. With the same I, the larger resistance has the larger power. In parallel it would be the other way round, because the voltage is the same and P = V²/R. |
 
 ### Ripple tank: prediction text
 
@@ -1531,6 +1650,8 @@ Source: `apps/site/src/lib/i18n/theory.ts`. Banner, table headings, labels.
 | `theory.toWavesLab` | Try it in the waves lab |
 | `theory.rippleLink` | Ripple tank theory |
 | `theory.toRippleLab` | Try it in the ripple tank |
+| `theory.circuitLink` | Circuit theory |
+| `theory.toCircuitLab` | Try it in the circuit lab |
 | `theory.breadcrumb` | You are here |
 | `theory.crumb` | Theory |
 | `theory.onThisPage` | On this page |
@@ -2906,4 +3027,195 @@ In real water a higher frequency does change the wavelength, and that moves them
 brightest point is a little to one side.
 
 **"$x = m\lambda L/d$ is always right."** It holds only for small angles.
+````
+
+### Ohm's law and simple circuits
+
+Source: `apps/site/src/content/en/theory/circuit.md` (Markdown; formulas are LaTeX between `$` signs; numbers are the ones the page shows, computed by the engine).
+
+````markdown
+---
+title: "Ohm's law and simple circuits: the theory"
+author: "Afzaal Ahmad"
+reviewer: "Afzaal Ahmad"
+lastReviewed: "never"
+reviewStatus: "draft, not independently reviewed"
+syllabus:
+  - TODO-verify-punjab
+  - TODO-verify-federal
+  - TODO-verify-cambridge
+references:
+  - "TODO-verify: a textbook section on current electricity and Ohm's law."
+  - "TODO-verify: a textbook section on resistors in series and in parallel."
+  - "TODO-verify: a source for Kirchhoff's two rules."
+---
+
+## The question
+
+A battery is joined to a resistor, and a current flows. How big is it? What changes when a second resistor is
+added, one after the other or side by side? And how can the readings of a voltmeter and an ammeter be used to
+find a resistance?
+
+## Assumptions
+
+The results on this page are true only for a simple model:
+
+- The source is **ideal**: its voltage $V$ stays the same whatever current it supplies. A real battery has some
+  resistance of its own, so its terminal voltage falls a little as the current rises.
+- Every resistor is **ohmic**: its resistance $R$ is fixed. A real resistor warms up and its resistance changes a
+  little. A lamp or a diode is not ohmic at all.
+- The wires and the ammeter have no resistance, and the voltmeter takes no current.
+- The circuit has settled: nothing changes with time. Current is the conventional current, from the positive
+  terminal round to the negative one.
+
+## Derivation
+
+### 1. One resistor
+
+The voltage across an ohmic resistor and the current through it are proportional:
+
+<!-- formula: ohm -->
+
+$$
+V = IR \qquad\text{so}\qquad I = \frac{V}{R}
+$$
+
+A graph of $I$ against $V$ is a straight line through the origin, and its slope is $1/R$. This is a statement
+about the resistor, not a law of nature: it fails whenever the resistance changes with the current.
+
+The resistor turns electrical energy into heat at the rate:
+
+<!-- formula: power -->
+
+$$
+P = VI = I^2 R = \frac{V^2}{R}
+$$
+
+### 2. Two resistors in series
+
+In series the resistors follow one another with no branch between them. Charge cannot pile up in a wire, so the
+same current passes through both:
+
+<!-- formula: series-current -->
+
+$$
+I = I_1 = I_2
+$$
+
+The voltages add up to the source's, which is Kirchhoff's loop rule:
+
+<!-- formula: series-voltage -->
+
+$$
+V = V_1 + V_2
+$$
+
+Dividing by the current, with $V_1 = IR_1$ and $V_2 = IR_2$, gives the total resistance:
+
+<!-- formula: series-resistance -->
+
+$$
+R = R_1 + R_2
+$$
+
+The source's voltage is shared in proportion to the resistances:
+
+<!-- formula: series-divider -->
+
+$$
+V_1 = V\,\frac{R_1}{R_1 + R_2}
+$$
+
+### 3. Two resistors in parallel
+
+In parallel each resistor is joined straight across the source, so both have the whole voltage:
+
+<!-- formula: parallel-voltage -->
+
+$$
+V = V_1 = V_2
+$$
+
+The currents add up to the source's, which is Kirchhoff's junction rule:
+
+<!-- formula: parallel-current -->
+
+$$
+I = I_1 + I_2
+$$
+
+Dividing by the voltage, with $I_1 = V/R_1$ and $I_2 = V/R_2$, gives the total resistance:
+
+<!-- formula: parallel-resistance -->
+
+$$
+\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2} \qquad\text{so}\qquad R = \frac{R_1 R_2}{R_1 + R_2}
+$$
+
+This is always less than the smaller of the two. The current divides in the inverse proportion to the
+resistances:
+
+<!-- formula: parallel-divider -->
+
+$$
+I_1 = I\,\frac{R_2}{R_1 + R_2}
+$$
+
+### 4. Where the energy goes
+
+The source delivers $VI$. In both layouts this equals the sum of the powers in the resistors:
+
+<!-- formula: energy -->
+
+$$
+VI = P_1 + P_2
+$$
+
+This is conservation of energy. In series, with the same current, the larger resistance has the larger power
+($P = I^2R$). In parallel, with the same voltage, the smaller resistance has the larger power ($P = V^2/R$).
+
+### 5. Measuring a resistance
+
+Set the source to several voltages and read the voltmeter and the ammeter each time. Plot the current against
+the voltage. Ohm's law makes it a straight line through the origin, so:
+
+<!-- formula: measure -->
+
+$$
+R = \frac{1}{\text{slope}}
+$$
+
+This is what the lab's Measure mode does. The ammeter is the less exact meter, so the current goes on the
+vertical axis, where an error in a reading does not pull the slope off.
+
+## Worked example
+
+A 9 V source is joined to resistors of 47 Ω and 68 Ω.
+
+**Only the first.** $I = V/R_1 = 0.191\ \mathrm{A}$, and $P = VI = 1.72\ \mathrm{W}$.
+
+**In series.** The total resistance is 115 Ω, so $I = 0.0783\ \mathrm{A}$ through both. The
+voltages are 3.68 V and 5.32 V, which add up to 9 V. The powers are
+0.288 W and 0.416 W, and the source delivers 0.704 W.
+
+**In parallel.** The total resistance is 27.79 Ω. The currents are 0.191 A and
+0.132 A, which add up to 0.324 A, and the source delivers 2.91 W.
+
+The numbers shown are rounded. The calculations use the unrounded values.
+
+## Common misconceptions
+
+**"A resistor uses up the current."** The same current leaves a resistor as enters it. What is used up is
+energy: each charge gives some of its energy to the resistor as heat.
+
+**"Adding a resistor always raises the total resistance."** Only in series. A second resistor in parallel gives
+the current another path, and the total goes down, below either resistor.
+
+**"The source supplies a fixed current."** An ideal source fixes the voltage. The current is whatever the
+circuit lets through, $V/R$.
+
+**"In series the bigger resistor gets less of the voltage."** It gets more, in proportion to its resistance.
+
+**"Ohm's law holds for every component."** It holds for an ohmic resistor. A lamp's resistance rises as it heats, so
+its graph is not a straight line.
 ````

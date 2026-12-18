@@ -22,21 +22,20 @@ function Resistor({
   run,
   cx,
   vertical,
+  locked,
 }: {
   index: number;
   run: CircuitRun;
+  /** An unanswered question: only the name and the resistance. */
+  locked: boolean;
   /** Horizontal: the middle on the top wire. Vertical: the x of its branch. */
   cx: number;
   vertical: boolean;
 }) {
   const r = run.solution.resistors[index];
   if (!r) return null;
-  const lines = [
-    t("scene.resistor", { n: index + 1, value: ohms(r.resistanceOhm) }),
-    volts(r.voltageV),
-    amperes(r.currentA),
-    watts(r.powerW),
-  ];
+  const name = t("scene.resistor", { n: index + 1, value: ohms(r.resistanceOhm) });
+  const lines = locked ? [name] : [name, volts(r.voltageV), amperes(r.currentA), watts(r.powerW)];
   const symbol = (
     <path
       d={ZIGZAG}
@@ -66,11 +65,21 @@ function Resistor({
   );
 }
 
-export function Scene({ run }: { run: CircuitRun }) {
+export function Scene({ run, locked = false }: { run: CircuitRun; locked?: boolean }) {
   const { layout, sourceVoltageV } = run.circuit;
   const [a, b] = run.solution.resistors;
   const label = t(
-    layout === "single" ? "scene.labelSingle" : layout === "series" ? "scene.labelSeries" : "scene.labelParallel",
+    locked
+      ? layout === "single"
+        ? "scene.lockedSingle"
+        : layout === "series"
+          ? "scene.lockedSeries"
+          : "scene.lockedParallel"
+      : layout === "single"
+        ? "scene.labelSingle"
+        : layout === "series"
+          ? "scene.labelSeries"
+          : "scene.labelParallel",
     {
       voltage: volts(sourceVoltageV),
       r1: ohms(run.circuit.resistor1Ohm),
@@ -97,20 +106,20 @@ export function Scene({ run }: { run: CircuitRun }) {
           {t("scene.source", { value: volts(sourceVoltageV) })}
         </text>
         {/* The conventional current leaves the + side and goes round the top. */}
-        {run.solution.totalCurrentA > 0 && (
+        {!locked && run.solution.totalCurrentA > 0 && (
           <path d={`M${LEFT + 22} ${TOP - 6}L${LEFT + 34} ${TOP}L${LEFT + 22} ${TOP + 6}Z`} fill="var(--screen-bob)" />
         )}
-        {layout === "single" && <Resistor index={0} run={run} cx={175} vertical={false} />}
+        {layout === "single" && <Resistor index={0} run={run} cx={175} vertical={false} locked={locked} />}
         {layout === "series" && (
           <>
-            <Resistor index={0} run={run} cx={130} vertical={false} />
-            <Resistor index={1} run={run} cx={235} vertical={false} />
+            <Resistor index={0} run={run} cx={130} vertical={false} locked={locked} />
+            <Resistor index={1} run={run} cx={235} vertical={false} locked={locked} />
           </>
         )}
         {layout === "parallel" && (
           <>
-            <Resistor index={0} run={run} cx={140} vertical />
-            <Resistor index={1} run={run} cx={225} vertical />
+            <Resistor index={0} run={run} cx={140} vertical locked={locked} />
+            <Resistor index={1} run={run} cx={225} vertical locked={locked} />
           </>
         )}
       </svg>

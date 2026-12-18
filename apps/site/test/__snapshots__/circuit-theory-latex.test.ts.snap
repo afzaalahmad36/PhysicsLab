@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`circuit theory page LaTeX > is unchanged since it was last proofread 1`] = `
+{
+  "energy": "VI = P_1 + P_2",
+  "measure": "R = \\frac{1}{\\text{slope}}",
+  "ohm": "V = IR \\qquad\\text{so}\\qquad I = \\frac{V}{R}",
+  "parallel-current": "I = I_1 + I_2",
+  "parallel-divider": "I_1 = I\\,\\frac{R_2}{R_1 + R_2}",
+  "parallel-resistance": "\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} \\qquad\\text{so}\\qquad R = \\frac{R_1 R_2}{R_1 + R_2}",
+  "parallel-voltage": "V = V_1 = V_2",
+  "power": "P = VI = I^2 R = \\frac{V^2}{R}",
+  "series-current": "I = I_1 = I_2",
+  "series-divider": "V_1 = V\\,\\frac{R_1}{R_1 + R_2}",
+  "series-resistance": "R = R_1 + R_2",
+  "series-voltage": "V = V_1 + V_2",
+}
+`;
