@@ -51,6 +51,15 @@ export {
   type RipplePoint,
   type RippleQuantities,
 } from "./models/ripple-tank";
+export {
+  circuitSweepCurrentA,
+  circuitTotalResistanceOhm,
+  solveCircuit,
+  type CircuitLayout,
+  type CircuitParams,
+  type CircuitSolution,
+  type ResistorState,
+} from "./models/circuit";
 export { simulate } from "./simulate";
 export { steppers, type NumericalSolverId, type Stepper } from "./solvers";
 export type {
