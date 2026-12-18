@@ -29,6 +29,9 @@ We write your name and the date into a page only after you agree.
 | Waves on a string | `theory/waves` | `waves.md` | Small-slope assumption. v = √(T/μ). v = fλ. Standing wave from two opposite waves. Harmonics of a string fixed at both ends (nodes, fₙ = n·v/2L). The four prediction answers. |
 | Ripple tank | `theory/ripple` | `ripple.md` | Two coherent point sources, closed form, no reflection or damping. Path difference: antinodal lines at Δ = mλ, nodal at (m + ½)λ, only where |Δ| is less than the source spacing d. The lines are hyperbolas. The school formula x = mλL/d is a far-field approximation (2.5% low at d = 10 cm, 8.4% at d = 5 cm): check that the page says so. Amplitude falls as 1/√r outside a 5 mm core (marked "verify" in the note: please confirm it is acceptable for a surface wave). In Measure, the reading is the antinodal line, not the brightest point. |
 
+A sixth lab, **Ohm's law and circuits** (`docs/validation/circuit.md`), has no theory page, questions or Measure mode yet, so
+there is little in the packet to read for it: check its page text in section 3 and the note.
+
 ## Items that need a person, not a check
 
 - **Syllabus tags** in `apps/site/src/content/syllabus.ts` are placeholders. We did not invent real codes. Please

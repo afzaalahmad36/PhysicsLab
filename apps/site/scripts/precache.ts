@@ -46,6 +46,7 @@ export interface DeferredLab {
 export const DEFERRED_LABS: readonly DeferredLab[] = [
   { id: "waves", pages: [/^lab\/waves\//, /^theory\/waves\//] },
   { id: "ripple", pages: [/^lab\/ripple\//, /^theory\/ripple\//] },
+  { id: "circuit", pages: [/^lab\/circuit\//] },
 ];
 
 export interface PrecacheGroup {

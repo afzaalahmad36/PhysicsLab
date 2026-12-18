@@ -42,6 +42,20 @@ for (const [lab, name, query, control] of [
   });
 }
 
+for (const mode of ["single", "series", "parallel"]) {
+  test(`circuit, ${mode}: everything is in one frame at 1280 x 720`, async ({ page }) => {
+    await page.goto(`/lab/circuit/?mode=${mode}`);
+    await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    ).toBeLessThanOrEqual(0);
+    await expect(page.locator("main svg[role=img]")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("[data-graph]:visible canvas").first()).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("results")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("spinbutton", { name: "Source voltage (V)" })).toBeInViewport({ ratio: 1 });
+  });
+}
+
 for (const [lab, query] of [
   ["pendulum", "?mode=measure&seed=11"],
   ["projectile", "?mode=measure&seed=4242"],
@@ -111,9 +125,13 @@ for (const scheme of ["light", "dark"] as const) {
       "waves/?mode=standing&components=1",
       "ripple/?mode=ripples",
       "ripple/?mode=pattern",
+      "circuit/?mode=single",
+      "circuit/?mode=series",
+      "circuit/?mode=parallel",
     ]) {
       await page.goto(`/lab/${url}`);
-      await expect(page.getByTestId("timeline")).toBeVisible();
+      // The circuit lab has no time, so no timeline: its diagram is the sign that it has loaded.
+      await expect(page.getByTestId("timeline").or(page.locator("main svg[role=img]"))).toBeVisible();
       await expect(page.locator("[data-graph]:visible canvas")).toHaveCount(1);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(({ id }) => id)).toEqual([]);

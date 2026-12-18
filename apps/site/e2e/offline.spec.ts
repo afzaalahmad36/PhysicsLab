@@ -457,7 +457,7 @@ test("the waves lab: not installed, cached on its first online visit, then works
   }
 });
 
-for (const lab of ["waves", "ripple"]) test(`first visit to the ${lab} lab: what is downloaded, page and worker together`, async ({
+for (const lab of ["waves", "ripple", "circuit"]) test(`first visit to the ${lab} lab: what is downloaded, page and worker together`, async ({
   browser,
 }) => {
   const server = await serve(OUT);
@@ -471,7 +471,8 @@ for (const lab of ["waves", "ripple"]) test(`first visit to the ${lab} lab: what
   try {
     const page = await context.newPage();
     await page.goto(`${server.origin}/lab/${lab}/`);
-    await expect(page.getByTestId("timeline")).toBeVisible();
+    // The circuit lab has no time, so no timeline: its diagram shows that it has loaded.
+    await expect(page.getByTestId("timeline").or(page.locator("main svg[role=img]"))).toBeVisible();
     expect(await workerReady(page)).toBe("activated");
     await page.waitForLoadState("networkidle");
     const files = await Promise.all([...bodies.values()]);
@@ -519,6 +520,36 @@ test("the ripple tank: not installed, cached on its first online visit, then wor
     await expect(page.getByTestId("measure")).toBeVisible();
     await page.goto(`${server.origin}/theory/ripple/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ripple tank interference: the theory");
+  } finally {
+    await server.stop().catch(() => {});
+  }
+});
+
+test("the circuit lab: not installed, cached on its first online visit, then works offline", async ({ page }) => {
+  const circuit = buildPlan(OUT).groups.find((group) => group.id === "circuit");
+  const group = (circuit?.entries ?? []).map((entry) => entry.url);
+  expect(group).toContain("/lab/circuit/");
+  const server = await serve(OUT);
+  try {
+    await page.goto(server.origin + "/");
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    expect((await cachedPaths(page, name)).filter((path) => group.includes(path))).toEqual([]);
+
+    await page.goto(`${server.origin}/lab/circuit/`);
+    await expect
+      .poll(async () => (await cachedPaths(page, name)).filter((p) => group.includes(p)).length, {
+        timeout: 15_000,
+      })
+      .toBe(group.length);
+    await server.stop();
+
+    await page.goto(`${server.origin}/lab/circuit/?mode=parallel&sourceVoltageV=12`);
+    await expect(page.getByTestId("results")).toContainText("0.600 A and 0.400 A");
+    // On a phone the graph is behind a tab.
+    const graphTab = page.getByRole("tab", { name: "Graph" });
+    if (await graphTab.count()) await graphTab.click();
+    await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
   } finally {
     await server.stop().catch(() => {});
   }

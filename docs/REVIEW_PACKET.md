@@ -682,6 +682,49 @@ Source: `apps/site/src/lib/i18n/ripple.ts`. Two sources: controls, results, grap
 | `graph.axis.y` | y (mm) |
 | `debug.times` | Field {fieldMs} ms, frame {frameMs} ms. |
 
+### Circuit lab
+
+Source: `apps/site/src/lib/i18n/circuit.ts`. Ohm's law, series and parallel: controls, results, diagram, graph, data tables.
+
+| Key | Text |
+|---|---|
+| `circuit.title` | Ohm's law and circuits |
+| `mode.single` | One resistor |
+| `mode.series` | In series |
+| `mode.parallel` | In parallel |
+| `param.sourceVoltageV` | Source voltage (V) |
+| `param.resistor1Ohm` | Resistor R₁ (Ω) |
+| `param.resistor2Ohm` | Resistor R₂ (Ω) |
+| `controls.graphHelp` | Tap the graph to set the source voltage. |
+| `unit.volts` | {value} V |
+| `unit.amperes` | {value} A |
+| `unit.milliamperes` | {value} mA |
+| `unit.ohms` | {value} Ω |
+| `unit.watts` | {value} W |
+| `unit.milliwatts` | {value} mW |
+| `scene.source` | {value} |
+| `scene.resistor` | R{n} {value} |
+| `scene.labelSingle` | Circuit diagram: a source of {voltage} joined to one resistor of {r1}. The current is {current}. |
+| `scene.labelSeries` | Circuit diagram: a source of {voltage} joined to two resistors in series, {r1} and {r2}. The current is {current} through both. |
+| `scene.labelParallel` | Circuit diagram: a source of {voltage} joined to two resistors in parallel, {r1} and {r2}. The currents are {i1} and {i2}. |
+| `results.resistance` | Total resistance |
+| `results.current` | Current |
+| `results.power` | Power |
+| `results.off` | The source is at 0 V, so no current flows and no power is used. |
+| `results.single` | The source's {voltage} is across the resistor of {r1}. By Ohm's law the current is I = V/R = {current}. The resistor turns {power} of electrical energy into heat every second. |
+| `results.series` | In series the same current, {current}, passes through both resistors. The total resistance is {total}, the sum of {r1} and {r2}. The source's {voltage} is shared: {v1} across R₁ and {v2} across R₂. The power is {power}. |
+| `results.parallel` | In parallel both resistors have the whole {voltage}. They carry {i1} and {i2}, which add up to {current}. The total resistance is {total}, less than either resistor. The power is {power}. |
+| `results.slope` | The graph is a straight line through the origin: the voltage is proportional to the current. Its slope is the total resistance, {total}. |
+| `table.resistor` | Resistor |
+| `table.r` | R (Ω) |
+| `table.v` | V (V) |
+| `table.i` | I (A) |
+| `table.p` | P (W) |
+| `table.perResistor` | Each resistor |
+| `graph.vi` | Source voltage against current |
+| `graph.axis.current` | I (A) |
+| `graph.axis.voltage` | V (V) |
+
 ### Ripple tank: Measure mode
 
 Source: `apps/site/src/lib/i18n/ripple-measure.ts`. Wavelength task, fit, reveal, CSV.
@@ -1433,6 +1476,7 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 | `nav.springMass` | Spring lab |
 | `nav.waves` | Waves lab |
 | `nav.ripple` | Ripple tank |
+| `nav.circuit` | Circuits |
 | `nav.teacher` | For teachers |
 | `nav.about` | About |
 | `embed.open` | Open in PhysicsLab |
@@ -1472,11 +1516,13 @@ Source: `apps/site/src/lib/i18n/home.ts`. Tagline, lab descriptions, tags and th
 | `home.pendulumSubject` | Mechanics: oscillations |
 | `home.wavesSubject` | Waves: transverse waves |
 | `home.rippleSubject` | Waves: interference |
+| `home.circuitSubject` | Electricity: current and resistance |
 | `home.projectileBlurb` | Launch from any height and find the range, the peak and the time of flight. |
 | `home.pendulumBlurb` | Time the swings, then test how period depends on length and amplitude. |
 | `home.wavesBlurb` | Send a wave along a string, see speed, frequency and wavelength connect, then fix both ends to make standing waves. |
 | `home.springBlurb` | Set a block on a spring moving, and see what mass, stiffness and damping change. |
 | `home.rippleBlurb` | Two sources in shallow water: see where their waves add up and where they cancel. |
+| `home.circuitBlurb` | Change the voltage and the resistors, and see how current, voltage and power follow Ohm's law. |
 | `home.modes` | Modes |
 | `home.open` | Open lab |
 | `home.teachTitle` | For teachers |

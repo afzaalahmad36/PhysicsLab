@@ -888,3 +888,13 @@
     margin-block-end: var(--s2);
   }
 }
+
+/* The circuit diagram is a drawing with its own proportions; the svg fills the box. */
+.circuitScene {
+  aspect-ratio: 340 / 180;
+}
+
+.circuitScene svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
