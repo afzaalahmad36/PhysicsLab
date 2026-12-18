@@ -441,3 +441,54 @@ Noise on, 4000 seeds, the lines m = −2 to 2 at the default setting (`test/ripp
 | --- | --- | --- | --- | --- |
 | 1 (3 d.f.) | 66.0% | 60.9% | 1.26% | 0.99970 |
 | 5 (23 d.f.) | 71.2% | 67.2% | 0.60% | 0.99975 |
+
+## Circuit: find the resistance
+
+Not yet reviewed. One resistor on an ideal source; I = V/R is derived in [circuit.md](circuit.md).
+
+### What is hidden
+
+- **Resistance R:** from the seed, 10 to 1000 Ω in steps of 5. Not shown before the reveal. The true current comes from
+  the engine's `solveCircuit` (single layout).
+
+### Instruments
+
+- **Source voltage:** set by the student, 0.5 to 12 V in steps of 0.5 (0 V gives no information). No noise.
+- **Voltmeter** across the resistor: reading = V + e, e ~ N(0, σ²), σ = 0.02 V, rounded to 0.01 V.
+- **Ammeter:** reading = I + e, e ~ N(0, σ²), σ = 0.005 I + 0.5 mA, rounded to 1 mA. With noise off, e = 0 for both.
+- Each reading is seeded from (seed, V, attempt), on a stream of its own, so the same seed gives the same readings in
+  any order. Readings are **not clamped**: at 0.5 V and 1000 Ω the current is 0.5 mA and a reading can be 0 or
+  negative. Clamping would bias the fit.
+
+### The fit
+
+Plot **I against V** (V is the horizontal axis). The slope is 1/R, so **R = 1/slope** with ΔR = R · Δslope / slope, and
+the intercept should be zero (a check, with its standard error). Same least-squares fit as above, so three distinct
+voltages are needed.
+
+V is on the horizontal axis because the ammeter is the noisy instrument. An error in x pulls a fitted slope towards
+zero and an error in y does not, so putting the voltmeter (σ = 0.02 V) on x and the ammeter on y keeps the estimate
+unbiased. The graph in the lab itself plots V against I; Measure mode does not.
+
+Hand example: R = 200 Ω. At 6 V the ammeter shows 30 mA, at 1 V 5 mA. At 0.5 V the current is 2.5 mA and is rounded.
+With noise off and V = 2, 4, 6, 8, 10, 12 V the fit gives R = 200 Ω exactly and intercept 0.
+
+### What the noise does
+
+The ammeter's error is a fixed 0.5 mA plus 0.5% of the reading, so it matters most at a small current, that is at
+large R and low V. A larger R gives a wider error bar; a higher V helps.
+
+### Measured
+
+Noise on, 4000 seeds, V = 1 to 12 V in 1 V steps, one reading each (`test/circuit-statistics.test.ts`):
+
+| Hidden R | Seeds | R within ΔR | Student t predicts | Median ΔR/R | Mean R / true |
+| --- | --- | --- | --- | --- | --- |
+| 10 to 50 Ω | 187 | 60.4% | 65.9% | 0.44% | 0.99971 |
+| 50 to 200 Ω | 645 | 66.7% | 65.9% | 0.80% | 1.00026 |
+| 200 to 500 Ω | 1221 | 67.4% | 65.9% | 1.84% | 1.00067 |
+| 500 to 1000 Ω | 2011 | 65.6% | 65.9% | 3.63% | 1.00144 |
+
+Noise off, the same 12 voltages: the 1 mA rounding alone gives a worst error of **5.22%** (at R = 940 Ω), because the
+currents are only 1 to 13 mA. A student who uses only low voltages with a large R gets a poor value; that is a
+feature of the task, not a fault.

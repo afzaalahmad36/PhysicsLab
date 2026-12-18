@@ -243,3 +243,12 @@ Steady DC, ideal source, one or two ohmic resistors (single, series, parallel); 
 - [x] Stage B: lab at `/lab/circuit/` (SVG diagram, three layouts, controls, results, V against I graph that sets the voltage when tapped), [ADR-017](adr/ADR-017-static-lab.md), deferred group (11.2 of 150 KB); normal visit 180.7 KB of 190; core precache 488.2 KB (report above 490); `e2e/circuit.spec.ts`
 - [x] Stage C: one-frame, axe light and dark, pseudo-RTL (diagram does not mirror), cross-browser and offline specs; first visit 503.1 KB (limit 650); core precache 488.2 KB, 1.8 KB below the report line; 626 browser, 714 site, 325 engine tests; [PHASE_6G_SUMMARY.md](PHASE_6G_SUMMARY.md)
 - [x] Merged to main (PR #25)
+
+## Phase 6H: circuit lab Measure, prediction and theory
+
+One hidden resistor only (owner choice); no series or parallel task, projector, embed or locks. Theory page joins the circuit deferred group so core precache stays 488.2 KB.
+
+- [x] Stage A: resistance task, meter model and `lib/measurement/circuit-*` with tests (no UI); the fit plots I against V so the noisy ammeter is on y; [measurement.md](validation/measurement.md); 731 site tests
+- [ ] Stage B: Measure mode at `?mode=measure` (lazy chunk)
+- [ ] Stage C: prediction (4 questions) and theory page `/theory/circuit/`
+- [ ] Stage D: one-frame specs, final checks, summary
