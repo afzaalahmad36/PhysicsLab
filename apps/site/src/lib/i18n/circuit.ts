@@ -8,6 +8,7 @@ export const circuit = {
   "mode.single": "One resistor",
   "mode.series": "In series",
   "mode.parallel": "In parallel",
+  "mode.measure": "Measure",
   "param.sourceVoltageV": "Source voltage (V)",
   "param.resistor1Ohm": "Resistor R₁ (Ω)",
   "param.resistor2Ohm": "Resistor R₂ (Ω)",

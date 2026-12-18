@@ -39,6 +39,7 @@ const CATALOGS: readonly { file: string; title: string; note: string }[] = [
   { file: "src/lib/i18n/ripple.ts", title: "Ripple tank", note: "Two sources: controls, results, graph, data table." },
   { file: "src/lib/i18n/circuit.ts", title: "Circuit lab", note: "Ohm's law, series and parallel: controls, results, diagram, graph, data tables." },
   { file: "src/lib/i18n/ripple-measure.ts", title: "Ripple tank: Measure mode", note: "Wavelength task, fit, reveal, CSV." },
+  { file: "src/lib/i18n/circuit-measure.ts", title: "Circuit lab: Measure mode", note: "Resistance task, fit, reveal, CSV." },
   { file: "src/lib/i18n/ripple-prediction.ts", title: "Ripple tank: prediction text", note: "Questions, options, explanations, feedback." },
   { file: "src/lib/i18n/waves-measure.ts", title: "Waves lab: Measure mode", note: "Resonance task, fit, reveal, CSV." },
   { file: "src/lib/i18n/measure.ts", title: "Projectile lab: Measure mode", note: "Instruments, tasks, fit, reveal." },

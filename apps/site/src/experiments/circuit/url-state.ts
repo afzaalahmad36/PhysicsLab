@@ -19,6 +19,8 @@ export const DEFAULT_STATE: LabState = { params: DEFAULT_PARAMS, mode: "series" 
 export interface ParsedUrl extends LabState {
   /** The link was made for a different version of the experiment. */
   versionMismatch: boolean;
+  /** `?mode=measure`: Measure mode, which has no layout of its own. The layout is kept for the way back. */
+  measuring: boolean;
 }
 
 export function parseUrlState(search: string): ParsedUrl {
@@ -29,6 +31,7 @@ export function parseUrlState(search: string): ParsedUrl {
       Object.fromEntries(PARAM_NAMES.map((name) => [name, query.get(name) ?? undefined])),
     ),
     mode: modeSchema.parse(query.get("mode")),
+    measuring: query.get("mode") === "measure",
     versionMismatch: version !== null && version !== String(circuitExperiment.version),
   };
 }

@@ -249,6 +249,6 @@ Steady DC, ideal source, one or two ohmic resistors (single, series, parallel); 
 One hidden resistor only (owner choice); no series or parallel task, projector, embed or locks. Theory page joins the circuit deferred group so core precache stays 488.2 KB.
 
 - [x] Stage A: resistance task, meter model and `lib/measurement/circuit-*` with tests (no UI); the fit plots I against V so the noisy ammeter is on y; [measurement.md](validation/measurement.md); 731 site tests
-- [ ] Stage B: Measure mode at `?mode=measure` (lazy chunk)
+- [x] Stage B: Measure mode at `?mode=measure` (lazy chunk 6.7 of 25 KB; circuit normal visit 181.0 KB of 190; circuit group 18.1 of 150 KB; core precache 488.2 KB, unchanged); `e2e/circuit-measure.spec.ts`; 738 site tests
 - [ ] Stage C: prediction (4 questions) and theory page `/theory/circuit/`
 - [ ] Stage D: one-frame specs, final checks, summary

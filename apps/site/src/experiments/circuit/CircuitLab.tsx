@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Announcer } from "../../lib/Announcer";
 import { circuitT as t } from "../../lib/i18n/circuit";
 import { TABBED_QUERY, useUrlWriter } from "../../lib/lab/browser";
@@ -15,7 +15,6 @@ import {
   PARAM_SPECS,
   parseParams,
   SLIDER_STEPS,
-  type Mode,
   type ParamName,
 } from "./definition";
 import { ResistorTable, SweepTable, VoltageGraph } from "./Graphs";
@@ -24,6 +23,11 @@ import { runCircuit } from "./run";
 import { Scene } from "./Scene";
 import { DEFAULT_STATE, parseUrlState, serializeUrlState, type ParsedUrl } from "./url-state";
 
+// Measure mode is its own chunk, downloaded only when the student enters it.
+const MeasureView = lazy(() => import("./measure/MeasureView"));
+
+const PICKER_MODES = [...MODES, "measure"] as const;
+type PickerMode = (typeof PICKER_MODES)[number];
 const TAB_IDS = ["controls", "graph", "data"] as const;
 type TabId = (typeof TAB_IDS)[number];
 type State = ParsedUrl & {
@@ -41,7 +45,8 @@ export function CircuitLab() {
     // The static page cannot know the query string, so state is set once after mounting.
     setState({ ...parseUrlState(window.location.search), edited: false });
   }, []);
-  useUrlWriter(state?.edited ? serializeUrlState(state) : null);
+  // Measure mode writes its own URL, which must not carry the lab's values.
+  useUrlWriter(state?.edited && !state.measuring ? serializeUrlState(state) : null);
 
   const { mode, params } = state ?? DEFAULT_STATE;
   const run = useMemo(() => runCircuit(params, mode), [JSON.stringify(params), mode]);
@@ -64,12 +69,25 @@ export function CircuitLab() {
 
   const modePicker = (
     <ModePicker
-      modes={MODES}
-      selected={mode}
+      modes={PICKER_MODES}
+      selected={state.measuring ? "measure" : mode}
       label={(id) => t(`mode.${id}`)}
-      onSelect={(next: Mode) => change({ mode: next })}
+      onSelect={(next: PickerMode) =>
+        change(next === "measure" ? { measuring: true } : { mode: next, measuring: false })
+      }
     />
   );
+  if (state.measuring) {
+    return (
+      <div className={`${styles.lab} ${styles.standard}`}>
+        {state.versionMismatch && <p role="alert">{t("lab.versionWarning")}</p>}
+        {modePicker}
+        <Suspense fallback={<p>{t("lab.loading")}</p>}>
+          <MeasureView tabbed={tabbed} />
+        </Suspense>
+      </div>
+    );
+  }
   const controls = (
     <fieldset className={styles.plain}>
       {names.map((name) => (

@@ -14,12 +14,18 @@ describe("circuit URL state", () => {
   });
   it("round-trips, and clamps what a link says", () => {
     const state = { params: parseParams({ sourceVoltageV: 9, resistor1Ohm: 47 }), mode: "parallel" as const };
-    expect(parseUrlState(serializeUrlState(state))).toEqual({ ...state, versionMismatch: false });
+    expect(parseUrlState(serializeUrlState(state))).toEqual({ ...state, versionMismatch: false, measuring: false });
     const odd = parseUrlState("?sourceVoltageV=999&resistor1Ohm=abc&resistor2Ohm=-5&mode=nope&v=9");
     expect(odd.params).toEqual({ sourceVoltageV: 12, resistor1Ohm: 20, resistor2Ohm: 10 });
     expect(odd.mode).toBe("series");
     expect(odd.versionMismatch).toBe(true);
-    expect(parseUrlState("")).toEqual({ ...DEFAULT_STATE, versionMismatch: false });
+    expect(parseUrlState("")).toEqual({ ...DEFAULT_STATE, versionMismatch: false, measuring: false });
+  });
+  it("knows Measure mode and keeps the layout for the way back", () => {
+    const url = parseUrlState("?mode=measure&resistor1Ohm=50");
+    expect(url.measuring).toBe(true);
+    expect(url.mode).toBe("series");
+    expect(parseUrlState("?mode=parallel").measuring).toBe(false);
   });
   it("knows every layout", () => {
     for (const mode of MODES) expect(parseUrlState(`?mode=${mode}`).mode).toBe(mode);
