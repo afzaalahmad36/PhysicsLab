@@ -31,6 +31,8 @@ const LABS = [
   "/xx-rtl/lab/waves/?mode=standing&components=1",
   "/xx-rtl/lab/ripple/?mode=ripples",
   "/xx-rtl/lab/ripple/?mode=pattern",
+  "/xx-rtl/lab/circuit/?mode=series",
+  "/xx-rtl/lab/circuit/?mode=parallel",
 ];
 
 async function open(page: Page, path: string) {
@@ -39,7 +41,8 @@ async function open(page: Page, path: string) {
   // A lab appears once the locale is loaded.
   if (path.includes("/lab/")) {
     await expect(page.locator("main [data-testid]").first()).toBeVisible();
-    await expect(page.getByRole("button").first()).toBeVisible();
+    // The circuit lab on a phone has tabs, and no button until a graph is opened.
+    await expect(page.getByRole("button").or(page.getByRole("tab")).first()).toBeVisible();
   }
 }
 
@@ -157,6 +160,8 @@ test("lab text comes from the catalog: no plain English words are left", async (
     [LABS[9] ?? ""]: [],
     [LABS[10] ?? ""]: [],
     [LABS[11] ?? ""]: [],
+    [LABS[12] ?? ""]: [],
+    [LABS[13] ?? ""]: [],
   });
 });
 
@@ -240,4 +245,27 @@ test("the ripple tank does not mirror right to left: the ring follows a tap", as
       return Math.abs(ring.x + ring.width / 2 - (area.x + tap.x));
     })
     .toBeLessThan(3);
+});
+
+// The diagram is a drawing of a real circuit, so it does not mirror with the page. In a right-to-left page SVG
+// text that starts at a point runs leftwards from it, which would put each parallel branch's numbers on top of
+// its own resistor. So: the source, R1 and R2 stay in that order from the left, and each label begins to the
+// right of the resistor it names. The bold labels are, in order, the source, R1 and R2.
+test("the circuit diagram does not mirror right to left", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/circuit/?mode=parallel");
+  const labels = page.locator("main svg[role=img] text[font-weight='700']");
+  const symbols = page.locator("main svg[role=img] path[stroke='var(--screen-trace)']");
+  await expect(labels).toHaveCount(3);
+  await expect(symbols).toHaveCount(2);
+  const box = async (locator: ReturnType<Page["locator"]>) =>
+    (await locator.boundingBox()) ?? { x: Number.NaN, width: Number.NaN, y: 0, height: 0 };
+  const [source, r1, r2] = [await box(labels.nth(0)), await box(labels.nth(1)), await box(labels.nth(2))];
+  expect(source.x).toBeLessThan(r1.x);
+  expect(r1.x).toBeLessThan(r2.x);
+  for (const [label, symbol] of [
+    [r1, await box(symbols.nth(0))],
+    [r2, await box(symbols.nth(1))],
+  ] as const) {
+    expect(label.x).toBeGreaterThanOrEqual(symbol.x + symbol.width - 1);
+  }
 });

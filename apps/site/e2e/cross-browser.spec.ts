@@ -106,6 +106,29 @@ test("ripple tank: draws the water, changes a parameter, plays, and the URL reop
   await expect(page.getByRole("spinbutton", { name: "Wavelength (cm)" })).toHaveValue("4");
 });
 
+test("circuit lab: draws the diagram, changes a value, taps the graph, and the URL reopens", async ({ page }) => {
+  await page.goto("/lab/circuit/?mode=parallel");
+  await expect(page.locator("main svg[role=img]")).toBeVisible();
+  await expect(page.getByTestId("results")).toContainText("They carry 0.300 A and 0.200 A");
+  const voltage = page.getByRole("spinbutton", { name: "Source voltage (V)" });
+  await voltage.fill("12");
+  await voltage.press("Enter");
+  await expect(page.getByTestId("results")).toContainText("0.600 A and 0.400 A");
+  await expect(page).toHaveURL(/sourceVoltageV=12/);
+  // The graph is drawn, and a tap on it sets the voltage.
+  const plot = page.locator("[data-graph] .u-over");
+  await expect(plot).toBeVisible();
+  const area = (await plot.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  await page.mouse.click(area.x + area.width * 0.25, area.y + area.height / 2);
+  await expect.poll(() => new URL(page.url()).searchParams.get("sourceVoltageV")).not.toBe("12");
+
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByRole("spinbutton", { name: "Source voltage (V)" })).toHaveValue(
+    new URL(url).searchParams.get("sourceVoltageV") ?? "",
+  );
+});
+
 test("a theory page renders its formulas", async ({ page }) => {
   await page.goto("/theory/pendulum/");
   await expect(page.locator(".katex").first()).toBeVisible();

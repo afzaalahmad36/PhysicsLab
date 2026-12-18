@@ -241,5 +241,5 @@ Steady DC, ideal source, one or two ohmic resistors (single, series, parallel); 
 
 - [x] Stage A: [validation/circuit.md](validation/circuit.md), engine `models/circuit.ts` and 14 tests (no site changes)
 - [x] Stage B: lab at `/lab/circuit/` (SVG diagram, three layouts, controls, results, V against I graph that sets the voltage when tapped), [ADR-017](adr/ADR-017-static-lab.md), deferred group (11.2 of 150 KB); normal visit 180.7 KB of 190; core precache 488.2 KB (report above 490); `e2e/circuit.spec.ts`
-- [ ] Stage C: browser, budget, offline, axe, one-frame, pseudo-RTL and cross-browser specs; summary
+- [x] Stage C: one-frame, axe light and dark, pseudo-RTL (diagram does not mirror), cross-browser and offline specs; first visit 503.1 KB (limit 650); core precache 488.2 KB, 1.8 KB below the report line; 626 browser, 714 site, 325 engine tests; [PHASE_6G_SUMMARY.md](PHASE_6G_SUMMARY.md)
 - [ ] Merged to main

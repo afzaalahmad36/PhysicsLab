@@ -81,7 +81,7 @@ export function Scene({ run }: { run: CircuitRun }) {
     },
   );
   return (
-    <div className={`${styles.scene} ${styles.circuitScene}`}>
+    <div className={`${styles.scene} ${styles.circuitScene}`} dir="ltr">
       <svg viewBox="0 0 340 180" role="img" aria-label={label}>
         {/* The loop. The top wire is broken where a resistor sits in it. */}
         {layout === "single" && <Wire d={`M${LEFT} ${TOP}H135M215 ${TOP}H${RIGHT}`} />}
