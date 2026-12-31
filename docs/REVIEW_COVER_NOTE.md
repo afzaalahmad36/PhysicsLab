@@ -6,9 +6,9 @@ You do not need to run the app, install anything or read code.
 ## What to read
 
 Open [REVIEW_PACKET.md](REVIEW_PACKET.md). It holds every question, answer, explanation, message and theory page a
-student sees, for all five labs, with the numbers filled in. About 2,800 lines; sections 1 and 4 matter most.
+student sees, for all six labs, with the numbers filled in. About 3,200 lines; sections 1 and 4 matter most.
 The notes under `docs/validation/` show where each formula comes from. Read them when a number looks wrong.
-[PILOT.md](PILOT.md) section (d) has the older tick list for the first two labs; this note covers all five.
+[PILOT.md](PILOT.md) section (d) has the older tick list for the first two labs; this note covers all six.
 
 ## What we ask
 
@@ -28,9 +28,7 @@ We write your name and the date into a page only after you agree.
 | Spring-mass | `theory/spring-mass` | `spring-mass.md` | Hooke's law at any extension. The three damping regimes and their conditions. Period T = 2π√(m/k), independent of amplitude. Energy statements. Reference list. |
 | Waves on a string | `theory/waves` | `waves.md` | Small-slope assumption. v = √(T/μ). v = fλ. Standing wave from two opposite waves. Harmonics of a string fixed at both ends (nodes, fₙ = n·v/2L). The four prediction answers. |
 | Ripple tank | `theory/ripple` | `ripple.md` | Two coherent point sources, closed form, no reflection or damping. Path difference: antinodal lines at Δ = mλ, nodal at (m + ½)λ, only where |Δ| is less than the source spacing d. The lines are hyperbolas. The school formula x = mλL/d is a far-field approximation (2.5% low at d = 10 cm, 8.4% at d = 5 cm): check that the page says so. Amplitude falls as 1/√r outside a 5 mm core (marked "verify" in the note: please confirm it is acceptable for a surface wave). In Measure, the reading is the antinodal line, not the brightest point. |
-
-A sixth lab, **Ohm's law and circuits** (`docs/validation/circuit.md`), has no theory page, questions or Measure mode yet, so
-there is little in the packet to read for it: check its page text in section 3 and the note.
+| Ohm's law and circuits | `theory/circuit` | `circuit.md` | Steady DC, an ideal source (no internal resistance) and ohmic resistors at constant temperature: check that the page says so. Conventional current. Series and parallel totals, Kirchhoff's two rules, P = VI = I²R = V²/R. The four prediction answers, above all which of two series resistors gives out more heat. In Measure, I is plotted against V, so the slope is 1/R, and the meters do not load the circuit. |
 
 ## Items that need a person, not a check
 

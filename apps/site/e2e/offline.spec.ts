@@ -528,7 +528,7 @@ test("the ripple tank: not installed, cached on its first online visit, then wor
 test("the circuit lab: not installed, cached on its first online visit, then works offline", async ({ page }) => {
   const circuit = buildPlan(OUT).groups.find((group) => group.id === "circuit");
   const group = (circuit?.entries ?? []).map((entry) => entry.url);
-  expect(group).toContain("/lab/circuit/");
+  expect(group).toEqual(expect.arrayContaining(["/lab/circuit/", "/theory/circuit/"]));
   const server = await serve(OUT);
   try {
     await page.goto(server.origin + "/");
@@ -550,6 +550,15 @@ test("the circuit lab: not installed, cached on its first online visit, then wor
     const graphTab = page.getByRole("tab", { name: "Graph" });
     if (await graphTab.count()) await graphTab.click();
     await expect(page.locator("[data-graph] canvas")).toHaveCount(1);
+
+    // The lazy chunks and the theory page belong to the group too.
+    await page.goto(`${server.origin}/lab/circuit/`);
+    await page.getByRole("button", { name: "Start a prediction" }).click();
+    await expect(page.getByTestId("prediction")).toBeVisible();
+    await page.goto(`${server.origin}/lab/circuit/?v=1&mode=measure&seed=4242`);
+    await expect(page.getByTestId("measure")).toBeVisible();
+    await page.goto(`${server.origin}/theory/circuit/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ohm's law and simple circuits: the theory");
   } finally {
     await server.stop().catch(() => {});
   }
