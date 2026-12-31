@@ -33,6 +33,13 @@ describe("sitemap and robots", () => {
     expect(robotsTxt("https://example.test")).toContain("Sitemap: https://example.test/sitemap.xml");
   });
 
+  it("lets search engines in only once the address is real", () => {
+    expect(robotsTxt("https://example.test")).toMatch(/^Disallow:$/m);
+    const draft = robotsTxt("https://not-decided.invalid");
+    expect(draft).toMatch(/^Disallow: \/$/m);
+    expect(draft).not.toContain("Sitemap");
+  });
+
   it("uses a placeholder that cannot resolve until the owner sets the domain", () => {
     expect(new URL(SITE_URL).hostname.endsWith(".invalid")).toBe(true);
   });
