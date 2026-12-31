@@ -206,6 +206,16 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 - [x] About page and site description name all six labs' topics
 - [x] Merged to main (PR #29)
 
+## Phase 7A: Urdu groundwork (projectile and pendulum only)
+
+No translation is published in this phase. A fluent speaker translates; physics text waits for the physics review.
+
+- [ ] Stage 0: offline storage proposal, [ADR-018](adr/ADR-018-urdu-offline-storage.md) (written, waiting for the owner)
+- [ ] Stage A: offline storage as approved
+- [ ] Stage B: Urdu font and text layout at 360 px, size measured
+- [ ] Stage C: digits, units and formulas inside right-to-left text
+- [ ] Stage D: translation sheet with context for each string
+
 ## Phase 5: Pilot and launch
 
 - [ ] Classroom pilot, fixes, docs, public launch
