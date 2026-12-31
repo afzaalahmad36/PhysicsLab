@@ -204,7 +204,7 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 - [x] [DEPLOY.md](DEPLOY.md) and README brought up to date; a test deployment needs no domain
 - [x] While `SITE_URL` is the placeholder, `robots.txt` asks search engines to stay out
 - [x] About page and site description name all six labs' topics
-- [ ] Merged to main
+- [x] Merged to main (PR #29)
 
 ## Phase 5: Pilot and launch
 
