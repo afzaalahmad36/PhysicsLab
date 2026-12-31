@@ -85,8 +85,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       title: cirT("circuit.title"),
       subject: hT("home.circuitSubject"),
       blurb: hT("home.circuitBlurb"),
-      modes: [cirT("mode.single"), cirT("mode.series"), cirT("mode.parallel")],
-      theory: undefined,
+      modes: [cirT("mode.single"), cirT("mode.series"), cirT("mode.parallel"), cirT("mode.measure")],
+      theory: { path: "/theory/circuit/", label: thT("theory.circuitLink") },
       Art: CircuitIcon,
     },
   ];

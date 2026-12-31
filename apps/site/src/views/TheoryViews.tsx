@@ -2,12 +2,14 @@
 import { smallAngleTable, theoryValues } from "../experiments/pendulum/theory-values";
 import { workedExampleValues } from "../experiments/projectile/worked-example";
 import { springTheoryValues } from "../experiments/spring-mass/theory-values";
+import { circuitTheoryValues } from "../experiments/circuit/theory-values";
 import { rippleTheoryValues } from "../experiments/ripple/theory-values";
 import { wavesTheoryValues } from "../experiments/waves/theory-values";
 import { loadTheory } from "../lib/content/load";
 import { TheoryPage } from "../lib/content/TheoryPage";
 import { formatNumber } from "../lib/format";
 import { forLocale } from "../lib/i18n/server";
+import { circuitT } from "../lib/i18n/circuit";
 import { pendulumT } from "../lib/i18n/pendulum";
 import { rippleT } from "../lib/i18n/ripple";
 import { springMassT } from "../lib/i18n/spring-mass";
@@ -196,6 +198,34 @@ export async function RippleTheoryView({ locale }: { locale: Locale }) {
           href: localePath(locale, "/lab/ripple/"),
           label: forLocale(theoryT, locale)("theory.toRippleLab"),
           title: forLocale(rippleT, locale)("ripple.title"),
+        }}
+      >
+        <article dangerouslySetInnerHTML={{ __html: html }} />
+      </TheoryPage>
+    </>
+  );
+}
+
+const loadCircuit = (locale: Locale) => loadTheory(locale, "circuit", circuitTheoryValues());
+
+export async function circuitTheoryMetadata(locale: Locale) {
+  const { frontmatter } = await loadCircuit(locale);
+  return pageMetadata(locale, pageTitle(locale, frontmatter.title), "/theory/circuit/");
+}
+
+export async function CircuitTheoryView({ locale }: { locale: Locale }) {
+  const { frontmatter, html, toc } = await loadCircuit(locale);
+  return (
+    <>
+      <LanguagePicker locale={locale} path="/theory/circuit/" label={siteTFor(locale)("site.language")} />
+      <TheoryPage
+        locale={locale}
+        frontmatter={frontmatter}
+        toc={toc}
+        lab={{
+          href: localePath(locale, "/lab/circuit/"),
+          label: forLocale(theoryT, locale)("theory.toCircuitLab"),
+          title: forLocale(circuitT, locale)("circuit.title"),
         }}
       >
         <article dangerouslySetInnerHTML={{ __html: html }} />

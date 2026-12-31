@@ -2,9 +2,10 @@
 import styles from "../lib/lab/lab.module.css";
 import { CircuitLab } from "../experiments/circuit/CircuitLab";
 import { circuitT } from "../lib/i18n/circuit";
+import { commonT } from "../lib/i18n/common";
 import { forLocale } from "../lib/i18n/server";
 import { LanguagePicker } from "../lib/LanguagePicker";
-import type { Locale } from "../lib/locale";
+import { localePath, type Locale } from "../lib/locale";
 import { gated } from "./gated";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -21,6 +22,9 @@ export function CircuitLabView({ locale }: { locale: Locale }) {
       <main className={styles.frame}>
         <LanguagePicker locale={locale} path="/lab/circuit/" label={siteTFor(locale)("site.language")} />
         <h1>{t("circuit.title")}</h1>
+        <p>
+          <a href={localePath(locale, "/theory/circuit/")}>{forLocale(commonT, locale)("nav.theory")}</a>
+        </p>
         {gated(locale, <CircuitLab />)}
       </main>
       <SiteFooter locale={locale} />

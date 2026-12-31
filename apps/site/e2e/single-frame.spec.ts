@@ -61,6 +61,7 @@ for (const [lab, query] of [
   ["projectile", "?mode=measure&seed=4242"],
   ["waves", "?mode=measure&seed=4242"],
   ["ripple", "?mode=measure&seed=4242"],
+  ["circuit", "?mode=measure&seed=4242"],
   ["pendulum", "?mode=free&view=projector"],
   ["projectile", "?mode=free&view=projector"],
 ] as const) {
@@ -91,6 +92,23 @@ test("ripple tank: an open question, and its outcome, keep the page in one frame
   await noScroll();
   await expect(page.getByRole("img", { name: /still water/ })).toBeInViewport({ ratio: 1 });
   await page.locator('input[value="fewer"]').check();
+  await page.getByRole("button", { name: "Lock in my answer" }).click();
+  await expect(page.getByTestId("outcome")).toBeVisible();
+  await noScroll();
+  await expect(page.getByTestId("outcome").getByText("You were right.")).toBeInViewport({ ratio: 1 });
+});
+
+test("circuit: an open question, and its outcome, keep the page in one frame", async ({ page }) => {
+  await page.goto("/lab/circuit/");
+  const noScroll = async () =>
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    ).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Start a prediction" }).click();
+  await expect(page.getByTestId("prediction")).toBeVisible();
+  await noScroll();
+  await expect(page.locator("main svg[role=img]")).toBeInViewport({ ratio: 1 });
+  await page.locator('input[value="double"]').check();
   await page.getByRole("button", { name: "Lock in my answer" }).click();
   await expect(page.getByTestId("outcome")).toBeVisible();
   await noScroll();
