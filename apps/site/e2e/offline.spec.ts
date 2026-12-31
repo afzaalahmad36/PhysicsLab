@@ -15,7 +15,14 @@ import {
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { buildPlan, buildPrecache, writeWorker, type DeferredLab } from "../scripts/precache";
+import {
+  buildPlan,
+  buildPrecache,
+  DEFERRED_LABS,
+  deferredLocale,
+  writeWorker,
+  type DeferredLab,
+} from "../scripts/precache";
 import { expect, test } from "./helpers";
 import { serve, type RunningServer } from "./static-server";
 
@@ -561,6 +568,147 @@ test("the circuit lab: not installed, cached on its first online visit, then wor
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ohm's law and simple circuits: the theory");
   } finally {
     await server.stop().catch(() => {});
+  }
+});
+
+// ADR-018: a first-ever visit is requested before there is a worker to see it, so the install looks for open pages.
+for (const path of ["/lab/waves/", "/theory/ripple/", "/lab/circuit/"]) {
+  test(`a first-ever visit straight to ${path} saves its group and no other`, async ({ page }) => {
+    const { groups } = buildPlan(OUT);
+    const server = await serve(OUT);
+    try {
+      await page.goto(server.origin + path);
+      expect(await workerReady(page)).toBe("activated");
+      const [name = ""] = await cacheNames(page);
+      const saved = await cachedPaths(page, name);
+      for (const group of groups) {
+        const own = group.entries.map((entry) => entry.url);
+        const expected = group.pageUrls.includes(path) ? own.length : 0;
+        expect(own.filter((url) => saved.includes(url)), group.id).toHaveLength(expected);
+      }
+      await server.stop();
+      await page.reload();
+      await expect(page.locator("main h1")).toBeVisible();
+      await expect(page.getByRole("heading", { name: "You are offline" })).toHaveCount(0);
+    } finally {
+      await server.stop().catch(() => {});
+    }
+  });
+}
+
+test("a group file that fails does not fail a first install", async ({ page }) => {
+  const dir = mkdtempSync(join(tmpdir(), "physicslab-group-"));
+  cpSync(OUT, dir, { recursive: true });
+  const group = (buildPlan(dir).groups.find(({ id }) => id === "waves")?.entries ?? []).map((entry) => entry.url);
+  // Listed by the worker, missing on the host.
+  rmSync(join(dir, fileOf("/theory/waves/")));
+  const server = await serve(dir);
+  try {
+    await page.goto(`${server.origin}/lab/waves/`);
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    const saved = await cachedPaths(page, name);
+    expect(saved).toContain("/lab/pendulum/");
+    expect(group.filter((url) => !saved.includes(url))).toEqual(["/theory/waves/"]);
+  } finally {
+    await server.stop();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a group file that never arrives does not hold up a first install", async ({ page }) => {
+  const dir = mkdtempSync(join(tmpdir(), "physicslab-hang-"));
+  cpSync(OUT, dir, { recursive: true });
+  // The real limit is 20 s; the test shortens it, and checks that there was one to shorten.
+  const quick = TEMPLATE.replace("const GROUP_WAIT_MS = 20000;", "const GROUP_WAIT_MS = 1000;");
+  expect(quick).not.toBe(TEMPLATE);
+  writeWorker(dir, quick);
+  const server = await serve(dir, 0, ["/theory/waves/"]);
+  try {
+    await page.goto(`${server.origin}/lab/waves/`);
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    const saved = await cachedPaths(page, name);
+    expect(saved).toEqual(expect.arrayContaining(["/lab/pendulum/", "/lab/waves/"]));
+    expect(saved).not.toContain("/theory/waves/");
+  } finally {
+    await server.stop();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("an update keeps the groups the student had, and adds no other", async ({ page, context }) => {
+  const dir = mkdtempSync(join(tmpdir(), "physicslab-update-"));
+  cpSync(OUT, dir, { recursive: true });
+  const server = await serve(dir);
+  try {
+    await page.goto(`${server.origin}/lab/waves/`);
+    expect(await workerReady(page)).toBe("activated");
+    // The update happens while the student is on another page, so only the old cache knows about waves.
+    await page.goto(server.origin + "/");
+    const home = readFileSync(join(dir, "index.html"), "utf8");
+    writeFileSync(join(dir, "index.html"), home.replace("</body>", "<!-- new build --></body>"));
+    writeWorker(dir, TEMPLATE);
+    await page.evaluate(async () => {
+      await (await navigator.serviceWorker.ready).update();
+    });
+    await expect
+      .poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state), {
+        timeout: 15_000,
+      })
+      .toBe("installed");
+    await page.close();
+    const next = await context.newPage();
+    await next.goto(server.origin + "/");
+    await expect.poll(() => cacheNames(next), { timeout: 15_000 }).toHaveLength(1);
+    const [name = ""] = await cacheNames(next);
+    const saved = await cachedPaths(next, name);
+    for (const { id, entries } of buildPlan(dir).groups) {
+      expect(entries.filter(({ url }) => saved.includes(url)), id).toHaveLength(id === "waves" ? entries.length : 0);
+    }
+    await server.stop();
+    await next.goto(`${server.origin}/lab/waves/?mode=standing&harmonic=3`);
+    await expect(next.getByTestId("results")).toContainText("Harmonic 3: frequency 1.500 Hz");
+  } finally {
+    await server.stop().catch(() => {});
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// ADR-018. The pseudo-locale stands in for Urdu, with the pages Urdu will have (no deferred lab).
+test("a deferred language: out of the install, saved whole on a first-ever visit, with its own offline page", async ({
+  page,
+}) => {
+  test.skip(!existsSync(OUT_TEST), "run `pnpm build:test` first");
+  const dir = mkdtempSync(join(tmpdir(), "physicslab-locale-"));
+  cpSync(OUT_TEST, dir, { recursive: true });
+  for (const lab of ["spring-mass", "waves", "ripple", "circuit"]) {
+    for (const kind of ["lab", "theory"]) rmSync(join(dir, "xx-rtl", kind, lab), { recursive: true });
+  }
+  const labs = [...DEFERRED_LABS, deferredLocale("xx-rtl", "\u00e1\u00e1")];
+  writeWorker(dir, TEMPLATE, labs);
+  const { core, groups } = buildPlan(dir, labs);
+  const group = (groups.find(({ id }) => id === "locale-xx-rtl")?.entries ?? []).map((entry) => entry.url);
+  expect(core.filter(({ url }) => url.startsWith("/xx-rtl/"))).toEqual([]);
+  // The catalog is in the group although the English labs' code names it.
+  expect(group.filter((url) => url.endsWith(".js"))).toHaveLength(1);
+  const server = await serve(dir);
+  try {
+    await page.goto(`${server.origin}/xx-rtl/lab/pendulum/?mode=guided`);
+    expect(await workerReady(page)).toBe("activated");
+    const [name = ""] = await cacheNames(page);
+    const saved = await cachedPaths(page, name);
+    expect(group.filter((url) => !saved.includes(url))).toEqual([]);
+    await server.stop();
+    await page.goto(`${server.origin}/xx-rtl/lab/projectile/?mode=guided`);
+    await expect(page.getByTestId("timeline")).toBeVisible();
+    await page.goto(`${server.origin}/xx-rtl/never-saved/`);
+    expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
+    await page.goto(`${server.origin}/lab/waves/`);
+    await expect(page.getByRole("heading", { name: "You are offline" })).toBeVisible();
+  } finally {
+    await server.stop().catch(() => {});
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

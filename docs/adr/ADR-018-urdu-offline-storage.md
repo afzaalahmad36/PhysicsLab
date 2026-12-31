@@ -1,7 +1,8 @@
 # ADR-018: Urdu is saved on the first visit to an Urdu page
 
-Status: **proposed**, waiting for the product owner. Nothing here is built. Answers the "next-locale decision" that
-[ADR-010](ADR-010-precache-ceiling.md) left open, and extends [ADR-015](ADR-015-deferred-labs.md).
+Status: accepted (product owner decision, Phase 7A). Answers the "next-locale decision" that
+[ADR-010](ADR-010-precache-ceiling.md) left open, and extends [ADR-015](ADR-015-deferred-labs.md). Built in Phase 7A
+Stage A and tested with the pseudo-locale; there is no Urdu locale yet (see "As built").
 
 ## Problem
 
@@ -30,7 +31,7 @@ With the pseudo-locale standing in for Urdu, putting these pages in the core giv
 3. **The locale's text file lands in the core**, because the English labs' code names it (`LocaleGate`). For Urdu this
    alone would take the core to about 499 KB.
 
-## Proposal
+## Decision
 
 1. **One deferred group for Urdu**, holding every page under `/ur/` and the Urdu text file. It is saved on the first
    online visit to any Urdu page. English visitors download none of it. Cap: the existing **150 KB** per group,
@@ -68,8 +69,16 @@ It covers Urdu for **projectile and pendulum**. With all six labs in a second la
 used by both the waves group and the Urdu group goes to the core, which was 549.2 KB in a trial. Urdu for a deferred
 lab needs a new decision first.
 
-## If approved: tests
+## As built
 
-- A first-ever visit straight to a deferred page saves its group, and the page then opens with the server stopped.
-- An update keeps a saved group, and a failed group file does not fail the install.
-- The production core holds no locale file and stays at or below 490 KB.
+- `scripts/sw-template.js`: `saveGroups` runs in the install after the core is saved. It waits at most 20 s, so a slow
+  connection does not hold up the core. What is still missing then is fetched on the next online visit.
+- `scripts/precache.ts`: `deferredLocale(segment, catalogMarker)` describes a language. The marker is text found only
+  in its catalog file; the build stops if no file holds it. **When `ur` is added to `LOCALES`, add
+  `deferredLocale("ur", ...)` to `DEFERRED_LABS`.** The production worker has no language group until then.
+- Measured: core 488.3 KB, unchanged. `sw.js` 4.3 KB (3.6 before), cap 8. A first-ever visit to waves, ripple or
+  circuits now downloads 539.1, 535.9 or 528.3 KB, page and worker together (506.3, 507.0 and 504.4 before), because
+  it now saves the whole lab.
+- Tests (`e2e/offline.spec.ts`, `test/precache-deferred.test.ts`): a first-ever visit straight to a deferred page saves
+  that group and no other; a group file that fails or never arrives does not stop the install; an update keeps the
+  saved groups; a language stays out of the core, is saved whole and shows its own offline page.

@@ -40,9 +40,27 @@ export interface DeferredLab {
   id: string;
   /** Exported files (under out/, "/"-separated) that are this lab's pages. */
   pages: RegExp[];
+  /** For a language (ADR-018): the path its pages live under, such as "/ur/". */
+  root?: string;
+  /**
+   * For a language: text found only in its catalog file. The English labs' code names that file (LocaleGate can load
+   * it), so what refers to it would put it in the install. English pages never fetch it.
+   */
+  catalogMarker?: string;
 }
 
-/** Waves is deferred (Phase 6C); its theory page (6D) will join its pages. */
+/**
+ * A language kept out of the install and saved on the first visit to one of its pages (ADR-018). Add it to
+ * DEFERRED_LABS with the locale. Only for a language whose pages use no deferred lab's files.
+ */
+export const deferredLocale = (segment: string, catalogMarker: string): DeferredLab => ({
+  id: `locale-${segment}`,
+  pages: [new RegExp(`^${segment}/`)],
+  root: `/${segment}/`,
+  catalogMarker,
+});
+
+/** Waves, the ripple tank and circuits, each with its theory page. */
 export const DEFERRED_LABS: readonly DeferredLab[] = [
   { id: "waves", pages: [/^lab\/waves\//, /^theory\/waves\//] },
   { id: "ripple", pages: [/^lab\/ripple\//, /^theory\/ripple\//] },
@@ -54,6 +72,8 @@ export interface PrecacheGroup {
   /** The URLs a visit to the lab navigates to; arriving at one fills the group. */
   pageUrls: string[];
   entries: PrecacheEntry[];
+  /** A language's own path and offline page. */
+  root?: string;
 }
 
 export interface PrecachePlan {
@@ -93,15 +113,20 @@ const byUrl = (a: PrecacheEntry, b: PrecacheEntry) => (a.url < b.url ? -1 : 1);
 /** A path to a build file as written inside another file ("static/chunks/a.js" or "chunks/a.js"). */
 const REFERENCE = /(?:static\/)?((?:chunks|css|media)\/[A-Za-z0-9_.~-]+\.(?:js|css|woff2?|svg))/g;
 
-/** Everything under _next/static that the roots load, directly or through other files. */
-function reachable(outDir: string, roots: readonly string[], statics: Map<string, string>): Set<string> {
+/** Everything under _next/static that the roots load, directly or through other files, stopping at `skip`. */
+function reachable(
+  outDir: string,
+  roots: readonly string[],
+  statics: Map<string, string>,
+  skip: (rel: string) => boolean,
+): Set<string> {
   const seen = new Set<string>();
   const queue = [...roots];
   while (queue.length > 0) {
     const rel = queue.pop() as string;
     for (const match of readFileSync(join(outDir, rel), "utf8").matchAll(REFERENCE)) {
       const file = statics.get(match[1] as string);
-      if (file !== undefined && !seen.has(file)) {
+      if (file !== undefined && !seen.has(file) && !skip(file)) {
         seen.add(file);
         queue.push(file);
       }
@@ -123,17 +148,31 @@ export function buildPlan(outDir: string, labs: readonly DeferredLab[] = DEFERRE
       .map((rel) => [rel.slice("_next/static/".length), rel] as const),
   );
   const pages = files.filter((rel) => rel.endsWith(".html"));
-  const reachedBy = (selected: readonly string[]) => reachable(outDir, selected, statics);
+  // A language's catalog belongs to it whatever names it, so the search from other pages stops there.
+  const catalogs = new Map<string, DeferredLab>();
+  for (const lab of labs) {
+    const { catalogMarker } = lab;
+    if (catalogMarker === undefined) continue;
+    const found = [...statics.values()].filter(
+      (rel) => rel.endsWith(".js") && readFileSync(join(outDir, rel), "utf8").includes(catalogMarker),
+    );
+    if (found.length === 0 && pages.some((rel) => owner(rel) === lab)) {
+      throw new Error(`precache: no file holds the catalog marker of ${lab.id}`);
+    }
+    for (const rel of found) catalogs.set(rel, lab);
+  }
+  const reachedBy = (selected: readonly string[], lab?: DeferredLab) =>
+    reachable(outDir, selected, statics, (rel) => catalogs.has(rel) && catalogs.get(rel) !== lab);
 
   const inCore = reachedBy(pages.filter((rel) => owner(rel) === undefined));
-  const deferred = new Map<string, DeferredLab>();
+  const deferred = new Map<string, DeferredLab>(catalogs);
   for (const lab of labs) {
-    const own = reachedBy(pages.filter((rel) => owner(rel) === lab));
+    const own = reachedBy(pages.filter((rel) => owner(rel) === lab), lab);
     for (const rel of own) if (!inCore.has(rel) && !deferred.has(rel)) deferred.set(rel, lab);
   }
   // Reached by two deferred labs and by no core page: both need it, so it is not a lab's own.
   for (const lab of labs) {
-    for (const rel of reachedBy(pages.filter((page) => owner(page) === lab))) {
+    for (const rel of reachedBy(pages.filter((page) => owner(page) === lab), lab)) {
       const first = deferred.get(rel);
       if (first && first !== lab) deferred.delete(rel);
     }
@@ -152,6 +191,7 @@ export function buildPlan(outDir: string, labs: readonly DeferredLab[] = DEFERRE
         .filter((rel) => groupOf(rel) === lab)
         .map((rel) => entryOf(outDir, rel))
         .sort(byUrl),
+      ...(lab.root === undefined ? {} : { root: lab.root }),
     })),
   };
 }
@@ -186,7 +226,12 @@ export function workerSource(
     .replace(
       "/*GROUPS*/ []",
       JSON.stringify(
-        groups.map(({ id, pageUrls, entries: own }) => ({ id, pages: pageUrls, files: filesOf(own) })),
+        groups.map(({ id, pageUrls, entries: own, root }) => ({
+          id,
+          pages: pageUrls,
+          files: filesOf(own),
+          ...(root === undefined ? {} : { root, offline: `${root}offline/` }),
+        })),
       ),
     );
 }

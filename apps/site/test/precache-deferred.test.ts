@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildPlan, versionOf, workerSource, type DeferredLab } from "../scripts/precache";
+import { buildPlan, deferredLocale, versionOf, workerSource, type DeferredLab } from "../scripts/precache";
 
 const template = readFileSync(resolve(import.meta.dirname, "../scripts/sw-template.js"), "utf8");
 const chunk = (name: string) => `/_next/static/chunks/${name}.js`;
@@ -41,6 +41,45 @@ const WITH_SOUND = {
 
 const WAVES: DeferredLab = { id: "waves", pages: [/^lab\/waves\//, /^theory\/waves\//] };
 const urls = (entries: { url: string }[]) => entries.map((entry) => entry.url);
+
+/** An export with a second language: its catalog is named by the English lab's code, as LocaleGate does. */
+const WITH_LOCALE = {
+  ...FILES,
+  "_next/static/chunks/shared.js": `import("static/chunks/catalog.js")`,
+  "_next/static/chunks/catalog.js": `"catalog-of-zz"; load("static/media/font.woff2")`,
+  "_next/static/media/font.woff2": "font",
+  "zz/index.html": `<script src="${chunk("main")}"></script>`,
+  "zz/lab/pendulum/index.html": `<script src="${chunk("main")}"></script><script src="${chunk("shared")}"></script>`,
+  "zz/offline/index.html": "offline zz",
+};
+
+describe("a deferred language (ADR-018)", () => {
+  const zz = deferredLocale("zz", "catalog-of-zz");
+
+  it("owns its pages and its catalog, and what only the catalog loads, though English code names it", () => {
+    const { core, groups } = buildPlan(fakeExport(WITH_LOCALE), [WAVES, zz]);
+    const [waves, language] = groups;
+    expect(urls(language?.entries ?? [])).toEqual([
+      chunk("catalog"),
+      "/_next/static/media/font.woff2",
+      "/zz/",
+      "/zz/lab/pendulum/",
+      "/zz/offline/",
+    ]);
+    // The shared code stays in the install, and the waves lab keeps its own files.
+    expect(urls(core)).toEqual(urls(buildPlan(fakeExport(), [WAVES]).core));
+    expect(urls(waves?.entries ?? [])).toContain(chunk("wave-lab"));
+  });
+
+  it("tells the worker the language's path and offline page", () => {
+    const { core, groups } = buildPlan(fakeExport(WITH_LOCALE), [zz]);
+    expect(workerSource(template, core, groups)).toContain('"root":"/zz/","offline":"/zz/offline/"');
+  });
+
+  it("stops the build when the catalog cannot be found, so it cannot slip into the install", () => {
+    expect(() => buildPlan(fakeExport(WITH_LOCALE), [deferredLocale("zz", "no such text")])).toThrow(/catalog marker/);
+  });
+});
 
 describe("deferred labs", () => {
   it("defers nothing when no lab is named", () => {

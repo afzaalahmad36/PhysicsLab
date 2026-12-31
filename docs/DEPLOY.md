@@ -97,7 +97,8 @@ except the embeds and those of the waves, ripple and circuit labs (about 1.9 MB,
 measured in Phase 6H). Those three labs are each saved on the first online visit to their lab or theory page (36
 to 46 KB compressed; [ADR-015](adr/ADR-015-deferred-labs.md)). It adds nothing to the user's data or cookies.
 
-- **Updates:** a new worker installs in the background and waits. It takes over on the first visit
+- **Updates:** a new worker installs in the background, fetches again any of those three labs the device had
+  ([ADR-018](adr/ADR-018-urdu-offline-storage.md)), and waits. It takes over on the first visit
   after every tab of the site has closed. Nothing is switched under a student mid-lab.
 - **Pages** are fetched from the network first (4 seconds at most), then the saved copy, then
   `/offline/`. Fetched pages are never added to the saved set, so a saved page never points at files

@@ -24,7 +24,7 @@ photographs or recordings.
 1. Note the phone: make, model, Android version, browser and version, free storage, and whether Data Saver or
    Lite mode is on.
 2. On Wi-Fi, open `$URL/lab/pendulum/`. Start a stopwatch when you press enter; stop it when the first question
-   appears. Note the time. To repeat on mobile data, clear the site's data first, or the saved copy is timed.
+   appears. Note the time, then stay on the page for about 30 seconds while the site saves itself. To repeat on mobile data, clear the site's data first, or the saved copy is timed.
 3. Open `$URL/lab/waves/`, `$URL/lab/ripple/` and `$URL/lab/circuit/`, and stay on each for about 15 seconds.
    These three are saved only when they are first opened. Step 2 saved the rest.
 4. Browser menu: "Install" or "Add to Home screen" (note whether it is offered).

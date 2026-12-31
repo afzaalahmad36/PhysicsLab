@@ -3,6 +3,9 @@
 Status: accepted (product owner decision, Phase 6C: waves need a caching strategy, not a higher ceiling; cap of
 150 KB gzip per deferred lab).
 
+**Amended by [ADR-018](ADR-018-urdu-offline-storage.md) (Phase 7A):** a first-ever visit straight to a deferred lab now
+saves it, and an update fetches again every group the student had. "An update" below describes the earlier behaviour.
+
 ## Problem
 
 The precache is 485.7 KB gzip of a final 500 KB ceiling (ADR-010), with 14.3 KB left. A waves lab needs far more,
