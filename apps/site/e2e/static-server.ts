@@ -21,11 +21,12 @@ export interface RunningServer {
   stop: () => Promise<void>;
 }
 
-/** Serves `rootDir` on `port` (0 = any free port). */
-export async function serve(rootDir: string, port = 0): Promise<RunningServer> {
+/** Serves `rootDir` on `port` (0 = any free port). A path in `hang` is accepted and never answered. */
+export async function serve(rootDir: string, port = 0, hang: readonly string[] = []): Promise<RunningServer> {
   const root = resolve(rootDir);
   const server: Server = createServer((request, response) => {
     const path = new URL(request.url ?? "/", "http://localhost").pathname;
+    if (hang.includes(path)) return;
     let file = join(root, decodeURIComponent(path));
     if (!(file + sep).startsWith(root + sep)) return void response.writeHead(403).end();
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
