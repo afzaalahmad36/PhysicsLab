@@ -6,7 +6,7 @@ later in Urdu. MVP: Projectile Motion (with launch height) and Simple Pendulum.
 
 Full detail: [docs/PLAN.md](docs/PLAN.md). Status: [docs/PROGRESS.md](docs/PROGRESS.md).
 Decisions: [docs/adr/](docs/adr/). Physics notes: [docs/validation/](docs/validation/).
-Current state: Phases 4 to 5H and 6A to 6H on main; no phase started.
+Current state: Phases 4 to 5H, 6A to 6H and 7A Stage A (Urdu storage, ADR-018) on main; 7A Stage B not started.
 Tokens: `docs/design/TOKENS.md`, checked by `test/design-tokens.test.ts`. `SITE_URL` is a placeholder;
 `TODO-owner` marks owner input (build fails on it once SITE_URL is real). No physics review yet. No phase unasked.
 
