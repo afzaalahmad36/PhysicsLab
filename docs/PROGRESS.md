@@ -252,4 +252,4 @@ One hidden resistor only (owner choice); no series or parallel task, projector, 
 - [x] Stage B: Measure mode at `?mode=measure` (lazy chunk 6.7 of 25 KB; circuit normal visit 181.0 KB of 190; circuit group 18.1 of 150 KB; core precache 488.2 KB, unchanged); `e2e/circuit-measure.spec.ts`; 738 site tests
 - [x] Stage C: prediction (4 questions, static: lock in, then explanation; the diagram hides current, voltage and power until locked) and theory page `/theory/circuit/` (12 checked formulas, example 9 V, 47 Ω, 68 Ω); circuit normal visit 181.9 KB of 190; prediction chunk 2.7 of 25 KB; circuit group 35.6 of 150 KB (5 files); theory JS 134.9 of 150 KB; core precache 488.2 KB, unchanged; 766 site tests
 - [x] Stage D: one-frame, pseudo-RTL and offline specs for the new views; review cover note covers six labs; final checks (661 browser, 766 site, 325 engine tests); core precache 488.3 KB (1.7 KB below the report line); [PHASE_6H_SUMMARY.md](PHASE_6H_SUMMARY.md)
-- [ ] Merged to main
+- [x] Merged to main (PR #27)
