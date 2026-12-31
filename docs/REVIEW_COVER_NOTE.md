@@ -8,7 +8,7 @@ You do not need to run the app, install anything or read code.
 Open [REVIEW_PACKET.md](REVIEW_PACKET.md). It holds every question, answer, explanation, message and theory page a
 student sees, for all six labs, with the numbers filled in. About 3,200 lines; sections 1 and 4 matter most.
 The notes under `docs/validation/` show where each formula comes from. Read them when a number looks wrong.
-[PILOT.md](PILOT.md) section (d) has the older tick list for the first two labs; this note covers all six.
+[PILOT.md](PILOT.md) section (d) has a tick list of the same items, for the owner's records.
 
 ## What we ask
 

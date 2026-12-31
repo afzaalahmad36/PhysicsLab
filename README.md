@@ -2,8 +2,9 @@
 
 A free, open-source virtual physics lab for secondary and intermediate students (mainly Pakistan and
 South Asia) and their teachers. You predict, run, measure and explain, in the browser, on a low-end
-phone, offline. Two labs so far: **projectile motion** (with launch height) and the **simple pendulum**.
-Each has guided, free and Measure modes, and a theory page.
+phone, offline. Six labs so far: **projectile motion** (with launch height), the **simple pendulum**, a **mass on
+a spring**, **waves on a string**, a **ripple tank** and **simple circuits**. Each has prediction questions, a
+Measure mode and a theory page.
 
 **Status: draft, not live.** No content has had a physics review, the public address is not decided, and
 the syllabus tags are placeholders. See [docs/PROGRESS.md](docs/PROGRESS.md) and, for what stands between
@@ -46,7 +47,7 @@ Set `NEXT_TELEMETRY_DISABLED=1` to stop Next.js sending telemetry.
 apps/site/                 The website (Next.js App Router, static export)
   src/app/                 Routes
   src/views/               Server-rendered page frames (header, footer, About, labs)
-  src/experiments/         The two labs: definition, URL state, run, scene, graphs, UI
+  src/experiments/         The six labs: definition, URL state, run, scene, graphs, UI
   src/lib/                 Shared parts: playback, charts, measurement, i18n, content loading
   src/content/<locale>/    Theory pages (Markdown)
   e2e/  test/              Browser tests and unit tests
