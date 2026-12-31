@@ -3,7 +3,7 @@ import { createT } from "./create";
 
 export const siteT = createT({
   "site.description":
-    "A free, open-source virtual physics lab for secondary school students: projectile motion, the simple pendulum and a mass on a spring.",
+    "A free, open-source virtual physics lab for secondary school students: motion, oscillations, waves and circuits.",
   "site.title": "{page} | {app}",
   "site.language": "Language",
   "nav.label": "Main",

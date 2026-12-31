@@ -38,6 +38,11 @@ The site address is a placeholder, `SITE_URL` in `apps/site/src/lib/site.ts`
 sitemap and `robots.txt`. Until it is changed, those point at an address that cannot resolve.
 Change it in one place, rebuild, and redeploy. Nothing else contains the address. The exact steps and the launch checklist are in [LAUNCH.md](LAUNCH.md).
 
+**A test deployment for the pilot does not need a domain.** Leave `SITE_URL` as it is and use the address the host
+gives (`https://<project>.pages.dev`; **verify**). The labs do not use `SITE_URL`. While it is the placeholder,
+`robots.txt` asks search engines to stay out, which suits an unreviewed draft. It is a request, not a lock: anyone
+with the link can open the site. The `TODO-owner` contact line stays visible in the footer.
+
 ## 3. Headers
 
 `apps/site/public/_headers` is copied to the output and read by Cloudflare Pages (**verify** the
@@ -49,7 +54,7 @@ file format against Cloudflare's current "Headers" documentation).
   the old font keeps it for up to a year; if that matters, rename or version the folder.
 - Pages, route data files, `katex.css`, `icon.svg`, `robots.txt`, `sitemap.xml`, the manifest and
   `/sw.js`: `no-cache` (the browser revalidates every time).
-- No framing headers: embed mode is Phase 4B.
+- Framing headers: see section 7.
 - Rules that match a path **add** headers rather than replace them (**verify**), so the file is
   written so that each path gets one `Cache-Control` rule. A test (`test/site-files.test.ts`)
   checks this against the paths in the export.
@@ -58,8 +63,9 @@ file format against Cloudflare's current "Headers" documentation).
 
 Replace `$URL` with the deployed address.
 
-1. `$URL/`, `/lab/projectile/`, `/lab/pendulum/`, `/theory/projectile/`, `/theory/pendulum/` all
-   load, with no console errors. Reload on each route directly (no server rewrites are needed).
+1. `$URL/`, `/about/`, `/teacher/`, and for each of `projectile`, `pendulum`, `spring-mass`, `waves`, `ripple` and
+   `circuit` both `/lab/<name>/` and `/theory/<name>/`, all load, with no console errors. Reload on each route
+   directly (no server rewrites are needed).
 2. A missing path such as `$URL/nope/` shows the site's 404 page. (**Verify**: Cloudflare Pages
    serves `404.html` for unmatched paths.)
 3. Response headers (browser dev tools, Network, or `curl -I`):
@@ -68,8 +74,8 @@ Replace `$URL` with the deployed address.
    - `/katex/fonts/KaTeX_Main-Regular.woff2`: the same immutable header.
    - Each of these has a single `Cache-Control` value, not two joined by a comma.
 4. A parameter in the URL round-trips: `/lab/projectile/?mode=guided&speedMps=40` shows speed 40.
-5. `$URL/sitemap.xml` and `$URL/robots.txt` load, and the sitemap lists the five pages with the
-   real domain (not `.invalid`) once step 2 is done.
+5. `$URL/sitemap.xml` and `$URL/robots.txt` load. Before section 2 is done, `robots.txt` says `Disallow: /`. After
+   it, the sitemap lists the 15 pages with the real domain (not `.invalid`) and `robots.txt` allows everything.
 6. View source of any page: the canonical link is the real address of that page.
 7. Compression: **verify** that Cloudflare serves JavaScript compressed (`content-encoding: br` or
    `gzip`). The budgets are measured in gzip.
@@ -86,8 +92,10 @@ canonical links in a preview still name the production placeholder; that is harm
 ## 6. Service worker (Stage B)
 
 `pnpm build` also writes `out/sw.js`, the service worker, with the list of every exported file and
-a version made from their content hashes. The first online visit saves everything on the device
-(about 1.5 MB, 395 KB compressed, 43 files; measured). It adds nothing to the user's data or cookies.
+a version made from their content hashes. The first online visit saves the core on the device: every page and file
+except the embeds and those of the waves, ripple and circuit labs (about 1.9 MB, 488 KB compressed, 55 files;
+measured in Phase 6H). Those three labs are each saved on the first online visit to their lab or theory page (36
+to 46 KB compressed; [ADR-015](adr/ADR-015-deferred-labs.md)). It adds nothing to the user's data or cookies.
 
 - **Updates:** a new worker installs in the background and waits. It takes over on the first visit
   after every tab of the site has closed. Nothing is switched under a student mid-lab.
@@ -97,8 +105,10 @@ a version made from their content hashes. The first online visit saves everythin
 - **Check on the deployed URL** (Chrome dev tools, Application, Service workers and Cache storage):
   1. `sw.js` is registered with scope `/`, and its response is `no-cache` (verify the `_headers` rule
      applies to `/sw.js`; if a CDN caches it, users stay on the old version).
-  2. One cache named `physicslab-<version>` holds about 43 entries.
-  3. Offline (dev tools, Network, Offline) after one visit: reload each lab and theory page.
+  2. One cache named `physicslab-<version>` holds about 55 entries, and more after a visit to the waves, ripple or
+     circuit lab.
+  3. Offline (dev tools, Network, Offline) after one visit: reload each lab and theory page. Waves, ripple and
+     circuit must have been opened once online; otherwise the offline page is the right result.
   4. After a deploy: the new worker shows as "waiting"; close all tabs and reopen; the old cache is
      gone.
 - **Remove a bad worker:** deploy a build whose `sw.js` is fixed; users get it on their next visit

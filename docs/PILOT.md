@@ -5,41 +5,67 @@ file; send them back to the project with the other results. **Nothing in the app
 student names, no scores, no analytics. Write notes by hand, and do not write down a student's name; use
 S1 to S5.
 
-Links: replace `$URL` with the deployed address. Do the deployment checks in [DEPLOY.md](DEPLOY.md)
-(sections 4, 6 and 7) first.
+Links: replace `$URL` with the deployed address. A test address from the host is enough: no domain is needed
+([DEPLOY.md](DEPLOY.md) section 2). Do the deployment checks there (sections 4, 6 and 7) first.
 
-## (a) Real-phone test (one low-end Android phone, 30 minutes)
+The site has six labs. The phone test and the physics review cover all six. The student task uses the pendulum,
+so that the five students can be compared with each other; the circuit lab is a second task if there is time.
 
-Steps:
+Order: phone test first (it can stop the pilot), then the physics review of the pendulum, then students and
+teachers. The review can start today, because it needs no deployed site.
+
+Before the student sessions, get the permission the school requires, and a parent's where that is the rule. Take no
+photographs or recordings.
+
+## (a) Real-phone test (one low-end Android phone, about 45 minutes)
+
+**First, online:**
 
 1. Note the phone: make, model, Android version, browser and version, free storage, and whether Data Saver or
    Lite mode is on.
-2. On Wi-Fi, open `$URL/lab/pendulum/` once. Start a stopwatch when you press enter; stop it when the first
-   question appears. Note the time. Repeat on mobile data, if you can.
-3. Open, once each: `$URL/lab/projectile/`, `$URL/theory/pendulum/`, `$URL/theory/projectile/`,
-   `$URL/lab/pendulum/?mode=measure`, `$URL/lab/projectile/?mode=measure`.
-4. Check the offline copy filled: browser menu, "Install" or "Add to Home screen" (note whether it is offered).
-5. Switch on airplane mode. Reload each page from step 3. Note any that fail.
-6. Offline, use each lab: answer one prediction question and watch the run; change two parameters; play and
-   scrub; in Measure mode take three readings and press "Fit a line" (it needs 3 or more different lengths).
-7. Time the longest run, offline: open
+2. On Wi-Fi, open `$URL/lab/pendulum/`. Start a stopwatch when you press enter; stop it when the first question
+   appears. Note the time. To repeat on mobile data, clear the site's data first, or the saved copy is timed.
+3. Open `$URL/lab/waves/`, `$URL/lab/ripple/` and `$URL/lab/circuit/`, and stay on each for about 15 seconds.
+   These three are saved only when they are first opened. Step 2 saved the rest.
+4. Browser menu: "Install" or "Add to Home screen" (note whether it is offered).
+
+**Then in airplane mode:**
+
+5. Open each lab and its theory page: `$URL/lab/<name>/` and `$URL/theory/<name>/`, for `projectile`, `pendulum`,
+   `spring-mass`, `waves`, `ripple` and `circuit`. Note any that show "You are offline".
+6. In each lab, answer one prediction question (use "Start a prediction" if none is open) and change two values.
+   Play and scrub where there is a time bar; the circuit lab has none.
+7. In each lab, open `$URL/lab/<name>/?mode=measure`, take readings at three or more different settings, and press
+   "Fit a line". Check that the "Reveal" button cannot be used until you have a fit.
+
+**Speed and layout:**
+
+8. Longest pendulum run: open
    `$URL/lab/pendulum/?debug=1&mode=advanced&lengthM=3&gravityMps2=1&amplitudeDeg=90&periods=20`. Note the
-   compute time in the line it shows under the results, and whether the page stays responsive.
-8. Rotate the phone. Zoom the browser to 200%. Note anything that overflows or hides a button.
-9. Watch a 10-second playback. Does it look smooth, or jerky?
-10. Try a locked link: `$URL/lab/pendulum/?mode=free&lengthM=2&lock=lengthM` (the length must be read-only).
+   compute time in the line under the results, and whether the page stays responsive.
+9. Ripple tank, the heaviest drawing: open `$URL/lab/ripple/?debug=1&mode=ripples`, play it, then change the
+   wavelength. Note the line "Field ... ms, frame ... ms", and whether the water moves smoothly.
+10. Watch a 10-second playback in the projectile, pendulum, spring and waves labs. Smooth, or jerky?
+11. Rotate the phone. Zoom the browser to 200%. Note anything that overflows or hides a button.
+12. Try a locked link: `$URL/lab/pendulum/?mode=free&lengthM=2&lock=lengthM` (the length must be read-only).
 
 Record:
 
 ```
 Phone: ______  Android: ___  Browser: ______  Storage free: ___
-First load, Wi-Fi: ___ s   Mobile data: ___ s
-Install offered: yes / no
-Offline reload worked: home / projectile / pendulum / theory x2 / Measure x2   (circle those that did)
-Offline use worked: question / parameters / play / Measure fit:  ____
-Longest run (debug): ___ ms   Page stayed responsive: yes / no
-Playback smooth: yes / jerky (where): ____
-Layout problems (portrait, landscape, 200%): ____
+First load, Wi-Fi: ___ s   Mobile data: ___ s   Install offered: yes / no
+
+Offline (y / n)   opens   theory   question   Measure + fit   playback smooth
+  projectile      ___     ___      ___        ___             ___
+  pendulum        ___     ___      ___        ___             ___
+  spring-mass     ___     ___      ___        ___             ___
+  waves           ___     ___      ___        ___             ___
+  ripple          ___     ___      ___        ___             ___
+  circuit         ___     ___      ___        ___             (none)
+
+Longest pendulum run: ___ ms   Page stayed responsive: yes / no
+Ripple tank: field ___ ms, frame ___ ms
+Layout problems (lab; portrait, landscape, 200%): ____
 Anything that confused me: ____
 ```
 
@@ -79,6 +105,10 @@ After: (1) What was the hardest part? (2) What did the screen not tell you? (3) 
        (4) Did you learn something? What? (5) Would you use this on your own phone? Why / why not.
 ```
 
+**Second task, only if a student has 10 minutes left** (circuit, `$URL/lab/circuit/?mode=measure`): "Find the
+resistance of the hidden resistor." Same rules. Use the same record block, and write "circuit" on it. Note whether
+they saw that the slope is 1/R, not R: the graph has I on the vertical axis.
+
 What to look for: where the first minute went; whether the Instrument, Data and Graph steps were found
 without help; whether "T² against L" and "slope" were understood; whether the reveal text ("the error bar is
 precise but the model is wrong") made sense to them.
@@ -86,6 +116,8 @@ precise but the model is wrong") made sense to them.
 ## (c) Teacher conversation (2 or 3 teachers, 20 minutes each)
 
 Show them the link and the projector view (`$URL/lab/projectile/?mode=free&view=projector`). Let them click.
+Then let them pick any other lab from the home page. The projector view, embeds and locked links exist only for the
+projectile and pendulum labs; if a teacher wants them elsewhere, write down which lab.
 Ask these six questions, in order, and write down their words:
 
 1. How do you teach this topic today, and what do you do with a practical when there is no equipment?
@@ -110,52 +142,56 @@ Would assign it: yes / maybe / no   Why: ____   Offered to review physics: yes /
 ## (d) Physics review list
 
 The reviewer should be a named teacher or lecturer who did not write the text. Give them
-[REVIEW_PACKET.md](REVIEW_PACKET.md) and the cover note [REVIEW_COVER_NOTE.md](REVIEW_COVER_NOTE.md) (all five labs): it contains every item below, generated from the source, so it can be read
-without running the app. Tick items here as they are reviewed; paths are from the repository root.
-The reviewer's name and date go in the `reviewer` and `lastReviewed` lines of each theory page's frontmatter
-only after they agree, and `reviewStatus` is changed only then.
+[REVIEW_PACKET.md](REVIEW_PACKET.md) and the cover note [REVIEW_COVER_NOTE.md](REVIEW_COVER_NOTE.md). The packet
+contains the text of every item below, generated from the source, so it can be read without running the app. The
+cover note says what to look hardest at in each lab. It is a lot of reading, and one lab reviewed properly is worth
+more than six skimmed: agree the order first, with the pendulum at the front because the students use it.
 
-**Theory pages (two)**
+Tick items here as they are reviewed. The reviewer's name and date go in the `reviewer` and `lastReviewed` lines of
+each theory page's frontmatter only after they agree, and `reviewStatus` is changed only then.
 
-- [ ] Projectile theory, all sections: `apps/site/src/content/en/theory/projectile.md` (question,
-      assumptions, derivation steps 1 to 8, worked example, common misconceptions, references)
-- [ ] Pendulum theory, all sections: `apps/site/src/content/en/theory/pendulum.md` (question, assumptions,
-      derivation steps 1 to 7 including the damped solution, worked example, the small-angle table, common
-      misconceptions, references). Two misconception answers (forces at the lowest point and at the end of a
-      swing) are standard physics that the validation notes do not derive: check them first.
+**Theory pages and prediction questions.** Pages are `apps/site/src/content/en/theory/<name>.md`. Questions are
+`apps/site/src/experiments/<name>/prediction/prompts.ts`, with their text in `apps/site/src/lib/i18n/`.
+
+| Lab | Theory page | Four questions |
+|---|---|---|
+| `projectile` | [ ] | [ ] `double-speed`, `best-angle`, `heavier-ball` (conceptual), `range-guess` (tolerance) |
+| `pendulum` | [ ] | [ ] `four-times-longer`, `heavier-bob` (conceptual), `bigger-swing`, `how-much-longer` (tolerance) |
+| `spring-mass` | [ ] | [ ] `four-times-mass`, `bigger-stretch`, `stiffer-spring`, `damping` |
+| `waves` | [ ] | [ ] `double-tension`, `heavier-string`, `faster-shaking`, `longer-string` |
+| `ripple` | [ ] | [ ] `longer-wavelength`, `wider-sources`, `opposite-phase`, `chosen-point` |
+| `circuit` | [ ] | [ ] `doubled-voltage`, `second-in-series`, `second-in-parallel`, `series-power` |
+
+- [ ] Pendulum: two misconception answers (forces at the lowest point and at the end of a swing) are standard
+      physics that the validation notes do not derive. Check them first.
 - [ ] Syllabus tags (placeholders, no real codes): `apps/site/src/content/syllabus.ts`
-- [ ] References marked "verify" in both pages' frontmatter
+- [ ] References marked "verify" in the pages' frontmatter
 
-**Prediction questions, answers and explanations (eight)**
-
-Prompts (setups, answers computed from the engine): `apps/site/src/experiments/projectile/prediction/prompts.ts`
-and `apps/site/src/experiments/pendulum/prediction/prompts.ts`. Text: `apps/site/src/lib/i18n/prediction.ts`
-and `apps/site/src/lib/i18n/pendulum-prediction.ts`.
-
-- [ ] Projectile: `double-speed`, `best-angle`, `heavier-ball` (conceptual answer), `range-guess` (tolerance)
-- [ ] Pendulum: `four-times-longer`, `heavier-bob` (conceptual answer), `bigger-swing`, `how-much-longer` (tolerance)
-
-**Challenges (three), with their goals and result messages**
+**Challenges (projectile only), with their goals and result messages**
 
 Data and checks: `apps/site/src/experiments/projectile/challenges/definitions.ts`. Text:
 `apps/site/src/lib/i18n/challenges.ts`.
 
 - [ ] `target-40`   - [ ] `cliff-angle`   - [ ] `gentle-height`
 
-**Measure mode: task wording, instrument limits, the reveal and the explanation of the error**
+**Measure mode and lab text.** For Measure: the task wording, the instrument limits, the reveal and the explanation
+of the error. For the lab: every result and label. Files are in `apps/site/src/lib/i18n/`; the labs share `common.ts`.
 
-- [ ] Projectile: `apps/site/src/lib/i18n/measure.ts`
-- [ ] Pendulum: `apps/site/src/lib/i18n/pendulum-measure.ts` (including "why a large swing gives a low g" and the
-      reveal text)
-
-**Results and labels in the labs (every sentence a student reads)**
-
-- [ ] Projectile: `apps/site/src/lib/i18n/en.ts`, shared `apps/site/src/lib/i18n/common.ts`
-- [ ] Pendulum: `apps/site/src/lib/i18n/pendulum.ts`
+| Lab | The student finds | Measure text | Lab text |
+|---|---|---|---|
+| Projectile | g, or the launch speed (two tasks) | [ ] `measure.ts` | [ ] `en.ts` |
+| Pendulum | g, and why a large swing gives a low value | [ ] `pendulum-measure.ts` | [ ] `pendulum.ts` |
+| Spring-mass | k | [ ] `spring-mass-measure.ts` | [ ] `spring-mass.ts` |
+| Waves | mass per metre | [ ] `waves-measure.ts` | [ ] `waves.ts` |
+| Ripple tank | wavelength | [ ] `ripple-measure.ts` | [ ] `ripple.ts` |
+| Circuit | resistance | [ ] `circuit-measure.ts` | [ ] `circuit.ts` |
 
 **Physics notes the numbers rest on** (derivations, tolerances; read when a number looks wrong)
 
-- [ ] `docs/validation/projectile.md`   - [ ] `docs/validation/pendulum.md`   - [ ] `docs/validation/measurement.md`
+In `docs/validation/`:
+
+- [ ] `projectile.md`   - [ ] `pendulum.md`   - [ ] `spring-mass.md`   - [ ] `waves.md`   - [ ] `ripple.md`
+- [ ] `circuit.md`   - [ ] `measurement.md`
 
 Record:
 

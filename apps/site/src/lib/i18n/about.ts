@@ -29,8 +29,10 @@ export const aboutT = createT({
     "Projectile motion: launch from any height and find the range, the highest point and the time of flight.",
   "about.labs.pendulum":
     "Simple pendulum: time the swings and test how the period depends on length and amplitude.",
+  "about.labs.more":
+    "Also: a mass on a spring, waves on a string, a ripple tank and simple circuits.",
   "about.labs.measure":
-    "Both labs have a Measure mode: read values off the screen with realistic error, the way a real practical works, then check them against the theory. Each lab has a theory page that explains the physics.",
+    "Every lab has a Measure mode: read values off the screen with realistic error, the way a real practical works, then check them against the theory. Each lab has a theory page that explains the physics.",
   "about.labs.teachers":
     "Teachers can show a lab on a projector, build a link that sets up a task for a class, or put a lab on their own page.",
 

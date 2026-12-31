@@ -36,7 +36,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         <p>{t("about.audience.body")}</p>
 
         <h2>{t("about.labs.h")}</h2>
-        {list(["about.labs.projectile", "about.labs.pendulum"])}
+        {list(["about.labs.projectile", "about.labs.pendulum", "about.labs.more"])}
         <p>{t("about.labs.measure")}</p>
         <p>{t("about.labs.teachers")}</p>
 

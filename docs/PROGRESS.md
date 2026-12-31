@@ -198,6 +198,14 @@ Transverse waves on a string: travelling and standing waves (owner choice). Meas
 - [x] Stage C: browser, budget, offline, axe and pseudo-RTL specs; [summary](PHASE_6C_SUMMARY.md)
 - [x] Merged to main (PR #16)
 
+## Phase 5H: pilot preparation
+
+- [x] [PILOT.md](PILOT.md) covers all six labs: phone test, student task (pendulum, circuit if time), review list
+- [x] [DEPLOY.md](DEPLOY.md) and README brought up to date; a test deployment needs no domain
+- [x] While `SITE_URL` is the placeholder, `robots.txt` asks search engines to stay out
+- [x] About page and site description name all six labs' topics
+- [ ] Merged to main
+
 ## Phase 5: Pilot and launch
 
 - [ ] Classroom pilot, fixes, docs, public launch

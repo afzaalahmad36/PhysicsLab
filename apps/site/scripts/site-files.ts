@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { SITE_URL } from "../src/lib/site.ts";
+import { isPlaceholderSite } from "./check-placeholders.ts";
 import { outDir } from "./out-dir.ts";
 
 /** Routes of a static export: every folder holding an index.html, except the error pages. */
@@ -27,9 +28,14 @@ export function sitemapXml(routes: readonly string[], siteUrl: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-/** Allow everything; point at the sitemap. */
+/**
+ * A launched site: allow everything and point at the sitemap. While the address is still the placeholder the
+ * build is a draft or a pilot, so search engines are asked to stay out.
+ */
 export const robotsTxt = (siteUrl: string): string =>
-  `User-agent: *\nDisallow:\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+  isPlaceholderSite(siteUrl)
+    ? "User-agent: *\nDisallow: /\n"
+    : `User-agent: *\nDisallow:\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 
 if (import.meta.main) {
   const out = outDir();

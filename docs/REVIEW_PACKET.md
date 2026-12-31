@@ -1664,7 +1664,7 @@ Source: `apps/site/src/lib/i18n/site.ts`. Description, offline and 404 pages.
 
 | Key | Text |
 |---|---|
-| `site.description` | A free, open-source virtual physics lab for secondary school students: projectile motion, the simple pendulum and a mass on a spring. |
+| `site.description` | A free, open-source virtual physics lab for secondary school students: motion, oscillations, waves and circuits. |
 | `site.title` | {page} \| {app} |
 | `site.language` | Language |
 | `nav.label` | Main |
@@ -1748,7 +1748,8 @@ Source: `apps/site/src/lib/i18n/about.ts`. Licence line, draft status, mission, 
 | `about.labs.h` | What the labs do |
 | `about.labs.projectile` | Projectile motion: launch from any height and find the range, the highest point and the time of flight. |
 | `about.labs.pendulum` | Simple pendulum: time the swings and test how the period depends on length and amplitude. |
-| `about.labs.measure` | Both labs have a Measure mode: read values off the screen with realistic error, the way a real practical works, then check them against the theory. Each lab has a theory page that explains the physics. |
+| `about.labs.more` | Also: a mass on a spring, waves on a string, a ripple tank and simple circuits. |
+| `about.labs.measure` | Every lab has a Measure mode: read values off the screen with realistic error, the way a real practical works, then check them against the theory. Each lab has a theory page that explains the physics. |
 | `about.labs.teachers` | Teachers can show a lab on a projector, build a link that sets up a task for a class, or put a lab on their own page. |
 | `about.review.h` | Review status |
 | `about.review.body` | No content on this site has had a physics review yet. The calculations are checked by automated tests against known formulas, but the explanations, questions and worked examples have not been read by an outside physics teacher or physicist. Treat everything as a draft until a page says otherwise. Syllabus tags are placeholders and do not name official chapter or outcome codes. |
