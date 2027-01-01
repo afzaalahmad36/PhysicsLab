@@ -251,6 +251,17 @@ samp,
   text-transform: uppercase;
 }
 
+/* Right-to-left text (ADR-019): letters join, so spacing would pull words apart, and the marks above and below
+   need taller lines. !important, because each part of the site sets its own. Numbers and
+   formulas keep their line height. */
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] :is(body, h1, h2, h3, p, li, label, legend, small) {
+  line-height: 1.75 !important;
+}
+
 /* ----- Site header: mark, wordmark and the main links. A real logo is the owner's decision. ----- */
 .siteHeader {
   display: flex;

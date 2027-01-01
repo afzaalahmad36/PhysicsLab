@@ -1,6 +1,6 @@
 # ADR-019: The Urdu font
 
-Status: **proposed**, waiting for the product owner. Phase 7A Stage B. Limits come from
+Status: accepted (product owner decision, Phase 7A Stage B): the phone's own font. Limits come from
 [ADR-018](ADR-018-urdu-offline-storage.md): the Urdu group may hold 150 KB, and its text is estimated at 80.6 KB, so a
 font has about 69 KB.
 
@@ -39,20 +39,29 @@ sideways.
 - [Lab](../design/urdu-fonts/lab-360.png), [theory](../design/urdu-fonts/theory-360.png),
   [lab with today's styles](../design/urdu-fonts/lab-360-current-css.png).
 
-## Proposal
+## Decision
 
 1. **Use the phone's own font.** Nothing to download, nothing to save, and it is the style standard Android already
    shows. Nastaliq is what printed Urdu uses, so ask students and teachers in the pilot whether Naskh is acceptable.
 2. **Whatever the font, for Urdu:** no letter-spacing (today's headings and cards use it, and it pulls joined letters
    apart) and a line height of about 1.75 (about 2.2 for Nastaliq).
 
-## Other choices
+## Options not chosen
 
 | Choice | Cost |
 |---|---|
 | Download Noto Sans Arabic or Vazirmatn | About 12 to 28 KB. The same look on every phone, still not Nastaliq |
 | Download Noto Nastaliq Urdu and save it offline | The Urdu group's cap must rise from 150 to about 200 KB, one weight only |
 | Download Nastaliq but do not save it | Within the cap, but the page looks different and changes length offline |
+
+## As built
+
+- One block in `globals.css` for `dir="rtl"`: no letter-spacing, and a line height of 1.75 for headings, paragraphs,
+  lists, labels and small text. No font is named or downloaded: the browser falls back to the phone's. English is
+  unchanged.
+- Core precache 488.3 KB, unchanged. The projectile lab is 1669 px tall at 360 px wide, with no sideways scroll.
+- Test: `e2e/pseudo-rtl.spec.ts` (spacing and line height in the pseudo-locale; English keeps its own).
+- Not checked on a real phone, and no fluent reader has seen it.
 
 ## Found on the way, for Stage C
 
