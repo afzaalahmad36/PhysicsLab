@@ -57,4 +57,4 @@ export const pendulum = {
     "Compute: {total} ms (simulation and series, not drawing). {steps} steps for each pendulum, step {dtMs} ms.",
 } as const;
 
-export const pendulumT = createT(pendulum);
+export const pendulumT = createT("pendulum", pendulum);

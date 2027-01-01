@@ -35,4 +35,4 @@ const catalog = {
 };
 
 export type ChallengeKey = keyof typeof catalog;
-export const challengeT = createT(catalog);
+export const challengeT = createT("challenges", catalog);

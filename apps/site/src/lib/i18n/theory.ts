@@ -1,7 +1,7 @@
 // Strings of the theory pages only. Used by server components, so none reach client JavaScript.
 import { createT } from "./index";
 
-export const theoryT = createT({
+export const theoryT = createT("theory", {
   "theory.draftBanner": "Draft: not independently reviewed",
   "theory.author": "Author",
   "theory.reviewer": "Reviewer",

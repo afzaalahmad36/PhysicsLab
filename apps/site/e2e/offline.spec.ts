@@ -783,7 +783,11 @@ test.describe("a deferred lab", () => {
   });
 
   test("a failed file leaves the rest to the next visit", async ({ page }) => {
-    const missing = group.find((url) => url.startsWith("/_next/static/chunks/")) ?? "";
+    // Not a file the page itself asks for: that one's 404 would be a console error, which fails any test.
+    const html = readFileSync(join(dir, "lab/spring-mass/index.html"), "utf8");
+    const chunks = group.filter((url) => url.startsWith("/_next/static/chunks/"));
+    const missing = chunks.find((url) => !html.includes(url)) ?? "";
+    expect(missing).not.toBe("");
     const server = await serve(dir);
     try {
       await page.goto(server.origin + "/");

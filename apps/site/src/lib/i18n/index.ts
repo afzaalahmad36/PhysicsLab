@@ -5,4 +5,4 @@ import { en } from "./en";
 export { createT, type MessageValues } from "./create";
 export type MessageKey = keyof typeof en;
 
-export const t = createT(en);
+export const t = createT("en", en);

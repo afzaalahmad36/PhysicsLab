@@ -1,17 +1,54 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { active } from "../src/lib/i18n/active";
 import { createT } from "../src/lib/i18n/create";
 import { pseudoTemplate } from "../src/lib/i18n/pseudo";
-import { forLocale } from "../src/lib/i18n/server";
+import { forLocale, serverMessages } from "../src/lib/i18n/server";
 import { LOCALES, localePath, nonEnglishLocales } from "../src/lib/locale";
 import { t as english } from "../src/lib/i18n";
+import { measureT as projectileMeasureT } from "../src/lib/i18n/measure";
 import { pendulumT } from "../src/lib/i18n/pendulum";
+import { measureT as pendulumMeasureT } from "../src/lib/i18n/pendulum-measure";
 
-const t = createT({ "a.hello": "Hello {name}, you have {n} readings", "a.plain": "Range" });
+const t = createT("sample", { "a.hello": "Hello {name}, you have {n} readings", "a.plain": "Range" });
 
 afterEach(() => {
   delete active.messages;
   delete active.transform;
+  delete serverMessages["xx-rtl"];
+});
+
+describe("one key in two catalogs", () => {
+  // Both Measure catalogs have "table.title", with different text.
+  const messages = { measure: { "table.title": "first" }, "pendulum-measure": { "table.title": "second" } };
+
+  it("gives each lab its own text in the browser", () => {
+    active.messages = messages;
+    expect(projectileMeasureT("table.title")).toBe("first");
+    expect(pendulumMeasureT("table.title")).toBe("second");
+  });
+
+  it("falls back to that lab's English, never to the other lab's translation", () => {
+    active.messages = { measure: messages.measure };
+    expect(pendulumMeasureT("table.title", { amplitude: 5 })).toBe("Readings at θ₀ = 5°");
+  });
+
+  it("gives each lab its own text on pages built on the server", () => {
+    serverMessages["xx-rtl"] = messages;
+    expect(forLocale(projectileMeasureT, "xx-rtl")("table.title")).toBe("first");
+    expect(forLocale(pendulumMeasureT, "xx-rtl")("table.title")).toBe("second");
+  });
+
+  it("every catalog is named after its file, so no two share a name", () => {
+    const dir = resolve(import.meta.dirname, "../src/lib/i18n");
+    const named = readdirSync(dir).flatMap((file) =>
+      [...readFileSync(join(dir, file), "utf8").matchAll(/= createT\((?:"([\w-]+)")?/g)].map((m) => [file, m[1]]),
+    );
+    expect(named.length).toBeGreaterThan(20);
+    // The projectile lab's catalog is en.ts; its lookup is made in index.ts.
+    for (const [file, name] of named) expect(name, file).toBe(file === "index.ts" ? "en" : file?.replace(".ts", ""));
+  });
 });
 
 describe("createT", () => {
@@ -21,7 +58,7 @@ describe("createT", () => {
   });
 
   it("uses a locale's catalog first, then English for a missing key", () => {
-    active.messages = { "a.hello": "{name}: {n}" };
+    active.messages = { sample: { "a.hello": "{name}: {n}" } };
     expect(t("a.hello", { name: "Sam", n: 3 })).toBe("Sam: 3");
     expect(t("a.plain")).toBe("Range");
   });

@@ -55,4 +55,4 @@ export const wavesPrediction = {
 } as const;
 
 export type WavesPredictionKey = keyof typeof wavesPrediction;
-export const predictionT = createT(wavesPrediction);
+export const predictionT = createT("waves-prediction", wavesPrediction);

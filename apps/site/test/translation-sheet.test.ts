@@ -51,6 +51,13 @@ describe("docs/translation", () => {
     expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
   });
 
+  it("covers every catalog the home page takes text from", () => {
+    const home = readFileSync(resolve(import.meta.dirname, "../src/views/HomeView.tsx"), "utf8");
+    const used = [...home.matchAll(/from "\.\.\/lib\/i18n\/([\w-]+)"/g)].map((m) => m[1]).filter((name) => name !== "server");
+    expect(used.length).toBeGreaterThan(5);
+    for (const name of used) expect(PARTS.map((part) => part.catalog)).toContain(name);
+  });
+
   it("shows an example without placeholders for every message that has them", () => {
     for (const row of rows) {
       expect(row.example !== "", row.id).toBe(/\{\w+\}/.test(row.english));

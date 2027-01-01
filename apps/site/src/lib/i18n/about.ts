@@ -3,7 +3,7 @@
 // (scripts/check-placeholders.ts, docs/LAUNCH.md).
 import { createT } from "./create";
 
-export const aboutT = createT({
+export const aboutT = createT("about", {
   "footer.label": "Site information",
   "footer.licence":
     "Code: MIT licence. Original content: CC BY 4.0. Third-party material keeps its own licence.",

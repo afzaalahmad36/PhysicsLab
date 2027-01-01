@@ -102,4 +102,4 @@ export const springMassMeasure = {
   "csv.column.periodSquared": "period squared (s^2)",
 } as const;
 
-export const springMassMeasureT = createT(springMassMeasure);
+export const springMassMeasureT = createT("spring-mass-measure", springMassMeasure);

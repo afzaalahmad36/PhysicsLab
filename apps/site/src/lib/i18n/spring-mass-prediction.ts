@@ -56,4 +56,4 @@ export const springMassPrediction = {
 } as const;
 
 export type SpringPredictionKey = keyof typeof springMassPrediction;
-export const predictionT = createT(springMassPrediction);
+export const predictionT = createT("spring-mass-prediction", springMassPrediction);

@@ -57,4 +57,4 @@ export const circuit = {
   "graph.axis.voltage": "V (V)",
 } as const;
 
-export const circuitT = createT(circuit);
+export const circuitT = createT("circuit", circuit);

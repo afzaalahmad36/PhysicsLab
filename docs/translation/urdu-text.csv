@@ -520,6 +520,7 @@
 "home:home.teachLinks","Home page","Line beside an icon, for teachers","Assignment links with locked values","","Translate now","","","",""
 "home:home.teachProjector","Home page","Line beside an icon, for teachers","A projector view you can drive from the keyboard","","Translate now","","","",""
 "home:home.teachEmbed","Home page","Line beside an icon, for teachers","Put a lab on your own page","","Translate now","","","",""
+"teacher:teacher.title","Home page","Button in the part for teachers: opens the teachers' page, which is in English","Assignment links","","Translate now","","","",""
 "spring-mass:springMass.title","Home page: cards of the labs that stay in English","Title of the lab's card","Mass on a spring","","Translate now","","","",""
 "spring-mass:mode.advanced","Home page: cards of the labs that stay in English","Tag on the lab's card: one of its modes","Advanced","","Translate now","","","More settings, for older students. Same English as pendulum:mode.advanced.",""
 "spring-mass:mode.measure","Home page: cards of the labs that stay in English","Tag on the lab's card: one of its modes","Measure","","Translate now","","","The student takes readings with instruments. Same English as en:mode.measure.",""

@@ -1,7 +1,7 @@
 // Text for page metadata and the site header (server-rendered, not bundled into the labs).
 import { createT } from "./create";
 
-export const siteT = createT({
+export const siteT = createT("site", {
   "site.description":
     "A free, open-source virtual physics lab for secondary school students: motion, oscillations, waves and circuits.",
   "site.title": "{page} | {app}",

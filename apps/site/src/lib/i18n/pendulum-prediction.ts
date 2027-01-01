@@ -54,4 +54,4 @@ const catalog = {
 };
 
 export type PredictionKey = keyof typeof catalog;
-export const predictionT = createT(catalog);
+export const predictionT = createT("pendulum-prediction", catalog);

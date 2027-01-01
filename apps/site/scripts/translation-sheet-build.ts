@@ -290,6 +290,13 @@ export const PARTS: readonly Part[] = [
       [/^home\.teach/, "Line beside an icon, for teachers"],
     ],
   },
+  {
+    catalog: "teacher",
+    part: "Home page",
+    // The teachers' page itself stays in English; the home page shows its title.
+    only: /^teacher\.title$/,
+    where: [[/./, `${BUTTON} in the part for teachers: opens the teachers' page, which is in English`]],
+  },
   ...(
     [
       ["spring-mass", /^(springMass\.title|mode\.(advanced|measure))$/],

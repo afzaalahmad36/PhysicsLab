@@ -70,4 +70,4 @@ export const springMass = {
     "Compute: {total} ms (simulation and series, not drawing). {steps} steps, step {dtMs} ms.",
 } as const;
 
-export const springMassT = createT(springMass);
+export const springMassT = createT("spring-mass", springMass);

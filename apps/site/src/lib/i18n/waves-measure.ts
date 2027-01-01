@@ -93,4 +93,4 @@ export const wavesMeasure = {
   "csv.column.frequencySquared": "frequency squared (Hz^2)",
 } as const;
 
-export const wavesMeasureT = createT(wavesMeasure);
+export const wavesMeasureT = createT("waves-measure", wavesMeasure);

@@ -44,4 +44,4 @@ export const waves = {
   "graph.axis.y": "y (m)",
 } as const;
 
-export const wavesT = createT(waves);
+export const wavesT = createT("waves", waves);
