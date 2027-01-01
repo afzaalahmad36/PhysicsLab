@@ -213,7 +213,7 @@ No translation is published in this phase. A fluent speaker translates; physics 
 - [x] Stage 0: offline storage proposal, [ADR-018](adr/ADR-018-urdu-offline-storage.md) (approved by the owner)
 - [x] Stage A: a language is a deferred group; a first-ever visit straight to waves, ripple or circuits now saves it, and
       an update keeps saved labs; core precache 488.3 KB, unchanged; `sw.js` 4.3 of 8 KB. Merged to main (PR #31)
-- [ ] Stage B: Urdu font and text layout at 360 px, size measured
+- [ ] Stage B: Urdu font and text layout at 360 px. Measured; proposal [ADR-019](adr/ADR-019-urdu-font.md) waits for the owner
 - [ ] Stage C: digits, units and formulas inside right-to-left text
 - [ ] Stage D: translation sheet with context for each string
 
