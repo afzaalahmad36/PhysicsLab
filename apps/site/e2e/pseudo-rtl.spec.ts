@@ -119,6 +119,32 @@ test("pages: no overflow at 360 px, axe clean", async ({ page }) => {
   }
 });
 
+// ADR-019: joined letters must not be spaced, and marks above and below them need taller lines.
+test("right-to-left text has no letter-spacing and tall lines; English keeps its own", async ({ page }) => {
+  const type = () =>
+    page.evaluate(() => {
+      const text = [...document.querySelectorAll("h1, h2, h3, p, li, label, legend, small")]
+        .filter((e) => e.getClientRects().length > 0 && !e.closest(".katex"))
+        .map((e) => getComputedStyle(e));
+      return {
+        spaced: [...document.querySelectorAll("body *")].filter(
+          (e) => !["normal", "0px"].includes(getComputedStyle(e).letterSpacing),
+        ).length,
+        tightest: Math.min(...text.map((s) => parseFloat(s.lineHeight) / parseFloat(s.fontSize))),
+      };
+    });
+  for (const path of ["/", "/theory/projectile/", "/lab/projectile/?mode=guided", "/lab/pendulum/?mode=measure&seed=11"]) {
+    await open(page, `/xx-rtl${path}`);
+    const rtl = await type();
+    expect(rtl.spaced, path).toBe(0);
+    expect(rtl.tightest, path).toBeGreaterThan(1.74);
+    await open(page, path);
+    const english = await type();
+    expect(english.spaced, path).toBeGreaterThan(0);
+    expect(english.tightest, path).toBeLessThan(1.5);
+  }
+});
+
 for (const path of LABS) {
   test(`${path}: no overflow, axe clean, controls at least 44 px`, async ({ page }) => {
     await open(page, path);
