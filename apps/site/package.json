@@ -11,6 +11,7 @@
     "test": "vitest run",
     "build:test": "node scripts/build-test.ts",
     "review-packet": "node scripts/review-packet.ts",
+    "translation-sheet": "node scripts/translation-sheet.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
