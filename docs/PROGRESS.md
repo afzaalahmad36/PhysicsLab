@@ -214,7 +214,7 @@ No translation is published in this phase. A fluent speaker translates; physics 
 - [x] Stage A: a language is a deferred group; a first-ever visit straight to waves, ripple or circuits now saves it, and
       an update keeps saved labs; core precache 488.3 KB, unchanged; `sw.js` 4.3 of 8 KB. Merged to main (PR #31)
 - [x] Stage B: Urdu uses the phone's own font, no download ([ADR-019](adr/ADR-019-urdu-font.md), approved by the owner); no
-      letter-spacing and taller lines in right-to-left text; core precache 488.3 KB, unchanged
+      letter-spacing and taller lines in right-to-left text; core precache 488.3 KB, unchanged. Merged to main (PR #33)
 - [ ] Stage C: digits, units and formulas inside right-to-left text
 - [ ] Stage D: translation sheet with context for each string
 
