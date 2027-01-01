@@ -223,7 +223,7 @@ No translation is published in this phase. A fluent speaker translates; physics 
       Code changes needed before Urdu is loaded are listed in [I18N.md](I18N.md). Merged to main (PR #37)
 
 - [x] Fix after Stage D: a language's messages are stored by catalog, so the 69 keys that two labs share cannot show one
-      lab's text in the other; "Assignment links" added to the translation sheet
+      lab's text in the other; "Assignment links" added to the translation sheet. Merged to main (PR #39)
 
 ## Phase 5: Pilot and launch
 
