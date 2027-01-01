@@ -20,7 +20,8 @@ Unicode rules; it cannot know that a number and its unit belong together.
 5. **CSV files hold no marks**: `csvText` removes them.
 
 English loads none of this code and its text is unchanged. The code is bundled into each right-to-left language's own
-file, so it is not in the English install: on its own it took the core precache from 488.3 to 489.5 KB.
+file, so it is not in the English install, where it took the core precache from 488.3 to 489.5 KB. The pseudo-locale's file is
+now left out of production builds as well. Core precache after this stage: 487.8 KB.
 
 ## Options not chosen
 
