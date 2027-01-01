@@ -9,5 +9,6 @@ export function csvText(
     header.join(","),
     ...rows.map((row) => row.join(",")),
   ];
-  return `${lines.join("\n")}\n`;
+  // Right-to-left locales put invisible marks round quantities (lib/i18n/isolate.ts). A data file has none.
+  return `${lines.join("\n")}\n`.replace(/[\u2066\u2069]/g, "");
 }

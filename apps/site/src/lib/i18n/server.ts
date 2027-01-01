@@ -1,8 +1,9 @@
 // Strings for server-rendered pages (home, theory, offline, the headings around a lab). The browser
 // uses `active`; a server renders several pages in one process, so it must never share a "current
 // locale": it asks for a locale explicitly instead.
-import type { Locale } from "../locale";
+import { LOCALES, type Locale } from "../locale";
 import type { MessageValues } from "./create";
+import { isolateLtr } from "./isolate";
 import { pseudoTemplate } from "./pseudo";
 
 type Lookup<Key extends string> = (key: Key, values?: MessageValues) => string;
@@ -16,8 +17,11 @@ const keepPlaceholders = new Proxy<MessageValues>({}, { get: (_, name) => `{${St
  */
 export function forLocale<Key extends string>(t: Lookup<Key>, locale: Locale): Lookup<Key> {
   if (locale === "en") return t;
+  const finish = LOCALES[locale].dir === "rtl" ? isolateLtr : (text: string) => text;
   return (key, values = {}) =>
-    pseudoTemplate(t(key, keepPlaceholders)).replace(/\{(\w+)\}/g, (match, name: string) =>
-      String(values[name] ?? match),
+    finish(
+      pseudoTemplate(t(key, keepPlaceholders)).replace(/\{(\w+)\}/g, (match, name: string) =>
+        String(values[name] ?? match),
+      ),
     );
 }

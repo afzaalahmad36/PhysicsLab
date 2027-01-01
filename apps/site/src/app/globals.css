@@ -262,6 +262,16 @@ samp,
   line-height: 1.75 !important;
 }
 
+/* Table cells hold bare numbers (ADR-020): left to right, or "-3.20" shows as "3.20-", and lined up on the right
+   under their headers, so the digits stay in columns. */
+[dir="rtl"] td {
+  direction: ltr;
+}
+
+[dir="rtl"] th[scope="col"] {
+  text-align: start;
+}
+
 /* ----- Site header: mark, wordmark and the main links. A real logo is the owner's decision. ----- */
 .siteHeader {
   display: flex;
