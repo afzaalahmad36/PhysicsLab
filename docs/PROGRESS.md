@@ -220,7 +220,7 @@ No translation is published in this phase. A fluent speaker translates; physics 
       core precache 487.8 KB (488.3 before). Merged to main (PR #35)
 - [x] Stage D: translator's files in [translation/](translation/README.md): 517 messages with context (383 can be
       translated now, 103 wait for the physics review), a glossary and instructions; generated, and checked by a test.
-      Code changes needed before Urdu is loaded are listed in [I18N.md](I18N.md)
+      Code changes needed before Urdu is loaded are listed in [I18N.md](I18N.md). Merged to main (PR #37)
 
 ## Phase 5: Pilot and launch
 
