@@ -21,6 +21,7 @@ describe("isolateLtr", () => {
     ["a value with no words round it", "63.7 m", "[63.7 m]"],
     ["an equation with an uncertainty", "ڈھلوان سے g = 9.81 ± 0.02 m/s²۔", "ڈھلوان سے [g = 9.81 ± 0.02 m/s²]۔"],
     ["a sign, a percent, a degree", "تبدیلی −0.5%، زاویہ -45.0° ہے", "تبدیلی [−0.5%]، زاویہ [-45.0°] ہے"],
+    ["a plus-or-minus sign with a space", "± 0.10 m", "[± 0.10 m]"],
     ["a unit in brackets", "رفتار (m/s)", "رفتار ([m/s])"],
     ["brackets inside a formula", "دورانیہ 2π√(L/g) ہے", "دورانیہ [2π√(L/g)] ہے"],
     ["a bracket the sentence opens", "فاصلہ (4 m پر)", "فاصلہ ([4 m] پر)"],

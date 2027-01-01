@@ -262,10 +262,14 @@ samp,
   line-height: 1.75 !important;
 }
 
-/* Table cells hold bare numbers (ADR-020): left to right, or "-3.20" shows as "3.20-", and lined up on the right
-   under their headers, so the digits stay in columns. */
-[dir="rtl"] td {
+/* Table cells and number boxes hold bare numbers (ADR-020): left to right, or "-3.20" shows as "3.20-", and lined
+   up on the right, where the text beside or above them starts. */
+[dir="rtl"] :is(td, input[type="number"]) {
   direction: ltr;
+}
+
+[dir="rtl"] input[type="number"] {
+  text-align: end;
 }
 
 [dir="rtl"] th[scope="col"] {

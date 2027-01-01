@@ -20,7 +20,7 @@ const unclosed = (run: string): number => run.split("(").length - run.split(")")
 function trim(run: string): string {
   for (;;) {
     let next = run
-      .replace(/^(?:[\s.,:;!?"'|)]+|[-–—=×/<>+−±≈](?=\s|$))+/, "")
+      .replace(/^(?:[\s.,:;!?"'|)]+|[-–—=×/<>+−](?=\s|$)|[±≈]$)+/, "")
       .replace(/(?:[\s.,:;!?"'|(]|(?:^|\s)[-–—=×/<>+−±≈])+$/, "");
     if (next.startsWith("(") && (unclosed(next) > 0 || next.indexOf(")") === next.length - 1)) next = next.slice(1);
     else if (next.endsWith(")") && unclosed(next) < 0) next = next.slice(0, -1);

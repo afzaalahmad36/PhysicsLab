@@ -275,7 +275,7 @@ test("values, units and formulas are drawn in order inside right-to-left text", 
   };
   // The fault this guards against, so the check is known to see it.
   expect(await draw("اونچائی 15.9 m ہے")).toContain("m 15.9");
-  for (const quantity of ["15.9 m", "25.0 m/s", "-45.0°", "−0.5%", "1×", "g = 9.81 ± 0.02 m/s²", "2π√(L/g)"]) {
+  for (const quantity of ["15.9 m", "25.0 m/s", "-45.0°", "−0.5%", "1×", "± 0.10 m", "g = 9.81 ± 0.02 m/s²", "2π√(L/g)"]) {
     expect(await draw(isolateLtr(`یہ ${quantity} ہے`)), quantity).toContain(quantity);
     expect(await draw(isolateLtr(quantity)), `${quantity}, alone`).toBe(quantity);
   }
@@ -294,6 +294,15 @@ test("negative numbers in a table keep their sign on the left, under a header on
     return [right(td), th ? right(th) : false];
   });
   expect(sides).toEqual([true, true]);
+});
+
+// What is typed in a box cannot be measured, so this checks the style that keeps "-12.5" from showing as "12.5-".
+test("number boxes are left to right, with the number on the right", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/projectile/?mode=free");
+  const box = page.locator("main input[type=number]").first();
+  await expect(box).toBeVisible();
+  await expect(box).toHaveCSS("direction", "ltr");
+  await expect(box).toHaveCSS("text-align", "end");
 });
 
 test("formulas stay left to right inside right-to-left pages", async ({ page }) => {
@@ -317,7 +326,15 @@ test("the language picker is shown in the test build and links to the same page"
 test("the ripple tank does not mirror right to left: the ring follows a tap", async ({ page }) => {
   await open(page, "/xx-rtl/lab/ripple/");
   const canvas = page.locator("main canvas[role=img]");
-  const area = (await canvas.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  // The canvas takes its size a moment after it appears: a tap measured before that can land outside it.
+  const area = { x: 0, y: 0, width: 0, height: 0 };
+  await expect
+    .poll(async () => {
+      const before = { ...area };
+      Object.assign(area, await canvas.boundingBox());
+      return area.height > 100 && (Object.keys(before) as (keyof typeof area)[]).every((key) => before[key] === area[key]);
+    })
+    .toBe(true);
   const tap = { x: area.width * 0.75, y: area.height * 0.4 };
   await canvas.click({ position: tap });
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("probeXCm"))).toBeGreaterThan(5);

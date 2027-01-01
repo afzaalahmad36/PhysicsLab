@@ -3,6 +3,8 @@
 // break on long words, and anything that assumes left to right. It is not a language; it is never
 // shown to students. Loaded only on pages of that locale.
 
+export { isolateLtr } from "./isolate";
+
 const ACCENTED: Record<string, string> = {
   a: "áá",
   e: "éé",
