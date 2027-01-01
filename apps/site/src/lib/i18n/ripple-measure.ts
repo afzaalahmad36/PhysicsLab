@@ -98,4 +98,4 @@ export const rippleMeasure = {
   "csv.column.pathDifference": "path difference (cm)",
 } as const;
 
-export const rippleMeasureT = createT(rippleMeasure);
+export const rippleMeasureT = createT("ripple-measure", rippleMeasure);

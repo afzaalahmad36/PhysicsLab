@@ -1,7 +1,7 @@
 // Strings of the projector view. Imported only by the projector chunk, loaded when that view opens.
 import { createT } from "./create";
 
-export const projectorT = createT({
+export const projectorT = createT("projector", {
   "projector.label": "Projector view",
   "projector.params": "Parameters",
   "projector.shortcuts": "Keyboard shortcuts",

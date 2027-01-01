@@ -42,4 +42,4 @@ export const ripple = {
   "debug.times": "Field {fieldMs} ms, frame {frameMs} ms.",
 } as const;
 
-export const rippleT = createT(ripple);
+export const rippleT = createT("ripple", ripple);

@@ -50,4 +50,4 @@ export const circuitPrediction = {
 } as const;
 
 export type CircuitPredictionKey = keyof typeof circuitPrediction;
-export const predictionT = createT(circuitPrediction);
+export const predictionT = createT("circuit-prediction", circuitPrediction);

@@ -36,4 +36,4 @@ export const common = {
   "unit.seconds": "{value} s",
 } as const;
 
-export const commonT = createT(common);
+export const commonT = createT("common", common);

@@ -107,4 +107,4 @@ export const pendulumMeasure = {
   "csv.column.periodSquared": "period squared (s^2)",
 } as const;
 
-export const measureT = createT(pendulumMeasure);
+export const measureT = createT("pendulum-measure", pendulumMeasure);

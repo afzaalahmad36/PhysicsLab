@@ -8,7 +8,7 @@ There are two files. Open them in Google Sheets, LibreOffice or Excel, and work 
 | File | What it is |
 |---|---|
 | [urdu-glossary.csv](urdu-glossary.csv) | 36 words that must be the same everywhere. **Start here.** |
-| [urdu-text.csv](urdu-text.csv) | Every piece of text, one in each row: 517 rows |
+| [urdu-text.csv](urdu-text.csv) | Every piece of text, one in each row: 518 rows |
 
 Fill in only the columns **Urdu** and **Your comments**.
 
@@ -18,7 +18,7 @@ Look at the **Status** column:
 
 | Status | What to do |
 |---|---|
-| Translate now | 383 rows, about 1,900 words, mostly buttons, labels and short notes |
+| Translate now | 384 rows, about 1,900 words, mostly buttons, labels and short notes |
 | Wait: physics review | 103 rows, about 1,600 words. A physics teacher may still change the English. Please leave these for now |
 | Wait: owner's details | 2 rows. Contact details are missing |
 | Leave empty: symbols only | 29 rows, such as "x (m)". They stay as they are |

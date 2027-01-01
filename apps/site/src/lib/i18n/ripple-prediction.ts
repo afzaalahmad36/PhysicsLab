@@ -51,4 +51,4 @@ export const ripplePrediction = {
 } as const;
 
 export type RipplePredictionKey = keyof typeof ripplePrediction;
-export const predictionT = createT(ripplePrediction);
+export const predictionT = createT("ripple-prediction", ripplePrediction);

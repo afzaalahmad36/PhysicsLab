@@ -1,7 +1,7 @@
 // Text of the home page only (server-rendered, never bundled into a lab).
 import { createT } from "./create";
 
-export const homeT = createT({
+export const homeT = createT("home", {
   "home.eyebrow": "Free, open source, works offline",
   "home.tagline": "Run it. Measure it. Explain it.",
   "home.openProjectile": "Open projectile lab",

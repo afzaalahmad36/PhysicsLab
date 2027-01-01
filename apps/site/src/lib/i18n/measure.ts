@@ -106,4 +106,4 @@ const catalog = {
 };
 
 export type MeasureKey = keyof typeof catalog;
-export const measureT = createT(catalog);
+export const measureT = createT("measure", catalog);

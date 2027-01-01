@@ -44,11 +44,11 @@ describe("isolateLtr", () => {
 });
 
 describe("where it applies", () => {
-  const t = createT({ "a.range": "Range: {rangeM} m" });
+  const t = createT("sample", { "a.range": "Range: {rangeM} m" });
 
   it("the browser lookup isolates a finished message, and leaves English alone", () => {
     expect(t("a.range", { rangeM: "63.7" })).toBe("Range: 63.7 m");
-    active.messages = { "a.range": "فاصلہ: {rangeM} m" };
+    active.messages = { sample: { "a.range": "فاصلہ: {rangeM} m" } };
     active.finish = isolateLtr;
     expect(show(t("a.range", { rangeM: "63.7" }))).toBe("فاصلہ: [63.7 m]");
   });

@@ -218,9 +218,12 @@ No translation is published in this phase. A fluent speaker translates; physics 
 - [x] Stage C: digits stay Latin; values, units and formulas keep their order in right-to-left text, tables and number
       boxes ([ADR-020](adr/ADR-020-rtl-quantities.md)); ripple tank tap test no longer fails at random;
       core precache 487.8 KB (488.3 before). Merged to main (PR #35)
-- [x] Stage D: translator's files in [translation/](translation/README.md): 517 messages with context (383 can be
+- [x] Stage D: translator's files in [translation/](translation/README.md): 518 messages with context (384 can be
       translated now, 103 wait for the physics review), a glossary and instructions; generated, and checked by a test.
       Code changes needed before Urdu is loaded are listed in [I18N.md](I18N.md). Merged to main (PR #37)
+
+- [x] Fix after Stage D: a language's messages are stored by catalog, so the 69 keys that two labs share cannot show one
+      lab's text in the other; "Assignment links" added to the translation sheet
 
 ## Phase 5: Pilot and launch
 

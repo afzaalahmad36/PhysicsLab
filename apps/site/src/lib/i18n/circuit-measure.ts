@@ -88,4 +88,4 @@ export const circuitMeasure = {
   "csv.column.current": "ammeter I (mA)",
 } as const;
 
-export const circuitMeasureT = createT(circuitMeasure);
+export const circuitMeasureT = createT("circuit-measure", circuitMeasure);

@@ -1,7 +1,7 @@
 // Strings of the assignment-link page only (a page of its own, so no lab downloads them).
 import { createT } from "./create";
 
-export const teacherT = createT({
+export const teacherT = createT("teacher", {
   "teacher.title": "Assignment links",
   "teacher.intro":
     "Choose a lab and a starting setup, and copy a link or a piece of HTML for your students. Nothing is stored and nothing is sent anywhere: the setup is in the link itself.",
