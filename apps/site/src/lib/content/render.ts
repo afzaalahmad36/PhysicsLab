@@ -8,6 +8,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { parse as parseYaml } from "yaml";
 import * as z from "zod/mini";
+import { hasRtlText, isolateLtr } from "../i18n/isolate";
 
 const text = z.string().check(z.minLength(1));
 
@@ -45,6 +46,17 @@ function accessibleMath() {
         if (classes.includes("katex-display")) child.properties.tabIndex = 0;
       }
       visit(child);
+    }
+  };
+  return visit;
+}
+
+/** In a right-to-left text, keeps "25 m/s" in order. Formulas are left to right already, and are skipped. */
+function isolateQuantities() {
+  const visit = (node: Root | Element): void => {
+    for (const child of node.children) {
+      if (child.type === "text") child.value = isolateLtr(child.value);
+      else if (child.type === "element" && child.properties.dir !== "ltr") visit(child);
     }
   };
   return visit;
@@ -111,6 +123,7 @@ export async function renderMarkdown(source: string, values: Record<string, stri
     .use(remarkRehype)
     .use(rehypeKatex)
     .use(accessibleMath)
+    .use(hasRtlText(body) ? [isolateQuantities] : [])
     .use(sections(toc))
     .use(rehypeStringify)
     .process(fillPlaceholders(body, values));

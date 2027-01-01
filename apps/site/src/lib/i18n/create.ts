@@ -11,8 +11,9 @@ export type MessageValues = Record<string, string | number>;
 export function createT<Catalog extends Record<string, string>>(catalog: Catalog) {
   return (key: keyof Catalog & string, values: MessageValues = {}): string => {
     const template = active.messages?.[key] ?? (catalog[key] as string);
-    return (active.transform?.(template) ?? template).replace(/\{(\w+)\}/g, (match, name: string) =>
+    const text = (active.transform?.(template) ?? template).replace(/\{(\w+)\}/g, (match, name: string) =>
       String(values[name] ?? match),
     );
+    return active.finish?.(text) ?? text;
   };
 }

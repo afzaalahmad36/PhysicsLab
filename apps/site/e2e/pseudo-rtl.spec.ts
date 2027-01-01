@@ -3,6 +3,7 @@
 // long words, and anything that assumes left to right. No real language is involved.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
+import { isolateLtr } from "../src/lib/i18n/isolate";
 import { expect, test } from "./helpers";
 
 const PAGES = [
@@ -242,6 +243,68 @@ test("numbers keep a decimal dot and Latin digits", async ({ page }) => {
   expect(text).not.toMatch(/[٠-٩۰-۹٫]/);
 });
 
+/** The characters of an element in the order they are drawn, from the left. One line of text only. */
+function drawnOrder(element: Element): string {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const drawn: { char: string; x: number }[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    [...(node.textContent ?? "")].forEach((char, i) => {
+      const range = document.createRange();
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      const box = range.getBoundingClientRect();
+      if (box.width > 0) drawn.push({ char, x: box.left });
+    });
+  }
+  return drawn.sort((a, b) => a.x - b.x).map(({ char }) => char).join("");
+}
+
+// ADR-020. Sample Urdu, to measure the drawing only; it is not a translation.
+test("values, units and formulas are drawn in order inside right-to-left text", async ({ page }) => {
+  await open(page, "/xx-rtl/about/");
+  const draw = async (text: string) => {
+    await page.evaluate((content) => {
+      document.querySelector("#sample")?.remove();
+      const p = document.createElement("p");
+      p.id = "sample";
+      p.style.cssText = "white-space:nowrap;font-size:12px";
+      p.textContent = content;
+      document.querySelector("main")?.prepend(p);
+    }, text);
+    return page.locator("#sample").evaluate(drawnOrder);
+  };
+  // The fault this guards against, so the check is known to see it.
+  expect(await draw("اونچائی 15.9 m ہے")).toContain("m 15.9");
+  for (const quantity of ["15.9 m", "25.0 m/s", "-45.0°", "−0.5%", "1×", "± 0.10 m", "g = 9.81 ± 0.02 m/s²", "2π√(L/g)"]) {
+    expect(await draw(isolateLtr(`یہ ${quantity} ہے`)), quantity).toContain(quantity);
+    expect(await draw(isolateLtr(quantity)), `${quantity}, alone`).toBe(quantity);
+  }
+});
+
+test("negative numbers in a table keep their sign on the left, under a header on the same side", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/waves/?mode=travelling");
+  await page.getByRole("tab").last().click();
+  const cell = page.locator("main td", { hasText: /^[-−]\d/ }).first();
+  await expect(cell).toBeVisible();
+  const text = (await cell.textContent()) ?? "";
+  expect(await cell.evaluate(drawnOrder)).toBe(text);
+  const sides = await cell.evaluate((td) => {
+    const th = td.closest("table")?.querySelector("th[scope=col]");
+    const right = (e: Element) => getComputedStyle(e).direction === "rtl" ? getComputedStyle(e).textAlign === "start" : getComputedStyle(e).textAlign === "end";
+    return [right(td), th ? right(th) : false];
+  });
+  expect(sides).toEqual([true, true]);
+});
+
+// What is typed in a box cannot be measured, so this checks the style that keeps "-12.5" from showing as "12.5-".
+test("number boxes are left to right, with the number on the right", async ({ page }) => {
+  await open(page, "/xx-rtl/lab/projectile/?mode=free");
+  const box = page.locator("main input[type=number]").first();
+  await expect(box).toBeVisible();
+  await expect(box).toHaveCSS("direction", "ltr");
+  await expect(box).toHaveCSS("text-align", "end");
+});
+
 test("formulas stay left to right inside right-to-left pages", async ({ page }) => {
   await open(page, "/xx-rtl/theory/pendulum/");
   const direction = await page
@@ -263,7 +326,15 @@ test("the language picker is shown in the test build and links to the same page"
 test("the ripple tank does not mirror right to left: the ring follows a tap", async ({ page }) => {
   await open(page, "/xx-rtl/lab/ripple/");
   const canvas = page.locator("main canvas[role=img]");
-  const area = (await canvas.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  // The canvas takes its size a moment after it appears: a tap measured before that can land outside it.
+  const area = { x: 0, y: 0, width: 0, height: 0 };
+  await expect
+    .poll(async () => {
+      const before = { ...area };
+      Object.assign(area, await canvas.boundingBox());
+      return area.height > 100 && (Object.keys(before) as (keyof typeof area)[]).every((key) => before[key] === area[key]);
+    })
+    .toBe(true);
   const tap = { x: area.width * 0.75, y: area.height * 0.4 };
   await canvas.click({ position: tap });
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("probeXCm"))).toBeGreaterThan(5);

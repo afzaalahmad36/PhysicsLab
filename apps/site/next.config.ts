@@ -6,6 +6,8 @@ const testBuild = process.env.NEXT_PUBLIC_PHYSICSLAB_TEST_BUILD === "1";
 
 const config: NextConfig = {
   output: "export",
+  // Always set, so the bundler can drop the test locale from a production build (lib/i18n/load.ts).
+  env: { NEXT_PUBLIC_PHYSICSLAB_TEST_BUILD: process.env.NEXT_PUBLIC_PHYSICSLAB_TEST_BUILD ?? "0" },
   // For a static export, distDir is the folder the export lands in (default out/).
   ...(testBuild ? { distDir: "out-test" } : {}),
   // Emits lab/projectile/index.html, which any static host serves without rewrites.
