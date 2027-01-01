@@ -217,7 +217,7 @@ No translation is published in this phase. A fluent speaker translates; physics 
       letter-spacing and taller lines in right-to-left text; core precache 488.3 KB, unchanged. Merged to main (PR #33)
 - [x] Stage C: digits stay Latin; values, units and formulas keep their order in right-to-left text, tables and number
       boxes ([ADR-020](adr/ADR-020-rtl-quantities.md)); ripple tank tap test no longer fails at random;
-      core precache 487.8 KB (488.3 before)
+      core precache 487.8 KB (488.3 before). Merged to main (PR #35)
 - [ ] Stage D: translation sheet with context for each string
 
 ## Phase 5: Pilot and launch
